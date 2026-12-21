@@ -3171,5 +3171,242 @@ window.onload = async function() {
   updateServerBadges();
 })();
 </script>
+  <script>
+/* ==================== v3.4: CORP DAILY/MONTHLY + DIRECT WALLET INTEREST ==================== */
+(function() {
+  var DAY_MS = 86400000;
+  var MONTH_MS = 30 * DAY_MS;
+
+  // Cấu hình lãi suất (có thể chỉnh nhanh)
+  var CFG = {
+    corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
+    corpRdStep: 0.003,        // +0.3%/ngày mỗi cấp R&D
+    corpMonthBonus: 0.08,     // Thưởng thêm 8% tổng lãi ngày trong 30 ngày (hoặc tính 30 ngày)
+    walletDailyRate: 0.002,   // 0.2%/ngày lãi trực tiếp trên ví (cash)
+    walletMonthlyBonus: 0.05  // Thưởng thêm 5% trên tổng lãi ví 30 ngày
+  };
+
+  function dayKey(ts) {
+    var d = new Date(ts || Date.now());
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function monthKey(ts) {
+    var d = new Date(ts || Date.now());
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+
+  function corpDailyProfit(c, email) {
+    var h = (c.holders || []).find(function(x) { return x.email === email; });
+    var base = h ? Number(h.amount || 0) : Number(c.capital || 0);
+    var rate = CFG.corpDailyBase + Math.max(0, Number(c.rdLvl || 1) - 1) * CFG.corpRdStep;
+    return Math.round(base * rate);
+  }
+
+  function walletDailyProfit(u) {
+    var cash = Math.max(0, Number(u.cash || 0));
+    return Math.round(cash * CFG.walletDailyRate);
+  }
+
+  function settleAllInterest() {
+    var u = me();
+    if (!u || !DB) return;
+    if (!u.interestLog) u.interestLog = { corpDay: {}, corpMonth: {}, walletDay: {}, walletMonth: {} };
+
+    var now = Date.now();
+    var dKey = dayKey(now);
+    var mKey = monthKey(now);
+    var totalAdded = 0;
+    var notes = [];
+
+    // 1. Lãi ngày công ty
+    var corpDaySum = 0;
+    (DB.companies || []).forEach(function(c) {
+      if (c.owner !== u.email) return;
+      var k = c.id + ':' + dKey;
+      if (u.interestLog.corpDay[k] != null) return;
+      var p = corpDailyProfit(c, u.email);
+      u.interestLog.corpDay[k] = p;
+      corpDaySum += p;
+    });
+    if (corpDaySum > 0) {
+      totalAdded += corpDaySum;
+      notes.push('Lãi ngày Cty +' + fmtVND(corpDaySum, true));
+    }
+
+    // 2. Lãi trực tiếp trên ví (tính trước khi cộng lãi công ty để tránh tự ăn lãi kép ngay cùng nhịp)
+    var walletDaySum = 0;
+    var wKey = u.email + ':' + dKey;
+    if (u.interestLog.walletDay[wKey] == null) {
+      walletDaySum = walletDailyProfit(u);
+      u.interestLog.walletDay[wKey] = walletDaySum;
+      if (walletDaySum > 0) {
+        totalAdded += walletDaySum;
+        notes.push('Lãi ví +' + fmtVND(walletDaySum, true));
+      }
+    }
+
+    // 3. Thưởng / chốt lãi tháng công ty (1 lần/tháng dựa trên tổng lãi ngày đã chốt trong tháng)
+    var corpMonthBase = 0;
+    Object.keys(u.interestLog.corpDay).forEach(function(k) {
+      if (k.endsWith(':' + dKey.slice(0, 7)) || k.indexOf(mKey) !== -1) {
+        var parts = k.split(':');
+        var kDate = parts[parts.length - 1];
+        if (kDate && kDate.slice(0, 7) === mKey) corpMonthBase += Number(u.interestLog.corpDay[k] || 0);
+      }
+    });
+    var cmKey = u.email + ':' + mKey;
+    if (u.interestLog.corpMonth[cmKey] == null && corpMonthBase > 0) {
+      var cmBonus = Math.round(corpMonthBase * CFG.corpMonthBonus);
+      u.interestLog.corpMonth[cmKey] = cmBonus;
+      if (cmBonus > 0) {
+        totalAdded += cmBonus;
+        notes.push('Thưởng tháng Cty +' + fmtVND(cmBonus, true));
+      }
+    }
+
+    // 4. Thưởng / chốt lãi tháng ví (1 lần/tháng)
+    var walletMonthBase = 0;
+    Object.keys(u.interestLog.walletDay).forEach(function(k) {
+      var parts = k.split(':');
+      var kDate = parts[parts.length - 1];
+      if (kDate && kDate.slice(0, 7) === mKey) walletMonthBase += Number(u.interestLog.walletDay[k] || 0);
+    });
+    var wmKey = u.email + ':' + mKey;
+    if (u.interestLog.walletMonth[wmKey] == null && walletMonthBase > 0) {
+      var wmBonus = Math.round(walletMonthBase * CFG.walletMonthlyBonus);
+      u.interestLog.walletMonth[wmKey] = wmBonus;
+      if (wmBonus > 0) {
+        totalAdded += wmBonus;
+        notes.push('Thưởng tháng ví +' + fmtVND(wmBonus, true));
+      }
+    }
+
+    if (totalAdded > 0) {
+      u.cash = (Number(u.cash) || 0) + totalAdded;
+      saveDB();
+      updateHeaderAndPill();
+      toast('💹 ' + notes.join(' • '), 'ok');
+    }
+  }
+
+  function buildInterestSummaryBox(u) {
+    var now = Date.now();
+    var dKey = dayKey(now);
+    var mKey = monthKey(now);
+    var mine = (DB.companies || []).filter(function(c) { return c.owner === u.email; });
+    var estCorpDay = mine.reduce(function(s, c) { return s + corpDailyProfit(c, u.email); }, 0);
+    var estCorpMonth = estCorpDay * 30 + Math.round(estCorpDay * 30 * CFG.corpMonthBonus);
+    var estWalletDay = walletDailyProfit(u);
+    var estWalletMonth = estWalletDay * 30 + Math.round(estWalletDay * 30 * CFG.walletMonthlyBonus);
+
+    var log = u.interestLog || { corpDay: {}, corpMonth: {}, walletDay: {}, walletMonth: {} };
+    var paidCorpDay = Object.keys(log.corpDay).filter(function(k) { return k.endsWith(':' + dKey); })
+      .reduce(function(s, k) { return s + Number(log.corpDay[k] || 0); }, 0);
+    var paidWalletDay = Number(log.walletDay[u.email + ':' + dKey] || 0);
+    var paidCorpMonth = Number(log.corpMonth[u.email + ':' + mKey] || 0);
+    var paidWalletMonth = Number(log.walletMonth[u.email + ':' + mKey] || 0);
+
+    return '<div class="card-inner mt-2" style="border-color:var(--gold-border);">' +
+      '<div class="bold tx-sm c-gold mb-1">💹 Lãi Ngày • Lãi Tháng • Lãi Ví Trực Tiếp</div>' +
+      '<div class="tx-xs mono">Cty ước tính: <b>+' + fmtVND(estCorpDay, true) + '/ngày</b> • ~<b>+' + fmtVND(estCorpMonth, true) + '/tháng</b></div>' +
+      '<div class="tx-xs mono c-cyan">Ví trực tiếp: <b>+' + fmtVND(estWalletDay, true) + '/ngày</b> • ~<b>+' + fmtVND(estWalletMonth, true) + '/tháng</b></div>' +
+      '<div class="tx-xs muted mt-1">Đã chốt hôm nay: Cty +' + fmtVND(paidCorpDay, true) + ' | Ví +' + fmtVND(paidWalletDay, true) + '</div>' +
+      '<div class="tx-xs muted">Thưởng tháng đã chốt: Cty +' + fmtVND(paidCorpMonth, true) + ' | Ví +' + fmtVND(paidWalletMonth, true) + '</div>' +
+    '</div>';
+  }
+
+  // Gắn vào Công ty
+  var origRenderCorp = renderCorp;
+  renderCorp = function() {
+    settleAllInterest();
+    origRenderCorp();
+    var u = me();
+    if (!u || corpSub !== 'my') return;
+    var view = document.getElementById('view-corp');
+    if (!view) return;
+    var box = document.createElement('div');
+    box.innerHTML = buildInterestSummaryBox(u);
+    view.appendChild(box.firstChild);
+  };
+
+  // Gắn vào Trang chủ / Ví (nếu có view-home hoặc view-bank)
+  ['renderHome', 'renderBank'].forEach(function(fnName) {
+    if (typeof window[fnName] === 'function') {
+      var orig = window[fnName];
+      window[fnName] = function() {
+        settleAllInterest();
+        orig();
+        var u = me();
+        if (!u) return;
+        var target = document.getElementById(fnName === 'renderHome' ? 'view-home' : 'view-bank');
+        if (!target) return;
+        var box = document.createElement('div');
+        box.innerHTML = buildInterestSummaryBox(u);
+        target.appendChild(box.firstChild);
+      };
+    }
+  });
+
+  setInterval(function() {
+    if (!curUser || !DB) return;
+    settleAllInterest();
+  }, 60000);
+  setTimeout(settleAllInterest, 1500);
+})();
+</script>
+  <script>
+/* ==================== v3.5: HIDE SEED/FAKE LEADERS IN WORLD BXH ==================== */
+(function() {
+  var FAKE_NAMES = [
+    'vượng vin', 'warren sài gòn', 'thảo viet', 'hùng fpt', 'minh nhựa'
+  ];
+
+  function isFakeLeader(item) {
+    var name = String((item && (item.name || item.displayName || item.email)) || '')
+      .trim().toLowerCase();
+    return FAKE_NAMES.some(function(k) { return name.indexOf(k) !== -1; });
+  }
+
+  function cleanLeadersList() {
+    if (!window.DB) return;
+    if (Array.isArray(DB.leaders)) {
+      DB.leaders = DB.leaders.filter(function(x) { return !isFakeLeader(x); });
+    }
+    if (DB.world && Array.isArray(DB.world.leaders)) {
+      DB.world.leaders = DB.world.leaders.filter(function(x) { return !isFakeLeader(x); });
+    }
+  }
+
+  function hideFakeDomRows() {
+    var view = document.getElementById('view-world');
+    if (!view) return;
+    view.querySelectorAll('*').forEach(function(el) {
+      if (el.children.length === 0 || el.classList.contains('card') || el.classList.contains('card-inner')) {
+        var txt = (el.textContent || '').toLowerCase();
+        if (FAKE_NAMES.some(function(k) { return txt.indexOf(k) !== -1; }) && txt.indexOf('bạn') === -1) {
+          var row = el.closest('.card, .card-inner, tr, li') || el;
+          if (row !== view) row.style.display = 'none';
+        }
+      }
+    });
+  }
+
+  ['renderWorld', 'renderLeaderboard', 'renderTop'].forEach(function(fn) {
+    if (typeof window[fn] === 'function') {
+      var orig = window[fn];
+      window[fn] = function() {
+        cleanLeadersList();
+        var res = orig.apply(this, arguments);
+        hideFakeDomRows();
+        return res;
+      };
+    }
+  });
+
+  cleanLeadersList();
+  setTimeout(hideFakeDomRows, 400);
+})();
+</script>
 </body>
 </html>
