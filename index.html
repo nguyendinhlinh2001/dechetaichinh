@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.0 ONLINE</title>
+<style>
+  /* ==================== 1. DESIGN TOKENS & RESET ==================== */
+  :root {
+    --bg: #070b14;
+    --bg-2: #0c1324;
+    --card: rgba(15, 23, 42, 0.88);
+    --card-inner: rgba(30, 41, 59, 0.58);
+    --border: rgba(148, 163, 184, 0.16);
+    --gold: #f59e0b;
+    --gold-hi: #fbbf24;
+    --gold-lo: #d97706;
+    --gold-border: rgba(245, 158, 11, 0.32);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #10b981;
+    --red: #ef4444;
+    --cyan: #06b6d4;
+    --purple: #a855f7;
+    --pink: #ec4899;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px; line-height: 1.45; overflow-x: hidden;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.09), transparent 36%),
+      radial-gradient(circle at 88% 86%, rgba(6, 182, 212, 0.08), transparent 42%);
+  }
+  .hidden { display: none !important; pointer-events: none !important; }
+  button, a, select, input { font-family: inherit; touch-action: manipulation; }
+  button, .clickable { cursor: pointer; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 99px; }
+
+  /* ==================== 2. UTILITIES ==================== */
+  .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .bold { font-weight: 700; }
+  .xbold { font-weight: 800; }
+  .tx-xs { font-size: 11px; }
+  .tx-sm { font-size: 12.5px; }
+  .tx-md { font-size: 14px; }
+  .tx-lg { font-size: 16px; }
+  .tx-xl { font-size: 20px; }
+  .muted { color: var(--muted); }
+  .c-gold { color: var(--gold-hi); }
+  .c-green { color: var(--green); }
+  .c-red { color: var(--red); }
+  .c-cyan { color: var(--cyan); }
+  .c-purple { color: var(--purple); }
+  .c-pink { color: var(--pink); }
+  .mt-1 { margin-top: 6px; }
+  .mt-2 { margin-top: 12px; }
+  .mb-1 { margin-bottom: 6px; }
+  .mb-2 { margin-bottom: 12px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+  /* ==================== 3. CARDS & CONTROLS ==================== */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.38);
+  }
+  .card-gold {
+    background: linear-gradient(145deg, rgba(15,23,42,0.94), rgba(34,28,16,0.90));
+    border: 1px solid var(--gold-border); border-radius: var(--radius);
+    padding: 15px; margin-bottom: 12px;
+    box-shadow: 0 10px 30px rgba(245,158,11,0.10);
+  }
+  .card-inner {
+    background: var(--card-inner); border: 1px solid rgba(148,163,184,0.13);
+    border-radius: 12px; padding: 10px 12px;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 9px 13px; border-radius: 11px; border: 1px solid var(--border);
+    background: rgba(30,41,59,0.88); color: var(--text);
+    font-weight: 700; font-size: 12.5px; text-decoration: none;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+    touch-action: manipulation; cursor: pointer;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #070b14; border: none; box-shadow: 0 4px 14px rgba(245,158,11,0.32); }
+  .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #04130d; border: none; }
+  .btn-red { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; border: none; }
+  .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #04131c; border: none; }
+  .btn-purple { background: linear-gradient(135deg, #a855f7, #7c3aed); color: #fff; border: none; }
+  .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
+  .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 8px; }
+  .btn-full { width: 100%; }
+
+  .input, .select {
+    width: 100%; padding: 10px 12px; border-radius: 11px;
+    background: rgba(7,11,20,0.9); color: var(--text);
+    border: 1px solid rgba(148,163,184,0.22); font-size: 13.5px; outline: none;
+  }
+  .input:focus, .select:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700;
+  }
+  .b-gold { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.32); }
+  .b-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.32); }
+  .b-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.32); }
+  .b-cyan { background: rgba(6,182,212,0.16); color: #22d3ee; border: 1px solid rgba(6,182,212,0.32); }
+  .b-purple { background: rgba(168,85,247,0.16); color: #c084fc; border: 1px solid rgba(168,85,247,0.32); }
+  .b-pink { background: rgba(236,72,153,0.18); color: #f472b6; border: 1px solid rgba(236,72,153,0.35); }
+
+  .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+  .pill {
+    flex: 0 0 auto; padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: rgba(30,41,59,0.78); color: var(--muted); border: 1px solid var(--border);
+    cursor: pointer; touch-action: manipulation;
+  }
+  .pill.active { background: linear-gradient(135deg, #fbbf24, #d97706); color: #070b14; border-color: transparent; }
+
+  .prog-track { width: 100%; height: 8px; background: rgba(148,163,184,0.16); border-radius: 99px; overflow: hidden; }
+  .prog-bar { height: 100%; border-radius: 99px; transition: width 0.3s ease; background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+  /* ==================== 4. AUTH SCREEN ==================== */
+  #authScreen {
+    position: fixed; inset: 0; z-index: 9999; pointer-events: auto;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; overflow-y: auto;
+    background: radial-gradient(circle at top, #131c36 0%, #070b14 72%);
+  }
+  .auth-card {
+    width: 100%; max-width: 410px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid var(--gold-border); border-radius: 22px; padding: 24px 20px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.68), 0 0 42px rgba(245,158,11,0.1);
+  }
+  .crown-box {
+    width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 16px;
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 26px rgba(245,158,11,0.45);
+  }
+  .auth-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: rgba(7,11,20,0.8); padding: 4px; border-radius: 13px;
+    border: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .auth-tab {
+    padding: 9px; border-radius: 10px; border: none; background: transparent;
+    color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .auth-tab.active { background: linear-gradient(135deg, #fbbf24, #d97706); color: #070b14; }
+
+  /* ==================== 5. SHELL, HEADER, LIVE PILL, DOCK ==================== */
+  #appShell { min-height: 100vh; padding-top: 66px; padding-bottom: 124px; }
+  .top-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    height: 60px; padding: 0 10px;
+    background: rgba(7, 11, 20, 0.94); border-bottom: 1px solid var(--gold-border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .hp-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 8px; border-radius: 99px;
+    background: rgba(30,41,59,0.88); border: 1px solid var(--border);
+    font-size: 11px; font-weight: 700; color: var(--text); cursor: pointer;
+  }
+  .cash-pill {
+    padding: 5px 9px; border-radius: 10px;
+    background: rgba(245,158,11,0.14); border: 1px solid var(--gold-border);
+    color: var(--gold-hi); font-weight: 800; font-size: 12px; cursor: pointer;
+  }
+  .nap-pill {
+    padding: 5px 9px; border-radius: 10px; border: none;
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #070b14; font-weight: 800; font-size: 11.5px; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(245,158,11,0.35);
+  }
+
+  .main-wrap { max-width: 960px; margin: 0 auto; padding: 8px 12px; }
+  .view-sec { display: none; }
+  .view-sec.active { display: block; }
+
+  #livePill {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: 72px; z-index: 520; max-width: calc(100vw - 24px);
+    padding: 7px 14px; border-radius: 99px;
+    background: rgba(15,23,42,0.96); border: 1px solid var(--gold-border);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.62);
+    font-size: 11.5px; font-weight: 700; color: #f8fafc;
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #livePill.danger { background: rgba(127,29,29,0.96); border-color: #ef4444; animation: pulseRed 1.2s infinite; }
+  @keyframes pulseRed {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.55); }
+    50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+  }
+  @keyframes pulseGreen {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.45; }
+  }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulseGreen 1.2s infinite; }
+
+  .fb-dock {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 550;
+    height: 64px; padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(9, 13, 26, 0.97); border-top: 1px solid var(--border);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    display: grid; grid-template-columns: repeat(6, 1fr);
+  }
+  .dock-btn {
+    position: relative; border: none; background: transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 10px; font-weight: 700; padding: 4px 2px; cursor: pointer;
+  }
+  .dock-btn .ico { font-size: 19px; line-height: 1.1; }
+  .dock-btn.active { color: var(--gold-hi); }
+  .dock-btn.active::before {
+    content: ''; position: absolute; top: 0; left: 16%; right: 16%; height: 3px;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    border-radius: 0 0 4px 4px; box-shadow: 0 2px 10px rgba(245,158,11,0.6);
+  }
+
+  /* MENU DRAWER */
+  #menuBackdrop { position: fixed; inset: 0; z-index: 600; background: rgba(0,0,0,0.68); backdrop-filter: blur(4px); }
+  #menuDrawer {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 610;
+    max-height: 84vh; overflow-y: auto;
+    background: rgba(11,17,33,0.98); border-top: 1px solid var(--gold-border);
+    border-radius: 22px 22px 0 0; padding: 16px 14px 28px;
+    box-shadow: 0 -16px 48px rgba(0,0,0,0.75);
+  }
+  .menu-tile {
+    background: rgba(30,41,59,0.68); border: 1px solid var(--border);
+    border-radius: 14px; padding: 11px; display: flex; align-items: center; gap: 9px;
+    text-align: left; width: 100%; color: var(--text); cursor: pointer;
+  }
+  .menu-ico {
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+
+  /* MODAL & TOAST */
+  #modalOverlay {
+    position: fixed; inset: 0; z-index: 800; background: rgba(0,0,0,0.74);
+    backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-box {
+    width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto;
+    background: #0f172a; border: 1px solid var(--gold-border);
+    border-radius: 18px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.78);
+  }
+  #toastWrap {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+    z-index: 99999; display: flex; flex-direction: column; gap: 6px;
+    width: min(92vw, 390px); pointer-events: none;
+  }
+  .toast {
+    padding: 10px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700;
+    background: rgba(15,23,42,0.97); border: 1px solid var(--gold-border);
+    color: #f8fafc; box-shadow: 0 8px 24px rgba(0,0,0,0.55); text-align: center;
+  }
+  .toast.ok { border-color: var(--green); color: #6ee7b7; }
+  .toast.err { border-color: var(--red); color: #fca5a5; }
+
+  /* CHART & SEPAY */
+  .chart-box {
+    position: relative; width: 100%; height: 240px;
+    background: rgba(7,11,20,0.92); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+  #mktCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  .ohlc-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px;
+    padding: 6px 8px; background: rgba(15,23,42,0.78); border-radius: 9px; margin-bottom: 8px;
+  }
+  .qr-frame {
+    background: #ffffff; border-radius: 16px; padding: 14px;
+    display: inline-flex; flex-direction: column; align-items: center;
+    border: 3px solid var(--gold); box-shadow: 0 10px 30px rgba(245,158,11,0.25);
+  }
+  .qr-frame img, .qr-frame svg { width: 210px; height: 210px; display: block; border-radius: 8px; }
+  .pkg-card {
+    background: rgba(30,41,59,0.65); border: 1px solid var(--border);
+    border-radius: 14px; padding: 13px; cursor: pointer; transition: border-color 0.15s;
+  }
+  .pkg-card.sel {
+    border-color: var(--gold); background: linear-gradient(145deg, rgba(245,158,11,0.16), rgba(15,23,42,0.9));
+    box-shadow: 0 0 0 2px rgba(245,158,11,0.22);
+  }
+  .ceo-flex-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2a1f0d 100%);
+    border: 1.5px solid var(--gold); border-radius: 16px; padding: 16px;
+    box-shadow: 0 12px 32px rgba(245,158,11,0.2);
+  }
+
+  /* SWITCH */
+  .switch { position: relative; display: inline-block; width: 42px; height: 22px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; cursor: pointer; border-radius: 99px; background: rgba(148,163,184,0.3); transition: 0.2s; }
+  .slider::before { content: ''; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  .switch input:checked + .slider { background: var(--green); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+</style>
+</head>
+<body>
+
+<div id="toastWrap"></div>
+
+<!-- ==================== AUTH SCREEN (CLEAN GMAIL ONLY) ==================== -->
+<div id="authScreen">
+  <div class="auth-card">
+    <div class="crown-box">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="#070b14"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>
+    </div>
+    <div style="text-align:center; margin-bottom:14px;">
+      <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.0</span></div>
+      <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
+    </div>
+
+    <div class="auth-switch">
+      <button id="tabLogin" class="auth-tab active" onclick="setAuthTab('login')">Đăng Nhập</button>
+      <button id="tabReg" class="auth-tab" onclick="setAuthTab('reg')">Đăng Ký</button>
+    </div>
+
+    <div id="formLogin">
+      <div class="field">
+        <label>Địa chỉ Gmail</label>
+        <input id="lEmail" type="email" class="input" placeholder="Nhập địa chỉ @gmail.com..." autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Mật khẩu</label>
+        <input id="lPass" type="password" class="input" placeholder="Nhập mật khẩu..." autocomplete="current-password">
+      </div>
+      <button id="btnLogin" class="btn btn-gold btn-full" style="padding:12px; font-size:14px;" onclick="doLogin()">ĐĂNG NHẬP</button>
+    </div>
+
+    <div id="formReg" class="hidden">
+      <div style="text-align:center; margin-bottom:12px;">
+        <span class="badge b-gold">🎁 Tặng 500.000.000 ₫ vốn khởi nghiệp</span>
+      </div>
+      <div class="field">
+        <label>Tên hiển thị (CEO / Tập đoàn)</label>
+        <input id="rName" type="text" class="input" placeholder="Nhập tên CEO...">
+      </div>
+      <div class="field">
+        <label>Địa chỉ Gmail</label>
+        <input id="rEmail" type="email" class="input" placeholder="Nhập địa chỉ @gmail.com..." autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Mật khẩu (tối thiểu 6 ký tự)</label>
+        <input id="rPass" type="password" class="input" placeholder="Nhập mật khẩu..." autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label>Xác nhận mật khẩu</label>
+        <input id="rPass2" type="password" class="input" placeholder="Nhập lại mật khẩu..." autocomplete="new-password">
+      </div>
+      <button id="btnReg" class="btn btn-gold btn-full" style="padding:12px; font-size:14px;" onclick="doRegister()">ĐĂNG KÝ TÀI KHOẢN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== APP SHELL ==================== -->
+<div id="appShell" class="hidden">
+  <header class="top-header">
+    <div style="min-width:0; flex:1;">
+      <div class="row" style="gap:5px;">
+        <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.0</span>
+      </div>
+      <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
+    </div>
+    <div class="row" style="gap:5px; flex-shrink:0;">
+      <button id="hdrHpBtn" class="hp-pill" onclick="goView('food')">❤️ 100%</button>
+      <button id="hdrCashBtn" class="cash-pill mono" onclick="toggleCompact()">500.0 tr ₫</button>
+      <button class="nap-pill" onclick="goView('topup')">💎 Nạp</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section id="view-home" class="view-sec active"></section>
+    <section id="view-market" class="view-sec"></section>
+    <section id="view-bank" class="view-sec"></section>
+    <section id="view-world" class="view-sec"></section>
+    <section id="view-edu" class="view-sec"></section>
+    <section id="view-topup" class="view-sec"></section>
+    <section id="view-shop" class="view-sec"></section>
+    <section id="view-corp" class="view-sec"></section>
+    <section id="view-food" class="view-sec"></section>
+    <section id="view-estate" class="view-sec"></section>
+    <section id="view-friends" class="view-sec"></section>
+    <section id="view-community" class="view-sec"></section>
+    <section id="view-support" class="view-sec"></section>
+    <section id="view-admin" class="view-sec"></section>
+  </main>
+
+  <div id="livePill" class="hidden" onclick="onLivePillClick()"></div>
+
+  <nav class="fb-dock">
+    <button id="dock-home" class="dock-btn active" onclick="goView('home')"><span class="ico">🏠</span><span>Trang chủ</span></button>
+    <button id="dock-market" class="dock-btn" onclick="goView('market')"><span class="ico">📈</span><span>Thị trường</span></button>
+    <button id="dock-bank" class="dock-btn" onclick="goView('bank')"><span class="ico">🏦</span><span>Ngân hàng</span></button>
+    <button id="dock-world" class="dock-btn" onclick="goView('world')"><span class="ico">🌍</span><span>Thế giới</span></button>
+    <button id="dock-edu" class="dock-btn" onclick="goView('edu')"><span class="ico">🎓</span><span>Học tập</span></button>
+    <button id="dock-menu" class="dock-btn" onclick="toggleMenu(true)"><span class="ico">☰</span><span>Menu</span></button>
+  </nav>
+</div>
+
+<!-- MENU FOLDER DRAWER -->
+<div id="menuBackdrop" class="hidden" onclick="toggleMenu(false)"></div>
+<div id="menuDrawer" class="hidden">
+  <div class="row-between mb-2">
+    <div class="xbold tx-lg c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.0 ONLINE</span></div>
+    <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
+  </div>
+  <div id="menuContent"></div>
+</div>
+
+<!-- MODAL -->
+<div id="modalOverlay" class="hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBody"></div>
+</div>
+
+<script>
+/* ==================== 1. SUPABASE ONLINE REST MODULE (PURE FETCH, NO CDN) ==================== */
+const SUPABASE_URL = 'https://ilxzsfctdtikqwamfepx.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_29XVWqRk_KfgFYi-Hkle-A_jKJ2prLn';
+const ADMIN_EMAIL  = 'linhdinh063@gmail.com';
+const STORE_KEY    = 'dctc_online_v5_clean';
+
+let sbOnline = false;
+let sbSyncing = false;
+
+const SB = {
+  req: async function(path, method, body, extraHeaders) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function(){ ctrl.abort(); }, 4500);
+    try {
+      const headers = Object.assign({
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      }, extraHeaders || {});
+      const opts = { method: method || 'GET', headers: headers, signal: ctrl.signal };
+      if (body !== undefined) opts.body = JSON.stringify(body);
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, opts);
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      return txt ? JSON.parse(txt) : null;
+    } catch (e) {
+      clearTimeout(timer);
+      throw e;
+    }
+  },
+  ping: async function() {
+    try {
+      await this.req('game_world?id=eq.main&select=id', 'GET');
+      sbOnline = true;
+    } catch (e) {
+      sbOnline = false;
+    }
+    updateServerBadges();
+    return sbOnline;
+  },
+  fetchAllUsers: async function() {
+    return await this.req('game_users?select=*', 'GET');
+  },
+  upsertUser: async function(u) {
+    if (!sbOnline || !u || u.role === 'bot') return false;
+    const payload = {
+      email: u.email,
+      pass_hash: u.passHash,
+      display_name: u.name,
+      role: u.email === ADMIN_EMAIL ? 'admin' : (u.role || 'user'),
+      balance_vnd: Math.round(Number(u.cash) || 0),
+      data: u,
+      updated_at: new Date().toISOString()
+    };
+    try {
+      await this.req('game_users?on_conflict=email', 'POST', payload, {
+        'Prefer': 'resolution=merge-duplicates,return=minimal'
+      });
+      return true;
+    } catch (e) { return false; }
+  },
+  fetchWorld: async function() {
+    const rows = await this.req('game_world?id=eq.main&select=data', 'GET');
+    return (rows && rows[0] && rows[0].data) ? rows[0].data : null;
+  },
+  saveWorld: async function() {
+    if (!sbOnline || !DB) return false;
+    const worldData = {
+      companies: DB.companies || [],
+      usedMarket: DB.usedMarket || [],
+      condoMarket: DB.condoMarket || [],
+      sepay: DB.sepay || { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
+      chat: (DB.chat || []).slice(-60),
+      auctions: DB.auctions || [],
+      megaProjects: DB.megaProjects || [],
+      banner: DB.banner || '',
+      marketMult: DB.marketMult || 1,
+      audit: (DB.audit || []).slice(0, 40)
+    };
+    try {
+      await this.req('game_world?on_conflict=id', 'POST', {
+        id: 'main',
+        data: worldData,
+        updated_at: new Date().toISOString()
+      }, { 'Prefer': 'resolution=merge-duplicates,return=minimal' });
+      return true;
+    } catch (e) { return false; }
+  },
+  fetchOrders: async function(email) {
+    const q = email ? ('topup_orders?player_email=eq.' + encodeURIComponent(email) + '&order=created_at.desc') : 'topup_orders?order=created_at.desc&limit=50';
+    return await this.req(q, 'GET');
+  },
+  createOrder: async function(o) {
+    if (!sbOnline) return false;
+    try {
+      await this.req('topup_orders', 'POST', {
+        order_code: o.code,
+        player_email: o.email,
+        pack_vnd_real: o.realPrice,
+        reward_game_vnd: o.gameVnd,
+        status: 'pending'
+      }, { 'Prefer': 'return=minimal' });
+      return true;
+    } catch (e) { return false; }
+  },
+  updateOrder: async function(code, patch) {
+    if (!sbOnline) return false;
+    try {
+      await this.req('topup_orders?order_code=eq.' + encodeURIComponent(code), 'PATCH', patch, { 'Prefer': 'return=minimal' });
+      return true;
+    } catch (e) { return false; }
+  }
+};
+
+function updateServerBadges() {
+  const a = document.getElementById('authSrvStatus');
+  if (a) {
+    a.innerHTML = sbOnline
+      ? '<span class="badge b-green">🟢 Supabase Online • Máy chủ thật</span>'
+      : '<span class="badge b-gold">🟡 Chế độ Cục bộ (Tự động dự phòng)</span>';
+  }
+  const h = document.getElementById('hdrSrvDot');
+  if (h) {
+    h.className = 'badge clickable ' + (sbOnline ? 'b-green' : 'b-gold');
+    h.textContent = sbOnline ? '🟢 v3.0' : '🟡 Local';
+  }
+}
+
+/* ==================== 2. PURE JS SHA-256 & HELPERS ==================== */
+function sha256(str) {
+  function rr(n, x) { return (x >>> n) | (x << (32 - n)); }
+  var m = Math.pow, mx = m(2, 32), res = '', w = [], bl = str.length * 8;
+  var h = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [], pc = k.length, ic = {};
+  for (var c = 2; pc < 64; c++) {
+    if (!ic[c]) {
+      for (var i = 0; i < 313; i += c) ic[i] = c;
+      h[pc] = (m(c, .5) * mx) | 0; k[pc++] = (m(c, 1/3) * mx) | 0;
+    }
+  }
+  str += '\x80';
+  while (str.length % 64 - 56) str += '\x00';
+  for (var i = 0; i < str.length; i++) {
+    var j = str.charCodeAt(i);
+    if (j >> 8) return '';
+    w[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  w[w.length] = ((bl / mx) | 0); w[w.length] = (bl);
+  for (var j = 0; j < w.length;) {
+    var ww = w.slice(j, j += 16), oh = h;
+    h = h.slice(0, 8);
+    for (var i = 0; i < 64; i++) {
+      var w15 = ww[i - 15], w2 = ww[i - 2], a = h[0], e = h[4];
+      var t1 = h[7] + (rr(6, e) ^ rr(11, e) ^ rr(25, e)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i]
+        + (ww[i] = (i < 16) ? ww[i] : (ww[i - 16] + (rr(7, w15) ^ rr(18, w15) ^ (w15 >>> 3)) + ww[i - 7] + (rr(17, w2) ^ rr(19, w2) ^ (w2 >>> 10))) | 0);
+      var t2 = (rr(2, a) ^ rr(13, a) ^ rr(22, a)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h = [(t1 + t2) | 0].concat(h); h[4] = (h[4] + t1) | 0;
+    }
+    for (var i = 0; i < 8; i++) h[i] = (h[i] + oh[i]) | 0;
+  }
+  for (var i = 0; i < 8; i++) {
+    for (var j = 3; j + 1; j--) {
+      var b = (h[i] >> (j * 8)) & 255;
+      res += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return res;
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+    return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[m];
+  });
+}
+
+let compactMode = true;
+function fmtVND(n, forceCompact) {
+  n = Number(n) || 0;
+  const sign = n < 0 ? '-' : '';
+  const a = Math.abs(n);
+  if (forceCompact !== false && (compactMode || forceCompact === true)) {
+    if (a >= 1e12) return sign + (a / 1e12).toFixed(2) + ' nghìn tỷ ₫';
+    if (a >= 1e9) return sign + (a / 1e9).toFixed(2) + ' tỷ ₫';
+    if (a >= 1e6) return sign + (a / 1e6).toFixed(1) + ' tr ₫';
+    if (a >= 1e3) return sign + Math.round(a / 1e3) + 'k ₫';
+  }
+  return sign + Math.round(a).toLocaleString('vi-VN') + ' ₫';
+}
+
+function fmtDur(ms) {
+  if (ms <= 0) return 'Hoàn thành';
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (d > 0) return d + ' ngày ' + h + 'g ' + m + 'p';
+  return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+function copyText(txt, label) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = String(txt);
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.left = '-999px';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    document.execCommand('copy'); ta.remove();
+    toast('📋 Đã sao chép ' + (label || txt), 'ok');
+  } catch (e) { toast((label || 'Nội dung') + ': ' + txt, 'ok'); }
+}
+
+function toast(msg, type) {
+  const w = document.getElementById('toastWrap');
+  const d = document.createElement('div');
+  d.className = 'toast ' + (type || '');
+  d.textContent = msg;
+  w.appendChild(d);
+  setTimeout(function() { d.remove(); }, 2800);
+}
+
+function openModal(html) {
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+
+/* ==================== 3. MASTER DATA ==================== */
+const COUNTRIES_RAW = [
+  ['VN','🇻🇳','Việt Nam','Asia/Ho_Chi_Minh',0],['US','🇺🇸','Hoa Kỳ','America/New_York',32000000],
+  ['GB','🇬🇧','Vương quốc Anh','Europe/London',28000000],['JP','🇯🇵','Nhật Bản','Asia/Tokyo',12000000],
+  ['KR','🇰🇷','Hàn Quốc','Asia/Seoul',9500000],['SG','🇸🇬','Singapore','Asia/Singapore',5500000],
+  ['CN','🇨🇳','Trung Quốc','Asia/Shanghai',8000000],['FR','🇫🇷','Pháp','Europe/Paris',27000000],
+  ['DE','🇩🇪','Đức','Europe/Berlin',26500000],['AU','🇦🇺','Úc','Australia/Sydney',19000000],
+  ['CA','🇨🇦','Canada','America/Toronto',31000000],['CH','🇨🇭','Thụy Sĩ','Europe/Zurich',29000000],
+  ['AE','🇦🇪','UAE (Dubai)','Asia/Dubai',18000000],['TH','🇹🇭','Thái Lan','Asia/Bangkok',4200000],
+  ['MY','🇲🇾','Malaysia','Asia/Kuala_Lumpur',4800000],['ID','🇮🇩','Indonesia','Asia/Jakarta',6200000],
+  ['PH','🇵🇭','Philippines','Asia/Manila',5800000],['IN','🇮🇳','Ấn Độ','Asia/Kolkata',11000000],
+  ['RU','🇷🇺','Nga','Europe/Moscow',22000000],['IT','🇮🇹','Ý','Europe/Rome',26000000],
+  ['ES','🇪🇸','Tây Ban Nha','Europe/Madrid',27000000],['NL','🇳🇱','Hà Lan','Europe/Amsterdam',26500000],
+  ['SE','🇸🇪','Thụy Điển','Europe/Stockholm',28000000],['NO','🇳🇴','Na Uy','Europe/Oslo',28500000],
+  ['BR','🇧🇷','Brazil','America/Sao_Paulo',38000000],['MX','🇲🇽','Mexico','America/Mexico_City',35000000],
+  ['ZA','🇿🇦','Nam Phi','Africa/Johannesburg',29000000],['SA','🇸🇦','Ả Rập Xê Út','Asia/Riyadh',19500000],
+  ['QA','🇶🇦','Qatar','Asia/Qatar',19000000],['TR','🇹🇷','Thổ Nhĩ Kỳ','Europe/Istanbul',21000000],
+  ['NZ','🇳🇿','New Zealand','Pacific/Auckland',24000000],['LA','🇱🇦','Lào','Asia/Vientiane',3500000],
+  ['KH','🇰🇭','Campuchia','Asia/Phnom_Penh',3500000],['MM','🇲🇲','Myanmar','Asia/Yangon',5000000],
+  ['BN','🇧🇳','Brunei','Asia/Brunei',6500000],['TL','🇹🇱','Đông Timor','Asia/Dili',9000000],
+  ['TW','🇹🇼','Đài Loan','Asia/Taipei',7200000],['HK','🇭🇰','Hồng Kông','Asia/Hong_Kong',6800000],
+  ['MN','🇲🇳','Mông Cổ','Asia/Ulaanbaatar',14000000],['KP','🇰🇵','Triều Tiên','Asia/Pyongyang',15000000],
+  ['PK','🇵🇰','Pakistan','Asia/Karachi',13500000],['BD','🇧🇩','Bangladesh','Asia/Dhaka',10500000],
+  ['LK','🇱🇰','Sri Lanka','Asia/Colombo',12000000],['NP','🇳🇵','Nepal','Asia/Kathmandu',11500000],
+  ['BT','🇧🇹','Bhutan','Asia/Thimphu',16000000],['MV','🇲🇻','Maldives','Indian/Maldives',18500000],
+  ['AF','🇦🇫','Afghanistan','Asia/Kabul',18000000],['IR','🇮🇷','Iran','Asia/Tehran',19000000],
+  ['IQ','🇮🇶','Iraq','Asia/Baghdad',20000000],['IL','🇮🇱','Israel','Asia/Jerusalem',23000000],
+  ['JO','🇯🇴','Jordan','Asia/Amman',21000000],['KW','🇰🇼','Kuwait','Asia/Kuwait',19500000],
+  ['OM','🇴🇲','Oman','Asia/Muscat',18500000],['BH','🇧🇭','Bahrain','Asia/Bahrain',19000000],
+  ['LB','🇱🇧','Lebanon','Asia/Beirut',22000000],['SY','🇸🇾','Syria','Asia/Damascus',22000000],
+  ['YE','🇾🇪','Yemen','Asia/Aden',23000000],['KZ','🇰🇿','Kazakhstan','Asia/Almaty',17000000],
+  ['UZ','🇺🇿','Uzbekistan','Asia/Tashkent',17500000],['TM','🇹🇲','Turkmenistan','Asia/Ashgabat',18000000],
+  ['KG','🇰🇬','Kyrgyzstan','Asia/Bishkek',17000000],['TJ','🇹🇯','Tajikistan','Asia/Dushanbe',17500000],
+  ['AZ','🇦🇿','Azerbaijan','Asia/Baku',20000000],['AM','🇦🇲','Armenia','Asia/Yerevan',21000000],
+  ['GE','🇬🇪','Georgia','Asia/Tbilisi',21000000],['CY','🇨🇾','Síp','Asia/Nicosia',23000000],
+  ['PT','🇵🇹','Bồ Đào Nha','Europe/Lisbon',28000000],['BE','🇧🇪','Bỉ','Europe/Brussels',26500000],
+  ['AT','🇦🇹','Áo','Europe/Vienna',26000000],['DK','🇩🇰','Đan Mạch','Europe/Copenhagen',27500000],
+  ['FI','🇫🇮','Phần Lan','Europe/Helsinki',27000000],['IE','🇮🇪','Ireland','Europe/Dublin',28500000],
+  ['PL','🇵🇱','Ba Lan','Europe/Warsaw',25000000],['CZ','🇨🇿','CH Séc','Europe/Prague',25500000],
+  ['HU','🇭🇺','Hungary','Europe/Budapest',25000000],['GR','🇬🇷','Hy Lạp','Europe/Athens',24500000],
+  ['RO','🇷🇴','Romania','Europe/Bucharest',24500000],['BG','🇧🇬','Bulgaria','Europe/Sofia',24000000],
+  ['UA','🇺🇦','Ukraine','Europe/Kyiv',24000000],['BY','🇧🇾','Belarus','Europe/Minsk',24000000],
+  ['SK','🇸🇰','Slovakia','Europe/Bratislava',25500000],['SI','🇸🇮','Slovenia','Europe/Ljubljana',25500000],
+  ['HR','🇭🇷','Croatia','Europe/Zagreb',25500000],['RS','🇷🇸','Serbia','Europe/Belgrade',25000000],
+  ['BA','🇧🇦','Bosnia','Europe/Sarajevo',25500000],['ME','🇲🇪','Montenegro','Europe/Podgorica',26000000],
+  ['MK','🇲🇰','Bắc Macedonia','Europe/Skopje',25500000],['AL','🇦🇱','Albania','Europe/Tirane',25500000],
+  ['MD','🇲🇩','Moldova','Europe/Chisinau',25000000],['LT','🇱🇹','Lithuania','Europe/Vilnius',26000000],
+  ['LV','🇱🇻','Latvia','Europe/Riga',26000000],['EE','🇪🇪','Estonia','Europe/Tallinn',26500000],
+  ['IS','🇮🇸','Iceland','Atlantic/Reykjavik',32000000],['LU','🇱🇺','Luxembourg','Europe/Luxembourg',27500000],
+  ['MC','🇲🇨','Monaco','Europe/Monaco',31000000],['MT','🇲🇹','Malta','Europe/Malta',26500000],
+  ['AD','🇦🇩','Andorra','Europe/Andorra',28000000],['LI','🇱🇮','Liechtenstein','Europe/Vaduz',29000000],
+  ['SM','🇸🇲','San Marino','Europe/San_Marino',27500000],['VA','🇻🇦','Vatican','Europe/Vatican',26500000],
+  ['AR','🇦🇷','Argentina','America/Argentina/Buenos_Aires',39000000],['CL','🇨🇱','Chile','America/Santiago',39000000],
+  ['CO','🇨🇴','Colombia','America/Bogota',36000000],['PE','🇵🇪','Peru','America/Lima',37000000],
+  ['VE','🇻🇪','Venezuela','America/Caracas',37000000],['EC','🇪🇨','Ecuador','America/Guayaquil',37000000],
+  ['BO','🇧🇴','Bolivia','America/La_Paz',38000000],['PY','🇵🇾','Paraguay','America/Asuncion',38500000],
+  ['UY','🇺🇾','Uruguay','America/Montevideo',39000000],['GY','🇬🇾','Guyana','America/Guyana',37000000],
+  ['SR','🇸🇷','Suriname','America/Paramaribo',37500000],['CU','🇨🇺','Cuba','America/Havana',35000000],
+  ['DO','🇩🇴','CH Dominica','America/Santo_Domingo',35500000],['JM','🇯🇲','Jamaica','America/Jamaica',35500000],
+  ['HT','🇭🇹','Haiti','America/Port-au-Prince',36000000],['PA','🇵🇦','Panama','America/Panama',35000000],
+  ['CR','🇨🇷','Costa Rica','America/Costa_Rica',35500000],['GT','🇬🇹','Guatemala','America/Guatemala',35500000],
+  ['HN','🇭🇳','Honduras','America/Tegucigalpa',36000000],['SV','🇸🇻','El Salvador','America/El_Salvador',36000000],
+  ['NI','🇳🇮','Nicaragua','America/Managua',36000000],['BZ','🇧🇿','Belize','America/Belize',36000000],
+  ['BS','🇧🇸','Bahamas','America/Nassau',35000000],['BB','🇧🇧','Barbados','America/Barbados',36500000],
+  ['TT','🇹🇹','Trinidad & Tobago','America/Port_of_Spain',36500000],['LC','🇱🇨','Saint Lucia','America/St_Lucia',37000000],
+  ['GD','🇬🇩','Grenada','America/Grenada',37000000],['VC','🇻🇨','Saint Vincent','America/St_Vincent',37000000],
+  ['AG','🇦🇬','Antigua & Barbuda','America/Antigua',37000000],['DM','🇩🇲','Dominica','America/Dominica',37000000],
+  ['KN','🇰🇳','Saint Kitts','America/St_Kitts',37000000],['EG','🇪🇬','Ai Cập','Africa/Cairo',22000000],
+  ['MA','🇲🇦','Ma-rốc','Africa/Casablanca',25000000],['DZ','🇩🇿','Algeria','Africa/Algiers',25000000],
+  ['TN','🇹🇳','Tunisia','Africa/Tunis',24500000],['LY','🇱🇾','Libya','Africa/Tripoli',25000000],
+  ['NG','🇳🇬','Nigeria','Africa/Lagos',28000000],['KE','🇰🇪','Kenya','Africa/Nairobi',26000000],
+  ['ET','🇪🇹','Ethiopia','Africa/Addis_Ababa',25000000],['GH','🇬🇭','Ghana','Africa/Accra',28500000],
+  ['TZ','🇹🇿','Tanzania','Africa/Dar_es_Salaam',26500000],['UG','🇺🇬','Uganda','Africa/Kampala',27000000],
+  ['AO','🇦🇴','Angola','Africa/Luanda',29000000],['SD','🇸🇩','Sudan','Africa/Khartoum',26000000],
+  ['SS','🇸🇸','Nam Sudan','Africa/Juba',27500000],['SN','🇸🇳','Senegal','Africa/Dakar',29500000],
+  ['CI','🇨🇮','Bờ Biển Ngà','Africa/Abidjan',29000000],['CM','🇨🇲','Cameroon','Africa/Douala',28500000],
+  ['ZW','🇿🇼','Zimbabwe','Africa/Harare',29000000],['ZM','🇿🇲','Zambia','Africa/Lusaka',28500000],
+  ['MZ','🇲🇿','Mozambique','Africa/Maputo',28500000],['MG','🇲🇬','Madagascar','Indian/Antananarivo',27000000],
+  ['MU','🇲🇺','Mauritius','Indian/Mauritius',25000000],['SC','🇸🇨','Seychelles','Indian/Mahe',24500000],
+  ['BW','🇧🇼','Botswana','Africa/Gaborone',29500000],['NA','🇳🇦','Namibia','Africa/Windhoek',30000000],
+  ['RW','🇷🇼','Rwanda','Africa/Kigali',27500000],['BI','🇧🇮','Burundi','Africa/Bujumbura',28000000],
+  ['CD','🇨🇩','CHDC Congo','Africa/Kinshasa',29000000],['CG','🇨🇬','Congo','Africa/Brazzaville',29000000],
+  ['GA','🇬🇦','Gabon','Africa/Libreville',29000000],['GQ','🇬🇶','Guinea Xích Đạo','Africa/Malabo',29500000],
+  ['TD','🇹🇩','Chad','Africa/Ndjamena',28500000],['CF','🇨🇫','Trung Phi','Africa/Bangui',29000000],
+  ['ML','🇲🇱','Mali','Africa/Bamako',29500000],['NE','🇳🇪','Niger','Africa/Niamey',29000000],
+  ['BF','🇧🇫','Burkina Faso','Africa/Ouagadougou',29500000],['BJ','🇧🇯','Benin','Africa/Porto-Novo',29000000],
+  ['TG','🇹🇬','Togo','Africa/Lome',29000000],['GN','🇬🇳','Guinea','Africa/Conakry',29500000],
+  ['SL','🇸🇱','Sierra Leone','Africa/Freetown',30000000],['LR','🇱🇷','Liberia','Africa/Monrovia',30000000],
+  ['GM','🇬🇲','Gambia','Africa/Banjul',30000000],['GW','🇬🇼','Guinea-Bissau','Africa/Bissau',30000000],
+  ['CV','🇨🇻','Cape Verde','Atlantic/Cape_Verde',31000000],['MR','🇲🇷','Mauritania','Africa/Nouakchott',29500000],
+  ['SO','🇸🇴','Somalia','Africa/Mogadishu',27500000],['DJ','🇩🇯','Djibouti','Africa/Djibouti',26500000],
+  ['ER','🇪🇷','Eritrea','Africa/Asmara',26500000],['MW','🇲🇼','Malawi','Africa/Blantyre',28500000],
+  ['LS','🇱🇸','Lesotho','Africa/Maseru',30000000],['SZ','🇸🇿','Eswatini','Africa/Mbabane',30000000],
+  ['KM','🇰🇲','Comoros','Indian/Comoro',28000000],['ST','🇸🇹','Sao Tome','Africa/Sao_Tome',30000000],
+  ['PG','🇵🇬','Papua New Guinea','Pacific/Port_Moresby',22000000],['FJ','🇫🇯','Fiji','Pacific/Fiji',25000000],
+  ['SB','🇸🇧','Quần đảo Solomon','Pacific/Guadalcanal',24000000],['VU','🇻🇺','Vanuatu','Pacific/Efate',25000000],
+  ['WS','🇼🇸','Samoa','Pacific/Apia',27000000],['TO','🇹🇴','Tonga','Pacific/Tongatapu',27000000],
+  ['KI','🇰🇮','Kiribati','Pacific/Tarawa',27500000],['FM','🇫🇲','Micronesia','Pacific/Pohnpei',25000000],
+  ['MH','🇲🇭','Quần đảo Marshall','Pacific/Majuro',26000000],['PW','🇵🇼','Palau','Pacific/Palau',21000000],
+  ['NR','🇳🇷','Nauru','Pacific/Nauru',26500000],['TV','🇹🇻','Tuvalu','Pacific/Funafuti',27500000],
+  ['PS','🇵🇸','Palestine','Asia/Hebron',23000000]
+];
+const COUNTRIES = COUNTRIES_RAW.map(function(c){ return { code:c[0], flag:c[1], name:c[2], tz:c[3], fare:c[4] }; });
+
+const INIT_MARKET = [
+  { code:'VIC', name:'Vingroup', cat:'vn', price:42500, base:42500, vol:0.025 },
+  { code:'VHM', name:'Vinhomes', cat:'vn', price:41200, base:41200, vol:0.024 },
+  { code:'FPT', name:'FPT Corp', cat:'vn', price:138500, base:138500, vol:0.022 },
+  { code:'VCB', name:'Vietcombank', cat:'vn', price:92800, base:92800, vol:0.015 },
+  { code:'HPG', name:'Hòa Phát', cat:'vn', price:26900, base:26900, vol:0.028 },
+  { code:'MWG', name:'Thế Giới Di Động', cat:'vn', price:64500, base:64500, vol:0.026 },
+  { code:'AAPL', name:'Apple Inc (VNĐ)', cat:'intl', price:5850000, base:5850000, vol:0.02 },
+  { code:'NVDA', name:'NVIDIA Corp (VNĐ)', cat:'intl', price:3420000, base:3420000, vol:0.035 },
+  { code:'TSLA', name:'Tesla Inc (VNĐ)', cat:'intl', price:6450000, base:6450000, vol:0.04 },
+  { code:'MSFT', name:'Microsoft (VNĐ)', cat:'intl', price:10850000, base:10850000, vol:0.018 },
+  { code:'AMZN', name:'Amazon (VNĐ)', cat:'intl', price:5200000, base:5200000, vol:0.024 },
+  { code:'BTC', name:'Bitcoin (VNĐ)', cat:'crypto', price:2450000000, base:2450000000, vol:0.045 },
+  { code:'ETH', name:'Ethereum (VNĐ)', cat:'crypto', price:85000000, base:85000000, vol:0.05 },
+  { code:'SOL', name:'Solana (VNĐ)', cat:'crypto', price:5100000, base:5100000, vol:0.06 },
+  { code:'BNB', name:'BNB Coin (VNĐ)', cat:'crypto', price:16800000, base:16800000, vol:0.04 },
+  { code:'TON', name:'Toncoin (VNĐ)', cat:'crypto', price:142000, base:142000, vol:0.055 },
+  { code:'SJC', name:'Vàng Miếng SJC', cat:'gold', price:86500000, base:86500000, vol:0.012 },
+  { code:'XAU', name:'Vàng Thế Giới', cat:'gold', price:68200000, base:68200000, vol:0.014 },
+  { code:'OIL', name:'Dầu Thô Brent', cat:'gold', price:1950000, base:1950000, vol:0.026 },
+  { code:'SLV', name:'Bạc Nguyên Chất', cat:'gold', price:820000, base:820000, vol:0.022 },
+  { code:'USD', name:'Tỷ Giá USD/VNĐ', cat:'gold', price:25450, base:25450, vol:0.004 }
+];
+
+const SHOP_ITEMS = [
+  { id:'v1', cat:'vehicle', sub:'Xe máy', ico:'🛵', name:'Honda Wave Alpha', price:19000000, rep:5 },
+  { id:'v2', cat:'vehicle', sub:'Xe máy', ico:'🛵', name:'Honda Vision', price:36000000, rep:10 },
+  { id:'v3', cat:'vehicle', sub:'Xe máy', ico:'🏍️', name:'Yamaha Exciter 155', price:52000000, rep:15 },
+  { id:'v4', cat:'vehicle', sub:'Xe máy', ico:'🛵', name:'Honda Air Blade 160', price:58000000, rep:18 },
+  { id:'v5', cat:'vehicle', sub:'Xe máy', ico:'🛵', name:'Honda SH 160i', price:105000000, rep:35 },
+  { id:'v6', cat:'vehicle', sub:'Xe máy', ico:'🛵', name:'Vespa GTS Super', price:135000000, rep:45 },
+  { id:'v7', cat:'vehicle', sub:'Xe máy', ico:'🏍️', name:'Ducati Panigale V4', price:950000000, rep:220 },
+  { id:'v8', cat:'vehicle', sub:'Xe máy', ico:'🏍️', name:'Kawasaki Ninja H2R', price:1800000000, rep:380 },
+  { id:'v9', cat:'vehicle', sub:'Ô tô & Xe điện', ico:'🚙', name:'VinFast VF3', price:299000000, rep:80 },
+  { id:'v10', cat:'vehicle', sub:'Ô tô & Xe điện', ico:'🚗', name:'Toyota Vios', price:520000000, rep:120 },
+  { id:'v11', cat:'vehicle', sub:'Ô tô & Xe điện', ico:'🚙', name:'Mazda CX-5', price:790000000, rep:180 },
+  { id:'v12', cat:'vehicle', sub:'Ô tô & Xe điện', ico:'🛻', name:'Ford Ranger Raptor', price:1300000000, rep:290 },
+  { id:'v13', cat:'vehicle', sub:'Ô tô & Xe điện', ico:'🚙', name:'VinFast VF9 Plus', price:1700000000, rep:360 },
+  { id:'v14', cat:'vehicle', sub:'Xe sang & Siêu xe', ico:'🚘', name:'Mercedes-Benz C300 AMG', price:2100000000, rep:480 },
+  { id:'v15', cat:'vehicle', sub:'Xe sang & Siêu xe', ico:'🚙', name:'Lexus LX600', price:8500000000, rep:1500 },
+  { id:'v16', cat:'vehicle', sub:'Xe sang & Siêu xe', ico:'🚘', name:'Mercedes-Maybach S680', price:16000000000, rep:2800 },
+  { id:'v17', cat:'vehicle', sub:'Xe sang & Siêu xe', ico:'🏎️', name:'Porsche 911 GT3 RS', price:18000000000, rep:3200 },
+  { id:'v18', cat:'vehicle', sub:'Xe sang & Siêu xe', ico:'🏎️', name:'Lamborghini Revuelto', price:44000000000, rep:7500 },
+  { id:'v19', cat:'vehicle', sub:'Xe sang & Siêu xe', ico:'🚘', name:'Rolls-Royce Phantom VIII', price:55000000000, rep:9500 },
+  { id:'v20', cat:'vehicle', sub:'Xe sang & Siêu xe', ico:'🏎️', name:'Bugatti Chiron Super Sport', price:98000000000, rep:18000 },
+  { id:'p1', cat:'phone', sub:'Phổ thông', ico:'📱', name:'Xiaomi Redmi Note 14 Pro', price:8500000, rep:4 },
+  { id:'p2', cat:'phone', sub:'Flagship', ico:'📱', name:'OPPO Find X8 Pro', price:24000000, rep:12 },
+  { id:'p3', cat:'phone', sub:'Flagship', ico:'📱', name:'Vivo X200 Pro', price:25000000, rep:13 },
+  { id:'p4', cat:'phone', sub:'Flagship', ico:'📱', name:'Google Pixel 9 Pro XL', price:29000000, rep:16 },
+  { id:'p5', cat:'phone', sub:'Flagship', ico:'📱', name:'iPhone 15 Pro Max', price:30000000, rep:18 },
+  { id:'p6', cat:'phone', sub:'Flagship', ico:'📱', name:'Sony Xperia 1 VI', price:31000000, rep:18 },
+  { id:'p7', cat:'phone', sub:'Gaming', ico:'📱', name:'ASUS ROG Phone 9 Pro', price:33000000, rep:20 },
+  { id:'p8', cat:'phone', sub:'Flagship', ico:'📱', name:'Samsung Galaxy S25 Ultra', price:34000000, rep:22 },
+  { id:'p9', cat:'phone', sub:'Màn gập', ico:'📱', name:'Samsung Galaxy Z Fold 6', price:44000000, rep:28 },
+  { id:'p10', cat:'phone', sub:'Flagship', ico:'📱', name:'iPhone 16 Pro Max 1TB', price:46000000, rep:32 },
+  { id:'p11', cat:'phone', sub:'Gập 3', ico:'📱', name:'Huawei Mate XT Ultimate Gập 3', price:85000000, rep:65 },
+  { id:'p12', cat:'phone', sub:'Siêu xa xỉ', ico:'📲', name:'Vertu Signature S Vàng Khối 18K', price:450000000, rep:260 },
+  { id:'p13', cat:'phone', sub:'Siêu xa xỉ', ico:'💎', name:'Caviar iPhone 16 Pro Max Kim Cương', price:1200000000, rep:650 },
+  { id:'j1', cat:'jewelry', sub:'Bạc', ico:'💍', name:'Nhẫn bạc S925', price:1500000, rep:3 },
+  { id:'j2', cat:'jewelry', sub:'Phong thủy', ico:'📿', name:'Vòng trầm hương tự nhiên', price:12000000, rep:12 },
+  { id:'j3', cat:'jewelry', sub:'Vàng 18K', ico:'📿', name:'Dây chuyền vàng 18K PNJ', price:28000000, rep:22 },
+  { id:'j4', cat:'jewelry', sub:'Ngọc trai', ico:'🦪', name:'Bông tai ngọc trai Phú Quốc', price:45000000, rep:32 },
+  { id:'j5', cat:'jewelry', sub:'Vàng 24K', ico:'✨', name:'Lắc tay vàng 24K SJC', price:65000000, rep:48 },
+  { id:'j6', cat:'jewelry', sub:'Ngọc quý', ico:'🟢', name:'Vòng cẩm thạch Phỉ Thúy', price:120000000, rep:85 },
+  { id:'j7', cat:'jewelry', sub:'Haute', ico:'💛', name:'Vòng tay Cartier Love Vàng 18K', price:195000000, rep:140 },
+  { id:'j8', cat:'jewelry', sub:'Haute', ico:'🍀', name:'Dây chuyền Van Cleef & Arpels Alhambra', price:240000000, rep:175 },
+  { id:'j9', cat:'jewelry', sub:'Haute', ico:'⛓️', name:'Vòng cổ Tiffany & Co. HardWear', price:320000000, rep:230 },
+  { id:'j10', cat:'jewelry', sub:'Kim cương', ico:'💍', name:'Nhẫn kim cương GIA 3 Carat', price:1600000000, rep:950 },
+  { id:'j11', cat:'jewelry', sub:'Kim cương', ico:'🐍', name:'Bộ trang sức Bulgari Serpenti Viper', price:3800000000, rep:2100 },
+  { id:'j12', cat:'jewelry', sub:'Hoàng gia', ico:'👑', name:'Vương miện kim cương Harry Winston', price:15000000000, rep:8200 },
+  { id:'w1', cat:'watch', sub:'Thể thao', ico:'⌚', name:'Casio G-Shock Mudmaster', price:9500000, rep:6 },
+  { id:'w2', cat:'watch', sub:'Cơ Nhật', ico:'⌚', name:'Seiko Presage Cocktail', price:14000000, rep:10 },
+  { id:'w3', cat:'watch', sub:'Thụy Sĩ', ico:'⌚', name:'Tissot PRX Powermatic 80', price:21000000, rep:15 },
+  { id:'w4', cat:'watch', sub:'Smartwatch', ico:'⌚', name:'Apple Watch Ultra 2 Titan', price:23000000, rep:18 },
+  { id:'w5', cat:'watch', sub:'Thụy Sĩ', ico:'⌚', name:'Longines Master Collection', price:68000000, rep:48 },
+  { id:'w6', cat:'watch', sub:'Thụy Sĩ', ico:'⌚', name:'Omega Seamaster Diver 300M', price:165000000, rep:120 },
+  { id:'w7', cat:'watch', sub:'Luxury', ico:'⌚', name:'Rolex Submariner Date', price:420000000, rep:310 },
+  { id:'w8', cat:'watch', sub:'Luxury', ico:'⌚', name:'Hublot Big Bang Unico', price:580000000, rep:420 },
+  { id:'w9', cat:'watch', sub:'Luxury', ico:'⌚', name:'Rolex Daytona Cosmograph Vàng Khối', price:1350000000, rep:880 },
+  { id:'w10', cat:'watch', sub:'Haute', ico:'⌚', name:'Audemars Piguet Royal Oak', price:2400000000, rep:1550 },
+  { id:'w11', cat:'watch', sub:'Haute', ico:'⌚', name:'Patek Philippe Nautilus 5711', price:4200000000, rep:2700 },
+  { id:'w12', cat:'watch', sub:'Siêu xa xỉ', ico:'⌚', name:'Richard Mille RM 11-03 Carbon', price:8500000000, rep:5200 },
+  { id:'w13', cat:'watch', sub:'Siêu xa xỉ', ico:'💎', name:'Jacob & Co. Billionaire Kim Cương', price:42000000000, rep:24000 },
+  { id:'d1', cat:'drink', sub:'Bia', ico:'🍺', name:'Bia Hà Nội (Thùng)', price:250000, rep:2, hp:5 },
+  { id:'d2', cat:'drink', sub:'Bia', ico:'🍺', name:'Bia 333 (Thùng)', price:320000, rep:3, hp:5 },
+  { id:'d3', cat:'drink', sub:'Bia', ico:'🍺', name:'Bia Sài Gòn Special (Thùng)', price:350000, rep:3, hp:6 },
+  { id:'d4', cat:'drink', sub:'Bia', ico:'🍺', name:'Bia Tiger Bạc (Thùng)', price:420000, rep:4, hp:6 },
+  { id:'d5', cat:'drink', sub:'Bia', ico:'🍺', name:'Bia Heineken Silver (Thùng)', price:480000, rep:5, hp:7 },
+  { id:'d6', cat:'drink', sub:'Bia', ico:'🍺', name:'Bia Budweiser (Thùng)', price:520000, rep:6, hp:7 },
+  { id:'d7', cat:'drink', sub:'Bia', ico:'🍺', name:'Bia Corona Extra (Thùng)', price:780000, rep:8, hp:8 },
+  { id:'d8', cat:'drink', sub:'Bia', ico:'🍻', name:'Bia thủ công Craft IPA (Set)', price:950000, rep:10, hp:8 },
+  { id:'d9', cat:'drink', sub:'Bia Bỉ', ico:'🍺', name:'Bia Bỉ Chimay Xanh (Thùng)', price:2400000, rep:20, hp:10 },
+  { id:'d10', cat:'drink', sub:'Rượu', ico:'🍶', name:'Rượu Soju Hàn Quốc', price:180000, rep:2, hp:4 },
+  { id:'d11', cat:'drink', sub:'Rượu mạnh', ico:'🥃', name:'Chivas Regal 18', price:1600000, rep:15, hp:8 },
+  { id:'d12', cat:'drink', sub:'Rượu Nhật', ico:'🍶', name:'Rượu Sake Junmai Daiginjo', price:1800000, rep:18, hp:9 },
+  { id:'d13', cat:'drink', sub:'Champagne', ico:'🍾', name:'Champagne Moët & Chandon', price:2200000, rep:24, hp:10 },
+  { id:'d14', cat:'drink', sub:'Rượu mạnh', ico:'🥃', name:'Johnnie Walker Blue Label', price:5800000, rep:55, hp:12 },
+  { id:'d15', cat:'drink', sub:'Cognac', ico:'🥃', name:'Hennessy XO', price:6500000, rep:62, hp:12 },
+  { id:'d16', cat:'drink', sub:'Whisky', ico:'🥃', name:'Macallan 18 Sherry Oak', price:12500000, rep:110, hp:14 },
+  { id:'d17', cat:'drink', sub:'Siêu Cognac', ico:'🍾', name:'Louis XIII de Rémy Martin', price:115000000, rep:680, hp:20 },
+  { id:'d18', cat:'drink', sub:'Siêu Whisky', ico:'🥃', name:'Macallan 30 Years Old', price:145000000, rep:850, hp:22 },
+  { id:'d19', cat:'drink', sub:'Vang Huyền Thoại', ico:'🍷', name:'Vang đỏ Romanée-Conti Grand Cru', price:580000000, rep:2800, hp:30 }
+];
+
+const TOPUP_PKGS = [
+  { id:'p500', tag:'KHỞI NGHIỆP', badge:'b-cyan', realPrice:10000, gameVnd:500000000, label:'500 Triệu VNĐ' },
+  { id:'p1b', tag:'DOANH NHÂN', badge:'b-purple', realPrice:50000, gameVnd:1000000000, label:'1 Tỷ VNĐ' },
+  { id:'p10b', tag:'TÀI PHIỆT VIP • SIÊU HỜI', badge:'b-gold', realPrice:100000, gameVnd:10000000000, label:'10 Tỷ VNĐ' }
+];
+
+const MAIN_NAMES = [
+  ['🍜','Phở Bò Tái Nạm',55000,22],['🍲','Bún Bò Huế',60000,24],['🍚','Cơm Tấm Sườn Bì Chả',50000,20],
+  ['🥖','Bánh Mì Đặc Biệt',30000,14],['🍝','Bún Chả Hà Nội',55000,22],['🍛','Cơm Gà Xối Mỡ',48000,20],
+  ['🍜','Mì Quảng Tôm Thịt',52000,21],['🍲','Hủ Tiếu Nam Vang',55000,22],['🥘','Bánh Xèo Miền Tây',65000,25],
+  ['🥟','Bánh Cuốn Nóng',40000,16],['🍛','Cơm Niêu Cá Kho Tộ',95000,32],['🍲','Lẩu Thái Hải Sản',320000,55],
+  ['🍖','Sườn Nướng BBQ',240000,45],['🍣','Set Sushi Cá Hồi',280000,48],['🍜','Ramen Nhật Bản',135000,34],
+  ['🍕','Pizza Hải Sản Phô Mai',220000,42],['🍔','Burger Bò Mỹ',95000,28],['🥩','Bít Tết Bò Úc',350000,58],
+  ['🍗','Gà Rán Giòn Cay',85000,26],['🍲','Canh Chua Cá Lóc',75000,26],['🍚','Cơm Chiên Dương Châu',60000,22],
+  ['🍤','Tôm Hùm Nướng Bơ Tỏi',1200000,85],['🦀','Cua Hoàng Đế Hấp',2500000,100],['🥩','Bò Wagyu A5 Nướng',1800000,95],
+  ['🍲','Bún Riêu Cua Đồng',45000,19],['🍜','Bánh Canh Cua',65000,24],['🥗','Gỏi Cuốn Tôm Thịt',40000,16],
+  ['🍲','Cháo Lòng Nóng',40000,18],['🥘','Bò Kho Bánh Mì',55000,23],['🍜','Cao Lầu Hội An',50000,21],
+  ['🍗','Vịt Quay Bắc Kinh',450000,65],['🐟','Cá Hồi Áp Chảo',290000,50],['🥘','Cà Ri Gà Ấn Độ',120000,34],
+  ['🍝','Mì Ý Sốt Bò Bằm',110000,32],['🍲','Lẩu Bò Nhúng Dấm',360000,60],['🍱','Cơm Bento Cao Cấp',180000,40]
+];
+const FRUIT_NAMES = [
+  ['🍎','Táo Đỏ Envy',85000,15],['🍌','Chuối Tiêu Chín',25000,8],['🍊','Cam Sành Tươi',35000,10],
+  ['🍇','Nho Mẫu Đơn Nhật',450000,38],['🍓','Dâu Tây Đà Lạt',120000,20],['🥭','Xoài Cát Hòa Lộc',75000,16],
+  ['🍍','Dứa Mật Ngọt',30000,10],['🍉','Dưa Hấu Không Hạt',45000,14],['🍈','Dưa Lưới Nhật',160000,24],
+  ['🥝','Kiwi Vàng New Zealand',110000,18],['🍑','Đào Tiên Giòn',95000,16],['🍒','Cherry Đỏ Mỹ',380000,34],
+  ['🍐','Lê Hàn Quốc',130000,20],['🥥','Dừa Xiêm Xanh',25000,10],['🥑','Bơ Sáp Đắk Lắk',65000,18],
+  ['🍋','Chanh Vàng Mỹ',40000,9],['🫐','Việt Quất Tươi',180000,24],['🍈','Sầu Riêng Ri6',260000,40],
+  ['🍈','Mít Thái Siêu Ngọt',55000,16],['🔴','Vải Thiều Lục Ngạn',60000,15],['🟤','Nhãn Lồng Hưng Yên',65000,15],
+  ['🟣','Măng Cụt Lái Thiêu',90000,18],['🔴','Chôm Chôm Nhãn',45000,12],['🩷','Thanh Long Ruột Đỏ',40000,13],
+  ['🟢','Ổi Nữ Hoàng',30000,10],['🟡','Bưởi Da Xanh',80000,18],['🟠','Hồng Giòn Đà Lạt',70000,15],
+  ['🟢','Na Dai Đồng Bành',75000,16],['🟣','Mận Hậu Mộc Châu',55000,13],['🔴','Lựu Đỏ Ai Cập',140000,22],
+  ['🟡','Khế Ngọt',25000,8],['🟢','Cóc Bao Tử',25000,8],['🟤','Hồng Xiêm Xuân Đỉnh',60000,14],
+  ['🟡','Chanh Dây Tươi',35000,11],['🟢','Mãng Cầu Xiêm',65000,16],['🍓','Phúc Bồn Tử',210000,26]
+];
+const SNACK_NAMES = [
+  ['🍿','Bắp Rang Bơ Phô Mai',45000,12],['🧋','Trà Sữa Trân Châu',55000,15],['🍟','Khoai Tây Chiên',40000,12],
+  ['🥨','Bánh Tráng Trộn',25000,10],['🍢','Cá Viên Chiên',30000,11],['🍗','Khô Gà Lá Chanh',65000,16],
+  ['🥩','Khô Bò Miếng',95000,20],['🍡','Tokbokki Phô Mai',60000,18],['🌭','Xúc Xích Nướng Đá',20000,9],
+  ['🧇','Bánh Quế Kem',45000,13],['🍩','Bánh Donut Socola',35000,11],['🍪','Bánh Quy Bơ Đan Mạch',85000,18],
+  ['🍫','Socola Đen Bỉ',110000,20],['🍬','Kẹo Dẻo Trái Cây',25000,8],['🍦','Kem Ốc Quế Vani',20000,9],
+  ['🍧','Chè Thái Sầu Riêng',40000,15],['🍮','Bánh Flan Caramen',25000,10],['🥐','Bánh Sừng Bò Pháp',45000,14],
+  ['🧁','Bánh Cupcake Kem',40000,12],['🍰','Bánh Tiramisu',75000,18],['🥜','Hạt Điều Rang Muối',90000,19],
+  ['🌰','Hạt Dẻ Cười Mỹ',140000,22],['🫘','Đậu Phộng Da Cá',25000,9],['🍘','Bánh Gạo Cay',30000,10],
+  ['🥟','Há Cảo Hấp',45000,15],['🌮','Bánh Tráng Nướng',30000,12],['🍢','Nem Chua Rán',45000,14],
+  ['🧋','Trà Đào Cam Sả',45000,13],['☕','Cà Phê Sữa Đá',35000,12],['🍵','Matcha Đá Xay',60000,15],
+  ['🥤','Nước Ép Cam Tươi',40000,13],['🧃','Sinh Tố Bơ Sữa',50000,16],['🥨','Snack Khoai Tây',25000,9],
+  ['🍡','Bánh Mochi Nhật',70000,16],['🥧','Bánh Tart Trứng',40000,13],['🍨','Kem Bơ Đà Lạt',45000,15]
+];
+const FOODS = []
+  .concat(MAIN_NAMES.map(function(x,i){ return { id:'m'+i, cat:'main', ico:x[0], name:x[1], price:x[2], hp:x[3] }; }))
+  .concat(FRUIT_NAMES.map(function(x,i){ return { id:'f'+i, cat:'fruit', ico:x[0], name:x[1], price:x[2], hp:x[3] }; }))
+  .concat(SNACK_NAMES.map(function(x,i){ return { id:'s'+i, cat:'snack', ico:x[0], name:x[1], price:x[2], hp:x[3] }; }));
+
+const INDUSTRIES = ['Công nghệ AI','Bất động sản','Tài chính Fintech','Năng lượng xanh','Logistics & Cảng biển','Y tế & Dược phẩm','Thương mại điện tử'];
+const HOUSES_CAT = [
+  { id:'h1', ico:'🏠', name:'Nhà Phố Ngoại Ô (80m²)', area:80, price:2800000000, rent:18000000 },
+  { id:'h2', ico:'🏡', name:'Biệt Thự Vườn (220m²)', area:220, price:12500000000, rent:75000000 },
+  { id:'h3', ico:'🏰', name:'Penthouse Trung Tâm (350m²)', area:350, price:32000000000, rent:190000000 }
+];
+const LANDS_CAT = [
+  { id:'l1', ico:'🟫', name:'Quỹ Đất Quận 9 (500m²)', area:500, price:15000000000 },
+  { id:'l2', ico:'🟩', name:'Quỹ Đất Thủ Thiêm (1.200m²)', area:1200, price:48000000000 },
+  { id:'l3', ico:'🟨', name:'Quỹ Đất Vàng Hoàn Kiếm (2.000m²)', area:2000, price:110000000000 }
+];
+const CONDO_TIERS = [
+  { id:'mini', name:'Chung cư Mini (6 tầng • 24 căn)', units:24, cost:12000000000, unitPrice:1200000000, hours:6 },
+  { id:'mid', name:'Chung cư Trung cấp (15 tầng • 80 căn)', units:80, cost:45000000000, unitPrice:2400000000, hours:12 },
+  { id:'high', name:'Chung cư Cao cấp (28 tầng • 150 căn)', units:150, cost:120000000000, unitPrice:4800000000, hours:24 },
+  { id:'lux', name:'Siêu Chung cư Luxury (45 tầng • 220 căn)', units:220, cost:280000000000, unitPrice:9500000000, hours:48 }
+];
+const MA_TARGETS = [
+  { id:'ma1', name:'Chuỗi Cà Phê Highland AI', price:35000000000, rev:420000000 },
+  { id:'ma2', name:'Hãng Logistics Biển Đông', price:95000000000, rev:1250000000 },
+  { id:'ma3', name:'Tập Đoàn Bán Lẻ Toàn Quốc', price:240000000000, rev:3400000000 }
+];
+const UNI_DEGREES = [
+  { id:'uni', name:'Cử nhân Đại học Kinh Tế - Tài Chính', fee:25000000, bonus:0.15 },
+  { id:'cfa', name:'Chứng chỉ Phân tích Tài chính CFA', fee:60000000, bonus:0.25 },
+  { id:'mba', name:'Thạc sĩ Quản trị Kinh doanh MBA', fee:120000000, bonus:0.40 },
+  { id:'phd', name:'Tiến sĩ Kinh tế Học Toàn cầu (PhD)', fee:250000000, bonus:0.65 }
+];
+
+/* ==================== 4. STATE, STORAGE & SYNC ==================== */
+let DB = null, curUser = null, curView = 'home';
+let mktSel = 'VIC', mktChartMode = 'candle', mktTf = '1P', mktCat = 'all', mktSubTab = 'chart';
+let shopSub = 'store', shopCat = 'all', shopQuery = '', shopSort = 'asc';
+let topupSel = 'p10b';
+let foodTab = 'main', foodQuery = '', worldQuery = '', dmPeer = null;
+let bankSub = 'banks', estateSub = 'buy', corpSub = 'my', commSub = 'lb', admSub = 'overview';
+let crosshairIdx = -1;
+
+function makeAccount(email, name, passHash, role, cash) {
+  return {
+    email: email, name: name, passHash: passHash,
+    role: email === ADMIN_EMAIL ? 'admin' : (role || 'user'),
+    banned: false, cash: cash != null ? cash : 500000000,
+    hp: 100, autoEat: true, prestige: 0, country: 'VN',
+    passport: null, flight: null,
+    k12Done: 0, degrees: [], activeEdu: null,
+    banks: {}, portfolio: {}, watchlist: ['VIC','FPT','BTC','SJC'],
+    fridge: {}, garage: [], equipped: { vehicle:null, phone:null, jewelry:null, watch:null },
+    houses: [], lands: [], condos: [], maOwned: [],
+    bills: { kwh: 120, water: 15, autoPay: true, lastAt: Date.now() },
+    friends: [], dms: {}, createdAt: Date.now()
+  };
+}
+
+function migrateAccount(a) {
+  if (!a) return a;
+  if (a.email === ADMIN_EMAIL) a.role = 'admin';
+  if (a.prestige == null) a.prestige = 0;
+  if (!a.equipped) a.equipped = { vehicle:null, phone:null, jewelry:null, watch:null };
+  if (!a.garage) a.garage = [];
+  if (!a.fridge) a.fridge = {};
+  if (!a.banks) a.banks = {};
+  if (!a.portfolio) a.portfolio = {};
+  if (!a.watchlist) a.watchlist = ['VIC','FPT','BTC','SJC'];
+  if (!a.houses) a.houses = [];
+  if (!a.lands) a.lands = [];
+  if (!a.condos) a.condos = [];
+  if (!a.maOwned) a.maOwned = [];
+  if (!a.bills) a.bills = { kwh:120, water:15, autoPay:true, lastAt:Date.now() };
+  if (!a.friends) a.friends = [];
+  if (!a.dms) a.dms = {};
+  if (a.hp == null) a.hp = 100;
+  if (a.autoEat == null) a.autoEat = true;
+  return a;
+}
+
+function genInitialCandles(base, vol) {
+  const arr = []; let p = base;
+  for (let i = 0; i < 40; i++) {
+    const o = p;
+    const c = Math.max(100, Math.round(o + (Math.random() - 0.49) * vol * o));
+    const hi = Math.round(Math.max(o, c) * (1 + Math.random() * vol * 0.4));
+    const lo = Math.max(50, Math.round(Math.min(o, c) * (1 - Math.random() * vol * 0.4)));
+    arr.push({ o:o, h:hi, l:lo, c:c, v: Math.floor(500 + Math.random() * 5000) });
+    p = c;
+  }
+  return arr;
+}
+
+function initLocalDB() {
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) DB = JSON.parse(raw); } catch (e) { DB = null; }
+  if (!DB || !DB.accounts) {
+    DB = {
+      accounts: {},
+      market: INIT_MARKET.map(function(m) {
+        const candles = genInitialCandles(m.base, m.vol);
+        const last = candles[candles.length - 1].c;
+        return { code:m.code, name:m.name, cat:m.cat, base:m.base, price:last, prev:last, vol:m.vol, candles:candles };
+      }),
+      companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
+      sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.0 (Supabase Online)!', ts: Date.now() }],
+      auctions: [
+        { id:'auc1', name:'Biển Số Siêu VIP 30A-999.99', bid:3500000000, bidder:'Vượng Vin' },
+        { id:'auc2', name:'Du Thuyền Siêu Sang 40m', bid:45000000000, bidder:'Thảo Viet' }
+      ],
+      megaProjects: [
+        { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
+        { id:'mp2', name:'Trạm Vũ Trụ Thương Mại Việt Nam', goal:1000000000000, raised:210000000000 }
+      ],
+      marketMult: 1, banner: '', audit: []
+    };
+    const bots = [
+      ['vuong.vin@gmail.com', 'Vượng Vin', 450000000000],
+      ['thao.viet@gmail.com', 'Thảo Viet', 260000000000],
+      ['hung.fpt@gmail.com', 'Hùng FPT', 180000000000],
+      ['minh.nhua@gmail.com', 'Minh Nhựa', 115000000000],
+      ['warren.sg@gmail.com', 'Warren Sài Gòn', 310000000000]
+    ];
+    bots.forEach(function(b) {
+      const acc = makeAccount(b[0], b[1], sha256('bot_' + b[0]), 'bot', b[2]);
+      acc.k12Done = 12; acc.degrees = ['uni','mba']; acc.prestige = Math.floor(b[2] / 1e8);
+      acc.banks['MABBank'] = { stk:'MAB-' + Math.floor(100000+Math.random()*899999), pin:'123456', bal:b[2]*0.2, sav:0, loan:0 };
+      DB.accounts[b[0]] = acc;
+    });
+    DB.companies.push({
+      id:'cmp_ai_1', name:'VinGlobal AI Holdings', ticker:'VGAI', industry:'Công nghệ AI',
+      country:'VN', owner:'vuong.vin@gmail.com', ownerName:'Vượng Vin',
+      capital:50000000000, openPct:30, rdLvl:2,
+      holders:[{ email:'vuong.vin@gmail.com', name:'Vượng Vin', amount:50000000000 }]
+    });
+  }
+  if (!DB.sepay) DB.sepay = { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' };
+  if (!DB.topupOrders) DB.topupOrders = [];
+  if (!DB.usedMarket) DB.usedMarket = [];
+  if (!DB.condoMarket) DB.condoMarket = [];
+  if (!DB.megaProjects) DB.megaProjects = [{ id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 }];
+  if (!DB.marketMult) DB.marketMult = 1;
+  Object.keys(DB.accounts).forEach(function(k){ migrateAccount(DB.accounts[k]); });
+  saveLocal();
+}
+
+function saveLocal() { try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch (e) {} }
+function saveDB(syncWorld) {
+  saveLocal();
+  if (sbOnline) {
+    const u = me();
+    if (u) SB.upsertUser(u);
+    if (syncWorld) SB.saveWorld();
+  }
+}
+
+async function syncFromSupabase(silent) {
+  if (sbSyncing) return;
+  sbSyncing = true;
+  try {
+    const ok = await SB.ping();
+    if (!ok) { sbSyncing = false; return; }
+    // 1. Pull world
+    const w = await SB.fetchWorld();
+    if (w && Object.keys(w).length > 0) {
+      if (w.companies) DB.companies = w.companies;
+      if (w.usedMarket) DB.usedMarket = w.usedMarket;
+      if (w.condoMarket) DB.condoMarket = w.condoMarket;
+      if (w.sepay && w.sepay.acc) DB.sepay = w.sepay;
+      if (w.chat && w.chat.length) DB.chat = w.chat;
+      if (w.auctions && w.auctions.length) DB.auctions = w.auctions;
+      if (w.megaProjects && w.megaProjects.length) DB.megaProjects = w.megaProjects;
+      if (w.banner !== undefined) DB.banner = w.banner;
+      if (w.marketMult) DB.marketMult = w.marketMult;
+      if (w.audit) DB.audit = w.audit;
+    } else {
+      await SB.saveWorld();
+    }
+    // 2. Pull all real users
+    const rows = await SB.fetchAllUsers();
+    if (Array.isArray(rows)) {
+      rows.forEach(function(r) {
+        const obj = migrateAccount(Object.assign({}, r.data || {}, {
+          email: r.email,
+          passHash: r.pass_hash,
+          name: r.display_name,
+          role: r.email === ADMIN_EMAIL ? 'admin' : r.role,
+          cash: Number(r.balance_vnd)
+        }));
+        // Preserve local active user's newer changes except cash if server increased (e.g., SePay / P2P)
+        if (curUser && r.email === curUser && DB.accounts[curUser]) {
+          const localCash = DB.accounts[curUser].cash;
+          if (obj.cash > localCash) DB.accounts[curUser].cash = obj.cash;
+          DB.accounts[curUser].banned = obj.banned;
+          DB.accounts[curUser].role = obj.role;
+        } else {
+          DB.accounts[r.email] = obj;
+        }
+      });
+    }
+    // 3. Pull topup_orders
+    const u = me();
+    const ords = await SB.fetchOrders(u && u.role !== 'admin' ? u.email : null);
+    if (Array.isArray(ords)) {
+      DB.topupOrders = ords.map(function(r) {
+        return {
+          code: r.order_code,
+          email: r.player_email,
+          name: (DB.accounts[r.player_email] && DB.accounts[r.player_email].name) || r.player_email,
+          realPrice: Number(r.pack_vnd_real),
+          gameVnd: Number(r.reward_game_vnd),
+          status: r.status,
+          createdAt: new Date(r.created_at).getTime(),
+          exp: new Date(r.created_at).getTime() + 15 * 60 * 1000
+        };
+      });
+    }
+    saveLocal();
+    if (!silent) toast('🟢 Đã đồng bộ dữ liệu Supabase Online!', 'ok');
+    updateHeaderAndPill();
+    if (curUser && ['home','community','friends','topup','admin','corp','shop'].indexOf(curView) >= 0) renderCurrentView();
+  } catch (e) {
+    sbOnline = false;
+    updateServerBadges();
+  }
+  sbSyncing = false;
+}
+
+window.manualSync = function() { syncFromSupabase(false); };
+function me() { return curUser ? DB.accounts[curUser] : null; }
+function getCountry(code) { return COUNTRIES.find(function(c){ return c.code === code; }) || COUNTRIES[0]; }
+
+function calcNetWorth(u) {
+  let nw = u.cash || 0;
+  Object.keys(u.banks || {}).forEach(function(k){ const b = u.banks[k]; nw += (b.bal||0) + (b.sav||0) - (b.loan||0); });
+  Object.keys(u.portfolio || {}).forEach(function(code){
+    const p = u.portfolio[code], m = DB.market.find(function(x){ return x.code === code; });
+    if (m && p.qty > 0) nw += p.qty * m.price;
+  });
+  (u.houses||[]).forEach(function(h){ nw += h.price; });
+  (u.lands||[]).forEach(function(l){ nw += l.price; });
+  (u.garage||[]).forEach(function(g){ nw += g.price * 0.85; });
+  return nw;
+}
+
+/* ==================== 5. AUTH (CLEAN GMAIL + SUPABASE) ==================== */
+window.setAuthTab = function(t) {
+  document.getElementById('formLogin').classList.toggle('hidden', t !== 'login');
+  document.getElementById('formReg').classList.toggle('hidden', t !== 'reg');
+  document.getElementById('tabLogin').classList.toggle('active', t === 'login');
+  document.getElementById('tabReg').classList.toggle('active', t === 'reg');
+};
+function validGmail(e) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(e); }
+
+window.doLogin = async function() {
+  const email = (document.getElementById('lEmail').value || '').trim().toLowerCase();
+  const pass = document.getElementById('lPass').value || '';
+  if (!validGmail(email)) return toast('Vui lòng nhập địa chỉ @gmail.com hợp lệ!', 'err');
+  if (pass.length < 6) return toast('Mật khẩu tối thiểu 6 ký tự!', 'err');
+  const btn = document.getElementById('btnLogin');
+  btn.disabled = true; btn.textContent = 'ĐANG XÁC THỰC...';
+  try {
+    if (sbOnline) await syncFromSupabase(true);
+    const acc = DB.accounts[email];
+    if (!acc || acc.role === 'bot') { btn.disabled=false; btn.textContent='ĐĂNG NHẬP'; return toast('Tài khoản Gmail chưa được đăng ký!', 'err'); }
+    if (acc.banned) { btn.disabled=false; btn.textContent='ĐĂNG NHẬP'; return toast('Tài khoản này đã bị khóa!', 'err'); }
+    if (acc.passHash !== sha256(pass)) { btn.disabled=false; btn.textContent='ĐĂNG NHẬP'; return toast('Mật khẩu không chính xác!', 'err'); }
+    if (email === ADMIN_EMAIL) { acc.role = 'admin'; SB.upsertUser(acc); }
+    curUser = email;
+    try { localStorage.setItem(STORE_KEY + '_sess', email); } catch (e) {}
+    enterApp();
+    toast('Chào mừng trở lại, ' + acc.name + '!', 'ok');
+  } finally {
+    btn.disabled = false; btn.textContent = 'ĐĂNG NHẬP';
+  }
+};
+
+window.doRegister = async function() {
+  const name = (document.getElementById('rName').value || '').trim();
+  const email = (document.getElementById('rEmail').value || '').trim().toLowerCase();
+  const pass = document.getElementById('rPass').value || '';
+  const pass2 = document.getElementById('rPass2').value || '';
+  if (name.length < 2) return toast('Vui lòng nhập Tên hiển thị (CEO)!', 'err');
+  if (!validGmail(email)) return toast('Bắt buộc đăng ký bằng địa chỉ @gmail.com!', 'err');
+  if (pass.length < 6) return toast('Mật khẩu tối thiểu 6 ký tự!', 'err');
+  if (pass !== pass2) return toast('Xác nhận mật khẩu không khớp!', 'err');
+
+  const btn = document.getElementById('btnReg');
+  btn.disabled = true; btn.textContent = 'ĐANG TẠO TÀI KHOẢN...';
+  try {
+    if (sbOnline) await syncFromSupabase(true);
+    if (DB.accounts[email]) { btn.disabled=false; btn.textContent='ĐĂNG KÝ TÀI KHOẢN'; return toast('Địa chỉ Gmail này đã tồn tại!', 'err'); }
+    const role = (email === ADMIN_EMAIL) ? 'admin' : 'user';
+    const acc = makeAccount(email, name, sha256(pass), role, 500000000);
+    DB.accounts[email] = acc;
+    DB.audit.unshift(new Date().toLocaleTimeString('vi-VN') + ' • Đăng ký: ' + email);
+    curUser = email;
+    saveLocal();
+    if (sbOnline) { await SB.upsertUser(acc); await SB.saveWorld(); }
+    try { localStorage.setItem(STORE_KEY + '_sess', email); } catch (e) {}
+    enterApp();
+    toast('🎉 Đăng ký thành công! Tặng 500.000.000 ₫ vốn khởi nghiệp!', 'ok');
+  } finally {
+    btn.disabled = false; btn.textContent = 'ĐĂNG KÝ TÀI KHOẢN';
+  }
+};
+
+window.doLogout = function() {
+  curUser = null;
+  try { localStorage.removeItem(STORE_KEY + '_sess'); } catch (e) {}
+  document.getElementById('appShell').classList.add('hidden');
+  document.getElementById('authScreen').classList.remove('hidden');
+  toggleMenu(false); closeModal();
+};
+
+function enterApp() {
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appShell').classList.remove('hidden');
+  goView('home');
+  updateHeaderAndPill();
+}
+
+/* ==================== 6. NAVIGATION & MENU ==================== */
+window.goView = function(v) {
+  curView = v;
+  toggleMenu(false);
+  document.querySelectorAll('.view-sec').forEach(function(el){ el.classList.remove('active'); });
+  const sec = document.getElementById('view-' + v);
+  if (sec) sec.classList.add('active');
+  document.querySelectorAll('.dock-btn').forEach(function(b){ b.classList.remove('active'); });
+  const dock = document.getElementById('dock-' + v);
+  if (dock) dock.classList.add('active');
+  else document.getElementById('dock-menu').classList.add('active');
+  window.scrollTo(0, 0);
+  renderCurrentView();
+};
+
+window.toggleMenu = function(show) {
+  document.getElementById('menuBackdrop').classList.toggle('hidden', !show);
+  document.getElementById('menuDrawer').classList.toggle('hidden', !show);
+  if (show) renderMenu();
+};
+
+function renderMenu() {
+  const u = me(); if (!u) return;
+  function tile(ico, bg, title, sub, fn) {
+    return '<button class="menu-tile" onclick="' + fn + '">' +
+      '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
+      '<div style="min-width:0;"><div class="bold tx-sm">' + title + '</div><div class="tx-xs muted">' + sub + '</div></div></button>';
+  }
+  document.getElementById('menuContent').innerHTML =
+    '<div class="tx-xs muted bold mb-1">TÀI SẢN & ĐỜI SỐNG</div>' +
+    '<div class="grid-2 mb-2">' +
+      tile('💎','rgba(245,158,11,0.22)','Nạp Tiền QR SePay','10k→500tr • 100k→10Tỷ',"goView('topup')") +
+      tile('🛒','rgba(168,85,247,0.22)','Cửa Hàng Siêu Cấp','Xe, ĐT, Đồng hồ, Rượu',"goView('shop')") +
+      tile('🍔','rgba(16,185,129,0.22)','Siêu Thị 108 Món','Đồ ăn, Hoa quả, Tủ lạnh',"goView('food')") +
+      tile('🏢','rgba(245,158,11,0.18)','Công Ty Toàn Cầu','195 nước & Góp Cổ Phần',"goView('corp')") +
+      tile('🏙️','rgba(6,182,212,0.2)','Nhà Đất & Chung Cư','Xây dự án 1:1 & M&A',"goView('estate')") +
+    '</div>' +
+    '<div class="tx-xs muted bold mb-1">CỘNG ĐỒNG ONLINE</div>' +
+    '<div class="grid-2 mb-2">' +
+      tile('🤝','rgba(236,72,153,0.2)','Kết Bạn & Chat 1-1','Tìm Gmail & Chuyển tiền',"goView('friends')") +
+      tile('🏆','rgba(245,158,11,0.2)','BXH & Cộng Đồng','Chat, Đấu giá, Siêu dự án',"goView('community')") +
+      tile('🛂','rgba(99,102,241,0.2)','Hộ Chiếu & Máy Bay','Xuất cảnh 195 quốc gia',"goView('world')") +
+    '</div>' +
+    '<div class="tx-xs muted bold mb-1">HỆ THỐNG</div>' +
+    '<div class="grid-2">' +
+      tile('👤','rgba(148,163,184,0.2)','Hồ Sơ CEO','Thẻ Khoe CEO / Đổi MK','openProfileModal()') +
+      tile('🎧','rgba(6,182,212,0.22)','Hỗ Trợ Zalo','0358896930',"goView('support')") +
+      tile('🔄','rgba(16,185,129,0.2)','Đồng Bộ Supabase','Cập nhật dữ liệu thật','manualSync()') +
+      (u.role === 'admin' ? tile('🛡️','rgba(239,68,68,0.25)','Quản Trị Admin','6 Phân khu toàn server',"goView('admin')") : '') +
+    '</div>';
+}
+
+window.toggleCompact = function() { compactMode = !compactMode; updateHeaderAndPill(); renderCurrentView(); };
+
+/* ==================== 7. HEALTH & REAL-TIME ENGINE ==================== */
+function requireHP(cost) {
+  const u = me(); if (!u) return false;
+  if (u.hp <= 0) { openZeroHpModal(); return false; }
+  u.hp = Math.max(0, Math.round((u.hp - cost) * 10) / 10);
+  checkAutoEat(u); saveDB(); updateHeaderAndPill();
+  return true;
+}
+function checkAutoEat(u) {
+  if (u.autoEat && u.hp < 25) {
+    const ids = Object.keys(u.fridge || {}).filter(function(id){ return u.fridge[id] > 0; });
+    if (ids.length) {
+      const f = FOODS.find(function(x){ return x.id === ids[0]; });
+      if (f) { u.fridge[f.id]--; u.hp = Math.min(100, u.hp + f.hp); toast('🧊 Tự động ăn ' + f.name + ' (+' + f.hp + '% HP)', 'ok'); }
+    }
+  }
+}
+function openZeroHpModal() {
+  openModal('<div style="text-align:center;"><div style="font-size:44px;">🚑</div><div class="xbold tx-lg c-red mt-1">SỨC KHỎE ĐÃ CẠN KIỆT (0%)!</div><div class="tx-sm muted mt-1 mb-2">Các hoạt động nặng tạm khóa. Hãy nạp năng lượng ngay!</div><button class="btn btn-green btn-full mb-1" onclick="closeModal();goView(\'food\')">🍔 Đi Siêu Thị Ẩm Thực / Tủ Lạnh</button><button class="btn btn-gold btn-full mb-1" onclick="emergencyHeal()">💉 Cấp Cứu Y Tế (500.000 ₫ → +50% HP)</button><button class="btn btn-full" onclick="closeModal()">Đóng</button></div>');
+}
+window.emergencyHeal = function() {
+  const u = me();
+  if (u.cash < 500000) return toast('Không đủ 500.000 ₫!', 'err');
+  u.cash -= 500000; u.hp = Math.min(100, u.hp + 50);
+  saveDB(); closeModal(); updateHeaderAndPill(); renderCurrentView();
+  toast('💉 Đã cấp cứu hồi +50% Sức khỏe!', 'ok');
+};
+
+function getCountryClock(tz) {
+  try {
+    const now = new Date();
+    const t = new Intl.DateTimeFormat('vi-VN', { timeZone: tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(now);
+    const hr = Number(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour:'2-digit', hour12:false }).format(now));
+    return { time: t, isDay: hr >= 6 && hr < 18 };
+  } catch (e) { return { time: new Date().toLocaleTimeString('vi-VN'), isDay: true }; }
+}
+
+function getPendingOrder() {
+  if (!curUser) return null;
+  return (DB.topupOrders || []).find(function(o){ return o.email === curUser && o.status === 'pending' && o.exp > Date.now(); });
+}
+
+function updateHeaderAndPill() {
+  const u = me(); if (!u) return;
+  const c = getCountry(u.country), clk = getCountryClock(c.tz);
+  document.getElementById('hdrCountry').textContent = c.flag + ' ' + c.name + (clk.isDay ? ' ☀️' : ' 🌙');
+  document.getElementById('hdrClock').textContent = clk.time + ' • 1:1';
+  const hpBtn = document.getElementById('hdrHpBtn');
+  hpBtn.textContent = (u.hp < 25 ? '🩸 ' : '❤️ ') + Math.round(u.hp) + '%';
+  hpBtn.style.borderColor = u.hp < 25 ? '#ef4444' : 'rgba(148,163,184,0.2)';
+  hpBtn.style.color = u.hp < 25 ? '#f87171' : '#f8fafc';
+  document.getElementById('hdrCashBtn').textContent = fmtVND(u.cash);
+
+  const pill = document.getElementById('livePill');
+  pill.classList.remove('danger');
+  const pendOrd = getPendingOrder();
+  const buildCondo = (u.condos || []).find(function(x){ return x.end > Date.now(); });
+  if (u.hp < 25) {
+    pill.classList.remove('hidden'); pill.classList.add('danger');
+    pill.textContent = '⚠️ Sức khỏe nguy kịch (' + Math.round(u.hp) + '%) • Bấm mua đồ ăn!';
+    pill.dataset.act = 'food';
+  } else if (pendOrd) {
+    pill.classList.remove('hidden');
+    pill.textContent = '💎 Chờ QR SePay: ' + pendOrd.code + ' • ' + fmtDur(pendOrd.exp - Date.now());
+    pill.dataset.act = 'topup';
+  } else if (u.flight && u.flight.end > Date.now()) {
+    const dest = getCountry(u.flight.to);
+    pill.classList.remove('hidden');
+    pill.textContent = '✈️ Đang bay đến ' + dest.flag + ' ' + dest.name + ' • ' + fmtDur(u.flight.end - Date.now());
+    pill.dataset.act = 'world';
+  } else if (u.activeEdu && u.activeEdu.end > Date.now()) {
+    pill.classList.remove('hidden');
+    pill.textContent = '🎓 Đang học: ' + u.activeEdu.label + ' • ' + fmtDur(u.activeEdu.end - Date.now());
+    pill.dataset.act = 'edu';
+  } else if (buildCondo) {
+    pill.classList.remove('hidden');
+    pill.textContent = '🏗️ Đang xây ' + buildCondo.name + ' • ' + fmtDur(buildCondo.end - Date.now());
+    pill.dataset.act = 'estate';
+  } else if (DB.banner) {
+    pill.classList.remove('hidden');
+    pill.textContent = '📢 ' + DB.banner;
+    pill.dataset.act = 'home';
+  } else {
+    pill.classList.add('hidden');
+  }
+}
+window.onLivePillClick = function() { goView(document.getElementById('livePill').dataset.act || 'home'); };
+
+let tickCount = 0;
+setInterval(function() {
+  const u = me(); if (!u) return;
+  tickCount++;
+  // Auto-check SePay order status on Supabase every 5s
+  if (tickCount % 5 === 0) {
+    const po = getPendingOrder();
+    if (po) {
+      if (sbOnline) checkSepayOrder(po.code, true);
+      if (curView === 'topup') {
+        const cd = document.getElementById('qrCountdown');
+        if (cd) cd.textContent = fmtDur(po.exp - Date.now());
+      }
+    }
+  }
+  // Background Supabase sync every 8s
+  if (tickCount % 8 === 0 && sbOnline) syncFromSupabase(true);
+
+  if (u.flight && u.flight.end <= Date.now()) {
+    const dest = getCountry(u.flight.to);
+    u.country = u.flight.to;
+    if (u.passport && u.passport.stamps.indexOf(dest.code) < 0) u.passport.stamps.push(dest.code);
+    u.flight = null; saveDB(); toast('🛬 Đã hạ cánh tại ' + dest.flag + ' ' + dest.name + '!', 'ok');
+    if (curView === 'world' || curView === 'home') renderCurrentView();
+  }
+  if (u.activeEdu && u.activeEdu.end <= Date.now()) {
+    if (u.activeEdu.type === 'k12') u.k12Done = Math.max(u.k12Done, u.activeEdu.grade);
+    else if (u.degrees.indexOf(u.activeEdu.id) < 0) u.degrees.push(u.activeEdu.id);
+    toast('🎓 Hoàn thành: ' + u.activeEdu.label + '!', 'ok');
+    u.activeEdu = null; saveDB();
+    if (curView === 'edu' || curView === 'home') renderCurrentView();
+  }
+  if (tickCount % 45 === 0 && u.hp > 0) { u.hp = Math.max(0, u.hp - 1); checkAutoEat(u); saveDB(); }
+  if (tickCount % 15 === 0) {
+    let inc = 0;
+    (u.houses||[]).forEach(function(h){ inc += Math.round(h.rent / 120); });
+    (u.maOwned||[]).forEach(function(id){ const t = MA_TARGETS.find(function(x){ return x.id===id; }); if(t) inc += Math.round(t.rev/60); });
+    DB.companies.forEach(function(c){
+      const h = c.holders.find(function(x){ return x.email === u.email; });
+      if (h) inc += Math.round(h.amount * (0.0004 + (c.rdLvl||0)*0.0001));
+    });
+    if (inc > 0) { u.cash += inc; saveDB(); }
+  }
+  updateHeaderAndPill();
+}, 1000);
+
+// Live Market every 1.5s
+setInterval(function() {
+  if (!DB || !DB.market) return;
+  const mult = DB.marketMult || 1;
+  DB.market.forEach(function(m) {
+    m.prev = m.price;
+    m.price = Math.max(100, Math.round(m.price + (Math.random() - 0.492) * m.vol * 0.55 * mult * m.price));
+    const last = m.candles[m.candles.length - 1];
+    if (Math.random() < 0.35) {
+      m.candles.push({ o:last.c, h:Math.max(last.c, m.price), l:Math.min(last.c, m.price), c:m.price, v:Math.floor(400+Math.random()*4500) });
+      if (m.candles.length > 48) m.candles.shift();
+    } else {
+      last.c = m.price;
+      if (m.price > last.h) last.h = m.price;
+      if (m.price < last.l) last.l = m.price;
+      last.v += Math.floor(Math.random() * 600);
+    }
+  });
+  if (curUser && curView === 'market') {
+    if (mktSubTab === 'chart') { drawMarketChart(); updateMarketPriceHeader(); }
+    else renderMarket();
+  }
+}, 1500);
+
+/* ==================== 8. VIEW RENDERERS ==================== */
+function renderCurrentView() {
+  const map = {
+    home:renderHome, market:renderMarket, bank:renderBank, world:renderWorld, edu:renderEdu,
+    topup:renderTopup, shop:renderShop, corp:renderCorp, food:renderFood, estate:renderEstate,
+    friends:renderFriends, community:renderCommunity, support:renderSupport, admin:renderAdmin
+  };
+  if (map[curView]) map[curView]();
+}
+
+// --- 8.1 HOME ---
+function renderHome() {
+  const u = me(); if (!u) return;
+  const nw = calcNetWorth(u);
+  const myCorps = DB.companies.filter(function(c){ return c.owner === u.email; });
+  const eq = u.equipped || {};
+  const eqList = [eq.vehicle, eq.phone, eq.jewelry, eq.watch].filter(Boolean);
+
+  document.getElementById('view-home').innerHTML =
+    '<div class="card-gold">' +
+      '<div class="row-between">' +
+        '<div><div class="tx-xs muted">CEO • ' + esc(u.email) + '</div><div class="xbold tx-lg">' + esc(u.name) + (u.role==='admin'?' <span class="badge b-pink">ADMIN</span>':'') + '</div></div>' +
+        '<button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button>' +
+      '</div>' +
+      '<div class="grid-2 mt-2">' +
+        '<div class="card-inner"><div class="tx-xs muted">Tiền mặt (VNĐ)</div><div class="mono xbold tx-md c-gold">' + fmtVND(u.cash) + '</div></div>' +
+        '<div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản Ròng</div><div class="mono xbold tx-md c-green">' + fmtVND(nw) + '</div></div>' +
+      '</div>' +
+      '<div class="mt-2">' +
+        '<div class="row-between tx-xs mb-1"><span>❤️ Thanh Sức Khỏe</span><span class="mono bold ' + (u.hp<25?'c-red':'c-green') + '">' + Math.round(u.hp) + '%</span></div>' +
+        '<div class="prog-track"><div class="prog-bar" style="width:' + u.hp + '%; background:' + (u.hp<25?'#ef4444':'linear-gradient(90deg,#10b981,#34d399)') + ';"></div></div>' +
+      '</div>' +
+      (eqList.length ? '<div class="mt-2 row-wrap">' + eqList.map(function(x){ return '<span class="badge b-purple">' + x.ico + ' ' + esc(x.name) + '</span>'; }).join('') + '</div>' : '') +
+    '</div>' +
+
+    '<div class="grid-2 mb-2">' +
+      '<button class="btn btn-gold" style="padding:12px;" onclick="goView(\'topup\')">💎 Nạp Tiền QR SePay</button>' +
+      '<button class="btn btn-purple" style="padding:12px;" onclick="goView(\'shop\')">🛒 Cửa Hàng Siêu Cấp</button>' +
+      '<button class="btn btn-green" style="padding:12px;" onclick="goView(\'food\')">🍔 Siêu Thị 108 Món</button>' +
+      '<button class="btn btn-cyan" style="padding:12px;" onclick="goView(\'corp\')">🏢 Thành Lập Công Ty</button>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<div class="row-between mb-1"><div class="bold">🏢 Công Ty Toàn Cầu (' + myCorps.length + ')</div><button class="btn btn-xs btn-gold" onclick="goView(\'corp\')">Quản lý</button></div>' +
+      (myCorps.length ? myCorps.map(function(c){
+        const ct = getCountry(c.country);
+        return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">' + ct.flag + ' ' + esc(c.name) + '</div><div class="tx-xs muted">' + esc(c.industry) + ' • ' + ct.name + '</div></div><div class="mono bold tx-xs c-gold">' + fmtVND(c.capital,true) + '</div></div>';
+      }).join('') : '<div class="tx-xs muted">Chưa có công ty nào. Bấm Thành Lập Công Ty để mở doanh nghiệp tại 195 quốc gia!</div>') +
+    '</div>' +
+
+    '<div class="card" style="border-color:rgba(6,182,212,0.35);">' +
+      '<div class="row-between">' +
+        '<div><div class="bold tx-sm c-cyan">🎧 Hỗ Trợ Trực Tuyến (Zalo)</div><div class="mono bold tx-sm mt-1">Zalo: <span class="c-gold">0358896930</span></div></div>' +
+        '<button class="btn btn-cyan btn-sm" onclick="goView(\'support\')">Mở Hỗ Trợ</button>' +
+      '</div>' +
+    '</div>';
+}
+
+// --- 8.2 SEPAY AUTOMATIC QR TOP-UP (SUPABASE topup_orders) ---
+function makeFallbackQrSvg(text) {
+  let hash = 0;
+  for (let i = 0; i < text.length; i++) hash = ((hash << 5) - hash + text.charCodeAt(i)) | 0;
+  let cells = '';
+  for (let r = 0; r < 15; r++) {
+    for (let c = 0; c < 15; c++) {
+      const corner = (r < 4 && c < 4) || (r < 4 && c > 10) || (r > 10 && c < 4);
+      const bit = corner || (((hash >> ((r * 3 + c * 7) % 24)) ^ (r * c + 3)) & 1);
+      if (bit) cells += '<rect x="' + (c * 12 + 15) + '" y="' + (r * 12 + 15) + '" width="10" height="10" fill="#070b14"/>';
+    }
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 210"><rect width="210" height="210" fill="#ffffff"/>' + cells + '<text x="105" y="205" text-anchor="middle" font-size="9" font-family="monospace" fill="#070b14">' + esc(text) + '</text></svg>';
+}
+
+function renderTopup() {
+  const u = me(); if (!u) return;
+  const cfg = DB.sepay;
+  const pend = getPendingOrder();
+  const myOrders = (DB.topupOrders || []).filter(function(o){ return o.email === u.email; });
+
+  let html = '<div class="card-gold">' +
+    '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (SePay QR)</div><span class="badge b-green">Supabase Live</span></div>' +
+    '<div class="tx-xs muted">Quét mã VietQR SePay — Tự động cộng tiền VNĐ vào tài khoản trên máy chủ sau 5–15 giây.</div>' +
+  '</div>';
+
+  if (pend) {
+    const qrUrl = 'https://qr.sepay.vn/img?acc=' + encodeURIComponent(cfg.acc) + '&bank=' + encodeURIComponent(cfg.bank) + '&amount=' + pend.realPrice + '&des=' + encodeURIComponent(pend.code) + '&template=compact';
+    html += '<div class="card" style="border-color:var(--gold-border); text-align:center;">' +
+      '<div class="row-between mb-2"><span class="badge b-gold">ĐƠN ĐANG CHỜ THANH TOÁN</span><span class="mono bold c-red">⏳ <span id="qrCountdown">' + fmtDur(pend.exp - Date.now()) + '</span></span></div>' +
+      '<div class="qr-frame">' +
+        '<img src="' + qrUrl + '" alt="SePay VietQR" onerror="this.outerHTML=makeFallbackQrSvg(\'' + pend.code + '\')">' +
+        '<div class="tx-xs bold" style="color:#070b14; margin-top:6px;">SePay VietQR • ' + esc(cfg.bank) + '</div>' +
+      '</div>' +
+      '<div class="mt-2 mb-2 tx-xs c-green bold"><span class="live-dot"></span> Đang kiểm tra tự động trên Supabase mỗi 5 giây...</div>' +
+
+      '<div style="text-align:left;" class="mt-2">' +
+        '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Ngân hàng</div><div class="bold">' + esc(cfg.bank) + '</div></div><button class="btn btn-xs" onclick="copyText(\'' + esc(cfg.bank) + '\',\'Ngân hàng\')">📋 Copy</button></div>' +
+        '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Số tài khoản</div><div class="mono bold c-cyan">' + esc(cfg.acc) + '</div></div><button class="btn btn-xs" onclick="copyText(\'' + esc(cfg.acc) + '\',\'STK\')">📋 Copy</button></div>' +
+        '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Chủ tài khoản</div><div class="bold">' + esc(cfg.name) + '</div></div></div>' +
+        '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Số tiền chuyển khoản</div><div class="mono xbold c-green">' + pend.realPrice.toLocaleString('vi-VN') + ' ₫</div></div><button class="btn btn-xs" onclick="copyText(\'' + pend.realPrice + '\',\'Số tiền\')">📋 Copy</button></div>' +
+        '<div class="card-inner mb-2 row-between" style="border-color:var(--gold); background:rgba(245,158,11,0.14);"><div><div class="tx-xs c-gold bold">NỘI DUNG CHUYỂN KHOẢN BẮT BUỘC</div><div class="mono xbold tx-md c-gold">' + pend.code + '</div></div><button class="btn btn-xs btn-gold" onclick="copyText(\'' + pend.code + '\',\'Nội dung CK\')">📋 Copy</button></div>' +
+      '</div>' +
+
+      '<div class="grid-2 mb-1">' +
+        '<button class="btn btn-green btn-full" onclick="checkSepayOrder(\'' + pend.code + '\',false)">🔍 Kiểm Tra Ngay</button>' +
+        '<button class="btn btn-red btn-full" onclick="cancelTopup(\'' + pend.code + '\')">✖ Hủy Đơn</button>' +
+      '</div>' +
+      '<button class="btn btn-cyan btn-full btn-sm" onclick="goView(\'support\')">💬 Báo Lỗi Nạp Tiền Qua Zalo 0358896930</button>' +
+    '</div>';
+  } else {
+    html += '<div class="card">' +
+      '<div class="bold mb-2">Chọn Gói Nạp Tiền VNĐ</div>' +
+      '<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">' +
+        TOPUP_PKGS.map(function(p) {
+          return '<div class="pkg-card ' + (topupSel===p.id?'sel':'') + '" onclick="topupSel=\'' + p.id + '\';renderTopup()">' +
+            '<div class="row-between"><span class="badge ' + p.badge + '">' + p.tag + '</span><span class="mono xbold tx-lg c-green">' + p.realPrice.toLocaleString('vi-VN') + 'đ</span></div>' +
+            '<div class="row-between mt-1"><div class="xbold tx-md c-gold">Nhận ' + p.label + '</div><div class="tx-xs muted mono">(' + p.gameVnd.toLocaleString('vi-VN') + ' ₫)</div></div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      '<button class="btn btn-gold btn-full" style="padding:12px; font-size:14px;" onclick="createTopupOrder()">⚡ Tạo Mã QR SePay Tự Động</button>' +
+    '</div>';
+  }
+
+  html += '<div class="card"><div class="bold mb-2">📜 Lịch Sử Nạp Tiền (' + myOrders.length + ')</div>' +
+    (myOrders.length ? myOrders.map(function(o){
+      const st = o.status==='paid' ? '<span class="badge b-green">Thành công</span>' : o.status==='pending' ? '<span class="badge b-gold">Đang chờ</span>' : '<span class="badge b-red">Đã hủy</span>';
+      return '<div class="card-inner mb-1 row-between">' +
+        '<div><div class="mono bold tx-xs c-gold">' + o.code + '</div><div class="tx-xs muted">' + o.realPrice.toLocaleString('vi-VN') + 'đ → <b class="c-green">' + fmtVND(o.gameVnd,true) + '</b></div></div>' +
+        '<div style="text-align:right;">' + st + '<div class="tx-xs muted">' + new Date(o.createdAt).toLocaleTimeString('vi-VN') + '</div></div>' +
+      '</div>';
+    }).join('') : '<div class="tx-xs muted">Chưa có giao dịch nạp tiền nào.</div>') +
+  '</div>';
+
+  document.getElementById('view-topup').innerHTML = html;
+}
+
+window.createTopupOrder = async function() {
+  const u = me();
+  const pkg = TOPUP_PKGS.find(function(p){ return p.id === topupSel; }) || TOPUP_PKGS[0];
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let rand = ''; for (let i = 0; i < 6; i++) rand += chars[Math.floor(Math.random() * chars.length)];
+  const code = 'DCT' + rand;
+  const ord = {
+    code: code, email: u.email, name: u.name, pkgId: pkg.id,
+    realPrice: pkg.realPrice, gameVnd: pkg.gameVnd,
+    status: 'pending', createdAt: Date.now(), exp: Date.now() + 15 * 60 * 1000
+  };
+  DB.topupOrders.unshift(ord);
+  saveLocal();
+  if (sbOnline) await SB.createOrder(ord);
+  updateHeaderAndPill(); renderTopup();
+  toast('⚡ Đã tạo mã QR SePay: ' + code, 'ok');
+};
+
+window.cancelTopup = async function(code) {
+  const o = DB.topupOrders.find(function(x){ return x.code === code; });
+  if (o && o.status === 'pending') {
+    o.status = 'cancelled'; saveLocal();
+    if (sbOnline) await SB.updateOrder(code, { status: 'cancelled' });
+    updateHeaderAndPill(); renderCurrentView(); toast('Đã hủy đơn nạp ' + code);
+  }
+};
+
+window.checkSepayOrder = async function(code, silent) {
+  if (!sbOnline) { if (!silent) toast('Đang ở chế độ cục bộ. Vui lòng kiểm tra kết nối mạng!', 'err'); return; }
+  try {
+    const rows = await SB.req('topup_orders?order_code=eq.' + encodeURIComponent(code) + '&select=status,reward_game_vnd', 'GET');
+    if (rows && rows[0] && rows[0].status === 'paid') {
+      await syncFromSupabase(true);
+      toast('🎉 Thanh toán ' + code + ' đã được xác nhận! Tiền VNĐ đã cộng vào tài khoản!', 'ok');
+      renderTopup();
+    } else if (!silent) {
+      toast('Chưa nhận được xác nhận từ SePay. Vui lòng chờ 10s hoặc nhắn Zalo 0358896930!', 'ok');
+    }
+  } catch (e) { if (!silent) toast('Lỗi kiểm tra trạng thái đơn!', 'err'); }
+};
+
+window.approveTopupOrder = async function(code) {
+  const o = DB.topupOrders.find(function(x){ return x.code === code; });
+  if (!o || o.status !== 'pending') return;
+  o.status = 'paid';
+  const acc = DB.accounts[o.email];
+  if (acc) {
+    acc.cash += o.gameVnd;
+    if (sbOnline) await SB.upsertUser(acc);
+  }
+  if (sbOnline) await SB.updateOrder(code, { status: 'paid', paid_at: new Date().toISOString(), sepay_tx_id: 'ADM_' + Date.now() });
+  DB.audit.unshift(new Date().toLocaleTimeString('vi-VN') + ' • Admin duyệt nạp: ' + code + ' (+' + fmtVND(o.gameVnd,true) + ')');
+  saveDB(true); updateHeaderAndPill(); renderCurrentView();
+  toast('🎉 Đã duyệt đơn ' + code + ' & cộng +' + fmtVND(o.gameVnd,true) + '!', 'ok');
+};
+
+// --- 8.3 SUPER SHOP (77 ITEMS) + GARAGE + P2P ---
+function renderShop() {
+  const u = me(); if (!u) return;
+  let html = '<div class="pills">' +
+    '<button class="pill ' + (shopSub==='store'?'active':'') + '" onclick="shopSub=\'store\';renderShop()">🛍️ Cửa Hàng Mới (77)</button>' +
+    '<button class="pill ' + (shopSub==='garage'?'active':'') + '" onclick="shopSub=\'garage\';renderShop()">🎒 Kho Đồ / Hầm Rượu (' + u.garage.length + ')</button>' +
+    '<button class="pill ' + (shopSub==='p2p'?'active':'') + '" onclick="shopSub=\'p2p\';renderShop()">♻️ Chợ Đồ Cũ P2P (' + DB.usedMarket.length + ')</button>' +
+  '</div>';
+
+  if (shopSub === 'store') {
+    const cats = [['all','Tất cả'],['vehicle','🚗 Xe (20)'],['phone','📱 Điện thoại (13)'],['jewelry','💎 Trang sức (12)'],['watch','⌚ Đồng hồ (13)'],['drink','🍺 Bia & Rượu (19)']];
+    html += '<div class="pills">' + cats.map(function(c){ return '<button class="pill ' + (shopCat===c[0]?'active':'') + '" onclick="shopCat=\'' + c[0] + '\';renderShop()">' + c[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="row mb-2"><input class="input" placeholder="🔍 Tìm xe, iPhone, Rolex, Macallan..." value="' + esc(shopQuery) + '" oninput="shopQuery=this.value;renderShop()">' +
+    '<select class="select" style="width:130px; flex-shrink:0;" onchange="shopSort=this.value;renderShop()"><option value="asc" ' + (shopSort==='asc'?'selected':'') + '>Giá: Thấp→Cao</option><option value="desc" ' + (shopSort==='desc'?'selected':'') + '>Giá: Cao→Thấp</option></select></div>';
+    const q = shopQuery.toLowerCase();
+    const list = SHOP_ITEMS.filter(function(it){ return (shopCat==='all'||it.cat===shopCat) && (!q||it.name.toLowerCase().indexOf(q)>=0||it.sub.toLowerCase().indexOf(q)>=0); }).sort(function(a,b){ return shopSort==='asc'?a.price-b.price:b.price-a.price; });
+    html += '<div class="grid-2">' + list.map(function(it){
+      return '<div class="card-inner"><div class="row-between"><span class="tx-xs muted">' + it.sub + '</span><span class="badge b-purple">+' + it.rep + ' Uy tín</span></div>' +
+        '<div class="bold tx-sm mt-1">' + it.ico + ' ' + esc(it.name) + '</div><div class="mono bold c-gold mt-1">' + fmtVND(it.price,true) + '</div>' +
+        '<button class="btn btn-xs btn-gold btn-full mt-1" onclick="buyShopItem(\'' + it.id + '\')">Mua Ngay</button></div>';
+    }).join('') + '</div>';
+  } else if (shopSub === 'garage') {
+    const eq = u.equipped || {};
+    html += u.garage.length ? u.garage.map(function(g, i){
+      const isEq = eq[g.cat] && eq[g.cat].uid === g.uid;
+      return '<div class="card-inner mb-1"><div class="bold tx-sm">' + g.ico + ' ' + esc(g.name) + (isEq?' <span class="badge b-green">Đang trưng bày</span>':'') + '</div>' +
+        '<div class="tx-xs muted">' + g.sub + ' • Giá gốc: <span class="mono">' + fmtVND(g.price,true) + '</span></div>' +
+        '<div class="row-wrap mt-1">' +
+          (g.cat==='drink' ? '<button class="btn btn-xs btn-purple" onclick="drinkParty(' + i + ')">🥂 Mở tiệc (+Uy tín & HP)</button>' : '<button class="btn btn-xs btn-cyan" onclick="equipItem(' + i + ')">' + (isEq?'Đã trưng bày':'✨ Trưng bày') + '</button>') +
+          '<button class="btn btn-xs btn-green" onclick="sellQuickItem(' + i + ')">Bán nhanh 75%</button>' +
+          '<button class="btn btn-xs btn-gold" onclick="openListP2P(' + i + ')">Đăng P2P</button></div></div>';
+    }).join('') : '<div class="card tx-sm muted">Kho đồ / Garage / Hầm rượu đang trống.</div>';
+  } else {
+    html += DB.usedMarket.length ? DB.usedMarket.map(function(it, i){
+      return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">' + it.ico + ' ' + esc(it.name) + '</div><div class="tx-xs muted">Người bán: ' + esc(it.sellerName) + '</div></div><button class="btn btn-xs btn-gold" onclick="buyUsedItem(' + i + ')">Mua ' + fmtVND(it.askPrice,true) + '</button></div>';
+    }).join('') : '<div class="card tx-sm muted">Chưa có vật phẩm nào trên Chợ Đồ Cũ P2P.</div>';
+  }
+  document.getElementById('view-shop').innerHTML = html;
+}
+window.buyShopItem = function(id) {
+  const u=me(), it=SHOP_ITEMS.find(function(x){return x.id===id;});
+  if(!it||u.cash<it.price)return toast('Không đủ tiền!','err');
+  u.cash-=it.price; u.prestige=(u.prestige||0)+it.rep;
+  u.garage.unshift(Object.assign({uid:'g_'+Date.now()+'_'+Math.floor(Math.random()*999)},it));
+  saveDB(); updateHeaderAndPill(); renderShop(); toast('✅ Đã mua '+it.name,'ok');
+};
+window.equipItem = function(i) { const u=me(), g=u.garage[i]; if(!u.equipped)u.equipped={}; u.equipped[g.cat]=g; saveDB(); renderShop(); toast('✨ Đã trưng bày '+g.name,'ok'); };
+window.drinkParty = function(i) {
+  const u=me(), g=u.garage[i], rg=Math.max(5,Math.round((g.rep||10)*1.5)), hg=g.hp||8;
+  u.garage.splice(i,1); u.prestige=(u.prestige||0)+rg; u.hp=Math.min(100,u.hp+hg);
+  saveDB(); updateHeaderAndPill(); renderShop(); toast('🥂 Mở tiệc! +'+rg+' Uy tín & +'+hg+'% HP!','ok');
+};
+window.sellQuickItem = function(i) {
+  const u=me(), g=u.garage[i], val=Math.round(g.price*0.75);
+  if(u.equipped&&u.equipped[g.cat]&&u.equipped[g.cat].uid===g.uid)u.equipped[g.cat]=null;
+  u.garage.splice(i,1); u.cash+=val; saveDB(); updateHeaderAndPill(); renderShop(); toast('💰 Thu về '+fmtVND(val,true),'ok');
+};
+window.openListP2P = function(i) {
+  const g=me().garage[i];
+  openModal('<div class="bold tx-lg mb-2">♻️ Đăng Bán P2P: '+esc(g.name)+'</div><div class="field"><label>Giá bán (VNĐ)</label><input id="p2pPrice" type="number" class="input mono" value="'+Math.round(g.price*0.88)+'"></div><button class="btn btn-gold btn-full" onclick="confirmListP2P('+i+')">Đăng Lên Chợ Online</button>');
+};
+window.confirmListP2P = function(i) {
+  const u=me(), ask=Number(document.getElementById('p2pPrice').value)||0; if(ask<10000)return toast('Giá không hợp lệ!','err');
+  const g=u.garage.splice(i,1)[0];
+  if(u.equipped&&u.equipped[g.cat]&&u.equipped[g.cat].uid===g.uid)u.equipped[g.cat]=null;
+  DB.usedMarket.unshift(Object.assign({seller:u.email,sellerName:u.name,askPrice:ask},g));
+  saveDB(true); closeModal(); renderShop(); toast('♻️ Đã đăng bán P2P!','ok');
+};
+window.buyUsedItem = function(i) {
+  const u=me(), it=DB.usedMarket[i]; if(u.cash<it.askPrice)return toast('Không đủ tiền!','err');
+  u.cash-=it.askPrice;
+  if(DB.accounts[it.seller]){ DB.accounts[it.seller].cash+=it.askPrice; if(sbOnline)SB.upsertUser(DB.accounts[it.seller]); }
+  u.garage.unshift({uid:'g_'+Date.now(),id:it.id,cat:it.cat,sub:it.sub,ico:it.ico,name:it.name,price:it.price,rep:it.rep,hp:it.hp});
+  DB.usedMarket.splice(i,1); saveDB(true); updateHeaderAndPill(); renderShop(); toast('✅ Đã mua '+it.name,'ok');
+};
+
+// --- 8.4 MARKET (CANVAS CANDLE/LINE + CROSSHAIR) ---
+function renderMarket() {
+  const u = me(); if (!u) return;
+  const m = DB.market.find(function(x){ return x.code === mktSel; }) || DB.market[0];
+  const pos = u.portfolio[m.code] || { qty:0, avg:0, lev:1 };
+  const pct = ((m.price - m.base) / m.base * 100);
+  const pnl = pos.qty > 0 ? (m.price - pos.avg) * pos.qty * (pos.lev || 1) : 0;
+
+  let html = '<div class="pills"><button class="pill ' + (mktSubTab==='chart'?'active':'') + '" onclick="mktSubTab=\'chart\';renderMarket()">🕯️ Biểu Đồ</button><button class="pill ' + (mktSubTab==='board'?'active':'') + '" onclick="mktSubTab=\'board\';renderMarket()">📊 Bảng Điện</button><button class="pill ' + (mktSubTab==='heat'?'active':'') + '" onclick="mktSubTab=\'heat\';renderMarket()">🔥 Heatmap</button><button class="pill ' + (mktSubTab==='watch'?'active':'') + '" onclick="mktSubTab=\'watch\';renderMarket()">⭐ Watchlist</button></div>';
+
+  if (mktSubTab === 'chart') {
+    html += '<div class="pills">' + DB.market.map(function(x){ return '<button class="pill ' + (x.code===m.code?'active':'') + '" onclick="mktSel=\'' + x.code + '\';crosshairIdx=-1;renderMarket()">' + x.code + '</button>'; }).join('') + '</div>' +
+    '<div class="card"><div class="row-between mb-1"><div><div class="xbold tx-lg">' + m.code + ' <span class="tx-xs muted">' + esc(m.name) + '</span></div>' +
+    '<div id="mktPriceLive" class="mono xbold tx-xl ' + (pct>=0?'c-green':'c-red') + '">' + fmtVND(m.price,false) + ' (' + (pct>=0?'+':'') + pct.toFixed(2) + '%)</div></div>' +
+    '<button class="btn btn-xs" onclick="toggleWatch(\'' + m.code + '\')">' + (u.watchlist.indexOf(m.code)>=0?'⭐ Đã lưu':'☆ Lưu') + '</button></div>' +
+    '<div class="row-between row-wrap mb-1"><div class="row"><button class="btn btn-xs ' + (mktChartMode==='candle'?'btn-gold':'') + '" onclick="mktChartMode=\'candle\';drawMarketChart();renderMarket()">🕯️ Nến OHLC</button><button class="btn btn-xs ' + (mktChartMode==='line'?'btn-gold':'') + '" onclick="mktChartMode=\'line\';drawMarketChart();renderMarket()">📈 Đường/Vùng</button></div>' +
+    '<div class="row">' + ['1P','5P','15P','1H','1D'].map(function(tf){ return '<button class="btn btn-xs ' + (mktTf===tf?'btn-cyan':'') + '" onclick="mktTf=\'' + tf + '\';renderMarket()">' + tf + '</button>'; }).join('') + '</div></div>' +
+    '<div id="ohlcReadout" class="ohlc-bar mono"></div><div class="chart-box"><canvas id="mktCanvas"></canvas></div></div>' +
+    '<div class="card"><div class="row-between mb-1"><div class="bold">⚡ Đặt Lệnh Nhanh (' + m.code + ')</div><div class="tx-xs muted">Đang giữ: <strong class="c-gold mono">' + pos.qty.toFixed(4).replace(/\.?0+$/,'') + '</strong></div></div>' +
+    (pos.qty > 0 ? '<div class="tx-xs mb-1">Giá vốn: <span class="mono">' + fmtVND(pos.avg,false) + '</span> • Lãi/Lỗ: <span class="mono bold ' + (pnl>=0?'c-green':'c-red') + '">' + (pnl>=0?'+':'') + fmtVND(pnl,true) + '</span></div>' : '') +
+    '<div class="grid-2 mb-1"><div class="field" style="margin:0;"><label>Số tiền VNĐ</label><input id="ordVnd" type="number" class="input mono" value="10000000"></div>' +
+    (m.cat === 'crypto' ? '<div class="field" style="margin:0;"><label>Đòn bẩy Margin</label><select id="ordLev" class="select"><option value="1">x1</option><option value="2">x2 Margin</option><option value="5">x5 Margin</option></select></div>' : '<div class="field" style="margin:0;"><label>Đòn bẩy</label><input class="input" value="x1" disabled></div>') + '</div>' +
+    '<div class="row mb-2"><button class="btn btn-xs" onclick="setOrdPct(0.25)">25%</button><button class="btn btn-xs" onclick="setOrdPct(0.5)">50%</button><button class="btn btn-xs" onclick="setOrdPct(1)">100%</button></div>' +
+    '<div class="grid-2"><button class="btn btn-green btn-full" onclick="placeOrder(\'buy\')">MUA ' + m.code + '</button><button class="btn btn-red btn-full" onclick="placeOrder(\'sell\')">BÁN HẾT ' + m.code + '</button></div></div>';
+  } else if (mktSubTab === 'heat') {
+    html += '<div class="grid-3">' + DB.market.map(function(x){
+      const p = ((x.price - x.base) / x.base * 100);
+      const bg = p >= 0 ? 'rgba(16,185,129,' + Math.min(0.45, 0.14 + Math.abs(p)/12) + ')' : 'rgba(239,68,68,' + Math.min(0.45, 0.14 + Math.abs(p)/12) + ')';
+      return '<div class="card-inner clickable" style="background:' + bg + '; text-align:center;" onclick="mktSel=\'' + x.code + '\';mktSubTab=\'chart\';renderMarket()"><div class="bold">' + x.code + '</div><div class="mono tx-xs">' + (p>=0?'+':'') + p.toFixed(2) + '%</div></div>';
+    }).join('') + '</div>';
+  } else {
+    const list = mktSubTab === 'watch' ? DB.market.filter(function(x){ return u.watchlist.indexOf(x.code)>=0; }) : DB.market.filter(function(x){ return mktCat==='all'||x.cat===mktCat; });
+    if (mktSubTab === 'board') {
+      html += '<div class="pills">' + [['all','Tất cả'],['vn','CK Việt Nam'],['intl','Quốc tế'],['crypto','Crypto'],['gold','Vàng & HH']].map(function(c){ return '<button class="pill ' + (mktCat===c[0]?'active':'') + '" onclick="mktCat=\'' + c[0] + '\';renderMarket()">' + c[1] + '</button>'; }).join('') + '</div>';
+    }
+    html += list.map(function(x){
+      const p = ((x.price - x.base) / x.base * 100), col = p>=6.5?'#c084fc':p<=-6.5?'#22d3ee':p>=0?'#10b981':'#ef4444';
+      return '<div class="card-inner mb-1 row-between clickable" onclick="mktSel=\'' + x.code + '\';mktSubTab=\'chart\';renderMarket()"><div><div class="bold tx-sm">' + x.code + ' <span class="tx-xs muted">' + esc(x.name) + '</span></div></div><div style="text-align:right;"><div class="mono bold" style="color:' + col + ';">' + fmtVND(x.price,false) + '</div><div class="mono tx-xs" style="color:' + col + ';">' + (p>=0?'+':'') + p.toFixed(2) + '%</div></div></div>';
+    }).join('');
+  }
+  document.getElementById('view-market').innerHTML = html;
+  if (mktSubTab === 'chart') { bindCanvasEvents(); drawMarketChart(); }
+}
+function updateMarketPriceHeader() {
+  const el = document.getElementById('mktPriceLive'); if (!el) return;
+  const m = DB.market.find(function(x){ return x.code === mktSel; }); if (!m) return;
+  const pct = ((m.price - m.base) / m.base * 100);
+  el.className = 'mono xbold tx-xl ' + (pct>=0?'c-green':'c-red');
+  el.textContent = fmtVND(m.price,false) + ' (' + (pct>=0?'+':'') + pct.toFixed(2) + '%)';
+}
+function bindCanvasEvents() {
+  const cv = document.getElementById('mktCanvas'); if (!cv) return;
+  function mv(cx) {
+    const r = cv.getBoundingClientRect(), m = DB.market.find(function(x){ return x.code === mktSel; }); if (!m) return;
+    crosshairIdx = Math.min(m.candles.length - 1, Math.floor(Math.max(0, Math.min(1, (cx - r.left) / (r.width - 54))) * m.candles.length));
+    drawMarketChart();
+  }
+  cv.onmousemove = function(e){ mv(e.clientX); }; cv.onmouseleave = function(){ crosshairIdx = -1; drawMarketChart(); };
+  cv.ontouchmove = function(e){ if(e.touches[0]) mv(e.touches[0].clientX); }; cv.ontouchend = function(){ crosshairIdx = -1; drawMarketChart(); };
+}
+function drawMarketChart() {
+  const cv = document.getElementById('mktCanvas'); if (!cv) return;
+  const m = DB.market.find(function(x){ return x.code === mktSel; }); if (!m || !m.candles.length) return;
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth || 320, h = cv.clientHeight || 240;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+  const data = m.candles, padR = 56, padT = 14, padB = 34, chartW = w - padR, chartH = h - padT - padB;
+  let minP = Infinity, maxP = -Infinity, maxV = 1;
+  data.forEach(function(c){ if(c.l<minP)minP=c.l; if(c.h>maxP)maxP=c.h; if(c.v>maxV)maxV=c.v; });
+  if (maxP === minP) { maxP += 100; minP -= 100; }
+  const yOf = function(p){ return padT + (1 - (p - minP) / (maxP - minP)) * chartH; };
+
+  ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (chartH / 4) * i, p = maxP - (maxP - minP) * (i / 4);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(chartW, y); ctx.stroke();
+    ctx.fillText(fmtVND(p,true).replace(' ₫',''), chartW + 4, y + 3);
+  }
+  const step = chartW / data.length;
+  if (mktChartMode === 'candle') {
+    data.forEach(function(c, i){
+      const vh = (c.v / maxV) * 26;
+      ctx.fillStyle = c.c >= c.o ? 'rgba(16,185,129,0.28)' : 'rgba(239,68,68,0.28)';
+      ctx.fillRect(i * step + step * 0.18, h - vh - 4, Math.max(2, step * 0.64), vh);
+      const cx = i * step + step / 2, up = c.c >= c.o;
+      ctx.strokeStyle = up ? '#10b981' : '#ef4444'; ctx.fillStyle = up ? '#10b981' : '#ef4444';
+      ctx.beginPath(); ctx.moveTo(cx, yOf(c.h)); ctx.lineTo(cx, yOf(c.l)); ctx.stroke();
+      const top = yOf(Math.max(c.o, c.c)), bot = yOf(Math.min(c.o, c.c));
+      ctx.fillRect(i * step + step * 0.2, top, Math.max(2, step * 0.6), Math.max(2, bot - top));
+    });
+    [[5,'#f59e0b'],[10,'#06b6d4']].forEach(function(ma){
+      ctx.strokeStyle = ma[1]; ctx.lineWidth = 1.3; ctx.beginPath();
+      data.forEach(function(c, i){
+        let s = 0, cnt = 0; for (let j = Math.max(0, i - ma[0] + 1); j <= i; j++) { s += data[j].c; cnt++; }
+        const x = i * step + step / 2, y = yOf(s / cnt);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+    ctx.lineWidth = 1;
+  } else {
+    const up = data[data.length - 1].c >= data[0].o, col = up ? '#10b981' : '#ef4444';
+    ctx.beginPath();
+    data.forEach(function(c, i){ const x = i * step + step / 2, y = yOf(c.c); if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+    ctx.lineTo((data.length-1)*step+step/2, padT+chartH); ctx.lineTo(step/2, padT+chartH); ctx.closePath();
+    const g = ctx.createLinearGradient(0, padT, 0, padT + chartH);
+    g.addColorStop(0, up ? 'rgba(16,185,129,0.32)' : 'rgba(239,68,68,0.32)'); g.addColorStop(1, 'rgba(7,11,20,0)');
+    ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 1;
+  }
+  const curY = yOf(m.price);
+  ctx.setLineDash([4,3]); ctx.strokeStyle = '#fbbf24';
+  ctx.beginPath(); ctx.moveTo(0, curY); ctx.lineTo(chartW, curY); ctx.stroke(); ctx.setLineDash([]);
+  const idx = crosshairIdx >= 0 ? crosshairIdx : data.length - 1, pt = data[idx];
+  if (crosshairIdx >= 0) {
+    const cx = idx * step + step / 2;
+    ctx.strokeStyle = 'rgba(248,250,252,0.45)'; ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + chartH); ctx.stroke();
+  }
+  const ro = document.getElementById('ohlcReadout');
+  if (ro && pt) ro.innerHTML = '<span>Mở:<b>' + fmtVND(pt.o,true) + '</b></span><span>Cao:<b class="c-green">' + fmtVND(pt.h,true) + '</b></span><span>Thấp:<b class="c-red">' + fmtVND(pt.l,true) + '</b></span><span>Đóng:<b class="c-gold">' + fmtVND(pt.c,true) + '</b></span>';
+}
+window.toggleWatch = function(code) { const u=me(),i=u.watchlist.indexOf(code); if(i>=0)u.watchlist.splice(i,1); else u.watchlist.push(code); saveDB(); renderMarket(); };
+window.setOrdPct = function(p) { document.getElementById('ordVnd').value = Math.floor(me().cash * p); };
+window.placeOrder = function(side) {
+  const u=me(), m=DB.market.find(function(x){return x.code===mktSel;}), vnd=Number(document.getElementById('ordVnd').value)||0;
+  const levEl=document.getElementById('ordLev'), lev=levEl?Number(levEl.value):1;
+  if (side === 'buy') {
+    if (vnd < 100000 || u.cash < vnd) return toast('Số tiền mua không hợp lệ!', 'err');
+    const qty=(vnd*lev)/m.price, pos=u.portfolio[m.code]||{qty:0,avg:0,lev:1}, nq=pos.qty+qty;
+    pos.avg=((pos.qty*pos.avg)+(qty*m.price))/nq; pos.qty=nq; pos.lev=lev; u.portfolio[m.code]=pos; u.cash-=vnd;
+    saveDB(); updateHeaderAndPill(); renderMarket(); toast('✅ Đã mua '+m.code,'ok');
+  } else {
+    const pos=u.portfolio[m.code]; if(!pos||pos.qty<=0)return toast('Chưa giữ '+m.code,'err');
+    const proc=Math.round(pos.qty*m.price); u.cash+=proc; delete u.portfolio[m.code];
+    saveDB(); updateHeaderAndPill(); renderMarket(); toast('💰 Bán hết '+m.code+' thu '+fmtVND(proc,true),'ok');
+  }
+};
+
+// --- 8.5 BANK + P2P ONLINE + BILLS ---
+function calcEvnBill(kwh) {
+  const tiers = [[50,1806],[50,1866],[100,2167],[100,2729],[100,3050],[99999,3151]];
+  let rem = kwh, total = 0; tiers.forEach(function(t){ const u=Math.min(rem,t[0]); total+=u*t[1]; rem-=u; });
+  return Math.round(total * 1.08);
+}
+function renderBank() {
+  const u = me(); if (!u) return;
+  let html = '<div class="pills"><button class="pill ' + (bankSub==='banks'?'active':'') + '" onclick="bankSub=\'banks\';renderBank()">🏦 3 Ngân Hàng</button><button class="pill ' + (bankSub==='transfer'?'active':'') + '" onclick="bankSub=\'transfer\';renderBank()">💸 Chuyển P2P Online</button><button class="pill ' + (bankSub==='bills'?'active':'') + '" onclick="bankSub=\'bills\';renderBank()">⚡ Hóa Đơn</button><button class="pill" onclick="goView(\'topup\')">💎 Nạp QR SePay</button></div>';
+  if (bankSub === 'banks') {
+    const banks = [{id:'MABBank',col:'#f59e0b',desc:'Lãi tiết kiệm 6.8%/năm'},{id:'Vittinbank',col:'#06b6d4',desc:'Ngân hàng Quốc doanh'},{id:'AYEBank',col:'#a855f7',desc:'Ngân hàng Số miễn phí'}];
+    html += banks.map(function(b){
+      const acc = u.banks[b.id];
+      return '<div class="card" style="border-color:'+b.col+'55;"><div class="row-between mb-1"><div class="xbold tx-md" style="color:'+b.col+';">🏦 '+b.id+'</div>'+(acc?'<span class="badge b-green">STK: '+acc.stk+'</span>':'<span class="badge b-gold">Chưa mở</span>')+'</div><div class="tx-xs muted mb-2">'+b.desc+'</div>'+
+        (acc?'<div class="grid-3 mb-2"><div class="card-inner"><div class="tx-xs muted">Số dư</div><div class="mono bold tx-xs c-gold">'+fmtVND(acc.bal,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Tiết kiệm</div><div class="mono bold tx-xs c-green">'+fmtVND(acc.sav,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Dư nợ</div><div class="mono bold tx-xs c-red">'+fmtVND(acc.loan,true)+'</div></div></div><div class="row-wrap"><button class="btn btn-xs btn-green" onclick="bankAct(\''+b.id+'\',\'dep\')">+ Nạp 50tr</button><button class="btn btn-xs" onclick="bankAct(\''+b.id+'\',\'wd\')">- Rút 50tr</button><button class="btn btn-xs btn-cyan" onclick="bankAct(\''+b.id+'\',\'sav\')">Gửi TK 50tr</button><button class="btn btn-xs btn-gold" onclick="bankAct(\''+b.id+'\',\'loan\')">Vay 100tr</button></div>':'<button class="btn btn-gold btn-full" onclick="openBankModal(\''+b.id+'\')">Đăng Ký Mở '+b.id+'</button>')+'</div>';
+    }).join('');
+  } else if (bankSub === 'transfer') {
+    const myBanks = Object.keys(u.banks), peers = Object.values(DB.accounts).filter(function(a){ return a.email !== u.email; });
+    html += '<div class="card"><div class="bold tx-md mb-2">💸 Chuyển Tiền P2P Online (Supabase)</div>'+
+      (myBanks.length ? '<div class="field"><label>Ngân hàng nguồn</label><select id="tfBank" class="select">'+myBanks.map(function(k){return '<option value="'+k+'">'+k+' ('+fmtVND(u.banks[k].bal,true)+')</option>';}).join('')+'</select></div>'+
+        '<div class="field"><label>Người nhận</label><select id="tfTo" class="select">'+peers.map(function(p){return '<option value="'+p.email+'">'+esc(p.name)+' ('+esc(p.email)+')</option>';}).join('')+'</select></div>'+
+        '<div class="field"><label>Số tiền (VNĐ)</label><input id="tfAmt" type="number" class="input mono" value="10000000"></div>'+
+        '<div class="field"><label>Mã PIN 6 số</label><input id="tfPin" type="password" maxlength="6" class="input mono"></div>'+
+        '<button class="btn btn-gold btn-full" onclick="doTransfer()">Xác Nhận Chuyển Khoản</button>' : '<div class="tx-sm muted">Hãy mở ít nhất 1 ngân hàng trước!</div>') + '</div>';
+  } else {
+    const area = (u.houses||[]).reduce(function(s,h){return s+h.area;},0)+(u.lands||[]).reduce(function(s,l){return s+l.area;},0);
+    const eCost=calcEvnBill(u.bills.kwh), wCost=u.bills.water*12500, lTax=Math.round(area*18000), total=eCost+wCost+lTax;
+    html += '<div class="card"><div class="row-between mb-2"><div class="bold">⚡ Hóa Đơn Điện EVN / Nước / Đất</div><label class="switch"><input type="checkbox" '+(u.bills.autoPay?'checked':'')+' onchange="me().bills.autoPay=this.checked;saveDB()"><span class="slider"></span></label></div>'+
+      '<div class="card-inner mb-1 row-between"><span>⚡ Điện EVN ('+u.bills.kwh+' kWh)</span><b class="mono c-gold">'+fmtVND(eCost,false)+'</b></div>'+
+      '<div class="card-inner mb-1 row-between"><span>💧 Nước sạch ('+u.bills.water+' m³)</span><b class="mono c-cyan">'+fmtVND(wCost,false)+'</b></div>'+
+      '<div class="card-inner mb-2 row-between"><span>🏡 Thuế Nhà Đất ('+area+' m²)</span><b class="mono c-purple">'+fmtVND(lTax,false)+'</b></div>'+
+      '<button class="btn btn-gold btn-full" onclick="payBills('+total+')">Thanh Toán '+fmtVND(total,false)+'</button></div>';
+  }
+  document.getElementById('view-bank').innerHTML = html;
+}
+window.openBankModal = function(id) { openModal('<div class="bold tx-lg mb-2">🏦 Mở '+id+'</div><div class="field"><label>Mã PIN 6 số</label><input id="newBankPin" type="password" maxlength="6" class="input mono"></div><button class="btn btn-gold btn-full" onclick="createBankAcc(\''+id+'\')">Kích Hoạt</button>'); };
+window.createBankAcc = function(id) {
+  const pin=(document.getElementById('newBankPin').value||'').trim(); if(!/^\d{6}$/.test(pin))return toast('Mã PIN phải gồm 6 chữ số!','err');
+  me().banks[id]={stk:id.slice(0,3).toUpperCase()+'-'+Math.floor(100000+Math.random()*899999),pin:pin,bal:0,sav:0,loan:0};
+  saveDB(); closeModal(); renderBank(); toast('✅ Đã mở '+id,'ok');
+};
+window.bankAct = function(id, act) {
+  const u=me(), b=u.banks[id];
+  if(act==='dep'){if(u.cash<5e7)return toast('Không đủ 50tr!','err'); u.cash-=5e7; b.bal+=5e7;}
+  else if(act==='wd'){if(b.bal<5e7)return toast('Không đủ 50tr!','err'); b.bal-=5e7; u.cash+=5e7;}
+  else if(act==='sav'){if(b.bal<5e7)return toast('Không đủ 50tr!','err'); b.bal-=5e7; b.sav+=5e7;}
+  else if(act==='loan'){b.loan+=1e8; u.cash+=1e8;}
+  saveDB(); updateHeaderAndPill(); renderBank(); toast('Giao dịch thành công!','ok');
+};
+window.doTransfer = async function() {
+  const u=me(), bk=document.getElementById('tfBank').value, to=document.getElementById('tfTo').value;
+  const amt=Number(document.getElementById('tfAmt').value)||0, pin=document.getElementById('tfPin').value||'';
+  if(!u.banks[bk]||u.banks[bk].pin!==pin)return toast('Sai mã PIN!','err');
+  if(amt<100000||u.banks[bk].bal<amt)return toast('Số dư không đủ!','err');
+  u.banks[bk].bal-=amt; DB.accounts[to].cash+=amt;
+  saveDB(); if(sbOnline) await SB.upsertUser(DB.accounts[to]);
+  renderBank(); toast('💸 Đã chuyển '+fmtVND(amt,true)+' online!','ok');
+};
+window.payBills = function(t) { const u=me(); if(u.cash<t)return toast('Không đủ tiền mặt!','err'); u.cash-=t; u.bills.lastAt=Date.now(); saveDB(); updateHeaderAndPill(); renderBank(); toast('✅ Đã thanh toán hóa đơn!','ok'); };
+
+// --- 8.6 WORLD 195 + PASSPORT + FLIGHTS ---
+function renderWorld() {
+  const u = me(); if (!u) return;
+  const q = worldQuery.toLowerCase();
+  const list = COUNTRIES.filter(function(c){ return !q || c.name.toLowerCase().indexOf(q)>=0 || c.code.toLowerCase().indexOf(q)>=0; });
+  document.getElementById('view-world').innerHTML =
+    '<div class="card-gold"><div class="row-between mb-1"><div class="bold tx-md">🛂 Hộ Chiếu Điện Tử Toàn Cầu</div>'+(u.passport?'<span class="badge b-green">Số: '+u.passport.no+'</span>':'<span class="badge b-red">Chưa đăng ký</span>')+'</div>'+
+    (u.passport?'<div class="tx-xs muted">Dấu mộc ('+u.passport.stamps.length+' nước): '+u.passport.stamps.map(function(s){return getCountry(s).flag;}).join(' ')+'</div>':'<button class="btn btn-gold btn-full mt-1" onclick="registerPassport()">Đăng Ký Hộ Chiếu (2.000.000 ₫)</button>')+'</div>'+
+    '<div class="card"><div class="bold mb-1">🌍 195 Quốc Gia • Giờ Thực 1:1</div><input class="input mb-2" placeholder="🔍 Tìm quốc gia..." value="'+esc(worldQuery)+'" oninput="worldQuery=this.value;renderWorld()">'+
+    '<div style="max-height:54vh; overflow-y:auto;">'+list.slice(0,60).map(function(c){
+      const clk=getCountryClock(c.tz), here=u.country===c.code;
+      return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+c.flag+' '+c.name+(here?' <span class="badge b-green">Đang ở</span>':'')+'</div><div class="mono tx-xs muted">'+clk.time+' '+(clk.isDay?'☀️':'🌙')+' • Vé: '+fmtVND(c.fare,true)+'</div></div>'+
+        (here?'<button class="btn btn-xs btn-gold" onclick="corpSub=\'new\';goView(\'corp\')">Lập Cty</button>':'<button class="btn btn-xs btn-cyan" onclick="bookFlight(\''+c.code+'\')">✈️ Bay</button>')+'</div>';
+    }).join('')+'</div></div>';
+}
+window.registerPassport = function() { const u=me(); if(u.cash<2e6)return toast('Không đủ 2tr!','err'); u.cash-=2e6; u.passport={no:'VN'+Math.floor(1000000+Math.random()*8999999),stamps:['VN']}; saveDB(); updateHeaderAndPill(); renderWorld(); toast('🛂 Đã cấp Hộ chiếu!','ok'); };
+window.bookFlight = function(code) { const u=me(); if(!u.passport)return toast('Cần Hộ chiếu trước!','err'); const d=getCountry(code); if(u.cash<d.fare)return toast('Không đủ tiền vé!','err'); if(!requireHP(8))return; u.cash-=d.fare; u.flight={to:code,end:Date.now()+15000}; saveDB(); updateHeaderAndPill(); renderWorld(); toast('✈️ Đã cất cánh tới '+d.name,'ok'); };
+
+// --- 8.7 EDUCATION ---
+function renderEdu() {
+  const u = me(); if (!u) return;
+  let html = '<div class="card-gold"><div class="bold tx-md">🎓 Học Tập Thời Gian Thực 1:1</div><div class="tx-xs muted mt-1">• Lớp 1→12: <b>24 giờ/lớp</b> • Đại học/CFA/MBA/Tiến sĩ: <b>5 ngày (120 giờ)/bậc</b></div>'+(u.activeEdu?'<div class="card-inner mt-2"><div class="bold tx-sm c-gold">⏳ Đang học: '+esc(u.activeEdu.label)+'</div><div class="mono tx-xs c-cyan mt-1">Còn lại: '+fmtDur(u.activeEdu.end-Date.now())+'</div></div>':'')+'</div>';
+  html += '<div class="card"><div class="bold mb-2">📚 Giáo Dục Phổ Thông (Lớp '+u.k12Done+'/12)</div><div class="grid-3">';
+  for (let g=1; g<=12; g++) { const done=g<=u.k12Done, next=g===u.k12Done+1; html += '<button class="btn btn-sm '+(done?'btn-green':next?'btn-gold':'')+'" '+(next&&!u.activeEdu?'onclick="startK12('+g+')"':'disabled')+'>Lớp '+g+(done?' ✓':'')+'</button>'; }
+  html += '</div></div><div class="card"><div class="bold mb-2">🏛️ Đại Học & Chuyên Sâu</div>'+UNI_DEGREES.map(function(d){
+    const done=u.degrees.indexOf(d.id)>=0;
+    return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+d.name+'</div><div class="tx-xs muted">Học phí: '+fmtVND(d.fee,true)+'</div></div>'+(done?'<span class="badge b-green">Đã tốt nghiệp</span>':'<button class="btn btn-xs btn-gold" onclick="startUni(\''+d.id+'\')">Đăng ký</button>')+'</div>';
+  }).join('')+'</div>';
+  document.getElementById('view-edu').innerHTML = html;
+}
+window.startK12 = function(g) { const u=me(); if(u.activeEdu)return toast('Đang học!','err'); if(!requireHP(5))return; u.activeEdu={type:'k12',grade:g,label:'Lớp '+g,end:Date.now()+86400000}; saveDB(); updateHeaderAndPill(); renderEdu(); toast('📚 Bắt đầu Lớp '+g+' (24h)!','ok'); };
+window.startUni = function(id) { const u=me(); if(u.k12Done<12)return toast('Cần tốt nghiệp Lớp 12!','err'); if(u.activeEdu)return toast('Đang học!','err'); const d=UNI_DEGREES.find(function(x){return x.id===id;}); if(u.cash<d.fee)return toast('Không đủ học phí!','err'); if(!requireHP(10))return; u.cash-=d.fee; u.activeEdu={type:'uni',id:d.id,label:d.name,end:Date.now()+432000000}; saveDB(); updateHeaderAndPill(); renderEdu(); toast('🏛️ Bắt đầu '+d.name,'ok'); };
+
+// --- 8.8 COMPANY & EQUITY ---
+function renderCorp() {
+  const u = me(); if (!u) return;
+  let html = '<div class="pills"><button class="pill '+(corpSub==='my'?'active':'')+'" onclick="corpSub=\'my\';renderCorp()">🏢 Công Ty Của Tôi</button><button class="pill '+(corpSub==='new'?'active':'')+'" onclick="corpSub=\'new\';renderCorp()">➕ Thành Lập Mới</button><button class="pill '+(corpSub==='invest'?'active':'')+'" onclick="corpSub=\'invest\';renderCorp()">🤝 Góp Cổ Phần Online</button></div>';
+  if (corpSub === 'new') {
+    html += '<div class="card"><div class="bold mb-2">🏢 Thành Lập Công Ty Tự Do (195 Quốc Gia)</div><div class="grid-2"><div class="field"><label>Tên Công Ty</label><input id="cName" class="input" placeholder="VD: DL Global..."></div><div class="field"><label>Mã Cổ Phiếu</label><input id="cTick" class="input" maxlength="5" placeholder="VD: DLG"></div></div>'+
+      '<div class="field"><label>Ngành Nghề</label><select id="cInd" class="select">'+INDUSTRIES.map(function(i){return '<option>'+i+'</option>';}).join('')+'</select></div>'+
+      '<div class="field"><label>Quốc Gia</label><select id="cCountry" class="select">'+COUNTRIES.map(function(c){return '<option value="'+c.code+'" '+(c.code===u.country?'selected':'')+'>'+c.flag+' '+c.name+'</option>';}).join('')+'</select></div>'+
+      '<div class="grid-2"><div class="field"><label>Vốn điều lệ (≥50tr)</label><input id="cCap" type="number" class="input mono" value="100000000"></div><div class="field"><label>% Gọi vốn</label><input id="cPct" type="number" min="0" max="49" class="input mono" value="25"></div></div>'+
+      '<button class="btn btn-gold btn-full" onclick="createCompany()">Ký Giấy Phép & Thành Lập</button></div>';
+  } else if (corpSub === 'my') {
+    const mine = DB.companies.filter(function(c){ return c.owner === u.email; });
+    html += mine.length ? mine.map(function(c){
+      const ct = getCountry(c.country);
+      return '<div class="card"><div class="row-between mb-1"><div class="bold">'+ct.flag+' '+esc(c.name)+' <span class="badge b-cyan">'+esc(c.ticker||'CORP')+'</span></div><span class="badge b-gold">R&D Lv.'+(c.rdLvl||1)+'</span></div><div class="tx-xs muted mb-2">'+esc(c.industry)+' • Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Cổ đông: '+c.holders.length+'</div>'+
+        '<div class="row-wrap"><button class="btn btn-xs btn-green" onclick="corpAct(\''+c.id+'\',\'add\')">+ Tăng vốn 50tr</button><button class="btn btn-xs btn-purple" onclick="corpAct(\''+c.id+'\',\'rd\')">🔬 Nâng R&D (30tr)</button><button class="btn btn-xs btn-cyan" onclick="corpAct(\''+c.id+'\',\'div\')">💰 Chia cổ tức</button></div></div>';
+    }).join('') : '<div class="card tx-sm muted">Chưa có công ty nào.</div>';
+  } else {
+    html += DB.companies.map(function(c){
+      const ct=getCountry(c.country), myH=c.holders.find(function(h){return h.email===u.email;});
+      return '<div class="card"><div class="row-between mb-1"><div class="bold tx-sm">'+ct.flag+' '+esc(c.name)+'</div><span class="badge b-cyan">CEO: '+esc(c.ownerName)+'</span></div><div class="tx-xs muted mb-2">Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Đang góp: <b class="c-green mono">'+fmtVND(myH?myH.amount:0,true)+'</b></div>'+
+        '<div class="row"><button class="btn btn-xs btn-gold" onclick="investCorp(\''+c.id+'\',50000000)">+ Góp 50tr</button>'+(myH&&c.owner!==u.email?'<button class="btn btn-xs btn-red" onclick="withdrawCorp(\''+c.id+'\')">Rút vốn</button>':'')+'</div></div>';
+    }).join('');
+  }
+  document.getElementById('view-corp').innerHTML = html;
+}
+window.createCompany = function() {
+  const u=me(), name=(document.getElementById('cName').value||'').trim(), tick=(document.getElementById('cTick').value||'CORP').toUpperCase();
+  const ind=document.getElementById('cInd').value, code=document.getElementById('cCountry').value, cap=Number(document.getElementById('cCap').value)||0;
+  if(name.length<3||cap<5e7)return toast('Tên ≥3 ký tự & Vốn ≥50tr!','err');
+  if(code!==u.country){const d=getCountry(code); if(u.cash<cap+d.fare)return toast('Không đủ vốn + vé bay!','err'); u.cash-=d.fare; u.country=code;}
+  if(u.cash<cap)return toast('Không đủ vốn!','err');
+  if(!requireHP(10))return;
+  u.cash-=cap;
+  DB.companies.unshift({id:'cmp_'+Date.now(),name:name,ticker:tick,industry:ind,country:code,owner:u.email,ownerName:u.name,capital:cap,rdLvl:1,holders:[{email:u.email,name:u.name,amount:cap}]});
+  saveDB(true); corpSub='my'; updateHeaderAndPill(); renderCorp(); toast('🎉 Thành lập '+name+' thành công!','ok');
+};
+window.corpAct = function(id, act) {
+  const u=me(), c=DB.companies.find(function(x){return x.id===id;}); if(!c)return;
+  if(act==='add'){if(u.cash<5e7)return toast('Không đủ 50tr!','err'); u.cash-=5e7; c.capital+=5e7; c.holders.find(function(x){return x.email===u.email;}).amount+=5e7;}
+  else if(act==='rd'){if(u.cash<3e7)return toast('Không đủ 30tr!','err'); u.cash-=3e7; c.rdLvl=(c.rdLvl||1)+1;}
+  else{u.cash+=Math.round(c.capital*0.03);}
+  saveDB(true); updateHeaderAndPill(); renderCorp(); toast('✅ Thành công!','ok');
+};
+window.investCorp = function(id, amt) {
+  const u=me(), c=DB.companies.find(function(x){return x.id===id;}); if(!c||u.cash<amt)return toast('Không đủ tiền!','err');
+  u.cash-=amt; c.capital+=amt;
+  let h=c.holders.find(function(x){return x.email===u.email;});
+  if(h)h.amount+=amt; else c.holders.push({email:u.email,name:u.name,amount:amt});
+  saveDB(true); updateHeaderAndPill(); renderCorp(); toast('🤝 Đã góp 50tr!','ok');
+};
+window.withdrawCorp = function(id) {
+  const u=me(), c=DB.companies.find(function(x){return x.id===id;}), idx=c.holders.findIndex(function(x){return x.email===u.email;});
+  if(idx<0)return; const amt=c.holders[idx].amount; c.capital-=amt; c.holders.splice(idx,1); u.cash+=amt;
+  saveDB(true); updateHeaderAndPill(); renderCorp(); toast('Đã rút vốn!','ok');
+};
+
+// --- 8.9 FOOD 108 ITEMS ---
+function renderFood() {
+  const u = me(); if (!u) return;
+  let html = '<div class="card-gold"><div class="row-between"><div><div class="bold tx-md">❤️ Sức Khỏe: '+Math.round(u.hp)+'%</div><div class="tx-xs muted">Siêu thị 108 món & Tủ lạnh</div></div><div class="row"><span class="tx-xs muted">Tự ăn &lt;25%</span><label class="switch"><input type="checkbox" '+(u.autoEat?'checked':'')+' onchange="me().autoEat=this.checked;saveDB()"><span class="slider"></span></label></div></div><div class="prog-track mt-1"><div class="prog-bar" style="width:'+u.hp+'%; background:#10b981;"></div></div></div>'+
+    '<div class="pills"><button class="pill '+(foodTab==='main'?'active':'')+'" onclick="foodTab=\'main\';renderFood()">🍜 Đồ Ăn (36)</button><button class="pill '+(foodTab==='fruit'?'active':'')+'" onclick="foodTab=\'fruit\';renderFood()">🍓 Hoa Quả (36)</button><button class="pill '+(foodTab==='snack'?'active':'')+'" onclick="foodTab=\'snack\';renderFood()">🍿 Ăn Vặt (36)</button><button class="pill '+(foodTab==='fridge'?'active':'')+'" onclick="foodTab=\'fridge\';renderFood()">🧊 Tủ Lạnh</button></div>';
+  if (foodTab === 'fridge') {
+    const ids = Object.keys(u.fridge||{}).filter(function(id){return u.fridge[id]>0;});
+    html += ids.length ? '<div class="grid-2">'+ids.map(function(id){
+      const f=FOODS.find(function(x){return x.id===id;});
+      return '<div class="card-inner"><div class="bold tx-sm">'+f.ico+' '+f.name+' <span class="badge b-gold">x'+u.fridge[id]+'</span></div><div class="tx-xs c-green mt-1">+'+f.hp+'% HP</div><button class="btn btn-xs btn-green btn-full mt-1" onclick="eatFridge(\''+id+'\')">Ăn Ngay</button></div>';
+    }).join('')+'</div>' : '<div class="card tx-sm muted">Tủ lạnh đang trống.</div>';
+  } else {
+    const q=foodQuery.toLowerCase(), list=FOODS.filter(function(f){return f.cat===foodTab&&(!q||f.name.toLowerCase().indexOf(q)>=0);});
+    html += '<input class="input mb-2" placeholder="🔍 Tìm món ăn..." value="'+esc(foodQuery)+'" oninput="foodQuery=this.value;renderFood()"><div class="grid-2">'+list.map(function(f){
+      return '<div class="card-inner"><div class="bold tx-sm">'+f.ico+' '+f.name+'</div><div class="row-between tx-xs mt-1"><span class="mono c-gold">'+fmtVND(f.price,true)+'</span><span class="c-green bold">+'+f.hp+'% HP</span></div><div class="grid-2 mt-1"><button class="btn btn-xs btn-green" onclick="buyFood(\''+f.id+'\',true)">Ăn luôn</button><button class="btn btn-xs" onclick="buyFood(\''+f.id+'\',false)">Cất tủ</button></div></div>';
+    }).join('')+'</div>';
+  }
+  document.getElementById('view-food').innerHTML = html;
+}
+window.buyFood = function(id, eat) { const u=me(),f=FOODS.find(function(x){return x.id===id;}); if(!f||u.cash<f.price)return toast('Không đủ tiền!','err'); u.cash-=f.price; if(eat){u.hp=Math.min(100,u.hp+f.hp);toast(f.ico+' +'+f.hp+'% HP!','ok');}else{u.fridge[id]=(u.fridge[id]||0)+1;toast('🧊 Đã cất tủ lạnh!','ok');} saveDB(); updateHeaderAndPill(); renderFood(); };
+window.eatFridge = function(id) { const u=me(),f=FOODS.find(function(x){return x.id===id;}); if(!u.fridge[id])return; u.fridge[id]--; u.hp=Math.min(100,u.hp+f.hp); saveDB(); updateHeaderAndPill(); renderFood(); toast(f.ico+' +'+f.hp+'% HP!','ok'); };
+
+// --- 8.10 REAL ESTATE, CONDO & M&A ---
+function renderEstate() {
+  const u = me(); if (!u) return;
+  let html = '<div class="pills"><button class="pill '+(estateSub==='buy'?'active':'')+'" onclick="estateSub=\'buy\';renderEstate()">🏠 Nhà & Đất</button><button class="pill '+(estateSub==='build'?'active':'')+'" onclick="estateSub=\'build\';renderEstate()">🏗️ Xây Chung Cư</button><button class="pill '+(estateSub==='ma'?'active':'')+'" onclick="estateSub=\'ma\';renderEstate()">🏛️ M&A</button></div>';
+  if (estateSub === 'buy') {
+    html += '<div class="card"><div class="bold mb-2">🏠 Mua Nhà Ở</div>'+HOUSES_CAT.map(function(h){return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+h.ico+' '+h.name+'</div><div class="tx-xs muted">Thuê: +'+fmtVND(h.rent,true)+'/tháng</div></div><button class="btn btn-xs btn-gold" onclick="buyHouse(\''+h.id+'\')">'+fmtVND(h.price,true)+'</button></div>';}).join('')+'</div>'+
+      '<div class="card"><div class="bold mb-2">🟫 Quỹ Đất Nền</div>'+LANDS_CAT.map(function(l){return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+l.ico+' '+l.name+'</div></div><button class="btn btn-xs btn-cyan" onclick="buyLand(\''+l.id+'\')">'+fmtVND(l.price,true)+'</button></div>';}).join('')+'</div>';
+  } else if (estateSub === 'build') {
+    html += '<div class="card"><div class="bold mb-2">🏗️ Khởi Công Chung Cư</div>'+(u.lands.length?'<div class="field"><label>Quỹ đất</label><select id="bLand" class="select">'+u.lands.map(function(l,i){return '<option value="'+i+'">'+l.name+'</option>';}).join('')+'</select></div><div class="field"><label>Tên dự án</label><input id="bName" class="input" value="Diamond Sky Tower"></div><div class="field"><label>Quy mô</label><select id="bTier" class="select">'+CONDO_TIERS.map(function(t){return '<option value="'+t.id+'">'+t.name+' • '+fmtVND(t.cost,true)+'</option>';}).join('')+'</select></div><button class="btn btn-gold btn-full" onclick="startCondo()">Khởi Công</button>':'<div class="tx-sm muted">Cần mua Quỹ Đất Nền trước!</div>')+'</div>'+
+      '<div class="card"><div class="bold mb-2">🏙️ Dự Án Của Bạn ('+u.condos.length+')</div>'+(u.condos.length?u.condos.map(function(c,i){const done=c.end<=Date.now(); return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+esc(c.name)+' ('+c.unitsLeft+'/'+c.units+' căn)</div><div class="tx-xs muted">'+(done?'✅ Đã nghiệm thu':'⏳ '+fmtDur(c.end-Date.now()))+'</div></div>'+(done&&c.unitsLeft>0?'<button class="btn btn-xs btn-green" onclick="sellCondoUnits('+i+')">Bán 10 căn</button>':'')+'</div>';}).join(''):'<div class="tx-xs muted">Chưa có dự án.</div>')+'</div>';
+  } else {
+    html += '<div class="card"><div class="bold mb-2">🏛️ Thâu Tóm Doanh Nghiệp (M&A)</div>'+MA_TARGETS.map(function(t){const own=u.maOwned.indexOf(t.id)>=0; return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+t.name+'</div><div class="tx-xs muted">+'+fmtVND(t.rev,true)+'/kỳ</div></div>'+(own?'<span class="badge b-green">Đã thâu tóm</span>':'<button class="btn btn-xs btn-gold" onclick="buyMA(\''+t.id+'\')">'+fmtVND(t.price,true)+'</button>')+'</div>';}).join('')+'</div>';
+  }
+  document.getElementById('view-estate').innerHTML = html;
+}
+window.buyHouse = function(id) { const u=me(),h=HOUSES_CAT.find(function(x){return x.id===id;}); if(u.cash<h.price)return toast('Không đủ tiền!','err'); u.cash-=h.price; u.houses.push(Object.assign({},h)); saveDB(); updateHeaderAndPill(); renderEstate(); toast('🏠 Đã mua nhà!','ok'); };
+window.buyLand = function(id) { const u=me(),l=LANDS_CAT.find(function(x){return x.id===id;}); if(u.cash<l.price)return toast('Không đủ tiền!','err'); u.cash-=l.price; u.lands.push(Object.assign({},l)); saveDB(); updateHeaderAndPill(); renderEstate(); toast('🟫 Đã mua quỹ đất!','ok'); };
+window.startCondo = function() { const u=me(),li=Number(document.getElementById('bLand').value),name=(document.getElementById('bName').value||'Sky Tower').trim(),t=CONDO_TIERS.find(function(x){return x.id===document.getElementById('bTier').value;}); if(u.cash<t.cost)return toast('Không đủ vốn!','err'); if(!requireHP(15))return; u.cash-=t.cost; u.lands.splice(li,1); u.condos.unshift({name:name,units:t.units,unitsLeft:t.units,unitPrice:t.unitPrice,end:Date.now()+t.hours*3600000}); saveDB(); updateHeaderAndPill(); renderEstate(); toast('🏗️ Đã khởi công!','ok'); };
+window.sellCondoUnits = function(i) { const u=me(),c=u.condos[i],n=Math.min(10,c.unitsLeft); if(n<=0)return; c.unitsLeft-=n; u.cash+=n*c.unitPrice; saveDB(); updateHeaderAndPill(); renderEstate(); toast('💰 Bán '+n+' căn thành công!','ok'); };
+window.buyMA = function(id) { const u=me(),t=MA_TARGETS.find(function(x){return x.id===id;}); if(u.cash<t.price)return toast('Không đủ vốn!','err'); u.cash-=t.price; u.maOwned.push(id); saveDB(); updateHeaderAndPill(); renderEstate(); toast('🏛️ Thâu tóm thành công!','ok'); };
+
+// --- 8.11 FRIENDS & COMMUNITY ONLINE ---
+function renderFriends() {
+  const u = me(); if (!u) return;
+  const others = Object.values(DB.accounts).filter(function(a){ return a.email !== u.email; });
+  let html = '<div class="card"><div class="bold mb-2">🤝 Bạn Bè & Người Chơi Online ('+others.length+')</div>'+others.map(function(p){
+    const isF = u.friends.indexOf(p.email)>=0;
+    return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+esc(p.name)+(p.role!=='bot'?' <span class="badge b-green">Online</span>':'')+'</div><div class="tx-xs muted">'+esc(p.email)+' • '+fmtVND(calcNetWorth(p),true)+'</div></div><div class="row">'+
+      (isF?'<button class="btn btn-xs btn-cyan" onclick="dmPeer=\''+p.email+'\';renderFriends()">💬 Nhắn</button><button class="btn btn-xs btn-gold" onclick="quickGift(\''+p.email+'\')">💸 10tr</button>':'<button class="btn btn-xs btn-green" onclick="addFriend(\''+p.email+'\')">+ Kết bạn</button>')+'</div></div>';
+  }).join('')+'</div>';
+  if (dmPeer && DB.accounts[dmPeer]) {
+    const peer=DB.accounts[dmPeer], msgs=u.dms[dmPeer]||[];
+    html += '<div class="card"><div class="row-between mb-1"><div class="bold">💬 '+esc(peer.name)+'</div><button class="btn btn-xs" onclick="dmPeer=null;renderFriends()">Đóng</button></div><div style="max-height:170px; overflow-y:auto; margin-bottom:8px;">'+(msgs.length?msgs.map(function(m){return '<div class="tx-xs mb-1"><b>'+esc(m.from)+':</b> '+esc(m.text)+'</div>';}).join(''):'<div class="tx-xs muted">Chưa có tin nhắn.</div>')+'</div><div class="row"><input id="dmIn" class="input" placeholder="Nhập tin..."><button class="btn btn-gold" onclick="sendDM()">Gửi</button></div></div>';
+  }
+  document.getElementById('view-friends').innerHTML = html;
+}
+window.addFriend = function(e) { const u=me(); if(u.friends.indexOf(e)<0)u.friends.push(e); saveDB(); renderFriends(); toast('🤝 Đã kết bạn!','ok'); };
+window.quickGift = async function(e) { const u=me(); if(u.cash<1e7)return toast('Không đủ 10tr!','err'); u.cash-=1e7; DB.accounts[e].cash+=1e7; saveDB(); if(sbOnline)await SB.upsertUser(DB.accounts[e]); updateHeaderAndPill(); toast('💸 Đã tặng 10tr!','ok'); };
+window.sendDM = function() { const u=me(),t=(document.getElementById('dmIn').value||'').trim(); if(!t||!dmPeer)return; if(!u.dms[dmPeer])u.dms[dmPeer]=[]; u.dms[dmPeer].push({from:u.name,text:t}); if(DB.accounts[dmPeer].role==='bot')u.dms[dmPeer].push({from:DB.accounts[dmPeer].name,text:'Rất vui được hợp tác cùng CEO!'}); saveDB(); renderFriends(); };
+
+function renderCommunity() {
+  let html = '<div class="pills"><button class="pill '+(commSub==='lb'?'active':'')+'" onclick="commSub=\'lb\';renderCommunity()">🏆 BXH Toàn Server</button><button class="pill '+(commSub==='chat'?'active':'')+'" onclick="commSub=\'chat\';renderCommunity()">💬 Phòng Chat</button><button class="pill '+(commSub==='auc'?'active':'')+'" onclick="commSub=\'auc\';renderCommunity()">🔨 Đấu Giá</button><button class="pill '+(commSub==='mega'?'active':'')+'" onclick="commSub=\'mega\';renderCommunity()">🚀 Siêu Dự Án</button></div>';
+  if (commSub === 'lb') {
+    const arr = Object.values(DB.accounts).map(function(a){return {name:a.name,nw:calcNetWorth(a),isMe:a.email===curUser,real:a.role!=='bot'};}).sort(function(a,b){return b.nw-a.nw;});
+    html += '<div class="card">'+arr.map(function(a,i){return '<div class="card-inner mb-1 row-between"><div class="bold tx-sm">#'+(i+1)+' '+esc(a.name)+(a.isMe?' <span class="badge b-gold">BẠN</span>':a.real?' <span class="badge b-green">Online</span>':'')+'</div><div class="mono bold c-gold">'+fmtVND(a.nw,true)+'</div></div>';}).join('')+'</div>';
+  } else if (commSub === 'chat') {
+    html += '<div class="card"><div style="max-height:240px; overflow-y:auto; margin-bottom:10px;">'+DB.chat.map(function(c){return '<div class="card-inner mb-1 tx-xs"><b class="c-gold">'+esc(c.from)+':</b> '+esc(c.text)+'</div>';}).join('')+'</div><div class="row"><input id="gChatIn" class="input" placeholder="Nhập tin nhắn toàn server..."><button class="btn btn-gold" onclick="sendGlobalChat()">Gửi</button></div></div>';
+  } else if (commSub === 'auc') {
+    html += '<div class="card">'+DB.auctions.map(function(a,i){return '<div class="card-inner mb-2 row-between"><div><div class="bold tx-sm">🔨 '+esc(a.name)+'</div><div class="tx-xs muted">Dẫn đầu: <b>'+esc(a.bidder)+'</b> • <span class="mono c-gold">'+fmtVND(a.bid,true)+'</span></div></div><button class="btn btn-xs btn-gold" onclick="bidAuction('+i+')">+10%</button></div>';}).join('')+'</div>';
+  } else {
+    html += '<div class="card">'+(DB.megaProjects||[]).map(function(p,i){
+      const pct = Math.min(100, Math.round(p.raised / p.goal * 100));
+      return '<div class="card-inner mb-2"><div class="row-between"><div class="bold tx-sm">🚀 '+esc(p.name)+'</div><span class="badge b-cyan">'+pct+'%</span></div><div class="tx-xs muted mt-1">'+fmtVND(p.raised,true)+' / '+fmtVND(p.goal,true)+'</div><div class="prog-track mt-1 mb-2"><div class="prog-bar" style="width:'+pct+'%;"></div></div><button class="btn btn-xs btn-gold" onclick="fundMega('+i+')">Góp Quỹ 50tr</button></div>';
+    }).join('')+'</div>';
+  }
+  document.getElementById('view-community').innerHTML = html;
+}
+window.sendGlobalChat = function() { const t=(document.getElementById('gChatIn').value||'').trim(); if(!t)return; DB.chat.push({from:me().name,text:t,ts:Date.now()}); saveDB(true); renderCommunity(); };
+window.bidAuction = function(i) { const u=me(),a=DB.auctions[i],n=Math.round(a.bid*1.1); if(u.cash<n)return toast('Không đủ tiền!','err'); a.bid=n; a.bidder=u.name; saveDB(true); renderCommunity(); toast('🔨 Đang dẫn đầu!','ok'); };
+window.fundMega = function(i) { const u=me(),p=DB.megaProjects[i]; if(u.cash<5e7)return toast('Không đủ 50tr!','err'); u.cash-=5e7; p.raised+=5e7; u.prestige=(u.prestige||0)+50; saveDB(true); updateHeaderAndPill(); renderCommunity(); toast('🚀 Đã góp 50tr (+50 Uy tín)!','ok'); };
+
+// --- 8.12 SUPPORT ZALO 0358896930 ---
+function renderSupport() {
+  document.getElementById('view-support').innerHTML =
+    '<div class="card-gold" style="text-align:center; padding:22px 16px;">'+
+      '<div style="font-size:44px;">🎧</div><div class="xbold tx-xl mt-2">TRUNG TÂM HỖ TRỢ TRỰC TUYẾN</div>'+
+      '<div class="card-inner mt-2 mb-2" style="border-color:rgba(6,182,212,0.45); background:rgba(6,182,212,0.1);"><div class="tx-xs c-cyan bold">ZALO HỖ TRỢ CHÍNH THỨC</div><div class="mono xbold c-gold" style="font-size:26px; letter-spacing:1.2px; margin-top:4px;">0358896930</div></div>'+
+      '<div style="display:flex; flex-direction:column; gap:8px;">'+
+        '<a href="https://zalo.me/0358896930" target="_blank" rel="noopener" class="btn btn-cyan btn-full" style="padding:12px;">💬 Nhắn Zalo Ngay</a>'+
+        '<button class="btn btn-gold btn-full" style="padding:12px;" onclick="copyText(\'0358896930\',\'Số Zalo\')">📋 Sao Chép Số Zalo (0358896930)</button>'+
+        '<a href="tel:0358896930" class="btn btn-green btn-full" style="padding:12px;">📞 Gọi Hỗ Trợ</a>'+
+      '</div></div>';
+}
+
+// --- 8.13 ADMIN CENTER (6 SECTIONS) ---
+function renderAdmin() {
+  const u = me(); if (!u || u.role !== 'admin') return goView('home');
+  const humans = Object.values(DB.accounts).filter(function(a){ return a.role !== 'bot'; });
+  const pendOrders = (DB.topupOrders || []).filter(function(o){ return o.status === 'pending'; });
+
+  let html = '<div class="pills">'+
+    '<button class="pill '+(admSub==='overview'?'active':'')+'" onclick="admSub=\'overview\';renderAdmin()">1. Tổng Quan</button>'+
+    '<button class="pill '+(admSub==='users'?'active':'')+'" onclick="admSub=\'users\';renderAdmin()">2. Tài Khoản ('+humans.length+')</button>'+
+    '<button class="pill '+(admSub==='eco'?'active':'')+'" onclick="admSub=\'eco\';renderAdmin()">3. Kinh Tế</button>'+
+    '<button class="pill '+(admSub==='comm'?'active':'')+'" onclick="admSub=\'comm\';renderAdmin()">4. Banner & Chat</button>'+
+    '<button class="pill '+(admSub==='events'?'active':'')+'" onclick="admSub=\'events\';renderAdmin()">5. Đấu Giá/Dự Án</button>'+
+    '<button class="pill '+(admSub==='sepay'?'active':'')+'" onclick="admSub=\'sepay\';renderAdmin()">6. SePay ('+pendOrders.length+')</button>'+
+  '</div>';
+
+  if (admSub === 'overview') {
+    html += '<div class="card-gold"><div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Trung Tâm Điều Khiển Supabase</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>'+
+      '<div class="grid-2 mb-2">'+
+        '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>'+
+        '<button class="btn btn-red btn-sm" onclick="admAct(\'cash\',-5e8)">-500tr VNĐ</button>'+
+        '<button class="btn btn-cyan btn-sm" onclick="admAct(\'hp\',100)">💚 Hồi 100% HP</button>'+
+        '<button class="btn btn-red btn-sm" onclick="admAct(\'hp\',5)">⚠️ Test Đói 5%</button>'+
+        '<button class="btn btn-gold btn-sm" onclick="admAct(\'edu\')">🎓 Xong Khóa Học</button>'+
+        '<button class="btn btn-purple btn-sm" onclick="admAct(\'condo\')">🏗️ Nghiệm Thu Chung Cư</button>'+
+      '</div></div>';
+  } else if (admSub === 'users') {
+    html += '<div class="card">'+humans.map(function(a){
+      return '<div class="card-inner mb-2"><div class="row-between"><div class="bold tx-sm">'+esc(a.name)+(a.role==='admin'?' <span class="badge b-pink">ADMIN</span>':'')+'</div><span class="mono bold c-gold">'+fmtVND(a.cash,true)+'</span></div><div class="tx-xs muted mb-1">'+esc(a.email)+'</div>'+
+        '<div class="row-wrap"><button class="btn btn-xs btn-green" onclick="admUser(\''+a.email+'\',\'add\')">+1 Tỷ</button><button class="btn btn-xs btn-red" onclick="admUser(\''+a.email+'\',\'sub\')">-500tr</button><button class="btn btn-xs btn-cyan" onclick="admUser(\''+a.email+'\',\'reset\')">Reset 500tr</button><button class="btn btn-xs btn-purple" onclick="admUser(\''+a.email+'\',\'role\')">Đổi Quyền</button><button class="btn btn-xs btn-red" onclick="admUser(\''+a.email+'\',\'ban\')">'+(a.banned?'Mở khóa':'Khóa')+'</button></div></div>';
+    }).join('')+'</div>';
+  } else if (admSub === 'eco') {
+    html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
+  } else if (admSub === 'comm') {
+    html += '<div class="card"><div class="field"><label>Banner Thông Báo Toàn Server (Supabase)</label><div class="row"><input id="admBanIn" class="input" value="'+esc(DB.banner)+'"><button class="btn btn-gold" onclick="admBanner()">Phát</button></div></div><button class="btn btn-red btn-sm btn-full" onclick="DB.chat=[];saveDB(true);toast(\'Đã xóa phòng chat!\',\'ok\')">🗑️ Xóa Sạch Phòng Chat Thế Giới</button></div>';
+  } else if (admSub === 'events') {
+    html += '<div class="card"><div class="bold mb-2">🔨 Tạo Đấu Giá VIP Mới</div><div class="field"><label>Tên vật phẩm</label><input id="nAucName" class="input" placeholder="VD: Đảo Tư Nhân Phú Quốc"></div><div class="field"><label>Giá khởi điểm (VNĐ)</label><input id="nAucBid" type="number" class="input mono" value="50000000000"></div><button class="btn btn-gold btn-full" onclick="admAddAuction()">Đăng Lên Sàn Đấu Giá</button></div>';
+  } else {
+    const c = DB.sepay;
+    html += '<div class="card"><div class="bold tx-md c-gold mb-2">💳 Cấu Hình VietQR SePay (Toàn Server)</div>'+
+      '<div class="grid-2"><div class="field"><label>Mã Ngân Hàng (MB, VCB, TCB...)</label><input id="spBank" class="input" value="'+esc(c.bank)+'"></div><div class="field"><label>Số Tài Khoản</label><input id="spAcc" class="input mono" value="'+esc(c.acc)+'"></div></div>'+
+      '<div class="field"><label>Tên Chủ Tài Khoản</label><input id="spName" class="input" value="'+esc(c.name)+'"></div>'+
+      '<button class="btn btn-gold btn-full" onclick="saveSepayCfg()">💾 Lưu Lên Supabase</button></div>'+
+      '<div class="card"><div class="bold mb-2">⏳ Đơn Nạp Chờ Duyệt (topup_orders: '+pendOrders.length+')</div>'+
+      (pendOrders.length ? pendOrders.map(function(o){
+        return '<div class="card-inner mb-2"><div class="row-between"><div class="mono bold c-gold">'+o.code+'</div><div class="mono bold c-green">'+o.realPrice.toLocaleString('vi-VN')+'đ → '+fmtVND(o.gameVnd,true)+'</div></div><div class="tx-xs muted mb-1">Khách: '+esc(o.email)+'</div><div class="grid-2"><button class="btn btn-xs btn-green" onclick="approveTopupOrder(\''+o.code+'\')">⚡ Duyệt & Cộng Tiền</button><button class="btn btn-xs btn-red" onclick="cancelTopup(\''+o.code+'\')">❌ Hủy</button></div></div>';
+      }).join('') : '<div class="tx-xs muted">Không có đơn nạp nào đang chờ.</div>')+'</div>';
+  }
+  document.getElementById('view-admin').innerHTML = html;
+}
+window.saveSepayCfg = function() {
+  DB.sepay = { bank:(document.getElementById('spBank').value||'MB').trim().toUpperCase(), acc:(document.getElementById('spAcc').value||'').trim(), name:(document.getElementById('spName').value||'').trim().toUpperCase() };
+  saveDB(true); toast('💾 Đã lưu cấu hình SePay lên Supabase!','ok');
+};
+window.admAct = function(t, v) {
+  const u=me(); if(t==='cash')u.cash=Math.max(0,u.cash+v); else if(t==='hp')u.hp=v; else if(t==='edu'){if(u.activeEdu)u.activeEdu.end=Date.now()-1000;else u.k12Done=12;} else if(t==='condo')u.condos.forEach(function(c){c.end=Date.now()-1000;});
+  saveDB(); updateHeaderAndPill(); renderAdmin(); toast('🛡️ Đã thực thi!','ok');
+};
+window.admBanner = function() { DB.banner=(document.getElementById('admBanIn').value||'').trim(); saveDB(true); updateHeaderAndPill(); toast('📢 Đã phát Banner toàn server!','ok'); };
+window.admAddAuction = function() {
+  const n=(document.getElementById('nAucName').value||'').trim(), b=Number(document.getElementById('nAucBid').value)||0;
+  if(!n||b<1e6)return toast('Nhập đầy đủ tên & giá!','err');
+  DB.auctions.unshift({id:'auc_'+Date.now(),name:n,bid:b,bidder:'Chưa có'});
+  saveDB(true); renderAdmin(); toast('🔨 Đã tạo đấu giá mới!','ok');
+};
+window.admUser = async function(email, act) {
+  const a=DB.accounts[email]; if(!a)return;
+  if(act==='add')a.cash+=1e9; else if(act==='sub')a.cash=Math.max(0,a.cash-5e8); else if(act==='reset')a.cash=5e8;
+  else if(act==='role'&&email!==ADMIN_EMAIL)a.role=a.role==='admin'?'user':'admin';
+  else if(act==='ban'&&email!==ADMIN_EMAIL)a.banned=!a.banned;
+  saveLocal(); if(sbOnline)await SB.upsertUser(a);
+  updateHeaderAndPill(); renderAdmin(); toast('✅ Đã cập nhật lên Supabase!','ok');
+};
+
+window.openProfileModal = function() {
+  toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
+  const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
+  openModal(
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="badge b-gold">👑 THẺ HỒ SƠ CEO</span><span class="tx-xs muted">v3.0 ONLINE</span></div>'+
+      '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
+      '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
+      (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
+    '<div class="field"><label>Đổi mật khẩu mới</label><input id="newPw" type="password" class="input" placeholder="Tối thiểu 6 ký tự"></div>'+
+    '<button class="btn btn-cyan btn-full mb-1" onclick="changePw()">Cập Nhật Mật Khẩu</button>'+
+    '<button class="btn btn-gold btn-full mb-1" onclick="closeModal();goView(\'support\')">🎧 Hỗ Trợ Zalo: 0358896930</button>'+
+    '<button class="btn btn-red btn-full" onclick="doLogout()">🚪 Đăng Xuất</button>'
+  );
+};
+window.changePw = function() {
+  const p=document.getElementById('newPw').value||''; if(p.length<6)return toast('Mật khẩu ≥6 ký tự!','err');
+  me().passHash=sha256(p); saveDB(); closeModal(); toast('✅ Đã đổi mật khẩu!','ok');
+};
+
+/* ==================== 9. BOOTSTRAP ==================== */
+window.onload = async function() {
+  initLocalDB();
+  await syncFromSupabase(true);
+  try {
+    const sess = localStorage.getItem(STORE_KEY + '_sess');
+    if (sess && DB.accounts[sess] && !DB.accounts[sess].banned) {
+      curUser = sess; enterApp(); return;
+    }
+  } catch (e) {}
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('appShell').classList.add('hidden');
+};
+</script>
+</body>
+</html>
