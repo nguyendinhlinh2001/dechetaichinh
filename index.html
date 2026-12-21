@@ -2214,5 +2214,326 @@ window.onload = async function() {
   document.getElementById('appShell').classList.add('hidden');
 };
 </script>
+  <script>
+/* ==================== v3.1 HOTFIX: SEPAY SAVE & SYNC ==================== */
+(function() {
+  var worldSaving = false;
+  var worldSaveQueued = false;
+  var worldDirty = false;
+  var lastWorldSaveAt = 0;
+  var lastSepayMsg = '';
+  var lastSepayOk = null;
+  var forcePullWorld = false;
+
+  SB.lastErr = '';
+
+  SB.req = async function(path, method, body, extraHeaders) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function() { ctrl.abort(); }, 12000);
+    try {
+      var headers = Object.assign({
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      }, extraHeaders || {});
+      var opts = { method: method || 'GET', headers: headers, signal: ctrl.signal };
+      if (body !== undefined) opts.body = JSON.stringify(body);
+      var res = await fetch(SUPABASE_URL + '/rest/v1/' + path, opts);
+      clearTimeout(timer);
+      var txt = await res.text();
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status + (txt ? ' • ' + txt.slice(0, 160) : ''));
+      }
+      return txt ? JSON.parse(txt) : null;
+    } catch (e) {
+      clearTimeout(timer);
+      if (e && e.name === 'AbortError') throw new Error('Quá thời gian chờ (12s)');
+      throw e;
+    }
+  };
+
+  var origUpdateServerBadges = updateServerBadges;
+  updateServerBadges = function() {
+    origUpdateServerBadges();
+    var a = document.getElementById('authSrvStatus');
+    if (a && sbOnline) {
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.1</span>';
+    }
+    var h = document.getElementById('hdrSrvDot');
+    if (h) {
+      h.textContent = sbOnline ? '🟢 v3.1' : '🟡 Local';
+    }
+  };
+
+  SB.ping = async function() {
+    try {
+      await SB.req('game_world?id=eq.main&select=id', 'GET');
+      sbOnline = true;
+      SB.lastErr = '';
+    } catch (e) {
+      sbOnline = false;
+      SB.lastErr = (e && e.message) ? e.message : 'Lỗi kết nối';
+    }
+    updateServerBadges();
+    return sbOnline;
+  };
+
+  async function runSaveWorldOnce() {
+    if (!DB) { SB.lastErr = 'Dữ liệu chưa sẵn sàng'; return false; }
+    if (!sbOnline) {
+      var okPing = await SB.ping();
+      if (!okPing) return false;
+    }
+    var worldData = {
+      companies: DB.companies || [],
+      usedMarket: DB.usedMarket || [],
+      condoMarket: DB.condoMarket || [],
+      sepay: DB.sepay || { bank: 'MB', acc: '0358896930', name: 'DL MEDIA GAME' },
+      chat: (DB.chat || []).slice(-60),
+      auctions: DB.auctions || [],
+      megaProjects: DB.megaProjects || [],
+      banner: DB.banner || '',
+      marketMult: DB.marketMult || 1,
+      audit: (DB.audit || []).slice(0, 40)
+    };
+    var payload = {
+      data: worldData,
+      updated_at: new Date().toISOString()
+    };
+    try {
+      var rows = await SB.req('game_world?id=eq.main', 'PATCH', payload, {
+        'Prefer': 'return=representation'
+      });
+      if (!Array.isArray(rows) || rows.length === 0) {
+        rows = await SB.req('game_world?on_conflict=id', 'POST', {
+          id: 'main',
+          data: worldData,
+          updated_at: payload.updated_at
+        }, { 'Prefer': 'resolution=merge-duplicates,return=representation' });
+      }
+      if (Array.isArray(rows) && rows[0] && rows[0].data && rows[0].data.sepay) {
+        var sp = rows[0].data.sepay;
+        DB.sepay = {
+          bank: String(sp.bank || 'MB').trim().toUpperCase(),
+          acc: String(sp.acc || '').trim(),
+          name: String(sp.name || '').trim().toUpperCase()
+        };
+      }
+      worldDirty = false;
+      lastWorldSaveAt = Date.now();
+      SB.lastErr = '';
+      return true;
+    } catch (e) {
+      SB.lastErr = (e && e.message) ? e.message : String(e);
+      return false;
+    }
+  }
+
+  SB.saveWorld = async function() {
+    if (worldSaving) {
+      worldSaveQueued = true;
+      while (worldSaving) {
+        await new Promise(function(r) { setTimeout(r, 80); });
+      }
+      return !worldDirty;
+    }
+    worldSaving = true;
+    var ok = false;
+    try {
+      do {
+        worldSaveQueued = false;
+        ok = await runSaveWorldOnce();
+      } while (worldSaveQueued);
+    } finally {
+      worldSaving = false;
+    }
+    return ok;
+  };
+
+  saveDB = function(syncWorld) {
+    saveLocal();
+    var u = me();
+    if (sbOnline && u) SB.upsertUser(u);
+    if (syncWorld) {
+      worldDirty = true;
+      lastWorldSaveAt = Date.now();
+      SB.saveWorld();
+    }
+  };
+
+  syncFromSupabase = async function(silent) {
+    if (sbSyncing || worldSaving) return;
+    sbSyncing = true;
+    try {
+      var ok = await SB.ping();
+      if (!ok) {
+        if (!silent) toast('❌ Mất kết nối Supabase: ' + (SB.lastErr || ''), 'err');
+        return;
+      }
+
+      var skipWorldPull = !forcePullWorld && (worldDirty || (Date.now() - lastWorldSaveAt < 12000));
+      if (!skipWorldPull) {
+        var w = await SB.fetchWorld();
+        if (w && Object.keys(w).length > 0) {
+          if (w.companies) DB.companies = w.companies;
+          if (w.usedMarket) DB.usedMarket = w.usedMarket;
+          if (w.condoMarket) DB.condoMarket = w.condoMarket;
+          if (w.sepay && (w.sepay.acc || w.sepay.bank)) {
+            DB.sepay = {
+              bank: String(w.sepay.bank || 'MB').trim().toUpperCase(),
+              acc: String(w.sepay.acc || '').trim(),
+              name: String(w.sepay.name || '').trim().toUpperCase()
+            };
+          }
+          if (w.chat && w.chat.length) DB.chat = w.chat;
+          if (w.auctions && w.auctions.length) DB.auctions = w.auctions;
+          if (w.megaProjects && w.megaProjects.length) DB.megaProjects = w.megaProjects;
+          if (w.banner !== undefined) DB.banner = w.banner;
+          if (w.marketMult) DB.marketMult = w.marketMult;
+          if (w.audit) DB.audit = w.audit;
+        } else {
+          await SB.saveWorld();
+        }
+      } else if (worldDirty) {
+        await SB.saveWorld();
+      }
+
+      var rows = await SB.fetchAllUsers();
+      if (Array.isArray(rows)) {
+        rows.forEach(function(r) {
+          var obj = migrateAccount(Object.assign({}, r.data || {}, {
+            email: r.email,
+            passHash: r.pass_hash,
+            name: r.display_name,
+            role: r.email === ADMIN_EMAIL ? 'admin' : r.role,
+            cash: Number(r.balance_vnd)
+          }));
+          if (curUser && r.email === curUser && DB.accounts[curUser]) {
+            var localCash = DB.accounts[curUser].cash;
+            if (obj.cash > localCash) DB.accounts[curUser].cash = obj.cash;
+            DB.accounts[curUser].banned = obj.banned;
+            DB.accounts[curUser].role = obj.role;
+          } else {
+            DB.accounts[r.email] = obj;
+          }
+        });
+      }
+
+      var u = me();
+      var ords = await SB.fetchOrders(u && u.role !== 'admin' ? u.email : null);
+      if (Array.isArray(ords)) {
+        DB.topupOrders = ords.map(function(r) {
+          return {
+            code: r.order_code,
+            email: r.player_email,
+            name: (DB.accounts[r.player_email] && DB.accounts[r.player_email].name) || r.player_email,
+            realPrice: Number(r.pack_vnd_real),
+            gameVnd: Number(r.reward_game_vnd),
+            status: r.status,
+            createdAt: new Date(r.created_at).getTime(),
+            exp: new Date(r.created_at).getTime() + 15 * 60 * 1000
+          };
+        });
+      }
+
+      saveLocal();
+      if (!silent) toast('🟢 Đã đồng bộ dữ liệu Supabase Online!', 'ok');
+      updateHeaderAndPill();
+
+      var ae = document.activeElement;
+      var isTyping = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
+      var inAdminForm = (curView === 'admin' && (admSub === 'sepay' || admSub === 'comm' || admSub === 'events'));
+      if (curUser && !silent) {
+        renderCurrentView();
+      } else if (curUser && !isTyping && !inAdminForm && ['home','community','friends','topup','admin','corp','shop'].indexOf(curView) >= 0) {
+        renderCurrentView();
+      }
+    } catch (e) {
+      sbOnline = false;
+      SB.lastErr = (e && e.message) ? e.message : 'Lỗi đồng bộ';
+      updateServerBadges();
+      if (!silent) toast('❌ Lỗi đồng bộ: ' + SB.lastErr, 'err');
+    } finally {
+      forcePullWorld = false;
+      sbSyncing = false;
+    }
+  };
+
+  window.manualSync = function() {
+    if (!worldDirty && !worldSaving) forcePullWorld = true;
+    syncFromSupabase(false);
+  };
+
+  var origRenderAdmin = renderAdmin;
+  renderAdmin = function() {
+    origRenderAdmin();
+    if (curView === 'admin' && admSub === 'sepay') {
+      var btn = document.querySelector('#view-admin button[onclick*="saveSepayCfg"]');
+      if (btn && btn.parentElement) {
+        var box = document.createElement('div');
+        box.className = 'tx-xs mt-2';
+        box.style.padding = '8px 10px';
+        box.style.borderRadius = '10px';
+        box.style.background = lastSepayOk === false ? 'rgba(239,68,68,0.16)' : 'rgba(16,185,129,0.12)';
+        box.style.border = lastSepayOk === false ? '1px solid rgba(239,68,68,0.4)' : '1px solid rgba(16,185,129,0.35)';
+        box.innerHTML = lastSepayMsg
+          ? '<div class="bold ' + (lastSepayOk === false ? 'c-red' : 'c-green') + '">' + esc(lastSepayMsg) + '</div>'
+          : '<div class="muted">Đang dùng: <b>' + esc(DB.sepay.bank) + ' • ' + esc(DB.sepay.acc) + ' • ' + esc(DB.sepay.name) + '</b></div>';
+        btn.parentElement.appendChild(box);
+      }
+    }
+  };
+
+  window.saveSepayCfg = async function() {
+    var bEl = document.getElementById('spBank');
+    var aEl = document.getElementById('spAcc');
+    var nEl = document.getElementById('spName');
+    var bank = ((bEl && bEl.value) || '').trim().toUpperCase();
+    var acc = ((aEl && aEl.value) || '').replace(/\s+/g, '');
+    var name = ((nEl && nEl.value) || '').trim().toUpperCase();
+    if (!bank || !acc || !name) {
+      toast('⚠️ Nhập đủ Mã Ngân hàng, Số tài khoản và Tên chủ TK!', 'err');
+      return;
+    }
+    var btn = document.querySelector('#view-admin button[onclick*="saveSepayCfg"]');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ ĐANG LƯU LÊN SUPABASE...'; }
+
+    DB.sepay = { bank: bank, acc: acc, name: name };
+    if (!DB.audit) DB.audit = [];
+    DB.audit.unshift(new Date().toLocaleTimeString('vi-VN') + ' • Đổi SePay: ' + bank + ' ' + acc);
+    worldDirty = true;
+    lastWorldSaveAt = Date.now();
+    saveLocal();
+
+    var ok = await SB.saveWorld();
+    if (ok) {
+      lastSepayOk = true;
+      lastSepayMsg = '✅ Đã lưu & xác nhận trên Supabase lúc ' + new Date().toLocaleTimeString('vi-VN') + ': ' + bank + ' • ' + acc + ' • ' + name;
+      toast('✅ Đã lưu & xác nhận ngân hàng trên Supabase!', 'ok');
+    } else {
+      lastSepayOk = false;
+      lastSepayMsg = '❌ Chưa lưu được lên Supabase: ' + (SB.lastErr || 'Lỗi mạng/quyền ghi');
+      toast('❌ Lỗi lưu Supabase: ' + (SB.lastErr || 'Kiểm tra mạng'), 'err');
+    }
+    updateHeaderAndPill();
+    renderAdmin();
+  };
+
+  var origDoLogin = window.doLogin;
+  window.doLogin = async function() {
+    if (!sbOnline) await SB.ping();
+    return origDoLogin.apply(this, arguments);
+  };
+  var origDoRegister = window.doRegister;
+  window.doRegister = async function() {
+    if (!sbOnline) await SB.ping();
+    return origDoRegister.apply(this, arguments);
+  };
+
+  setInterval(function() {
+    if (!DB || sbOnline || sbSyncing || worldSaving) return;
+    syncFromSupabase(true);
+  }, 10000);
+})();
+</script>
 </body>
 </html>
