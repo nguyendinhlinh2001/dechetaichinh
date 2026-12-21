@@ -2725,5 +2725,451 @@ window.onload = async function() {
   updateServerBadges();
 })();
 </script>
+  <script>
+/* ==================== v3.3 HOTFIX: BUILT-IN REAL VIETQR (NO EXTERNAL IMAGE SERVER) ==================== */
+(function() {
+  var BANK_BINS = {
+    'ACB':'970416', 'MB':'970422', 'MBBANK':'970422', 'VCB':'970436', 'VIETCOMBANK':'970436',
+    'TCB':'970407', 'TECHCOMBANK':'970407', 'BIDV':'970418', 'ICB':'970415', 'CTG':'970415',
+    'VIETINBANK':'970415', 'VBA':'970405', 'AGRIBANK':'970405', 'VPB':'970432', 'VPBANK':'970432',
+    'TPB':'970423', 'TPBANK':'970423', 'STB':'970403', 'SACOMBANK':'970403', 'HDB':'970437',
+    'HDBANK':'970437', 'VIB':'970441', 'SHB':'970443', 'OCB':'970448', 'MSB':'970426',
+    'SEAB':'970440', 'SEABANK':'970440', 'EIB':'970431', 'EXIMBANK':'970431', 'LPB':'970449',
+    'LPBANK':'970449', 'SCB':'970429', 'NAB':'970428', 'NAMABANK':'970428', 'ABB':'970425',
+    'ABBANK':'970425', 'BAB':'970409', 'BACABANK':'970409', 'CAKE':'546034', 'UBANK':'546035',
+    'TIMO':'963388', 'PVCB':'970412', 'PVCOMBANK':'970412', 'VCCB':'970454', 'BVBANK':'970454',
+    'KLB':'970452', 'KIENLONGBANK':'970452', 'NCB':'970419', 'OCEANBANK':'970414', 'MBV':'970414',
+    'SHBVN':'970424', 'SHINHAN':'970424', 'WVN':'970457', 'WOORIBANK':'970457', 'HSBC':'458761',
+    'CIMB':'422589', 'VIETBANK':'970433', 'PGB':'970430', 'PGBANK':'970430', 'SGB':'970400',
+    'SAIGONBANK':'970400', 'VAB':'970427', 'VIETABANK':'970427', 'COOPBANK':'970446',
+    'PBVN':'970439', 'GPB':'970408', 'SCVN':'970410'
+  };
+
+  function jsArg(s) {
+    return "'" + String(s == null ? '' : s)
+      .replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+      .replace(/"/g, '&quot;').replace(/</g, '\\x3c').replace(/>/g, '\\x3e') + "'";
+  }
+
+  function tlv(id, val) {
+    var s = String(val);
+    return id + (s.length < 10 ? '0' : '') + s.length + s;
+  }
+
+  function crc16Ccitt(str) {
+    var crc = 0xFFFF;
+    for (var i = 0; i < str.length; i++) {
+      crc ^= (str.charCodeAt(i) & 0xFF) << 8;
+      for (var j = 0; j < 8; j++) {
+        crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+      }
+    }
+    var h = crc.toString(16).toUpperCase();
+    while (h.length < 4) h = '0' + h;
+    return h;
+  }
+
+  function resolveBankBin(bankCode) {
+    var k = String(bankCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (/^\d{6}$/.test(k)) return k;
+    return BANK_BINS[k] || '';
+  }
+
+  function buildVietQRString(bankCode, accNo, amount, addInfo) {
+    var bin = resolveBankBin(bankCode);
+    var acc = String(accNo || '').replace(/\s+/g, '');
+    if (!bin || !acc) return null;
+    var amt = Math.round(Number(amount) || 0);
+    var info = String(addInfo || '').replace(/[^\x20-\x7E]/g, '').trim().slice(0, 50);
+    var acq = tlv('00', bin) + tlv('01', acc);
+    var mai = tlv('00', 'A000000727') + tlv('01', acq) + tlv('02', 'QRIBFTTA');
+    var body = tlv('00', '01')
+      + tlv('01', amt > 0 ? '12' : '11')
+      + tlv('38', mai)
+      + tlv('53', '704')
+      + (amt > 0 ? tlv('54', String(amt)) : '')
+      + tlv('58', 'VN')
+      + (info ? tlv('62', tlv('08', info)) : '')
+      + '6304';
+    return body + crc16Ccitt(body);
+  }
+
+  /* --- ISO/IEC 18004 Pure JS QR Encoder (Level M, Versions 1..10) --- */
+  var GF_EXP = new Array(256), GF_LOG = new Array(256);
+  (function() {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      GF_EXP[i] = x; GF_LOG[x] = i;
+      x <<= 1; if (x & 0x100) x ^= 0x11d;
+    }
+    GF_EXP[255] = GF_EXP[0];
+  })();
+  function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : GF_EXP[(GF_LOG[a] + GF_LOG[b]) % 255]; }
+  function rsGenPoly(ecLen) {
+    var g = [1];
+    for (var i = 0; i < ecLen; i++) {
+      var next = new Array(g.length + 1);
+      for (var k = 0; k < next.length; k++) next[k] = 0;
+      for (var j = 0; j < g.length; j++) {
+        next[j] ^= g[j];
+        next[j + 1] ^= gfMul(g[j], GF_EXP[i]);
+      }
+      g = next;
+    }
+    return g;
+  }
+  function rsEncode(data, ecLen) {
+    var gen = rsGenPoly(ecLen), rem = new Array(ecLen);
+    for (var i = 0; i < ecLen; i++) rem[i] = 0;
+    for (var i = 0; i < data.length; i++) {
+      var factor = data[i] ^ rem[0];
+      rem.shift(); rem.push(0);
+      if (factor !== 0) {
+        for (var j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return rem;
+  }
+
+  var QR_VERSIONS = [
+    { v:1,  align:[],           ec:10, blocks:[16] },
+    { v:2,  align:[6,18],       ec:16, blocks:[28] },
+    { v:3,  align:[6,22],       ec:26, blocks:[44] },
+    { v:4,  align:[6,26],       ec:18, blocks:[32,32] },
+    { v:5,  align:[6,30],       ec:24, blocks:[43,43] },
+    { v:6,  align:[6,34],       ec:16, blocks:[27,27,27,27] },
+    { v:7,  align:[6,22,38],    ec:18, blocks:[31,31,31,31] },
+    { v:8,  align:[6,24,42],    ec:22, blocks:[38,38,39,39] },
+    { v:9,  align:[6,26,46],    ec:22, blocks:[36,36,36,37,37] },
+    { v:10, align:[6,28,50],    ec:26, blocks:[43,43,43,43,44] }
+  ];
+
+  function encodeQRMatrix(text) {
+    var bytes = [];
+    for (var i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 0xFF);
+
+    var cfg = null, totalData = 0;
+    for (var vi = 0; vi < QR_VERSIONS.length; vi++) {
+      var c = QR_VERSIONS[vi], sum = 0;
+      for (var bi = 0; bi < c.blocks.length; bi++) sum += c.blocks[bi];
+      var overhead = c.v <= 9 ? 2 : 3;
+      if (bytes.length <= sum - overhead) { cfg = c; totalData = sum; break; }
+    }
+    if (!cfg) return null;
+
+    var bits = [];
+    function pushBits(val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1); }
+    pushBits(4, 4); // Byte mode
+    pushBits(bytes.length, cfg.v <= 9 ? 8 : 16);
+    for (var i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    var capBits = totalData * 8;
+    for (var t = 0; t < 4 && bits.length < capBits; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var padBytes = [0xEC, 0x11], pi = 0;
+    while (bits.length < capBits) { pushBits(padBytes[pi % 2], 8); pi++; }
+
+    var dataCw = [];
+    for (var i = 0; i < bits.length; i += 8) {
+      var v = 0; for (var b = 0; b < 8; b++) v = (v << 1) | bits[i + b];
+      dataCw.push(v);
+    }
+
+    var dBlocks = [], eBlocks = [], pos = 0, maxD = 0;
+    for (var bi = 0; bi < cfg.blocks.length; bi++) {
+      var blen = cfg.blocks[bi];
+      var sl = dataCw.slice(pos, pos + blen); pos += blen;
+      if (blen > maxD) maxD = blen;
+      dBlocks.push(sl); eBlocks.push(rsEncode(sl, cfg.ec));
+    }
+
+    var finalCw = [];
+    for (var i = 0; i < maxD; i++) {
+      for (var bi = 0; bi < dBlocks.length; bi++) if (i < dBlocks[bi].length) finalCw.push(dBlocks[bi][i]);
+    }
+    for (var i = 0; i < cfg.ec; i++) {
+      for (var bi = 0; bi < eBlocks.length; bi++) finalCw.push(eBlocks[bi][i]);
+    }
+
+    var N = cfg.v * 4 + 17;
+    var mod = [], isFn = [];
+    for (var r = 0; r < N; r++) {
+      mod[r] = new Array(N); isFn[r] = new Array(N);
+      for (var col = 0; col < N; col++) { mod[r][col] = 0; isFn[r][col] = false; }
+    }
+    function setFn(r, c, dark) {
+      if (r >= 0 && r < N && c >= 0 && c < N) { mod[r][c] = dark ? 1 : 0; isFn[r][c] = true; }
+    }
+
+    // Finder patterns + separators
+    var finders = [[0,0], [0, N-7], [N-7, 0]];
+    for (var fi = 0; fi < 3; fi++) {
+      var fr = finders[fi][0], fc = finders[fi][1];
+      for (var dr = -1; dr <= 7; dr++) {
+        for (var dc = -1; dc <= 7; dc++) {
+          var inF = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          var dark = inF && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFn(fr + dr, fc + dc, dark);
+        }
+      }
+    }
+    // Timing patterns
+    for (var i = 8; i < N - 8; i++) {
+      setFn(6, i, i % 2 === 0);
+      setFn(i, 6, i % 2 === 0);
+    }
+    // Alignment patterns
+    var al = cfg.align;
+    for (var ai = 0; ai < al.length; ai++) {
+      for (var aj = 0; aj < al.length; aj++) {
+        var ar = al[ai], ac = al[aj];
+        if ((ai === 0 && aj === 0) || (ai === 0 && aj === al.length - 1) || (ai === al.length - 1 && aj === 0)) continue;
+        for (var dr = -2; dr <= 2; dr++) {
+          for (var dc = -2; dc <= 2; dc++) {
+            setFn(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+    // Reserve Format Info & Dark Module
+    for (var i = 0; i <= 8; i++) { setFn(8, i, 0); setFn(i, 8, 0); }
+    for (var i = N - 8; i < N; i++) { setFn(8, i, 0); setFn(i, 8, 0); }
+    setFn(N - 8, 8, 1);
+
+    // Version Info (v >= 7)
+    if (cfg.v >= 7) {
+      var vrem = cfg.v;
+      for (var i = 0; i < 12; i++) vrem = (vrem << 1) ^ ((vrem >>> 11) * 0x1f25);
+      var vbits = (cfg.v << 12) | vrem;
+      for (var i = 0; i < 18; i++) {
+        var vb = (vbits >>> i) & 1;
+        var a = Math.floor(i / 3), b = N - 11 + (i % 3);
+        setFn(a, b, vb); setFn(b, a, vb);
+      }
+    }
+
+    // Place data bits in zigzag
+    var stream = [];
+    for (var i = 0; i < finalCw.length; i++) {
+      for (var b = 7; b >= 0; b--) stream.push((finalCw[i] >>> b) & 1);
+    }
+    var sIdx = 0, dir = -1;
+    for (var right = N - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var step = 0; step < N; step++) {
+        var r = dir === -1 ? (N - 1 - step) : step;
+        for (var dx = 0; dx < 2; dx++) {
+          var c = right - dx;
+          if (!isFn[r][c]) { mod[r][c] = sIdx < stream.length ? stream[sIdx++] : 0; }
+        }
+      }
+      dir = -dir;
+    }
+
+    function applyFormat(grid, mask) {
+      var data = (0 << 3) | mask; // 0 = Level M
+      var rem = data;
+      for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var fb = ((data << 10) | rem) ^ 0x5412;
+      var hCols = [0,1,2,3,4,5,7,8], vRows = [7,5,4,3,2,1,0];
+      for (var i = 0; i < 8; i++) grid[8][hCols[i]] = (fb >>> (14 - i)) & 1;
+      for (var i = 0; i < 7; i++) grid[vRows[i]][8] = (fb >>> (6 - i)) & 1;
+      for (var i = 0; i < 7; i++) grid[N - 1 - i][8] = (fb >>> (14 - i)) & 1;
+      for (var i = 0; i < 8; i++) grid[8][N - 8 + i] = (fb >>> (7 - i)) & 1;
+      grid[N - 8][8] = 1;
+    }
+
+    function maskCond(m, r, c) {
+      switch (m) {
+        case 0: return (r + c) % 2 === 0;
+        case 1: return r % 2 === 0;
+        case 2: return c % 3 === 0;
+        case 3: return (r + c) % 3 === 0;
+        case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+        case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+        case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+        default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      }
+    }
+
+    function penalty(g) {
+      var pen = 0, dark = 0;
+      for (var r = 0; r < N; r++) {
+        var rRun = 1, cRun = 1;
+        for (var c = 0; c < N; c++) {
+          if (g[r][c]) dark++;
+          if (c > 0) {
+            if (g[r][c] === g[r][c - 1]) { rRun++; if (rRun === 5) pen += 3; else if (rRun > 5) pen += 1; }
+            else rRun = 1;
+            if (g[c][r] === g[c - 1][r]) { cRun++; if (cRun === 5) pen += 3; else if (cRun > 5) pen += 1; }
+            else cRun = 1;
+          }
+          if (r < N - 1 && c < N - 1) {
+            var s = g[r][c] + g[r][c + 1] + g[r + 1][c] + g[r + 1][c + 1];
+            if (s === 0 || s === 4) pen += 3;
+          }
+        }
+      }
+      pen += Math.floor(Math.abs(dark * 100 / (N * N) - 50) / 5) * 10;
+      return pen;
+    }
+
+    var bestGrid = null, bestPen = 1e9;
+    for (var m = 0; m < 8; m++) {
+      var g = [];
+      for (var r = 0; r < N; r++) {
+        g[r] = new Array(N);
+        for (var c = 0; c < N; c++) g[r][c] = (!isFn[r][c] && maskCond(m, r, c)) ? (mod[r][c] ^ 1) : mod[r][c];
+      }
+      applyFormat(g, m);
+      var p = penalty(g);
+      if (p < bestPen) { bestPen = p; bestGrid = g; }
+    }
+    return bestGrid;
+  }
+
+  function matrixToSvg(grid) {
+    var N = grid.length, q = 4, total = N + q * 2, d = '';
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        if (grid[r][c]) d += 'M' + (c + q) + ',' + (r + q) + 'h1v1h-1z';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges" style="width:228px;height:228px;display:block;border-radius:8px;">'
+      + '<rect width="' + total + '" height="' + total + '" fill="#ffffff"/>'
+      + '<path d="' + d + '" fill="#000000"/></svg>';
+  }
+
+  var lastBuiltMatrix = null, lastBuiltCode = '', lastQrKey33 = '';
+
+  window.downloadRealQrPng = function() {
+    if (!lastBuiltMatrix) return toast('Chưa có mã QR!', 'err');
+    var N = lastBuiltMatrix.length, q = 4, scale = 8, size = (N + q * 2) * scale;
+    var cv = document.createElement('canvas');
+    cv.width = size; cv.height = size;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#000000';
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        if (lastBuiltMatrix[r][c]) ctx.fillRect((c + q) * scale, (r + q) * scale, scale, scale);
+      }
+    }
+    try {
+      var dataUrl = cv.toDataURL('image/png');
+      var a = document.createElement('a');
+      a.href = dataUrl; a.download = 'VietQR-' + (lastBuiltCode || 'SePay') + '.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('💾 Đã lưu ảnh VietQR!', 'ok');
+    } catch (e) {
+      toast('Hãy chụp màn hình mã QR để quét trên app ngân hàng!', 'ok');
+    }
+  };
+
+  function renderHistory33(myOrders) {
+    return myOrders.length ? myOrders.map(function(o) {
+      var st = o.status === 'paid' ? '<span class="badge b-green">Thành công</span>'
+        : o.status === 'pending' ? '<span class="badge b-gold">Đang chờ</span>'
+        : '<span class="badge b-red">Đã hủy</span>';
+      return '<div class="card-inner mb-1 row-between">' +
+        '<div><div class="mono bold tx-xs c-gold">' + esc(o.code) + '</div>' +
+        '<div class="tx-xs muted">' + Number(o.realPrice).toLocaleString('vi-VN') + 'đ → <b class="c-green">' + fmtVND(o.gameVnd, true) + '</b></div></div>' +
+        '<div style="text-align:right;">' + st + '<div class="tx-xs muted">' + new Date(o.createdAt).toLocaleTimeString('vi-VN') + '</div></div>' +
+      '</div>';
+    }).join('') : '<div class="tx-xs muted">Chưa có giao dịch nạp tiền nào.</div>';
+  }
+
+  renderTopup = function() {
+    var u = me(); if (!u) return;
+    var cfg = DB.sepay || { bank: 'MB', acc: '', name: '' };
+    var pend = getPendingOrder();
+    var myOrders = (DB.topupOrders || []).filter(function(o) { return o.email === u.email; });
+
+    if (pend) {
+      var key = pend.code + '|' + cfg.bank + '|' + cfg.acc + '|' + cfg.name + '|' + pend.realPrice;
+      if (document.getElementById('builtInQrBox') && lastQrKey33 === key) {
+        var hEl = document.getElementById('topupHistoryBody');
+        if (hEl) hEl.innerHTML = renderHistory33(myOrders);
+        var cd = document.getElementById('qrCountdown');
+        if (cd) cd.textContent = fmtDur(pend.exp - Date.now());
+        return;
+      }
+      lastQrKey33 = key;
+    } else {
+      lastQrKey33 = '';
+    }
+
+    var html = '<div class="card-gold">' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.3 Local QR</span></div>' +
+      '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
+    '</div>';
+
+    if (pend) {
+      var payload = buildVietQRString(cfg.bank, cfg.acc, pend.realPrice, pend.code);
+      var matrix = payload ? encodeQRMatrix(payload) : null;
+      lastBuiltMatrix = matrix;
+      lastBuiltCode = pend.code;
+      var qrHtml = matrix
+        ? matrixToSvg(matrix)
+        : '<div class="tx-xs c-red bold" style="padding:16px;">Mã ngân hàng "' + esc(cfg.bank) + '" chưa có trong danh sách BIN.<br>Hãy nhập mã chuẩn (VD: ACB, MB, VCB, TCB, BIDV...) hoặc nhập mã BIN 6 số trong Admin → SePay.</div>';
+
+      html += '<div class="card" style="border-color:var(--gold-border); text-align:center;">' +
+        '<div class="row-between mb-2"><span class="badge b-gold">ĐƠN ĐANG CHỜ THANH TOÁN</span><span class="mono bold c-red">⏳ <span id="qrCountdown">' + fmtDur(pend.exp - Date.now()) + '</span></span></div>' +
+        '<div id="builtInQrBox" class="qr-frame">' +
+          qrHtml +
+          '<div class="tx-xs bold" style="color:#070b14; margin-top:6px;">VietQR NAPAS 247 • ' + esc(cfg.bank) + ' • ' + esc(cfg.acc) + '</div>' +
+        '</div>' +
+        (matrix
+          ? '<div class="tx-xs bold c-green mt-1">✅ Mã VietQR chuẩn ngân hàng — mở app ngân hàng quét ngay</div>' +
+            '<div class="mt-1"><button class="btn btn-xs btn-cyan" onclick="downloadRealQrPng()">💾 Tải Ảnh QR Về Máy</button></div>'
+          : '') +
+        '<div class="mt-2 mb-2 tx-xs c-green bold"><span class="live-dot"></span> Đang kiểm tra tự động trên Supabase mỗi 5 giây...</div>' +
+
+        '<div style="text-align:left;" class="mt-2">' +
+          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Ngân hàng</div><div class="bold">' + esc(cfg.bank) + '</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(cfg.bank) + ',\'Ngân hàng\')">📋 Copy</button></div>' +
+          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Số tài khoản</div><div class="mono bold c-cyan">' + esc(cfg.acc) + '</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(cfg.acc) + ',\'STK\')">📋 Copy</button></div>' +
+          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Chủ tài khoản</div><div class="bold">' + esc(cfg.name) + '</div></div></div>' +
+          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Số tiền chuyển khoản</div><div class="mono xbold c-green">' + Number(pend.realPrice).toLocaleString('vi-VN') + ' ₫</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(String(pend.realPrice)) + ',\'Số tiền\')">📋 Copy</button></div>' +
+          '<div class="card-inner mb-2 row-between" style="border-color:var(--gold); background:rgba(245,158,11,0.14);"><div><div class="tx-xs c-gold bold">NỘI DUNG CHUYỂN KHOẢN BẮT BUỘC</div><div class="mono xbold tx-md c-gold">' + esc(pend.code) + '</div></div><button class="btn btn-xs btn-gold" onclick="copyText(' + jsArg(pend.code) + ',\'Nội dung CK\')">📋 Copy</button></div>' +
+        '</div>' +
+
+        '<div class="grid-2 mb-1">' +
+          '<button class="btn btn-green btn-full" onclick="checkSepayOrder(' + jsArg(pend.code) + ',false)">🔍 Kiểm Tra Ngay</button>' +
+          '<button class="btn btn-red btn-full" onclick="cancelTopup(' + jsArg(pend.code) + ')">✖ Hủy Đơn</button>' +
+        '</div>' +
+        '<button class="btn btn-cyan btn-full btn-sm" onclick="goView(\'support\')">💬 Báo Lỗi Nạp Tiền Qua Zalo 0358896930</button>' +
+      '</div>';
+    } else {
+      html += '<div class="card">' +
+        '<div class="bold mb-2">Chọn Gói Nạp Tiền VNĐ</div>' +
+        '<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">' +
+          TOPUP_PKGS.map(function(p) {
+            return '<div class="pkg-card ' + (topupSel === p.id ? 'sel' : '') + '" onclick="topupSel=\'' + p.id + '\';renderTopup()">' +
+              '<div class="row-between"><span class="badge ' + p.badge + '">' + p.tag + '</span><span class="mono xbold tx-lg c-green">' + p.realPrice.toLocaleString('vi-VN') + 'đ</span></div>' +
+              '<div class="row-between mt-1"><div class="xbold tx-md c-gold">Nhận ' + p.label + '</div><div class="tx-xs muted mono">(' + p.gameVnd.toLocaleString('vi-VN') + ' ₫)</div></div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+        '<button class="btn btn-gold btn-full" style="padding:12px; font-size:14px;" onclick="createTopupOrder()">⚡ Tạo Mã QR VietQR</button>' +
+      '</div>';
+    }
+
+    html += '<div class="card"><div class="bold mb-2">📜 Lịch Sử Nạp Tiền (' + myOrders.length + ')</div>' +
+      '<div id="topupHistoryBody">' + renderHistory33(myOrders) + '</div>' +
+    '</div>';
+
+    document.getElementById('view-topup').innerHTML = html;
+  };
+
+  var origBadges33 = updateServerBadges;
+  updateServerBadges = function() {
+    origBadges33();
+    var a = document.getElementById('authSrvStatus');
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.3</span>';
+    var h = document.getElementById('hdrSrvDot');
+    if (h) h.textContent = sbOnline ? '🟢 v3.3' : '🟡 Local';
+  };
+  updateServerBadges();
+})();
+</script>
 </body>
 </html>
