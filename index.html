@@ -2535,5 +2535,195 @@ window.onload = async function() {
   }, 10000);
 })();
 </script>
+  <script>
+/* ==================== v3.2 HOTFIX: REAL VIETQR + NO FAKE SVG ==================== */
+(function() {
+  var lastQrKey = '';
+  var qrOk = false;
+  var qrLoading = false;
+
+  function jsArg(s) {
+    return "'" + String(s == null ? '' : s)
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '\\x3c')
+      .replace(/>/g, '\\x3e') + "'";
+  }
+
+  function buildQrUrls(cfg, pend) {
+    var bank = String((cfg && cfg.bank) || 'MB').trim().toUpperCase();
+    var acc  = String((cfg && cfg.acc)  || '').replace(/\s+/g, '');
+    var name = String((cfg && cfg.name) || '').trim().toUpperCase();
+    var des  = String((pend && pend.code) || '').trim();
+    var amt  = Math.round(Number(pend && pend.realPrice) || 0);
+    var eBank = encodeURIComponent(bank);
+    var eAcc  = encodeURIComponent(acc);
+    var eName = encodeURIComponent(name);
+    var eDes  = encodeURIComponent(des);
+    return [
+      { label: 'VietQR', url: 'https://img.vietqr.io/image/' + eBank + '-' + eAcc + '-qr_only.png?amount=' + amt + '&addInfo=' + eDes + '&accountName=' + eName },
+      { label: 'VietQR Compact', url: 'https://img.vietqr.io/image/' + eBank + '-' + eAcc + '-compact2.png?amount=' + amt + '&addInfo=' + eDes + '&accountName=' + eName },
+      { label: 'SePay QR', url: 'https://qr.sepay.vn/img?acc=' + eAcc + '&bank=' + eBank + '&amount=' + amt + '&des=' + eDes + '&template=compact' },
+      { label: 'SePay QR', url: 'https://qr.sepay.vn/img?acc=' + eAcc + '&bank=' + eBank + '&amount=' + amt + '&des=' + eDes }
+    ];
+  }
+
+  function loadRealQr(cfg, pend, startIdx) {
+    var img = document.getElementById('realQrImg');
+    var st  = document.getElementById('qrLoadStatus');
+    if (!img) return;
+    var list = buildQrUrls(cfg, pend);
+    var idx = startIdx || 0;
+    qrLoading = true;
+    qrOk = false;
+
+    function next() {
+      if (idx >= list.length) {
+        qrLoading = false;
+        qrOk = false;
+        img.style.display = 'none';
+        if (st) {
+          st.className = 'tx-xs bold c-red mt-1';
+          st.textContent = '⚠️ Không tải được ảnh QR tự động (mạng hoặc trình chặn quảng cáo có thể đang chặn). Hãy bấm "Mở VietQR" bên dưới hoặc copy STK & Nội dung CK để chuyển khoản thủ công.';
+        }
+        return;
+      }
+      var item = list[idx];
+      if (st) {
+        st.className = 'tx-xs muted mt-1';
+        st.textContent = '⏳ Đang tải ' + item.label + ' (' + (idx + 1) + '/' + list.length + ')...';
+      }
+      img.onload = function() {
+        qrLoading = false;
+        qrOk = true;
+        img.style.display = 'block';
+        if (st) {
+          st.className = 'tx-xs bold c-green mt-1';
+          st.textContent = '✅ Mã ' + item.label + ' thật — mở app ngân hàng quét ngay';
+        }
+      };
+      img.onerror = function() {
+        idx++;
+        next();
+      };
+      img.src = item.url;
+    }
+    next();
+  }
+
+  function renderHistoryHtml(myOrders) {
+    return myOrders.length ? myOrders.map(function(o) {
+      var st = o.status === 'paid' ? '<span class="badge b-green">Thành công</span>'
+        : o.status === 'pending' ? '<span class="badge b-gold">Đang chờ</span>'
+        : '<span class="badge b-red">Đã hủy</span>';
+      return '<div class="card-inner mb-1 row-between">' +
+        '<div><div class="mono bold tx-xs c-gold">' + esc(o.code) + '</div>' +
+        '<div class="tx-xs muted">' + Number(o.realPrice).toLocaleString('vi-VN') + 'đ → <b class="c-green">' + fmtVND(o.gameVnd, true) + '</b></div></div>' +
+        '<div style="text-align:right;">' + st + '<div class="tx-xs muted">' + new Date(o.createdAt).toLocaleTimeString('vi-VN') + '</div></div>' +
+      '</div>';
+    }).join('') : '<div class="tx-xs muted">Chưa có giao dịch nạp tiền nào.</div>';
+  }
+
+  window.reloadRealQr = function(startIdx) {
+    var pend = getPendingOrder();
+    if (!pend || !DB || !DB.sepay) return;
+    qrOk = false;
+    qrLoading = false;
+    loadRealQr(DB.sepay, pend, startIdx || 0);
+  };
+
+  renderTopup = function() {
+    var u = me(); if (!u) return;
+    var cfg = DB.sepay || { bank: 'MB', acc: '', name: '' };
+    var pend = getPendingOrder();
+    var myOrders = (DB.topupOrders || []).filter(function(o) { return o.email === u.email; });
+
+    if (pend) {
+      var key = pend.code + '|' + cfg.bank + '|' + cfg.acc + '|' + cfg.name + '|' + pend.realPrice;
+      var existingImg = document.getElementById('realQrImg');
+      if (existingImg && lastQrKey === key && (qrOk || qrLoading)) {
+        var histEl = document.getElementById('topupHistoryBody');
+        if (histEl) histEl.innerHTML = renderHistoryHtml(myOrders);
+        var cd = document.getElementById('qrCountdown');
+        if (cd) cd.textContent = fmtDur(pend.exp - Date.now());
+        return;
+      }
+      lastQrKey = key;
+    } else {
+      lastQrKey = '';
+      qrOk = false;
+      qrLoading = false;
+    }
+
+    var html = '<div class="card-gold">' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR / SePay)</div><span class="badge b-green">v3.2 Live</span></div>' +
+      '<div class="tx-xs muted">Quét mã VietQR bằng app ngân hàng — tự động điền đúng số tiền & nội dung chuyển khoản.</div>' +
+    '</div>';
+
+    if (pend) {
+      var urls = buildQrUrls(cfg, pend);
+      html += '<div class="card" style="border-color:var(--gold-border); text-align:center;">' +
+        '<div class="row-between mb-2"><span class="badge b-gold">ĐƠN ĐANG CHỜ THANH TOÁN</span><span class="mono bold c-red">⏳ <span id="qrCountdown">' + fmtDur(pend.exp - Date.now()) + '</span></span></div>' +
+        '<div class="qr-frame" style="min-width:248px; min-height:248px; justify-content:center;">' +
+          '<img id="realQrImg" alt="VietQR" referrerpolicy="no-referrer" style="width:220px; height:220px; object-fit:contain; background:#ffffff; display:none;">' +
+          '<div class="tx-xs bold" style="color:#070b14; margin-top:6px;">VietQR • ' + esc(cfg.bank) + ' • ' + esc(cfg.acc) + '</div>' +
+        '</div>' +
+        '<div id="qrLoadStatus" class="tx-xs muted mt-1">⏳ Đang tải mã QR thật...</div>' +
+        '<div class="row-wrap mt-1" style="justify-content:center;">' +
+          '<a class="btn btn-xs btn-cyan" target="_blank" rel="noopener" href="' + esc(urls[1].url) + '">🔗 Mở VietQR</a>' +
+          '<a class="btn btn-xs" target="_blank" rel="noopener" href="' + esc(urls[2].url) + '">🔗 Mở SePay QR</a>' +
+          '<button class="btn btn-xs btn-gold" onclick="reloadRealQr(0)">↻ Tải lại QR</button>' +
+        '</div>' +
+        '<div class="mt-2 mb-2 tx-xs c-green bold"><span class="live-dot"></span> Đang kiểm tra tự động trên Supabase mỗi 5 giây...</div>' +
+
+        '<div style="text-align:left;" class="mt-2">' +
+          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Ngân hàng</div><div class="bold">' + esc(cfg.bank) + '</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(cfg.bank) + ',\'Ngân hàng\')">📋 Copy</button></div>' +
+          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Số tài khoản</div><div class="mono bold c-cyan">' + esc(cfg.acc) + '</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(cfg.acc) + ',\'STK\')">📋 Copy</button></div>' +
+          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Chủ tài khoản</div><div class="bold">' + esc(cfg.name) + '</div></div></div>' +
+          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Số tiền chuyển khoản</div><div class="mono xbold c-green">' + Number(pend.realPrice).toLocaleString('vi-VN') + ' ₫</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(String(pend.realPrice)) + ',\'Số tiền\')">📋 Copy</button></div>' +
+          '<div class="card-inner mb-2 row-between" style="border-color:var(--gold); background:rgba(245,158,11,0.14);"><div><div class="tx-xs c-gold bold">NỘI DUNG CHUYỂN KHOẢN BẮT BUỘC</div><div class="mono xbold tx-md c-gold">' + esc(pend.code) + '</div></div><button class="btn btn-xs btn-gold" onclick="copyText(' + jsArg(pend.code) + ',\'Nội dung CK\')">📋 Copy</button></div>' +
+        '</div>' +
+
+        '<div class="grid-2 mb-1">' +
+          '<button class="btn btn-green btn-full" onclick="checkSepayOrder(' + jsArg(pend.code) + ',false)">🔍 Kiểm Tra Ngay</button>' +
+          '<button class="btn btn-red btn-full" onclick="cancelTopup(' + jsArg(pend.code) + ')">✖ Hủy Đơn</button>' +
+        '</div>' +
+        '<button class="btn btn-cyan btn-full btn-sm" onclick="goView(\'support\')">💬 Báo Lỗi Nạp Tiền Qua Zalo 0358896930</button>' +
+      '</div>';
+    } else {
+      html += '<div class="card">' +
+        '<div class="bold mb-2">Chọn Gói Nạp Tiền VNĐ</div>' +
+        '<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">' +
+          TOPUP_PKGS.map(function(p) {
+            return '<div class="pkg-card ' + (topupSel === p.id ? 'sel' : '') + '" onclick="topupSel=\'' + p.id + '\';renderTopup()">' +
+              '<div class="row-between"><span class="badge ' + p.badge + '">' + p.tag + '</span><span class="mono xbold tx-lg c-green">' + p.realPrice.toLocaleString('vi-VN') + 'đ</span></div>' +
+              '<div class="row-between mt-1"><div class="xbold tx-md c-gold">Nhận ' + p.label + '</div><div class="tx-xs muted mono">(' + p.gameVnd.toLocaleString('vi-VN') + ' ₫)</div></div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+        '<button class="btn btn-gold btn-full" style="padding:12px; font-size:14px;" onclick="createTopupOrder()">⚡ Tạo Mã QR VietQR</button>' +
+      '</div>';
+    }
+
+    html += '<div class="card"><div class="bold mb-2">📜 Lịch Sử Nạp Tiền (' + myOrders.length + ')</div>' +
+      '<div id="topupHistoryBody">' + renderHistoryHtml(myOrders) + '</div>' +
+    '</div>';
+
+    document.getElementById('view-topup').innerHTML = html;
+    if (pend) loadRealQr(cfg, pend, 0);
+  };
+
+  var origBadges32 = updateServerBadges;
+  updateServerBadges = function() {
+    origBadges32();
+    var a = document.getElementById('authSrvStatus');
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.2</span>';
+    var h = document.getElementById('hdrSrvDot');
+    if (h) h.textContent = sbOnline ? '🟢 v3.2' : '🟡 Local';
+  };
+  updateServerBadges();
+})();
+</script>
 </body>
 </html>
