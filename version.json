@@ -1,12 +1,11 @@
 {
-  "version": "4.1.0",
-  "build": 410,
+  "version": "4.2.0",
+  "build": 420,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Nâng cấp Trung Tâm Admin Toàn Quyền (8 phân khu) — điều khiển toàn bộ tính năng, luật chơi và kinh tế toàn server trực tiếp từ điện thoại",
-    "Công tắc Bật/Tắt tức thì từng tính năng (Thị trường, Ngân hàng, P2P, Công ty, Việc làm, Học tập, Thuế, Nạp SePay, Chế độ Bảo trì)",
-    "Chỉnh trực tiếp lãi suất, thuế suất, giới hạn Cty/nước, giá tốt nghiệp nhanh, hệ số lương, khuyến mãi nạp & chọn Tin Vĩ Mô toàn server",
-    "Quản trị sâu từng tài khoản (tiền, uy tín, bằng cấp, chức vụ, xóa nợ/thuế), phát quà toàn server (Airdrop) và quản lý mọi Công ty/Đấu giá"
+    "Ra mắt Khu Giải Trí 8 Mini Games siêu mượt trên iPhone: Tài Xỉu 3 Viên, Vòng Quay Tỷ Phú, Lật Thẻ Kho Báu (Mines 5×5), Máy Xèng Nổ Hũ Jackpot",
+    "Bổ sung thêm 4 trò chơi kịch tính: Đoán Nến 15 Giây, Tên Lửa Bứt Phá (Crash), Xì Dách CEO (Blackjack 21) và Đua Siêu Xe 4 Làn",
+    "Tích hợp công tắc Bật/Tắt Mini Games trong Trung Tâm Admin Toàn Quyền"
   ]
 }
