@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="3.8.1">
+<meta name="app-version" content="3.9.0">
 <link rel="manifest" href="manifest.json">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.8.1 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.9 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -351,7 +351,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v3.8.1 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v3.9 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -420,7 +420,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v3.8.1 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v3.9 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -451,7 +451,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v3.8.1 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v3.9 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -491,7 +491,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.8.1 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.9 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -543,7 +543,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.8.1</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.9</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -589,7 +589,7 @@
 <div id="menuDrawer" class="hidden">
   <div class="menu-handle"></div>
   <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.8.1</span></div>
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.9</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1235,7 +1235,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v3.8.1 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v3.9 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1371,7 +1371,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.8.1 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.9 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1593,7 +1593,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '3.8.1';
+  const ver = window.APP_VERSION || '3.9.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -1815,7 +1815,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v3.8.1 PRO DASHBOARD) ---
+// --- 8.1 HOME (v3.9 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -2454,31 +2454,200 @@ function renderEdu() {
 window.startK12 = function(g) { const u=me(); if(u.activeEdu)return toast('Đang học!','err'); if(!requireHP(5))return; u.activeEdu={type:'k12',grade:g,label:'Lớp '+g,end:Date.now()+86400000}; saveDB(); updateHeaderAndPill(); renderEdu(); toast('📚 Bắt đầu Lớp '+g+' (24h)!','ok'); };
 window.startUni = function(id) { const u=me(); if(u.k12Done<12)return toast('Cần tốt nghiệp Lớp 12!','err'); if(u.activeEdu)return toast('Đang học!','err'); const d=UNI_DEGREES.find(function(x){return x.id===id;}); if(u.cash<d.fee)return toast('Không đủ học phí!','err'); if(!requireHP(10))return; u.cash-=d.fee; u.activeEdu={type:'uni',id:d.id,label:d.name,end:Date.now()+432000000}; saveDB(); updateHeaderAndPill(); renderEdu(); toast('🏛️ Bắt đầu '+d.name,'ok'); };
 
-// --- 8.8 COMPANY & EQUITY ---
+// --- 8.8 COMPANY HIERARCHY (5 TIERS, MAX 5 MAJOR/COUNTRY, SUBSIDIARIES & KPIs) ---
+const MAX_MAJOR_PER_COUNTRY = 5;
+const CORP_TIERS = [
+  { tier:1, name:'Cấp 1 • Khởi Nghiệp',        ico:'🌱', minCap:0,          minRd:1, minRep:0,    edu:'none', bonusPct:0.0, maxSubs:2,  fee:0 },
+  { tier:2, name:'Cấp 2 • Doanh Nghiệp Vừa',   ico:'🏢', minCap:200000000,  minRd:2, minRep:100,  edu:'none', bonusPct:0.3, maxSubs:4,  fee:40000000 },
+  { tier:3, name:'Cấp 3 • Doanh Nghiệp Lớn',   ico:'🏛️', minCap:1000000000, minRd:3, minRep:350,  edu:'k12',  bonusPct:0.6, maxSubs:6,  fee:150000000 },
+  { tier:4, name:'Cấp 4 • Tập Đoàn Quốc Gia',  ico:'💎', minCap:5000000000, minRd:5, minRep:1000, edu:'deg1', bonusPct:1.0, maxSubs:10, fee:500000000 },
+  { tier:5, name:'Cấp 5 • Siêu Tập Đoàn',      ico:'👑', minCap:25000000000,minRd:7, minRep:3000, edu:'mba',  bonusPct:1.5, maxSubs:99, fee:2000000000 }
+];
+const MAJOR_OPEN_KPIS = [
+  { slot:1, minCap:50000000,    minRep:0,    edu:'none', eduLabel:'Không yêu cầu' },
+  { slot:2, minCap:150000000,   minRep:100,  edu:'k12',  eduLabel:'Tốt nghiệp Lớp 12' },
+  { slot:3, minCap:500000000,   minRep:300,  edu:'deg1', eduLabel:'Có bằng ĐH trở lên' },
+  { slot:4, minCap:2000000000,  minRep:800,  edu:'deg2', eduLabel:'Từ 2 bằng ĐH/CFA/MBA/PhD' },
+  { slot:5, minCap:10000000000, minRep:2000, edu:'mba',  eduLabel:'Có bằng MBA hoặc PhD' }
+];
+
+let corpFormType = 'major';
+let corpFormCountry = '';
+let corpFormParent = '';
+
+function checkEduReq(u, req) {
+  const degs = Array.isArray(u.degrees) ? u.degrees : [];
+  if (req === 'none') return true;
+  if (req === 'k12') return (Number(u.k12Done) || 0) >= 12 || degs.length > 0;
+  if (req === 'deg1') return degs.length >= 1;
+  if (req === 'deg2') return degs.length >= 2;
+  if (req === 'mba') return degs.indexOf('mba') >= 0 || degs.indexOf('phd') >= 0;
+  return true;
+}
+function getEduLabel(req) {
+  if (req === 'k12') return 'Tốt nghiệp Lớp 12';
+  if (req === 'deg1') return 'Có bằng Đại học+';
+  if (req === 'deg2') return 'Từ 2 bằng ĐH/CFA/MBA';
+  if (req === 'mba') return 'Có bằng MBA hoặc PhD';
+  return 'Không yêu cầu';
+}
+function getCorpTierInfo(c) {
+  const t = Math.max(1, Math.min(5, Number((c && c.tier) || 1)));
+  return CORP_TIERS[t - 1] || CORP_TIERS[0];
+}
+function getMyMajorCorps(u) {
+  return (DB.companies || []).filter(function(c){ return c && c.owner === u.email && c.type !== 'sub'; });
+}
+function getMajorCountInCountry(u, code) {
+  return getMyMajorCorps(u).filter(function(c){ return c.country === code; }).length;
+}
+function getSubCorpsOf(parentId) {
+  return (DB.companies || []).filter(function(c){ return c && c.type === 'sub' && c.parentId === parentId; });
+}
+
+function getOpenCorpChecklist(u, type, countryCode, parentId) {
+  const rInfo = (typeof window.getFinancialRisk === 'function') ? window.getFinancialRisk(u) : { tier: 0 };
+  const noDistress = rInfo.tier < 1;
+  const items = [];
+
+  if (type === 'major') {
+    const curMajor = getMajorCountInCountry(u, countryCode);
+    const hasSlot = curMajor < MAX_MAJOR_PER_COUNTRY;
+    const kpi = MAJOR_OPEN_KPIS[Math.min(curMajor, MAJOR_OPEN_KPIS.length - 1)];
+    items.push({ ok: hasSlot, text: 'Hạn mức Công ty Lớn tại nước này: ' + curMajor + '/' + MAX_MAJOR_PER_COUNTRY + (hasSlot ? ' (Còn chỗ)' : ' (Đã đầy — hãy mở Công ty Con!)') });
+    items.push({ ok: u.cash >= kpi.minCap, text: 'Vốn điều lệ tối thiểu: ' + fmtVND(kpi.minCap, true) + ' (Có: ' + fmtVND(u.cash, true) + ')' });
+    items.push({ ok: (u.prestige || 0) >= kpi.minRep, text: 'Uy tín CEO tối thiểu: ' + kpi.minRep + ' (Có: ' + (u.prestige || 0) + ')' });
+    if (kpi.edu !== 'none') items.push({ ok: checkEduReq(u, kpi.edu), text: 'Học vấn: ' + kpi.eduLabel });
+    items.push({ ok: noDistress, text: 'Tình trạng tài chính: Không bị Cảnh báo Vỡ Nợ' });
+    return { ok: items.every(function(x){ return x.ok; }), minCap: kpi.minCap, items: items };
+  } else {
+    const majors = getMyMajorCorps(u);
+    const parent = majors.find(function(c){ return c.id === parentId; }) || majors[0] || null;
+    if (!parent) {
+      items.push({ ok: false, text: 'Cần sở hữu ít nhất 1 Công ty Lớn làm Công ty Mẹ' });
+      return { ok: false, minCap: 30000000, items: items };
+    }
+    const pTier = getCorpTierInfo(parent);
+    const curSubs = getSubCorpsOf(parent.id).length;
+    const minCap = 30000000 + curSubs * 15000000;
+    const minRep = (curSubs + 1) * 50;
+    items.push({ ok: curSubs < pTier.maxSubs, text: 'Slot Công ty Con của ' + parent.name + ': ' + curSubs + '/' + (pTier.maxSubs >= 99 ? '∞' : pTier.maxSubs) + ' (Thăng cấp Cty Mẹ để mở thêm)' });
+    items.push({ ok: u.cash >= minCap, text: 'Vốn mở Công ty Con tối thiểu: ' + fmtVND(minCap, true) + ' (Có: ' + fmtVND(u.cash, true) + ')' });
+    items.push({ ok: (u.prestige || 0) >= minRep, text: 'Uy tín CEO tối thiểu: ' + minRep + ' (Có: ' + (u.prestige || 0) + ')' });
+    items.push({ ok: noDistress, text: 'Tình trạng tài chính: Không bị Cảnh báo Vỡ Nợ' });
+    return { ok: items.every(function(x){ return x.ok; }), minCap: minCap, parent: parent, items: items };
+  }
+}
+
+window.upgradeCorpTier = function(id) {
+  const u = me(), c = (DB.companies || []).find(function(x){ return x && x.id === id; });
+  if (!c || c.owner !== u.email) return;
+  const curT = Number(c.tier || 1);
+  if (curT >= 5) return toast('Công ty đã đạt cấp tối đa (Cấp 5)!', 'ok');
+  const next = CORP_TIERS[curT];
+  if (c.capital < next.minCap) return toast('Chưa đủ vốn điều lệ ' + fmtVND(next.minCap, true) + '!', 'err');
+  if ((c.rdLvl || 1) < next.minRd) return toast('Cần nâng R&D lên Lv.' + next.minRd + ' trước!', 'err');
+  if ((u.prestige || 0) < next.minRep) return toast('Cần tối thiểu ' + next.minRep + ' Uy tín CEO!', 'err');
+  if (!checkEduReq(u, next.edu)) return toast('Cần đạt trình độ: ' + getEduLabel(next.edu) + '!', 'err');
+  if (u.cash < next.fee) return toast('Không đủ phí thăng cấp ' + fmtVND(next.fee, true) + '!', 'err');
+  u.cash -= next.fee;
+  c.tier = next.tier;
+  u.prestige = (u.prestige || 0) + next.tier * 40;
+  trackQuest('corp', 1);
+  saveDB(true); updateHeaderAndPill(); renderCorp();
+  toast('🎉 ' + c.name + ' đã thăng lên ' + next.name + ' (+' + next.bonusPct + '% lãi/ngày)!', 'ok');
+};
+
 function renderCorp() {
   const u = me(); if (!u) return;
+  if (!corpFormCountry) corpFormCountry = u.country || 'VN';
+  const myMajors = getMyMajorCorps(u);
+  if (!corpFormParent && myMajors.length) corpFormParent = myMajors[0].id;
+
   let html = '<div class="pills"><button class="pill '+(corpSub==='my'?'active':'')+'" onclick="corpSub=\'my\';renderCorp()">🏢 Công Ty Của Tôi</button><button class="pill '+(corpSub==='new'?'active':'')+'" onclick="corpSub=\'new\';renderCorp()">➕ Thành Lập Mới</button><button class="pill '+(corpSub==='invest'?'active':'')+'" onclick="corpSub=\'invest\';renderCorp()">🤝 Góp Cổ Phần Online</button></div>';
+
   if (corpSub === 'new') {
-    html += '<div class="card"><div class="bold mb-2">🏢 Thành Lập Công Ty Tự Do (195 Quốc Gia)</div><div class="grid-2"><div class="field"><label>Tên Công Ty</label><input id="cName" class="input" placeholder="VD: DL Global..."></div><div class="field"><label>Mã Cổ Phiếu</label><input id="cTick" class="input" maxlength="5" placeholder="VD: DLG"></div></div>'+
+    const majorCnt = getMajorCountInCountry(u, corpFormCountry);
+    const fullMajor = majorCnt >= MAX_MAJOR_PER_COUNTRY;
+    if (fullMajor && corpFormType === 'major' && myMajors.length > 0) corpFormType = 'sub';
+    const chk = getOpenCorpChecklist(u, corpFormType, corpFormCountry, corpFormParent);
+    const ctSel = getCountry(corpFormCountry);
+
+    html += '<div class="card">' +
+      '<div class="row-between mb-2"><div class="bold">🏢 Thành Lập Doanh Nghiệp (Phân Cấp)</div><span class="badge ' + (fullMajor ? 'b-red' : 'b-cyan') + '">' + ctSel.flag + ' Cty Lớn: ' + majorCnt + '/' + MAX_MAJOR_PER_COUNTRY + '</span></div>' +
+      '<div class="grid-2 mb-2">' +
+        '<button class="btn btn-sm ' + (corpFormType==='major'?'btn-gold':'') + '" onclick="corpFormType=\'major\';renderCorp()">🏢 Công Ty Lớn (' + majorCnt + '/5)</button>' +
+        '<button class="btn btn-sm ' + (corpFormType==='sub'?'btn-cyan':'') + '" onclick="corpFormType=\'sub\';renderCorp()">🌿 Công Ty Con</button>' +
+      '</div>' +
+      '<div class="field"><label>Quốc Gia Đặt Trụ Sở (Tối đa 5 Cty Lớn / nước)</label><select id="cCountry" class="select" onchange="corpFormCountry=this.value;renderCorp()">'+COUNTRIES.map(function(c){return '<option value="'+c.code+'" '+(c.code===corpFormCountry?'selected':'')+'>'+c.flag+' '+c.name+'</option>';}).join('')+'</select></div>' +
+      (corpFormType === 'sub'
+        ? '<div class="field"><label>Trực Thuộc Công Ty Mẹ (Công Ty Lớn)</label>' +
+          (myMajors.length
+            ? '<select id="cParent" class="select" onchange="corpFormParent=this.value;renderCorp()">' + myMajors.map(function(m){
+                const pt = getCorpTierInfo(m), sc = getSubCorpsOf(m.id).length;
+                return '<option value="'+m.id+'" '+(m.id===corpFormParent?'selected':'')+'>'+getCountry(m.country).flag+' '+esc(m.name)+' (Cấp '+pt.tier+' • '+sc+'/'+(pt.maxSubs>=99?'∞':pt.maxSubs)+' Cty con)</option>';
+              }).join('') + '</select>'
+            : '<div class="tx-xs c-red">Bạn chưa có Công ty Lớn nào. Hãy mở Công ty Lớn #1 trước!</div>') + '</div>'
+        : '') +
+      '<div class="card-inner mb-2" style="border-color:' + (chk.ok ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.45)') + ';">' +
+        '<div class="bold tx-xs ' + (chk.ok ? 'c-green' : 'c-gold') + ' mb-1">📋 Chỉ Tiêu Bắt Buộc Để Mở (' + (corpFormType==='major'?'Công Ty Lớn':'Công Ty Con') + ')</div>' +
+        chk.items.map(function(it){
+          return '<div class="tx-xs" style="margin-bottom:3px; color:' + (it.ok ? '#6ee7b7' : '#fca5a5') + ';">' + (it.ok ? '✅ ' : '❌ ') + esc(it.text) + '</div>';
+        }).join('') +
+      '</div>' +
+      '<div class="grid-2"><div class="field"><label>Tên Công Ty</label><input id="cName" class="input" placeholder="VD: DL Global..."></div><div class="field"><label>Mã Cổ Phiếu</label><input id="cTick" class="input" maxlength="5" placeholder="VD: DLG"></div></div>'+
       '<div class="field"><label>Ngành Nghề</label><select id="cInd" class="select">'+INDUSTRIES.map(function(i){return '<option>'+i+'</option>';}).join('')+'</select></div>'+
-      '<div class="field"><label>Quốc Gia</label><select id="cCountry" class="select">'+COUNTRIES.map(function(c){return '<option value="'+c.code+'" '+(c.code===u.country?'selected':'')+'>'+c.flag+' '+c.name+'</option>';}).join('')+'</select></div>'+
-      '<div class="grid-2"><div class="field"><label>Vốn điều lệ (≥50tr)</label><input id="cCap" type="number" class="input mono" value="100000000"></div><div class="field"><label>% Gọi vốn</label><input id="cPct" type="number" min="0" max="49" class="input mono" value="25"></div></div>'+
-      '<button class="btn btn-gold btn-full" onclick="createCompany()">Ký Giấy Phép & Thành Lập</button></div>';
+      '<div class="grid-2"><div class="field"><label>Vốn điều lệ (≥'+fmtVND(chk.minCap,true)+')</label><input id="cCap" type="number" class="input mono" value="'+chk.minCap+'"></div><div class="field"><label>% Gọi vốn</label><input id="cPct" type="number" min="0" max="49" class="input mono" value="25"></div></div>'+
+      '<button class="btn btn-gold btn-full" onclick="createCompany()" ' + (chk.ok ? '' : 'disabled') + '>' + (chk.ok ? '✅ Đạt Chỉ Tiêu • Ký Giấy Phép Thành Lập' : '🔒 Chưa Đạt Đủ Chỉ Tiêu Để Mở') + '</button></div>';
   } else if (corpSub === 'my') {
-    const mine = DB.companies.filter(function(c){ return c.owner === u.email; });
-    html += mine.length ? mine.map(function(c){
+    const mine = (DB.companies || []).filter(function(c){ return c && c.owner === u.email; });
+    const majors = mine.filter(function(c){ return c.type !== 'sub'; });
+    const subs = mine.filter(function(c){ return c.type === 'sub'; });
+    const curCountryMajors = getMajorCountInCountry(u, u.country);
+
+    html += '<div class="card-gold"><div class="row-between"><div class="bold tx-sm">🏛️ Hệ Sinh Thái Doanh Nghiệp</div><span class="badge b-cyan">' + getCountry(u.country).flag + ' Cty Lớn: ' + curCountryMajors + '/' + MAX_MAJOR_PER_COUNTRY + '</span></div>' +
+      '<div class="tx-xs muted mt-1">Tổng sở hữu: <b class="c-gold">' + majors.length + ' Công ty Lớn</b> • <b class="c-green">' + subs.length + ' Công ty Con</b>. Nâng cấp Công ty Lớn để mở thêm slot Công ty Con & tăng lãi ngày!</div></div>';
+
+    function renderCorpCard(c, isSub) {
       const ct = getCountry(c.country);
+      const tInfo = getCorpTierInfo(c);
+      const nextT = tInfo.tier < 5 ? CORP_TIERS[tInfo.tier] : null;
       const dp = (typeof window.calcCorpDailyProfit === 'function') ? window.calcCorpDailyProfit(c, u.email) : Math.round((Number(c.capital)||0) * 0.015);
       const mp = dp * 30 + Math.round(dp * 30 * 0.08);
-      const ratePct = (1.5 + Math.max(0, (Number(c.rdLvl||1) - 1)) * 0.3).toFixed(1);
-      return '<div class="card"><div class="row-between mb-1"><div class="bold">'+ct.flag+' '+esc(c.name)+' <span class="badge b-cyan">'+esc(c.ticker||'CORP')+'</span></div><span class="badge b-gold">R&D Lv.'+(c.rdLvl||1)+'</span></div><div class="tx-xs muted mb-1">'+esc(c.industry)+' • Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Cổ đông: '+(c.holders?c.holders.length:1)+'</div>'+
-        '<div class="card-inner mb-2 tx-xs mono" style="border-color:rgba(16,185,129,0.3);"><span class="c-green bold">📈 Lãi ngày ('+ratePct+'%): +'+fmtVND(dp,true)+'</span> • <span class="c-gold">~+'+fmtVND(mp,true)+'/tháng</span></div>'+
-        '<div class="row-wrap"><button class="btn btn-xs btn-green" onclick="corpAct(\''+c.id+'\',\'add\')">+ Tăng vốn 50tr</button><button class="btn btn-xs btn-purple" onclick="corpAct(\''+c.id+'\',\'rd\')">🔬 Nâng R&D (30tr)</button><button class="btn btn-xs btn-cyan" onclick="corpAct(\''+c.id+'\',\'div\')">💰 Chia cổ tức</button></div></div>';
-    }).join('') : '<div class="card tx-sm muted">Chưa có công ty nào.</div>';
+      const childSubs = isSub ? [] : getSubCorpsOf(c.id);
+      const parentObj = isSub ? majors.find(function(x){ return x.id === c.parentId; }) : null;
+      const canUp = nextT && c.capital >= nextT.minCap && (c.rdLvl||1) >= nextT.minRd && (u.prestige||0) >= nextT.minRep && checkEduReq(u, nextT.edu) && u.cash >= nextT.fee;
+
+      return '<div class="card" style="' + (isSub ? 'margin-left:14px; border-color:rgba(6,182,212,0.35);' : 'border-color:var(--gold-border);') + '">' +
+        '<div class="row-between mb-1"><div class="bold tx-sm">' + (isSub ? '↳ 🌿 ' : '🏢 ') + ct.flag + ' ' + esc(c.name) + ' <span class="badge b-cyan">' + esc(c.ticker||'CORP') + '</span></div><span class="badge ' + (isSub ? 'b-purple' : 'b-gold') + '">' + tInfo.ico + ' Cấp ' + tInfo.tier + '</span></div>' +
+        '<div class="tx-xs muted mb-1">' + esc(c.industry) + ' • ' + (isSub ? ('Trực thuộc: <b class="c-cyan">' + esc(parentObj ? parentObj.name : 'Cty Mẹ') + '</b>') : ('Cty Con: <b class="c-green">' + childSubs.length + '/' + (tInfo.maxSubs>=99?'∞':tInfo.maxSubs) + '</b>')) + ' • R&D Lv.' + (c.rdLvl||1) + ' • Vốn: <b class="c-gold mono">' + fmtVND(c.capital,true) + '</b></div>' +
+        '<div class="card-inner mb-2 tx-xs mono" style="border-color:rgba(16,185,129,0.3);"><span class="c-green bold">📈 Lãi ngày: +' + fmtVND(dp,true) + '</span> • <span class="c-gold">~+' + fmtVND(mp,true) + '/tháng</span></div>' +
+        (nextT ? '<div class="tx-xs muted mb-2">Chỉ tiêu lên <b>' + nextT.name + '</b>: Vốn ' + fmtVND(nextT.minCap,true) + ' • R&D Lv.' + nextT.minRd + ' • Uy tín ' + nextT.minRep + (nextT.edu!=='none'?' • ' + getEduLabel(nextT.edu):'') + ' • Phí ' + fmtVND(nextT.fee,true) + '</div>' : '<div class="tx-xs c-gold bold mb-2">👑 Đã đạt Cấp tối đa (Siêu Tập Đoàn Toàn Cầu)!</div>') +
+        '<div class="row-wrap">' +
+          '<button class="btn btn-xs btn-green" onclick="corpAct(\''+c.id+'\',\'add\')">+ Tăng vốn 50tr</button>' +
+          '<button class="btn btn-xs btn-purple" onclick="corpAct(\''+c.id+'\',\'rd\')">🔬 Nâng R&D (30tr)</button>' +
+          '<button class="btn btn-xs btn-cyan" onclick="corpAct(\''+c.id+'\',\'div\')">💰 Chia cổ tức</button>' +
+          (nextT ? '<button class="btn btn-xs ' + (canUp?'btn-gold':'') + '" onclick="upgradeCorpTier(\''+c.id+'\')">⬆️ Thăng Cấp ' + nextT.tier + '</button>' : '') +
+        '</div></div>';
+    }
+
+    if (!mine.length) {
+      html += '<div class="card tx-sm muted">Chưa có công ty nào. Bấm <b>➕ Thành Lập Mới</b> để xem chỉ tiêu & mở công ty đầu tiên!</div>';
+    } else {
+      majors.forEach(function(m) {
+        html += renderCorpCard(m, false);
+        getSubCorpsOf(m.id).forEach(function(s) { html += renderCorpCard(s, true); });
+      });
+      // Render any orphan subsidiaries if parent was closed
+      subs.filter(function(s){ return !majors.some(function(m){ return m.id === s.parentId; }); }).forEach(function(s) {
+        html += renderCorpCard(s, true);
+      });
+    }
   } else {
     html += DB.companies.map(function(c){
       const ct=getCountry(c.country), myH=c.holders.find(function(h){return h.email===u.email;});
-      return '<div class="card"><div class="row-between mb-1"><div class="bold tx-sm">'+ct.flag+' '+esc(c.name)+'</div><span class="badge b-cyan">CEO: '+esc(c.ownerName)+'</span></div><div class="tx-xs muted mb-2">Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Đang góp: <b class="c-green mono">'+fmtVND(myH?myH.amount:0,true)+'</b></div>'+
+      const tInfo = getCorpTierInfo(c);
+      return '<div class="card"><div class="row-between mb-1"><div class="bold tx-sm">'+(c.type==='sub'?'🌿 ':'🏢 ')+ct.flag+' '+esc(c.name)+' <span class="badge b-gold">Cấp '+tInfo.tier+'</span></div><span class="badge b-cyan">CEO: '+esc(c.ownerName)+'</span></div><div class="tx-xs muted mb-2">Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Đang góp: <b class="c-green mono">'+fmtVND(myH?myH.amount:0,true)+'</b></div>'+
         '<div class="row"><button class="btn btn-xs btn-gold" onclick="investCorp(\''+c.id+'\',50000000)">+ Góp 50tr</button>'+(myH&&c.owner!==u.email?'<button class="btn btn-xs btn-red" onclick="withdrawCorp(\''+c.id+'\')">Rút vốn</button>':'')+'</div></div>';
     }).join('');
   }
@@ -2487,13 +2656,31 @@ function renderCorp() {
 window.createCompany = function() {
   const u=me(), name=(document.getElementById('cName').value||'').trim(), tick=(document.getElementById('cTick').value||'CORP').toUpperCase();
   const ind=document.getElementById('cInd').value, code=document.getElementById('cCountry').value, cap=Number(document.getElementById('cCap').value)||0;
-  if(name.length<3||cap<5e7)return toast('Tên ≥3 ký tự & Vốn ≥50tr!','err');
-  if(code!==u.country){const d=getCountry(code); if(u.cash<cap+d.fare)return toast('Không đủ vốn + vé bay!','err'); u.cash-=d.fare; u.country=code;}
-  if(u.cash<cap)return toast('Không đủ vốn!','err');
-  if(!requireHP(10))return;
-  u.cash-=cap;
-  DB.companies.unshift({id:'cmp_'+Date.now(),name:name,ticker:tick,industry:ind,country:code,owner:u.email,ownerName:u.name,capital:cap,rdLvl:1,holders:[{email:u.email,name:u.name,amount:cap}]});
-  trackQuest('corp', 1); saveDB(true); corpSub='my'; updateHeaderAndPill(); renderCorp(); toast('🎉 Thành lập '+name+' thành công!','ok');
+  const pEl = document.getElementById('cParent');
+  const parentId = (corpFormType === 'sub' && pEl) ? pEl.value : corpFormParent;
+  const chk = getOpenCorpChecklist(u, corpFormType, code, parentId);
+  if (!chk.ok) {
+    const firstFail = chk.items.find(function(x){ return !x.ok; });
+    return toast('❌ Chưa đạt chỉ tiêu: ' + (firstFail ? firstFail.text : 'Kiểm tra lại điều kiện!'), 'err');
+  }
+  if (name.length < 3 || cap < chk.minCap) return toast('Tên ≥3 ký tự & Vốn ≥' + fmtVND(chk.minCap, true) + '!', 'err');
+  if (code !== u.country) {
+    const d = getCountry(code);
+    if (u.cash < cap + d.fare) return toast('Không đủ vốn + vé bay (' + fmtVND(d.fare, true) + ')!', 'err');
+    u.cash -= d.fare; u.country = code;
+  }
+  if (u.cash < cap) return toast('Không đủ vốn!', 'err');
+  if (!requireHP(10)) return;
+  u.cash -= cap;
+  const newCorp = {
+    id: 'cmp_' + Date.now(), name: name, ticker: tick, industry: ind, country: code,
+    type: corpFormType, tier: 1, parentId: corpFormType === 'sub' ? (chk.parent ? chk.parent.id : parentId) : null,
+    owner: u.email, ownerName: u.name, capital: cap, rdLvl: 1,
+    holders: [{ email: u.email, name: u.name, amount: cap }]
+  };
+  DB.companies.unshift(newCorp);
+  trackQuest('corp', 1); saveDB(true); corpSub='my'; updateHeaderAndPill(); renderCorp();
+  toast('🎉 Thành lập ' + (corpFormType==='sub'?'Công ty Con ':'Công ty Lớn ') + name + ' thành công!', 'ok');
 };
 window.corpAct = function(id, act) {
   const u=me(), c=DB.companies.find(function(x){return x.id===id;}); if(!c)return;
@@ -2653,10 +2840,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '3.8.1');
+    const relVer = rel.version || (window.APP_VERSION || '3.9.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '3.8.1') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '3.9.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -2717,7 +2904,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.8.1 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.9 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -2773,7 +2960,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v3.8.1 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v3.9 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -2822,11 +3009,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.8.1 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.9 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v3.8.1' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v3.9' : '🟡 Local';
     }
   };
 
@@ -3529,7 +3716,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.8.1 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.9 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3594,15 +3781,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.8.1 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.9 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v3.8.1' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v3.9' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v3.8.1 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v3.9 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
@@ -3639,7 +3826,14 @@ window.onload = bootApp;
     var h = Array.isArray(c.holders) ? c.holders.find(function(x) { return x && x.email === email; }) : null;
     var base = h ? Number(h.amount || 0) : (c.owner === email ? Number(c.capital || 0) : 0);
     if (base <= 0) return 0;
-    var rate = CFG.corpDailyBase + Math.max(0, Number(c.rdLvl || 1) - 1) * CFG.corpRdStep;
+    var tierBonusMap = { 1: 0, 2: 0.003, 3: 0.006, 4: 0.010, 5: 0.015 };
+    var tBonus = tierBonusMap[Number(c.tier || 1)] || 0;
+    var isSub = c.type === 'sub';
+    var rate = (isSub ? 0.012 : CFG.corpDailyBase) + Math.max(0, Number(c.rdLvl || 1) - 1) * CFG.corpRdStep + tBonus;
+    if (!isSub && DB && Array.isArray(DB.companies)) {
+      var subCount = DB.companies.filter(function(s) { return s && s.type === 'sub' && s.parentId === c.id; }).length;
+      rate += Math.min(0.01, subCount * 0.0015);
+    }
     return Math.round(base * rate);
   }
   window.calcCorpDailyProfit = corpDailyProfit;
@@ -3878,7 +4072,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v3.8.1 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v3.9 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -4326,15 +4520,16 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v3.8.1 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v3.9 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '3.8.1';
-  var APP_BUILD   = 381;
+  var APP_VERSION = '3.9.0';
+  var APP_BUILD   = 390;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Thu gọn Thư Mục Ứng Dụng (Menu) thành lưới 4 cột chuẩn iOS siêu gọn — thấy hết nút không cần cuộn.',
-    'Chừa không gian rộng rãi cho các tính năng ở các bản cập nhật tiếp theo.',
-    'Tối ưu chạm mượt và thanh kéo gọn đẹp trên màn hình iPhone.'
+    'Hệ thống Phân Cấp Công Ty 5 cấp (Khởi Nghiệp → Siêu Tập Đoàn Toàn Cầu) kèm nút Thăng Cấp tăng lãi ngày.',
+    'Giới hạn tối đa 5 Công ty Lớn tại mỗi quốc gia — mở thêm sẽ chuyển sang mô hình Công ty Con trực thuộc Công ty Mẹ.',
+    'Chỉ tiêu (KPI) bắt buộc mỗi lần mở công ty (Vốn, Uy tín, Bằng cấp, Không nợ xấu) hiển thị checklist ✅/❌ trực quan.',
+    'Công ty Con giúp mở rộng quy mô không giới hạn theo cấp Công ty Mẹ và cộng thưởng cộng hưởng lợi nhuận.'
   ];
 
   window.APP_VERSION = APP_VERSION;
