@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="3.8.0">
+<meta name="app-version" content="3.8.1">
 <link rel="manifest" href="manifest.json">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.8 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.8.1 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -244,23 +244,49 @@
     border-radius: 0 0 4px 4px; box-shadow: 0 2px 10px rgba(245,158,11,0.6);
   }
 
-  /* MENU DRAWER */
+  /* MENU DRAWER (COMPACT 4-COL APP LIBRARY FOR iPHONE) */
   #menuBackdrop { position: fixed; inset: 0; z-index: 600; background: rgba(0,0,0,0.68); backdrop-filter: blur(4px); }
   #menuDrawer {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 610;
-    max-height: 84vh; overflow-y: auto;
+    max-height: 76vh; overflow-y: auto;
     background: rgba(11,17,33,0.98); border-top: 1px solid var(--gold-border);
-    border-radius: 22px 22px 0 0; padding: 16px 14px 28px;
+    border-radius: 20px 20px 0 0;
+    padding: 8px 12px calc(18px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 -16px 48px rgba(0,0,0,0.75);
   }
-  .menu-tile {
-    background: rgba(30,41,59,0.68); border: 1px solid var(--border);
-    border-radius: 14px; padding: 11px; display: flex; align-items: center; gap: 9px;
-    text-align: left; width: 100%; color: var(--text); cursor: pointer;
+  .menu-handle {
+    width: 38px; height: 4px; border-radius: 99px;
+    background: rgba(148,163,184,0.38); margin: 0 auto 8px;
   }
+  .menu-sec-lbl {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
+    color: var(--muted); margin: 8px 2px 6px; text-transform: uppercase;
+  }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px;
+  }
+  @media (min-width: 600px) {
+    .menu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  }
+  .menu-tile {
+    background: rgba(30,41,59,0.62); border: 1px solid var(--border);
+    border-radius: 13px; padding: 8px 4px 7px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    gap: 5px; text-align: center; width: 100%; color: var(--text); cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+  .menu-tile:active { transform: scale(0.95); border-color: var(--gold-border); }
   .menu-ico {
-    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+  }
+  .menu-ttl {
+    font-size: 10.5px; font-weight: 700; line-height: 1.2; color: var(--text);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .menu-sub {
+    font-size: 9px; line-height: 1.15; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
   }
 
   /* MODAL & TOAST */
@@ -325,7 +351,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v3.8 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v3.8.1 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -394,7 +420,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v3.8 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v3.8.1 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -425,7 +451,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v3.8 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v3.8.1 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -465,7 +491,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.8 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.8.1 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -517,7 +543,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.8</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.8.1</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -561,8 +587,9 @@
 <!-- MENU FOLDER DRAWER -->
 <div id="menuBackdrop" class="hidden" onclick="toggleMenu(false)"></div>
 <div id="menuDrawer" class="hidden">
-  <div class="row-between mb-2">
-    <div class="xbold tx-lg c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.8 PRO</span></div>
+  <div class="menu-handle"></div>
+  <div class="row-between mb-1">
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.8.1</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1208,7 +1235,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v3.8 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v3.8.1 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1344,7 +1371,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.8 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.8.1 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1566,35 +1593,38 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
+  const ver = window.APP_VERSION || '3.8.1';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
-      '<div style="min-width:0;"><div class="bold tx-sm">' + title + '</div><div class="tx-xs muted">' + sub + '</div></div></button>';
+      '<div class="menu-ttl">' + title + '</div>' +
+      (sub ? '<div class="menu-sub">' + sub + '</div>' : '') +
+    '</button>';
   }
   document.getElementById('menuContent').innerHTML =
-    '<div class="tx-xs muted bold mb-1">TÀI SẢN & ĐỜI SỐNG</div>' +
-    '<div class="grid-2 mb-2">' +
-      tile('💎','rgba(245,158,11,0.22)','Nạp Tiền QR SePay','10k→500tr • 100k→10Tỷ',"goView('topup')") +
-      tile('🛒','rgba(168,85,247,0.22)','Cửa Hàng Siêu Cấp','Xe, ĐT, Đồng hồ, Rượu',"goView('shop')") +
-      tile('🍔','rgba(16,185,129,0.22)','Siêu Thị 108 Món','Đồ ăn, Hoa quả, Tủ lạnh',"goView('food')") +
-      tile('🏢','rgba(245,158,11,0.18)','Công Ty Toàn Cầu','195 nước & Góp Cổ Phần',"goView('corp')") +
-      tile('🏙️','rgba(6,182,212,0.2)','Nhà Đất & Chung Cư','Xây dự án 1:1 & M&A',"goView('estate')") +
-      tile('⚖️','rgba(239,68,68,0.22)','Rủi Ro & Phá Sản','Tín dụng, Xiết nợ, Bảo hiểm',"riskSub='health';goView('risk')") +
-      tile('🎲','rgba(245,158,11,0.24)','Thương Vụ Mạo Hiểm','Đầu tư liều ăn x2-x5 vốn',"riskSub='venture';goView('risk')") +
+    '<div class="menu-sec-lbl">Tài sản & Đời sống</div>' +
+    '<div class="menu-grid">' +
+      tile('💎','rgba(245,158,11,0.22)','Nạp SePay','10k→10Tỷ',"goView('topup')") +
+      tile('🛒','rgba(168,85,247,0.22)','Cửa Hàng','77 vật phẩm',"goView('shop')") +
+      tile('🍔','rgba(16,185,129,0.22)','Siêu Thị','108 món ăn',"goView('food')") +
+      tile('🏢','rgba(245,158,11,0.18)','Công Ty','195 nước',"goView('corp')") +
+      tile('🏙️','rgba(6,182,212,0.2)','Nhà & Đất','Chung cư/M&A',"goView('estate')") +
+      tile('⚖️','rgba(239,68,68,0.22)','Phá Sản','Nợ & Bảo hiểm',"riskSub='health';goView('risk')") +
+      tile('🎲','rgba(245,158,11,0.24)','Thương Vụ','Liều x2–x5',"riskSub='venture';goView('risk')") +
     '</div>' +
-    '<div class="tx-xs muted bold mb-1">CỘNG ĐỒNG ONLINE</div>' +
-    '<div class="grid-2 mb-2">' +
-      tile('🤝','rgba(236,72,153,0.2)','Kết Bạn & Chat 1-1','Tìm Gmail & Chuyển tiền',"goView('friends')") +
-      tile('🏆','rgba(245,158,11,0.2)','BXH & Cộng Đồng','Chat, Đấu giá, Siêu dự án',"goView('community')") +
-      tile('🛂','rgba(99,102,241,0.2)','Hộ Chiếu & Máy Bay','Xuất cảnh 195 quốc gia',"goView('world')") +
+    '<div class="menu-sec-lbl">Cộng đồng Online</div>' +
+    '<div class="menu-grid">' +
+      tile('🤝','rgba(236,72,153,0.2)','Bạn Bè','Chat 1-1',"goView('friends')") +
+      tile('🏆','rgba(245,158,11,0.2)','BXH & Chat','Đấu giá',"goView('community')") +
+      tile('🛂','rgba(99,102,241,0.2)','Hộ Chiếu','Bay 195 nước',"goView('world')") +
     '</div>' +
-    '<div class="tx-xs muted bold mb-1">HỆ THỐNG</div>' +
-    '<div class="grid-2">' +
-      tile('👤','rgba(148,163,184,0.2)','Hồ Sơ CEO','Thẻ Khoe CEO / Đổi MK','openProfileModal()') +
-      tile('🎧','rgba(6,182,212,0.22)','Hỗ Trợ Zalo','0358896930',"goView('support')") +
-      tile('🔄','rgba(16,185,129,0.2)','Đồng Bộ Supabase','Cập nhật dữ liệu thật','manualSync()') +
-      tile('🚀','rgba(245,158,11,0.22)','Phiên Bản v3.8.0','Kiểm tra cập nhật & Tin mới','openVersionModal()') +
-      (u.role === 'admin' ? tile('🛡️','rgba(239,68,68,0.25)','Quản Trị Admin','6 Phân khu toàn server',"goView('admin')") : '') +
+    '<div class="menu-sec-lbl">Hệ thống</div>' +
+    '<div class="menu-grid">' +
+      tile('👤','rgba(148,163,184,0.2)','Hồ Sơ CEO','Đổi MK',"openProfileModal()") +
+      tile('🎧','rgba(6,182,212,0.22)','Hỗ Trợ','Zalo 24/7',"goView('support')") +
+      tile('🔄','rgba(16,185,129,0.2)','Đồng Bộ','Supabase',"manualSync()") +
+      tile('🚀','rgba(245,158,11,0.22)','Phiên Bản','v' + esc(ver),'openVersionModal()') +
+      (u.role === 'admin' ? tile('🛡️','rgba(239,68,68,0.25)','Admin','6 phân khu',"goView('admin')") : '') +
     '</div>';
 }
 
@@ -1785,7 +1815,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v3.8 PRO DASHBOARD) ---
+// --- 8.1 HOME (v3.8.1 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -2623,10 +2653,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '3.8.0');
+    const relVer = rel.version || (window.APP_VERSION || '3.8.1');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '3.8.0') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '3.8.1') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -2687,7 +2717,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.8 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.8.1 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -2743,7 +2773,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v3.8 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v3.8.1 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -2792,11 +2822,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.8 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.8.1 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v3.8' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v3.8.1' : '🟡 Local';
     }
   };
 
@@ -3499,7 +3529,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.8 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.8.1 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3564,15 +3594,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.8 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.8.1 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v3.8' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v3.8.1' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v3.8 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v3.8.1 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
@@ -3848,7 +3878,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v3.8 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v3.8.1 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -4296,16 +4326,15 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v3.8 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v3.8.1 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '3.8.0';
-  var APP_BUILD   = 380;
+  var APP_VERSION = '3.8.1';
+  var APP_BUILD   = 381;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Tự động phát hiện & thông báo khi có phiên bản mới (3 kênh: version.json + Supabase Realtime + index.html).',
-    'Nút "Cập Nhật Ngay" tự động phá bộ nhớ đệm (cache) trên Safari iPhone & ứng dụng PWA.',
-    'Popup "Có Gì Mới" tự hiển thị 1 lần sau khi người chơi cập nhật xong.',
-    'Khu Phát Hành Phiên Bản trong Quản Trị Admin — báo cập nhật toàn server trong 8 giây.'
+    'Thu gọn Thư Mục Ứng Dụng (Menu) thành lưới 4 cột chuẩn iOS siêu gọn — thấy hết nút không cần cuộn.',
+    'Chừa không gian rộng rãi cho các tính năng ở các bản cập nhật tiếp theo.',
+    'Tối ưu chạm mượt và thanh kéo gọn đẹp trên màn hình iPhone.'
   ];
 
   window.APP_VERSION = APP_VERSION;
