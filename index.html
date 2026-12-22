@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.0 ONLINE</title>
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
+<link rel="manifest" href="manifest.json">
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.6 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -318,6 +323,75 @@
   .slider::before { content: ''; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* ==================== 6. v3.6 PRO UI/UX ENHANCEMENTS ==================== */
+  .top-header {
+    padding-top: env(safe-area-inset-top, 0px);
+    height: calc(60px + env(safe-area-inset-top, 0px));
+  }
+  #appShell {
+    padding-top: calc(66px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+  }
+  .fb-dock {
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  #livePill {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  .view-sec.active {
+    animation: fadeSlideIn 0.18s ease-out;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .rank-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
+    background: linear-gradient(135deg, rgba(251,191,36,0.22), rgba(217,119,6,0.22));
+    color: #fde68a; border: 1px solid rgba(251,191,36,0.45);
+  }
+  .alloc-bar {
+    display: flex; width: 100%; height: 9px; border-radius: 99px;
+    overflow: hidden; background: rgba(148,163,184,0.14); gap: 1px;
+  }
+  .alloc-seg { height: 100%; transition: width 0.35s ease; }
+  .quest-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 11px; border-radius: 11px;
+    background: rgba(30,41,59,0.52); border: 1px solid rgba(148,163,184,0.14);
+    margin-bottom: 7px;
+  }
+  .quest-row.done { border-color: rgba(16,185,129,0.38); background: rgba(16,185,129,0.08); }
+  .streak-grid {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px;
+  }
+  .streak-day {
+    text-align: center; padding: 6px 2px; border-radius: 9px;
+    background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.16);
+    font-size: 10px; font-weight: 700; color: var(--muted);
+  }
+  .streak-day.claimed { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+  .streak-day.today { background: rgba(245,158,11,0.22); border-color: var(--gold); color: var(--gold-hi); box-shadow: 0 0 10px rgba(245,158,11,0.22); }
+  .cash-float {
+    position: fixed; right: 14px; top: calc(64px + env(safe-area-inset-top, 0px));
+    z-index: 99998; pointer-events: none;
+    font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+    background: rgba(15,23,42,0.92); border: 1px solid var(--green); color: #6ee7b7;
+    animation: floatUpFade 1.8s ease-out forwards;
+  }
+  @keyframes floatUpFade {
+    0%   { opacity: 0; transform: translateY(8px); }
+    15%  { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-28px); }
+  }
+  .port-chip {
+    flex: 0 0 auto; padding: 6px 10px; border-radius: 10px;
+    background: rgba(30,41,59,0.82); border: 1px solid var(--border);
+    cursor: pointer; font-size: 11px;
+  }
+  .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 </style>
 </head>
 <body>
@@ -332,7 +406,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.0</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.6 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -384,7 +458,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.0</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.6</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -428,7 +502,7 @@
 <div id="menuBackdrop" class="hidden" onclick="toggleMenu(false)"></div>
 <div id="menuDrawer" class="hidden">
   <div class="row-between mb-2">
-    <div class="xbold tx-lg c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.0 ONLINE</span></div>
+    <div class="xbold tx-lg c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.6 PRO</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -999,6 +1073,10 @@ function migrateAccount(a) {
   if (!a.dms) a.dms = {};
   if (a.hp == null) a.hp = 100;
   if (a.autoEat == null) a.autoEat = true;
+  if (!a.interestLog) a.interestLog = { corpDay:{}, corpMonth:{}, walletDay:{}, walletMonth:{} };
+  if (!Array.isArray(a.interestHistory)) a.interestHistory = [];
+  if (!a.streak) a.streak = { count:0, lastDay:'' };
+  if (!a.quests) a.quests = { day:'', prog:{}, claimed:{} };
   return a;
 }
 
@@ -1015,6 +1093,179 @@ function genInitialCandles(base, vol) {
   return arr;
 }
 
+const FAKE_BOT_EMAILS = [
+  'vuong.vin@gmail.com', 'thao.viet@gmail.com', 'hung.fpt@gmail.com',
+  'minh.nhua@gmail.com', 'warren.sg@gmail.com'
+];
+const FAKE_BOT_NAMES = [
+  'vượng vin', 'warren sài gòn', 'thảo viet', 'hùng fpt', 'minh nhựa'
+];
+
+function isFakeBotAccount(a, emailKey) {
+  if (!a) return true;
+  const em = String(emailKey || a.email || '').trim().toLowerCase();
+  const nm = String(a.name || '').trim().toLowerCase();
+  return a.role === 'bot' || FAKE_BOT_EMAILS.indexOf(em) >= 0 || FAKE_BOT_NAMES.indexOf(nm) >= 0;
+}
+
+function purgeFakeSeedData() {
+  if (!DB) return;
+  if (DB.accounts && typeof DB.accounts === 'object') {
+    Object.keys(DB.accounts).forEach(function(k) {
+      if (isFakeBotAccount(DB.accounts[k], k)) delete DB.accounts[k];
+    });
+    Object.keys(DB.accounts).forEach(function(k) {
+      const a = DB.accounts[k];
+      if (!a) return;
+      if (Array.isArray(a.friends)) {
+        a.friends = a.friends.filter(function(em) {
+          return FAKE_BOT_EMAILS.indexOf(String(em || '').toLowerCase()) < 0;
+        });
+      }
+      if (a.dms && typeof a.dms === 'object') {
+        FAKE_BOT_EMAILS.forEach(function(em) { delete a.dms[em]; });
+      }
+    });
+  }
+  if (Array.isArray(DB.companies)) {
+    DB.companies = DB.companies.filter(function(c) {
+      if (!c) return false;
+      const own = String(c.owner || '').toLowerCase();
+      return c.id !== 'cmp_ai_1' && FAKE_BOT_EMAILS.indexOf(own) < 0;
+    });
+  }
+  if (Array.isArray(DB.auctions)) {
+    DB.auctions = DB.auctions.filter(function(a) {
+      if (!a) return false;
+      const bidr = String(a.bidder || '').trim().toLowerCase();
+      return a.id !== 'auc1' && a.id !== 'auc2' && FAKE_BOT_NAMES.indexOf(bidr) < 0;
+    });
+  }
+}
+
+/* --- v3.6 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+const CEO_RANKS = [
+  { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
+  { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
+  { id:'r3', title:'Chủ Tịch Tập Đoàn',  ico:'🏢', minNw:10000000000 },
+  { id:'r4', title:'Tài Phiệt Khu Vực',  ico:'💎', minNw:50000000000 },
+  { id:'r5', title:'Tỷ Phú Toàn Cầu',    ico:'👑', minNw:250000000000 },
+  { id:'r6', title:'Đế Vương Tài Chính', ico:'🏆', minNw:1000000000000 }
+];
+const STREAK_REWARDS = [
+  { day:1, cash:15000000,  rep:10 },
+  { day:2, cash:25000000,  rep:15 },
+  { day:3, cash:40000000,  rep:25 },
+  { day:4, cash:60000000,  rep:35 },
+  { day:5, cash:90000000,  rep:50 },
+  { day:6, cash:120000000, rep:75 },
+  { day:7, cash:200000000, rep:150 }
+];
+const DAILY_QUESTS = [
+  { id:'checkin', title:'Điểm danh CEO hôm nay',       goal:1, reward:10000000, rep:10, go:'home' },
+  { id:'trade',   title:'Giao dịch 1 lệnh Thị trường', goal:1, reward:20000000, rep:15, go:'market' },
+  { id:'eat',     title:'Ăn uống nạp năng lượng HP',   goal:1, reward:12000000, rep:8,  go:'food' },
+  { id:'corp',    title:'Quản lý / đầu tư Công ty',    goal:1, reward:30000000, rep:25, go:'corp' }
+];
+
+function getTodayKey(ts) {
+  const d = new Date(ts || Date.now());
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function getYesterdayKey() {
+  return getTodayKey(Date.now() - 86400000);
+}
+function getCeoRank(nw) {
+  let cur = CEO_RANKS[0], next = CEO_RANKS[1];
+  for (let i = 0; i < CEO_RANKS.length; i++) {
+    if (nw >= CEO_RANKS[i].minNw) {
+      cur = CEO_RANKS[i];
+      next = CEO_RANKS[i + 1] || null;
+    }
+  }
+  const pct = next ? Math.min(100, Math.max(0, Math.round((nw - cur.minNw) / (next.minNw - cur.minNw) * 100))) : 100;
+  return { cur: cur, next: next, pct: pct };
+}
+function ensureDailyQuests(u) {
+  if (!u) return;
+  const tk = getTodayKey();
+  if (!u.quests || u.quests.day !== tk) {
+    u.quests = { day: tk, prog: {}, claimed: {} };
+  }
+  if (!u.streak) u.streak = { count: 0, lastDay: '' };
+}
+function trackQuest(id, inc) {
+  const u = me(); if (!u) return;
+  ensureDailyQuests(u);
+  u.quests.prog[id] = (Number(u.quests.prog[id]) || 0) + (inc || 1);
+}
+function showCashFloat(amount) {
+  if (!amount || amount <= 0) return;
+  try {
+    const el = document.createElement('div');
+    el.className = 'cash-float mono';
+    el.textContent = '+' + fmtVND(amount, true);
+    document.body.appendChild(el);
+    setTimeout(function() { el.remove(); }, 1850);
+  } catch (e) {}
+}
+
+window.claimDailyStreak = function() {
+  const u = me(); if (!u) return;
+  ensureDailyQuests(u);
+  const today = getTodayKey();
+  if (u.streak.lastDay === today) return toast('Hôm nay bạn đã điểm danh rồi!', 'ok');
+  const yest = getYesterdayKey();
+  const nextDay = (u.streak.lastDay === yest) ? ((u.streak.count % 7) + 1) : 1;
+  const rw = STREAK_REWARDS[nextDay - 1] || STREAK_REWARDS[0];
+  u.streak.count = nextDay;
+  u.streak.lastDay = today;
+  u.cash = (Number(u.cash) || 0) + rw.cash;
+  u.prestige = (Number(u.prestige) || 0) + rw.rep;
+  trackQuest('checkin', 1);
+  saveDB();
+  updateHeaderAndPill();
+  showCashFloat(rw.cash);
+  renderCurrentView();
+  toast('🎁 Điểm danh Ngày ' + nextDay + ': +' + fmtVND(rw.cash, true) + ' & +' + rw.rep + ' Uy tín!', 'ok');
+};
+
+window.claimDailyQuest = function(id) {
+  const u = me(); if (!u) return;
+  ensureDailyQuests(u);
+  const q = DAILY_QUESTS.find(function(x){ return x.id === id; });
+  if (!q) return;
+  if (u.quests.claimed[id]) return toast('Đã nhận thưởng nhiệm vụ này hôm nay!', 'ok');
+  if ((u.quests.prog[id] || 0) < q.goal) return toast('Chưa hoàn thành nhiệm vụ!', 'err');
+  u.quests.claimed[id] = true;
+  u.cash = (Number(u.cash) || 0) + q.reward;
+  u.prestige = (Number(u.prestige) || 0) + q.rep;
+  saveDB();
+  updateHeaderAndPill();
+  showCashFloat(q.reward);
+  renderCurrentView();
+  toast('🏅 Nhận thưởng: +' + fmtVND(q.reward, true) + ' & +' + q.rep + ' Uy tín!', 'ok');
+};
+
+function calcAssetBreakdown(u) {
+  const cash = Math.max(0, Number(u.cash) || 0);
+  let bank = 0, market = 0, estate = 0;
+  Object.keys(u.banks || {}).forEach(function(k){ const b = u.banks[k]; bank += Math.max(0, (b.bal||0) + (b.sav||0) - (b.loan||0)); });
+  Object.keys(u.portfolio || {}).forEach(function(code){
+    const p = u.portfolio[code], m = (DB.market || []).find(function(x){ return x.code === code; });
+    if (m && p.qty > 0) market += p.qty * m.price;
+  });
+  (u.houses||[]).forEach(function(h){ estate += h.price; });
+  (u.lands||[]).forEach(function(l){ estate += l.price; });
+  (u.garage||[]).forEach(function(g){ estate += g.price * 0.85; });
+  const total = Math.max(1, cash + bank + market + estate);
+  const pCash = Math.round(cash / total * 100);
+  const pBank = Math.round(bank / total * 100);
+  const pMarket = Math.round(market / total * 100);
+  const pEstate = Math.max(0, 100 - pCash - pBank - pMarket);
+  return { cash: cash, bank: bank, market: market, estate: estate, pCash: pCash, pBank: pBank, pMarket: pMarket, pEstate: pEstate };
+}
+
 function initLocalDB() {
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) DB = JSON.parse(raw); } catch (e) { DB = null; }
   if (!DB || !DB.accounts) {
@@ -1027,43 +1278,23 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.0 (Supabase Online)!', ts: Date.now() }],
-      auctions: [
-        { id:'auc1', name:'Biển Số Siêu VIP 30A-999.99', bid:3500000000, bidder:'Vượng Vin' },
-        { id:'auc2', name:'Du Thuyền Siêu Sang 40m', bid:45000000000, bidder:'Thảo Viet' }
-      ],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.6 PRO (Supabase Online)!', ts: Date.now() }],
+      auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
         { id:'mp2', name:'Trạm Vũ Trụ Thương Mại Việt Nam', goal:1000000000000, raised:210000000000 }
       ],
       marketMult: 1, banner: '', audit: []
     };
-    const bots = [
-      ['vuong.vin@gmail.com', 'Vượng Vin', 450000000000],
-      ['thao.viet@gmail.com', 'Thảo Viet', 260000000000],
-      ['hung.fpt@gmail.com', 'Hùng FPT', 180000000000],
-      ['minh.nhua@gmail.com', 'Minh Nhựa', 115000000000],
-      ['warren.sg@gmail.com', 'Warren Sài Gòn', 310000000000]
-    ];
-    bots.forEach(function(b) {
-      const acc = makeAccount(b[0], b[1], sha256('bot_' + b[0]), 'bot', b[2]);
-      acc.k12Done = 12; acc.degrees = ['uni','mba']; acc.prestige = Math.floor(b[2] / 1e8);
-      acc.banks['MABBank'] = { stk:'MAB-' + Math.floor(100000+Math.random()*899999), pin:'123456', bal:b[2]*0.2, sav:0, loan:0 };
-      DB.accounts[b[0]] = acc;
-    });
-    DB.companies.push({
-      id:'cmp_ai_1', name:'VinGlobal AI Holdings', ticker:'VGAI', industry:'Công nghệ AI',
-      country:'VN', owner:'vuong.vin@gmail.com', ownerName:'Vượng Vin',
-      capital:50000000000, openPct:30, rdLvl:2,
-      holders:[{ email:'vuong.vin@gmail.com', name:'Vượng Vin', amount:50000000000 }]
-    });
   }
   if (!DB.sepay) DB.sepay = { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' };
   if (!DB.topupOrders) DB.topupOrders = [];
   if (!DB.usedMarket) DB.usedMarket = [];
   if (!DB.condoMarket) DB.condoMarket = [];
+  if (!Array.isArray(DB.auctions)) DB.auctions = [];
   if (!DB.megaProjects) DB.megaProjects = [{ id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 }];
   if (!DB.marketMult) DB.marketMult = 1;
+  purgeFakeSeedData();
   Object.keys(DB.accounts).forEach(function(k){ migrateAccount(DB.accounts[k]); });
   saveLocal();
 }
@@ -1092,7 +1323,7 @@ async function syncFromSupabase(silent) {
       if (w.condoMarket) DB.condoMarket = w.condoMarket;
       if (w.sepay && w.sepay.acc) DB.sepay = w.sepay;
       if (w.chat && w.chat.length) DB.chat = w.chat;
-      if (w.auctions && w.auctions.length) DB.auctions = w.auctions;
+      if (Array.isArray(w.auctions)) DB.auctions = w.auctions;
       if (w.megaProjects && w.megaProjects.length) DB.megaProjects = w.megaProjects;
       if (w.banner !== undefined) DB.banner = w.banner;
       if (w.marketMult) DB.marketMult = w.marketMult;
@@ -1139,6 +1370,7 @@ async function syncFromSupabase(silent) {
         };
       });
     }
+    purgeFakeSeedData();
     saveLocal();
     if (!silent) toast('🟢 Đã đồng bộ dữ liệu Supabase Online!', 'ok');
     updateHeaderAndPill();
@@ -1423,9 +1655,10 @@ setInterval(function() {
     let inc = 0;
     (u.houses||[]).forEach(function(h){ inc += Math.round(h.rent / 120); });
     (u.maOwned||[]).forEach(function(id){ const t = MA_TARGETS.find(function(x){ return x.id===id; }); if(t) inc += Math.round(t.rev/60); });
-    DB.companies.forEach(function(c){
-      const h = c.holders.find(function(x){ return x.email === u.email; });
-      if (h) inc += Math.round(h.amount * (0.0004 + (c.rdLvl||0)*0.0001));
+    (DB.companies || []).forEach(function(c){
+      if (!c || !Array.isArray(c.holders)) return;
+      const h = c.holders.find(function(x){ return x && x.email === u.email; });
+      if (h) inc += Math.round((Number(h.amount) || 0) * (0.0004 + (c.rdLvl||0)*0.0001));
     });
     if (inc > 0) { u.cash += inc; saveDB(); }
   }
@@ -1452,7 +1685,7 @@ setInterval(function() {
   });
   if (curUser && curView === 'market') {
     if (mktSubTab === 'chart') { drawMarketChart(); updateMarketPriceHeader(); }
-    else renderMarket();
+    else updateMarketListLive();
   }
 }, 1500);
 
@@ -1463,26 +1696,70 @@ function renderCurrentView() {
     topup:renderTopup, shop:renderShop, corp:renderCorp, food:renderFood, estate:renderEstate,
     friends:renderFriends, community:renderCommunity, support:renderSupport, admin:renderAdmin
   };
-  if (map[curView]) map[curView]();
+  try {
+    if (map[curView]) map[curView]();
+  } catch (e) {
+    console.error('renderCurrentView error:', curView, e);
+  }
 }
 
-// --- 8.1 HOME ---
+// --- 8.1 HOME (v3.6 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
+  ensureDailyQuests(u);
   const nw = calcNetWorth(u);
-  const myCorps = DB.companies.filter(function(c){ return c.owner === u.email; });
+  const rk = getCeoRank(nw);
+  const ab = calcAssetBreakdown(u);
+  const myCorps = (DB.companies || []).filter(function(c){ return c.owner === u.email; });
   const eq = u.equipped || {};
   const eqList = [eq.vehicle, eq.phone, eq.jewelry, eq.watch].filter(Boolean);
+  const today = getTodayKey();
+  const checkedIn = u.streak.lastDay === today;
+  const activeDay = checkedIn ? u.streak.count : ((u.streak.lastDay === getYesterdayKey()) ? ((u.streak.count % 7) + 1) : 1);
+
+  const questsHtml = DAILY_QUESTS.map(function(q) {
+    const done = (u.quests.prog[q.id] || 0) >= q.goal;
+    const claimed = !!u.quests.claimed[q.id];
+    const btn = claimed
+      ? '<span class="badge b-green">Đã nhận ✓</span>'
+      : done
+        ? '<button class="btn btn-xs btn-gold" onclick="claimDailyQuest(\'' + q.id + '\')">Nhận ' + fmtVND(q.reward, true) + '</button>'
+        : '<button class="btn btn-xs" onclick="goView(\'' + q.go + '\')">Làm ngay</button>';
+    return '<div class="quest-row ' + (claimed ? 'done' : '') + '">' +
+      '<div style="min-width:0;"><div class="bold tx-xs">' + q.title + '</div><div class="tx-xs muted">Thưởng: <b class="c-gold">' + fmtVND(q.reward, true) + '</b> • +' + q.rep + ' Uy tín</div></div>' +
+      btn + '</div>';
+  }).join('');
+
+  const streakHtml = STREAK_REWARDS.map(function(s) {
+    const isClaimed = checkedIn ? (s.day <= u.streak.count) : (s.day < activeDay);
+    const isToday = !checkedIn && (s.day === activeDay);
+    return '<div class="streak-day ' + (isClaimed ? 'claimed' : isToday ? 'today' : '') + '">' +
+      '<div>N' + s.day + '</div><div class="mono">' + Math.round(s.cash / 1e6) + 'tr</div></div>';
+  }).join('');
 
   document.getElementById('view-home').innerHTML =
     '<div class="card-gold">' +
       '<div class="row-between">' +
-        '<div><div class="tx-xs muted">CEO • ' + esc(u.email) + '</div><div class="xbold tx-lg">' + esc(u.name) + (u.role==='admin'?' <span class="badge b-pink">ADMIN</span>':'') + '</div></div>' +
+        '<div>' +
+          '<div class="row" style="gap:6px; flex-wrap:wrap;"><span class="rank-pill">' + rk.cur.ico + ' ' + rk.cur.title + '</span>' + (u.role==='admin'?'<span class="badge b-pink">ADMIN</span>':'') + '</div>' +
+          '<div class="xbold tx-lg mt-1">' + esc(u.name) + '</div>' +
+          '<div class="tx-xs muted">' + esc(u.email) + ' • Uy tín: <b class="c-gold mono">' + (u.prestige||0).toLocaleString('vi-VN') + '</b></div>' +
+        '</div>' +
         '<button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button>' +
       '</div>' +
+      (rk.next ? '<div class="mt-2"><div class="row-between tx-xs muted mb-1"><span>Tiến độ lên <b>' + rk.next.ico + ' ' + rk.next.title + '</b></span><span class="mono c-gold">' + rk.pct + '%</span></div><div class="prog-track"><div class="prog-bar" style="width:' + rk.pct + '%;"></div></div></div>' : '') +
       '<div class="grid-2 mt-2">' +
         '<div class="card-inner"><div class="tx-xs muted">Tiền mặt (VNĐ)</div><div class="mono xbold tx-md c-gold">' + fmtVND(u.cash) + '</div></div>' +
         '<div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản Ròng</div><div class="mono xbold tx-md c-green">' + fmtVND(nw) + '</div></div>' +
+      '</div>' +
+      '<div class="mt-2">' +
+        '<div class="row-between tx-xs muted mb-1"><span>Phân bổ tài sản</span><span class="mono">Tiền ' + ab.pCash + '% • NH ' + ab.pBank + '% • CK ' + ab.pMarket + '% • BĐS/Đồ ' + ab.pEstate + '%</span></div>' +
+        '<div class="alloc-bar">' +
+          '<div class="alloc-seg" style="width:' + ab.pCash + '%; background:#fbbf24;"></div>' +
+          '<div class="alloc-seg" style="width:' + ab.pBank + '%; background:#06b6d4;"></div>' +
+          '<div class="alloc-seg" style="width:' + ab.pMarket + '%; background:#10b981;"></div>' +
+          '<div class="alloc-seg" style="width:' + ab.pEstate + '%; background:#a855f7;"></div>' +
+        '</div>' +
       '</div>' +
       '<div class="mt-2">' +
         '<div class="row-between tx-xs mb-1"><span>❤️ Thanh Sức Khỏe</span><span class="mono bold ' + (u.hp<25?'c-red':'c-green') + '">' + Math.round(u.hp) + '%</span></div>' +
@@ -1499,10 +1776,19 @@ function renderHome() {
     '</div>' +
 
     '<div class="card">' +
+      '<div class="row-between mb-2"><div class="bold tx-sm">🎁 Điểm Danh 7 Ngày & Nhiệm Vụ CEO</div>' +
+      (checkedIn ? '<span class="badge b-green">Đã điểm danh N' + u.streak.count + '</span>' : '<button class="btn btn-xs btn-gold" onclick="claimDailyStreak()">⚡ Điểm Danh Ngày ' + activeDay + '</button>') +
+      '</div>' +
+      '<div class="streak-grid mb-2">' + streakHtml + '</div>' +
+      questsHtml +
+    '</div>' +
+
+    '<div class="card">' +
       '<div class="row-between mb-1"><div class="bold">🏢 Công Ty Toàn Cầu (' + myCorps.length + ')</div><button class="btn btn-xs btn-gold" onclick="goView(\'corp\')">Quản lý</button></div>' +
       (myCorps.length ? myCorps.map(function(c){
         const ct = getCountry(c.country);
-        return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">' + ct.flag + ' ' + esc(c.name) + '</div><div class="tx-xs muted">' + esc(c.industry) + ' • ' + ct.name + '</div></div><div class="mono bold tx-xs c-gold">' + fmtVND(c.capital,true) + '</div></div>';
+        const dp = (typeof window.calcCorpDailyProfit === 'function') ? window.calcCorpDailyProfit(c, u.email) : Math.round((Number(c.capital)||0) * 0.015);
+        return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">' + ct.flag + ' ' + esc(c.name) + '</div><div class="tx-xs muted">' + esc(c.industry) + ' • ' + ct.name + ' • <b class="c-green">+' + fmtVND(dp,true) + '/ngày</b></div></div><div class="mono bold tx-xs c-gold">' + fmtVND(c.capital,true) + '</div></div>';
       }).join('') : '<div class="tx-xs muted">Chưa có công ty nào. Bấm Thành Lập Công Ty để mở doanh nghiệp tại 195 quốc gia!</div>') +
     '</div>' +
 
@@ -1735,7 +2021,14 @@ function renderMarket() {
   let html = '<div class="pills"><button class="pill ' + (mktSubTab==='chart'?'active':'') + '" onclick="mktSubTab=\'chart\';renderMarket()">🕯️ Biểu Đồ</button><button class="pill ' + (mktSubTab==='board'?'active':'') + '" onclick="mktSubTab=\'board\';renderMarket()">📊 Bảng Điện</button><button class="pill ' + (mktSubTab==='heat'?'active':'') + '" onclick="mktSubTab=\'heat\';renderMarket()">🔥 Heatmap</button><button class="pill ' + (mktSubTab==='watch'?'active':'') + '" onclick="mktSubTab=\'watch\';renderMarket()">⭐ Watchlist</button></div>';
 
   if (mktSubTab === 'chart') {
-    html += '<div class="pills">' + DB.market.map(function(x){ return '<button class="pill ' + (x.code===m.code?'active':'') + '" onclick="mktSel=\'' + x.code + '\';crosshairIdx=-1;renderMarket()">' + x.code + '</button>'; }).join('') + '</div>' +
+    const ownedCodes = Object.keys(u.portfolio || {}).filter(function(k){ return u.portfolio[k] && u.portfolio[k].qty > 0; });
+    const portStrip = ownedCodes.length ? '<div class="pills" style="margin-bottom:6px;">' + ownedCodes.map(function(code){
+      const xm = DB.market.find(function(t){ return t.code === code; });
+      const xp = u.portfolio[code];
+      const xPnl = xm ? (xm.price - xp.avg) * xp.qty * (xp.lev || 1) : 0;
+      return '<div class="port-chip ' + (code===m.code?'sel':'') + '" onclick="mktSel=\'' + code + '\';crosshairIdx=-1;renderMarket()"><b>' + code + '</b> <span class="mono ' + (xPnl>=0?'c-green':'c-red') + '">' + (xPnl>=0?'+':'') + fmtVND(xPnl,true) + '</span></div>';
+    }).join('') + '</div>' : '';
+    html += portStrip + '<div class="pills">' + DB.market.map(function(x){ return '<button class="pill ' + (x.code===m.code?'active':'') + '" onclick="mktSel=\'' + x.code + '\';crosshairIdx=-1;renderMarket()">' + x.code + '</button>'; }).join('') + '</div>' +
     '<div class="card"><div class="row-between mb-1"><div><div class="xbold tx-lg">' + m.code + ' <span class="tx-xs muted">' + esc(m.name) + '</span></div>' +
     '<div id="mktPriceLive" class="mono xbold tx-xl ' + (pct>=0?'c-green':'c-red') + '">' + fmtVND(m.price,false) + ' (' + (pct>=0?'+':'') + pct.toFixed(2) + '%)</div></div>' +
     '<button class="btn btn-xs" onclick="toggleWatch(\'' + m.code + '\')">' + (u.watchlist.indexOf(m.code)>=0?'⭐ Đã lưu':'☆ Lưu') + '</button></div>' +
@@ -1752,7 +2045,7 @@ function renderMarket() {
     html += '<div class="grid-3">' + DB.market.map(function(x){
       const p = ((x.price - x.base) / x.base * 100);
       const bg = p >= 0 ? 'rgba(16,185,129,' + Math.min(0.45, 0.14 + Math.abs(p)/12) + ')' : 'rgba(239,68,68,' + Math.min(0.45, 0.14 + Math.abs(p)/12) + ')';
-      return '<div class="card-inner clickable" style="background:' + bg + '; text-align:center;" onclick="mktSel=\'' + x.code + '\';mktSubTab=\'chart\';renderMarket()"><div class="bold">' + x.code + '</div><div class="mono tx-xs">' + (p>=0?'+':'') + p.toFixed(2) + '%</div></div>';
+      return '<div class="card-inner clickable" data-heat-code="' + x.code + '" style="background:' + bg + '; text-align:center;" onclick="mktSel=\'' + x.code + '\';mktSubTab=\'chart\';renderMarket()"><div class="bold">' + x.code + '</div><div class="mono tx-xs" data-heat-pct="' + x.code + '">' + (p>=0?'+':'') + p.toFixed(2) + '%</div></div>';
     }).join('') + '</div>';
   } else {
     const list = mktSubTab === 'watch' ? DB.market.filter(function(x){ return u.watchlist.indexOf(x.code)>=0; }) : DB.market.filter(function(x){ return mktCat==='all'||x.cat===mktCat; });
@@ -1761,7 +2054,7 @@ function renderMarket() {
     }
     html += list.map(function(x){
       const p = ((x.price - x.base) / x.base * 100), col = p>=6.5?'#c084fc':p<=-6.5?'#22d3ee':p>=0?'#10b981':'#ef4444';
-      return '<div class="card-inner mb-1 row-between clickable" onclick="mktSel=\'' + x.code + '\';mktSubTab=\'chart\';renderMarket()"><div><div class="bold tx-sm">' + x.code + ' <span class="tx-xs muted">' + esc(x.name) + '</span></div></div><div style="text-align:right;"><div class="mono bold" style="color:' + col + ';">' + fmtVND(x.price,false) + '</div><div class="mono tx-xs" style="color:' + col + ';">' + (p>=0?'+':'') + p.toFixed(2) + '%</div></div></div>';
+      return '<div class="card-inner mb-1 row-between clickable" onclick="mktSel=\'' + x.code + '\';mktSubTab=\'chart\';renderMarket()"><div><div class="bold tx-sm">' + x.code + ' <span class="tx-xs muted">' + esc(x.name) + '</span></div></div><div style="text-align:right;"><div class="mono bold" data-board-price="' + x.code + '" style="color:' + col + ';">' + fmtVND(x.price,false) + '</div><div class="mono tx-xs" data-board-pct="' + x.code + '" style="color:' + col + ';">' + (p>=0?'+':'') + p.toFixed(2) + '%</div></div></div>';
     }).join('');
   }
   document.getElementById('view-market').innerHTML = html;
@@ -1773,6 +2066,26 @@ function updateMarketPriceHeader() {
   const pct = ((m.price - m.base) / m.base * 100);
   el.className = 'mono xbold tx-xl ' + (pct>=0?'c-green':'c-red');
   el.textContent = fmtVND(m.price,false) + ' (' + (pct>=0?'+':'') + pct.toFixed(2) + '%)';
+}
+function updateMarketListLive() {
+  if (!DB || !Array.isArray(DB.market)) return;
+  DB.market.forEach(function(x) {
+    const p = ((x.price - x.base) / x.base * 100);
+    const pctTxt = (p >= 0 ? '+' : '') + p.toFixed(2) + '%';
+    const col = p >= 6.5 ? '#c084fc' : p <= -6.5 ? '#22d3ee' : p >= 0 ? '#10b981' : '#ef4444';
+    const bp = document.querySelector('[data-board-price="' + x.code + '"]');
+    if (bp) { bp.textContent = fmtVND(x.price, false); bp.style.color = col; }
+    const bpc = document.querySelector('[data-board-pct="' + x.code + '"]');
+    if (bpc) { bpc.textContent = pctTxt; bpc.style.color = col; }
+    const hc = document.querySelector('[data-heat-code="' + x.code + '"]');
+    if (hc) {
+      hc.style.background = p >= 0
+        ? 'rgba(16,185,129,' + Math.min(0.45, 0.14 + Math.abs(p) / 12) + ')'
+        : 'rgba(239,68,68,' + Math.min(0.45, 0.14 + Math.abs(p) / 12) + ')';
+    }
+    const hpc = document.querySelector('[data-heat-pct="' + x.code + '"]');
+    if (hpc) hpc.textContent = pctTxt;
+  });
 }
 function bindCanvasEvents() {
   const cv = document.getElementById('mktCanvas'); if (!cv) return;
@@ -1854,10 +2167,12 @@ window.placeOrder = function(side) {
     if (vnd < 100000 || u.cash < vnd) return toast('Số tiền mua không hợp lệ!', 'err');
     const qty=(vnd*lev)/m.price, pos=u.portfolio[m.code]||{qty:0,avg:0,lev:1}, nq=pos.qty+qty;
     pos.avg=((pos.qty*pos.avg)+(qty*m.price))/nq; pos.qty=nq; pos.lev=lev; u.portfolio[m.code]=pos; u.cash-=vnd;
+    trackQuest('trade', 1);
     saveDB(); updateHeaderAndPill(); renderMarket(); toast('✅ Đã mua '+m.code,'ok');
   } else {
     const pos=u.portfolio[m.code]; if(!pos||pos.qty<=0)return toast('Chưa giữ '+m.code,'err');
     const proc=Math.round(pos.qty*m.price); u.cash+=proc; delete u.portfolio[m.code];
+    trackQuest('trade', 1);
     saveDB(); updateHeaderAndPill(); renderMarket(); toast('💰 Bán hết '+m.code+' thu '+fmtVND(proc,true),'ok');
   }
 };
@@ -1879,13 +2194,15 @@ function renderBank() {
         (acc?'<div class="grid-3 mb-2"><div class="card-inner"><div class="tx-xs muted">Số dư</div><div class="mono bold tx-xs c-gold">'+fmtVND(acc.bal,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Tiết kiệm</div><div class="mono bold tx-xs c-green">'+fmtVND(acc.sav,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Dư nợ</div><div class="mono bold tx-xs c-red">'+fmtVND(acc.loan,true)+'</div></div></div><div class="row-wrap"><button class="btn btn-xs btn-green" onclick="bankAct(\''+b.id+'\',\'dep\')">+ Nạp 50tr</button><button class="btn btn-xs" onclick="bankAct(\''+b.id+'\',\'wd\')">- Rút 50tr</button><button class="btn btn-xs btn-cyan" onclick="bankAct(\''+b.id+'\',\'sav\')">Gửi TK 50tr</button><button class="btn btn-xs btn-gold" onclick="bankAct(\''+b.id+'\',\'loan\')">Vay 100tr</button></div>':'<button class="btn btn-gold btn-full" onclick="openBankModal(\''+b.id+'\')">Đăng Ký Mở '+b.id+'</button>')+'</div>';
     }).join('');
   } else if (bankSub === 'transfer') {
-    const myBanks = Object.keys(u.banks), peers = Object.values(DB.accounts).filter(function(a){ return a.email !== u.email; });
+    const myBanks = Object.keys(u.banks), peers = Object.values(DB.accounts).filter(function(a){ return a.email !== u.email && !isFakeBotAccount(a); });
     html += '<div class="card"><div class="bold tx-md mb-2">💸 Chuyển Tiền P2P Online (Supabase)</div>'+
-      (myBanks.length ? '<div class="field"><label>Ngân hàng nguồn</label><select id="tfBank" class="select">'+myBanks.map(function(k){return '<option value="'+k+'">'+k+' ('+fmtVND(u.banks[k].bal,true)+')</option>';}).join('')+'</select></div>'+
+      (!myBanks.length ? '<div class="tx-sm muted">Hãy mở ít nhất 1 ngân hàng trước!</div>' :
+      !peers.length ? '<div class="tx-sm muted">Chưa có người chơi online khác để chuyển tiền.</div>' :
+      '<div class="field"><label>Ngân hàng nguồn</label><select id="tfBank" class="select">'+myBanks.map(function(k){return '<option value="'+k+'">'+k+' ('+fmtVND(u.banks[k].bal,true)+')</option>';}).join('')+'</select></div>'+
         '<div class="field"><label>Người nhận</label><select id="tfTo" class="select">'+peers.map(function(p){return '<option value="'+p.email+'">'+esc(p.name)+' ('+esc(p.email)+')</option>';}).join('')+'</select></div>'+
         '<div class="field"><label>Số tiền (VNĐ)</label><input id="tfAmt" type="number" class="input mono" value="10000000"></div>'+
         '<div class="field"><label>Mã PIN 6 số</label><input id="tfPin" type="password" maxlength="6" class="input mono"></div>'+
-        '<button class="btn btn-gold btn-full" onclick="doTransfer()">Xác Nhận Chuyển Khoản</button>' : '<div class="tx-sm muted">Hãy mở ít nhất 1 ngân hàng trước!</div>') + '</div>';
+        '<button class="btn btn-gold btn-full" onclick="doTransfer()">Xác Nhận Chuyển Khoản</button>') + '</div>';
   } else {
     const area = (u.houses||[]).reduce(function(s,h){return s+h.area;},0)+(u.lands||[]).reduce(function(s,l){return s+l.area;},0);
     const eCost=calcEvnBill(u.bills.kwh), wCost=u.bills.water*12500, lTax=Math.round(area*18000), total=eCost+wCost+lTax;
@@ -1969,7 +2286,11 @@ function renderCorp() {
     const mine = DB.companies.filter(function(c){ return c.owner === u.email; });
     html += mine.length ? mine.map(function(c){
       const ct = getCountry(c.country);
-      return '<div class="card"><div class="row-between mb-1"><div class="bold">'+ct.flag+' '+esc(c.name)+' <span class="badge b-cyan">'+esc(c.ticker||'CORP')+'</span></div><span class="badge b-gold">R&D Lv.'+(c.rdLvl||1)+'</span></div><div class="tx-xs muted mb-2">'+esc(c.industry)+' • Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Cổ đông: '+c.holders.length+'</div>'+
+      const dp = (typeof window.calcCorpDailyProfit === 'function') ? window.calcCorpDailyProfit(c, u.email) : Math.round((Number(c.capital)||0) * 0.015);
+      const mp = dp * 30 + Math.round(dp * 30 * 0.08);
+      const ratePct = (1.5 + Math.max(0, (Number(c.rdLvl||1) - 1)) * 0.3).toFixed(1);
+      return '<div class="card"><div class="row-between mb-1"><div class="bold">'+ct.flag+' '+esc(c.name)+' <span class="badge b-cyan">'+esc(c.ticker||'CORP')+'</span></div><span class="badge b-gold">R&D Lv.'+(c.rdLvl||1)+'</span></div><div class="tx-xs muted mb-1">'+esc(c.industry)+' • Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Cổ đông: '+(c.holders?c.holders.length:1)+'</div>'+
+        '<div class="card-inner mb-2 tx-xs mono" style="border-color:rgba(16,185,129,0.3);"><span class="c-green bold">📈 Lãi ngày ('+ratePct+'%): +'+fmtVND(dp,true)+'</span> • <span class="c-gold">~+'+fmtVND(mp,true)+'/tháng</span></div>'+
         '<div class="row-wrap"><button class="btn btn-xs btn-green" onclick="corpAct(\''+c.id+'\',\'add\')">+ Tăng vốn 50tr</button><button class="btn btn-xs btn-purple" onclick="corpAct(\''+c.id+'\',\'rd\')">🔬 Nâng R&D (30tr)</button><button class="btn btn-xs btn-cyan" onclick="corpAct(\''+c.id+'\',\'div\')">💰 Chia cổ tức</button></div></div>';
     }).join('') : '<div class="card tx-sm muted">Chưa có công ty nào.</div>';
   } else {
@@ -1990,21 +2311,21 @@ window.createCompany = function() {
   if(!requireHP(10))return;
   u.cash-=cap;
   DB.companies.unshift({id:'cmp_'+Date.now(),name:name,ticker:tick,industry:ind,country:code,owner:u.email,ownerName:u.name,capital:cap,rdLvl:1,holders:[{email:u.email,name:u.name,amount:cap}]});
-  saveDB(true); corpSub='my'; updateHeaderAndPill(); renderCorp(); toast('🎉 Thành lập '+name+' thành công!','ok');
+  trackQuest('corp', 1); saveDB(true); corpSub='my'; updateHeaderAndPill(); renderCorp(); toast('🎉 Thành lập '+name+' thành công!','ok');
 };
 window.corpAct = function(id, act) {
   const u=me(), c=DB.companies.find(function(x){return x.id===id;}); if(!c)return;
   if(act==='add'){if(u.cash<5e7)return toast('Không đủ 50tr!','err'); u.cash-=5e7; c.capital+=5e7; c.holders.find(function(x){return x.email===u.email;}).amount+=5e7;}
   else if(act==='rd'){if(u.cash<3e7)return toast('Không đủ 30tr!','err'); u.cash-=3e7; c.rdLvl=(c.rdLvl||1)+1;}
   else{u.cash+=Math.round(c.capital*0.03);}
-  saveDB(true); updateHeaderAndPill(); renderCorp(); toast('✅ Thành công!','ok');
+  trackQuest('corp', 1); saveDB(true); updateHeaderAndPill(); renderCorp(); toast('✅ Thành công!','ok');
 };
 window.investCorp = function(id, amt) {
   const u=me(), c=DB.companies.find(function(x){return x.id===id;}); if(!c||u.cash<amt)return toast('Không đủ tiền!','err');
   u.cash-=amt; c.capital+=amt;
   let h=c.holders.find(function(x){return x.email===u.email;});
   if(h)h.amount+=amt; else c.holders.push({email:u.email,name:u.name,amount:amt});
-  saveDB(true); updateHeaderAndPill(); renderCorp(); toast('🤝 Đã góp 50tr!','ok');
+  trackQuest('corp', 1); saveDB(true); updateHeaderAndPill(); renderCorp(); toast('🤝 Đã góp 50tr!','ok');
 };
 window.withdrawCorp = function(id) {
   const u=me(), c=DB.companies.find(function(x){return x.id===id;}), idx=c.holders.findIndex(function(x){return x.email===u.email;});
@@ -2031,8 +2352,8 @@ function renderFood() {
   }
   document.getElementById('view-food').innerHTML = html;
 }
-window.buyFood = function(id, eat) { const u=me(),f=FOODS.find(function(x){return x.id===id;}); if(!f||u.cash<f.price)return toast('Không đủ tiền!','err'); u.cash-=f.price; if(eat){u.hp=Math.min(100,u.hp+f.hp);toast(f.ico+' +'+f.hp+'% HP!','ok');}else{u.fridge[id]=(u.fridge[id]||0)+1;toast('🧊 Đã cất tủ lạnh!','ok');} saveDB(); updateHeaderAndPill(); renderFood(); };
-window.eatFridge = function(id) { const u=me(),f=FOODS.find(function(x){return x.id===id;}); if(!u.fridge[id])return; u.fridge[id]--; u.hp=Math.min(100,u.hp+f.hp); saveDB(); updateHeaderAndPill(); renderFood(); toast(f.ico+' +'+f.hp+'% HP!','ok'); };
+window.buyFood = function(id, eat) { const u=me(),f=FOODS.find(function(x){return x.id===id;}); if(!f||u.cash<f.price)return toast('Không đủ tiền!','err'); u.cash-=f.price; if(eat){u.hp=Math.min(100,u.hp+f.hp);trackQuest('eat',1);toast(f.ico+' +'+f.hp+'% HP!','ok');}else{u.fridge[id]=(u.fridge[id]||0)+1;toast('🧊 Đã cất tủ lạnh!','ok');} saveDB(); updateHeaderAndPill(); renderFood(); };
+window.eatFridge = function(id) { const u=me(),f=FOODS.find(function(x){return x.id===id;}); if(!u.fridge[id])return; u.fridge[id]--; u.hp=Math.min(100,u.hp+f.hp); trackQuest('eat',1); saveDB(); updateHeaderAndPill(); renderFood(); toast(f.ico+' +'+f.hp+'% HP!','ok'); };
 
 // --- 8.10 REAL ESTATE, CONDO & M&A ---
 function renderEstate() {
@@ -2058,12 +2379,12 @@ window.buyMA = function(id) { const u=me(),t=MA_TARGETS.find(function(x){return 
 // --- 8.11 FRIENDS & COMMUNITY ONLINE ---
 function renderFriends() {
   const u = me(); if (!u) return;
-  const others = Object.values(DB.accounts).filter(function(a){ return a.email !== u.email; });
-  let html = '<div class="card"><div class="bold mb-2">🤝 Bạn Bè & Người Chơi Online ('+others.length+')</div>'+others.map(function(p){
+  const others = Object.values(DB.accounts).filter(function(a){ return a.email !== u.email && !isFakeBotAccount(a); });
+  let html = '<div class="card"><div class="bold mb-2">🤝 Bạn Bè & Người Chơi Online ('+others.length+')</div>'+(others.length ? others.map(function(p){
     const isF = u.friends.indexOf(p.email)>=0;
-    return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+esc(p.name)+(p.role!=='bot'?' <span class="badge b-green">Online</span>':'')+'</div><div class="tx-xs muted">'+esc(p.email)+' • '+fmtVND(calcNetWorth(p),true)+'</div></div><div class="row">'+
+    return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+esc(p.name)+' <span class="badge b-green">Online</span></div><div class="tx-xs muted">'+esc(p.email)+' • '+fmtVND(calcNetWorth(p),true)+'</div></div><div class="row">'+
       (isF?'<button class="btn btn-xs btn-cyan" onclick="dmPeer=\''+p.email+'\';renderFriends()">💬 Nhắn</button><button class="btn btn-xs btn-gold" onclick="quickGift(\''+p.email+'\')">💸 10tr</button>':'<button class="btn btn-xs btn-green" onclick="addFriend(\''+p.email+'\')">+ Kết bạn</button>')+'</div></div>';
-  }).join('')+'</div>';
+  }).join('') : '<div class="tx-xs muted">Chưa có người chơi online khác. Hãy rủ bạn bè đăng ký để cùng giao lưu & góp vốn!</div>')+'</div>';
   if (dmPeer && DB.accounts[dmPeer]) {
     const peer=DB.accounts[dmPeer], msgs=u.dms[dmPeer]||[];
     html += '<div class="card"><div class="row-between mb-1"><div class="bold">💬 '+esc(peer.name)+'</div><button class="btn btn-xs" onclick="dmPeer=null;renderFriends()">Đóng</button></div><div style="max-height:170px; overflow-y:auto; margin-bottom:8px;">'+(msgs.length?msgs.map(function(m){return '<div class="tx-xs mb-1"><b>'+esc(m.from)+':</b> '+esc(m.text)+'</div>';}).join(''):'<div class="tx-xs muted">Chưa có tin nhắn.</div>')+'</div><div class="row"><input id="dmIn" class="input" placeholder="Nhập tin..."><button class="btn btn-gold" onclick="sendDM()">Gửi</button></div></div>';
@@ -2077,12 +2398,18 @@ window.sendDM = function() { const u=me(),t=(document.getElementById('dmIn').val
 function renderCommunity() {
   let html = '<div class="pills"><button class="pill '+(commSub==='lb'?'active':'')+'" onclick="commSub=\'lb\';renderCommunity()">🏆 BXH Toàn Server</button><button class="pill '+(commSub==='chat'?'active':'')+'" onclick="commSub=\'chat\';renderCommunity()">💬 Phòng Chat</button><button class="pill '+(commSub==='auc'?'active':'')+'" onclick="commSub=\'auc\';renderCommunity()">🔨 Đấu Giá</button><button class="pill '+(commSub==='mega'?'active':'')+'" onclick="commSub=\'mega\';renderCommunity()">🚀 Siêu Dự Án</button></div>';
   if (commSub === 'lb') {
-    const arr = Object.values(DB.accounts).map(function(a){return {name:a.name,nw:calcNetWorth(a),isMe:a.email===curUser,real:a.role!=='bot'};}).sort(function(a,b){return b.nw-a.nw;});
-    html += '<div class="card">'+arr.map(function(a,i){return '<div class="card-inner mb-1 row-between"><div class="bold tx-sm">#'+(i+1)+' '+esc(a.name)+(a.isMe?' <span class="badge b-gold">BẠN</span>':a.real?' <span class="badge b-green">Online</span>':'')+'</div><div class="mono bold c-gold">'+fmtVND(a.nw,true)+'</div></div>';}).join('')+'</div>';
+    const arr = Object.values(DB.accounts)
+      .filter(function(a){ return !isFakeBotAccount(a); })
+      .map(function(a){ const nw = calcNetWorth(a); return {name:a.name, nw:nw, rank:getCeoRank(nw).cur, isMe:a.email===curUser}; })
+      .sort(function(a,b){return b.nw-a.nw;});
+    html += '<div class="card">'+(arr.length ? arr.map(function(a,i){
+      const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+      return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+medal+' '+esc(a.name)+(a.isMe?' <span class="badge b-gold">BẠN</span>':' <span class="badge b-green">Online</span>')+'</div><div class="tx-xs muted">'+a.rank.ico+' '+a.rank.title+'</div></div><div class="mono bold c-gold">'+fmtVND(a.nw,true)+'</div></div>';
+    }).join('') : '<div class="tx-xs muted">Chưa có người chơi nào trên BXH.</div>')+'</div>';
   } else if (commSub === 'chat') {
     html += '<div class="card"><div style="max-height:240px; overflow-y:auto; margin-bottom:10px;">'+DB.chat.map(function(c){return '<div class="card-inner mb-1 tx-xs"><b class="c-gold">'+esc(c.from)+':</b> '+esc(c.text)+'</div>';}).join('')+'</div><div class="row"><input id="gChatIn" class="input" placeholder="Nhập tin nhắn toàn server..."><button class="btn btn-gold" onclick="sendGlobalChat()">Gửi</button></div></div>';
   } else if (commSub === 'auc') {
-    html += '<div class="card">'+DB.auctions.map(function(a,i){return '<div class="card-inner mb-2 row-between"><div><div class="bold tx-sm">🔨 '+esc(a.name)+'</div><div class="tx-xs muted">Dẫn đầu: <b>'+esc(a.bidder)+'</b> • <span class="mono c-gold">'+fmtVND(a.bid,true)+'</span></div></div><button class="btn btn-xs btn-gold" onclick="bidAuction('+i+')">+10%</button></div>';}).join('')+'</div>';
+    html += '<div class="card">'+((DB.auctions && DB.auctions.length) ? DB.auctions.map(function(a,i){return '<div class="card-inner mb-2 row-between"><div><div class="bold tx-sm">🔨 '+esc(a.name)+'</div><div class="tx-xs muted">Dẫn đầu: <b>'+esc(a.bidder)+'</b> • <span class="mono c-gold">'+fmtVND(a.bid,true)+'</span></div></div><button class="btn btn-xs btn-gold" onclick="bidAuction('+i+')">+10%</button></div>';}).join('') : '<div class="tx-xs muted">Chưa có vật phẩm đấu giá nào. Admin có thể mở phiên đấu giá mới trong mục Quản trị.</div>')+'</div>';
   } else {
     html += '<div class="card">'+(DB.megaProjects||[]).map(function(p,i){
       const pct = Math.min(100, Math.round(p.raised / p.goal * 100));
@@ -2185,7 +2512,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="badge b-gold">👑 THẺ HỒ SƠ CEO</span><span class="tx-xs muted">v3.0 ONLINE</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.6 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -2200,36 +2527,70 @@ window.changePw = function() {
   me().passHash=sha256(p); saveDB(); closeModal(); toast('✅ Đã đổi mật khẩu!','ok');
 };
 
-/* ==================== 9. BOOTSTRAP ==================== */
-window.onload = async function() {
-  initLocalDB();
-  await syncFromSupabase(true);
+/* ==================== 9. BOOTSTRAP (INSTANT LOAD, ZERO-FREEZE) ==================== */
+let __appBooted = false;
+function bootApp() {
+  if (__appBooted) return;
+  __appBooted = true;
+  try { initLocalDB(); } catch (e) { console.error('initLocalDB:', e); }
+  let loggedIn = false;
   try {
     const sess = localStorage.getItem(STORE_KEY + '_sess');
-    if (sess && DB.accounts[sess] && !DB.accounts[sess].banned) {
-      curUser = sess; enterApp(); return;
+    if (sess && DB && DB.accounts && DB.accounts[sess] && !DB.accounts[sess].banned && !isFakeBotAccount(DB.accounts[sess], sess)) {
+      curUser = sess;
+      enterApp();
+      loggedIn = true;
     }
   } catch (e) {}
-  document.getElementById('authScreen').classList.remove('hidden');
-  document.getElementById('appShell').classList.add('hidden');
-};
+  if (!loggedIn) {
+    document.getElementById('authScreen').classList.remove('hidden');
+    document.getElementById('appShell').classList.add('hidden');
+  }
+  setTimeout(function() {
+    syncFromSupabase(true).then(function() {
+      if (!curUser) {
+        try {
+          const sess = localStorage.getItem(STORE_KEY + '_sess');
+          if (sess && DB && DB.accounts && DB.accounts[sess] && !DB.accounts[sess].banned && !isFakeBotAccount(DB.accounts[sess], sess)) {
+            curUser = sess;
+            enterApp();
+          }
+        } catch (e) {}
+      }
+    }).catch(function(){});
+  }, 60);
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootApp);
+} else {
+  setTimeout(bootApp, 0);
+}
+window.onload = bootApp;
 </script>
   <script>
-/* ==================== v3.1 HOTFIX: SEPAY SAVE & SYNC ==================== */
+/* ==================== v3.6 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
   var worldDirty = false;
   var lastWorldSaveAt = 0;
+  var userSaving = false;
+  var userSaveQueued = false;
+  var localCashDirtyUntil = 0;
   var lastSepayMsg = '';
   var lastSepayOk = null;
   var forcePullWorld = false;
+  var lastTouchAt = 0;
+
+  ['pointerdown', 'touchstart', 'scroll'].forEach(function(evt) {
+    window.addEventListener(evt, function() { lastTouchAt = Date.now(); }, { passive: true });
+  });
 
   SB.lastErr = '';
 
   SB.req = async function(path, method, body, extraHeaders) {
     var ctrl = new AbortController();
-    var timer = setTimeout(function() { ctrl.abort(); }, 12000);
+    var timer = setTimeout(function() { ctrl.abort(); }, 5000);
     try {
       var headers = Object.assign({
         'apikey': SUPABASE_KEY,
@@ -2246,7 +2607,7 @@ window.onload = async function() {
       return txt ? JSON.parse(txt) : null;
     } catch (e) {
       clearTimeout(timer);
-      if (e && e.name === 'AbortError') throw new Error('Quá thời gian chờ (12s)');
+      if (e && e.name === 'AbortError') throw new Error('Quá thời gian chờ (5s)');
       throw e;
     }
   };
@@ -2256,11 +2617,11 @@ window.onload = async function() {
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.1</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.6 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v3.1' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v3.6' : '🟡 Local';
     }
   };
 
@@ -2275,6 +2636,31 @@ window.onload = async function() {
     }
     updateServerBadges();
     return sbOnline;
+  };
+
+  var origUpsertUser = SB.upsertUser;
+  SB.upsertUser = async function(u) {
+    if (!sbOnline || !u || u.role === 'bot') return false;
+    if (curUser && u.email === curUser) {
+      localCashDirtyUntil = Date.now() + 9000;
+      if (userSaving) {
+        userSaveQueued = true;
+        return true;
+      }
+      userSaving = true;
+      try {
+        do {
+          userSaveQueued = false;
+          var latest = me();
+          if (latest) await origUpsertUser.call(SB, latest);
+        } while (userSaveQueued);
+        localCashDirtyUntil = Date.now() + 1800;
+        return true;
+      } finally {
+        userSaving = false;
+      }
+    }
+    return await origUpsertUser.call(SB, u);
   };
 
   async function runSaveWorldOnce() {
@@ -2352,7 +2738,10 @@ window.onload = async function() {
   saveDB = function(syncWorld) {
     saveLocal();
     var u = me();
-    if (sbOnline && u) SB.upsertUser(u);
+    if (u) {
+      localCashDirtyUntil = Date.now() + 9000;
+      if (sbOnline) SB.upsertUser(u);
+    }
     if (syncWorld) {
       worldDirty = true;
       lastWorldSaveAt = Date.now();
@@ -2360,6 +2749,7 @@ window.onload = async function() {
     }
   };
 
+  var lastSyncSignature = '';
   syncFromSupabase = async function(silent) {
     if (sbSyncing || worldSaving) return;
     sbSyncing = true;
@@ -2370,13 +2760,20 @@ window.onload = async function() {
         return;
       }
 
-      var skipWorldPull = !forcePullWorld && (worldDirty || (Date.now() - lastWorldSaveAt < 12000));
+      var skipWorldPull = !forcePullWorld && (worldDirty || (Date.now() - lastWorldSaveAt < 10000));
+      var uCur = me();
+      var pWorld = !skipWorldPull ? SB.fetchWorld().catch(function(){ return null; }) : Promise.resolve('SKIP');
+      var pUsers = SB.fetchAllUsers().catch(function(){ return null; });
+      var pOrders = SB.fetchOrders(uCur && uCur.role !== 'admin' ? uCur.email : null).catch(function(){ return null; });
+
+      var results = await Promise.all([pWorld, pUsers, pOrders]);
+      var w = results[0], rows = results[1], ords = results[2];
+
       if (!skipWorldPull) {
-        var w = await SB.fetchWorld();
-        if (w && Object.keys(w).length > 0) {
-          if (w.companies) DB.companies = w.companies;
-          if (w.usedMarket) DB.usedMarket = w.usedMarket;
-          if (w.condoMarket) DB.condoMarket = w.condoMarket;
+        if (w && typeof w === 'object' && Object.keys(w).length > 0) {
+          if (Array.isArray(w.companies)) DB.companies = w.companies;
+          if (Array.isArray(w.usedMarket)) DB.usedMarket = w.usedMarket;
+          if (Array.isArray(w.condoMarket)) DB.condoMarket = w.condoMarket;
           if (w.sepay && (w.sepay.acc || w.sepay.bank)) {
             DB.sepay = {
               bank: String(w.sepay.bank || 'MB').trim().toUpperCase(),
@@ -2384,32 +2781,35 @@ window.onload = async function() {
               name: String(w.sepay.name || '').trim().toUpperCase()
             };
           }
-          if (w.chat && w.chat.length) DB.chat = w.chat;
-          if (w.auctions && w.auctions.length) DB.auctions = w.auctions;
-          if (w.megaProjects && w.megaProjects.length) DB.megaProjects = w.megaProjects;
+          if (Array.isArray(w.chat) && w.chat.length) DB.chat = w.chat;
+          if (Array.isArray(w.auctions)) DB.auctions = w.auctions;
+          if (Array.isArray(w.megaProjects) && w.megaProjects.length) DB.megaProjects = w.megaProjects;
           if (w.banner !== undefined) DB.banner = w.banner;
           if (w.marketMult) DB.marketMult = w.marketMult;
-          if (w.audit) DB.audit = w.audit;
-        } else {
-          await SB.saveWorld();
+          if (Array.isArray(w.audit)) DB.audit = w.audit;
         }
       } else if (worldDirty) {
-        await SB.saveWorld();
+        SB.saveWorld();
       }
 
-      var rows = await SB.fetchAllUsers();
+      var canAcceptServerCash = (!userSaving && Date.now() > localCashDirtyUntil) || !silent;
       if (Array.isArray(rows)) {
         rows.forEach(function(r) {
+          if (!r || !r.email) return;
           var obj = migrateAccount(Object.assign({}, r.data || {}, {
             email: r.email,
             passHash: r.pass_hash,
             name: r.display_name,
             role: r.email === ADMIN_EMAIL ? 'admin' : r.role,
-            cash: Number(r.balance_vnd)
+            cash: Number(r.balance_vnd) || 0
           }));
           if (curUser && r.email === curUser && DB.accounts[curUser]) {
-            var localCash = DB.accounts[curUser].cash;
-            if (obj.cash > localCash) DB.accounts[curUser].cash = obj.cash;
+            var localCash = Number(DB.accounts[curUser].cash) || 0;
+            if (canAcceptServerCash && obj.cash > localCash) {
+              var diff = obj.cash - localCash;
+              DB.accounts[curUser].cash = obj.cash;
+              if (diff >= 1000000) showCashFloat(diff);
+            }
             DB.accounts[curUser].banned = obj.banned;
             DB.accounts[curUser].role = obj.role;
           } else {
@@ -2418,8 +2818,6 @@ window.onload = async function() {
         });
       }
 
-      var u = me();
-      var ords = await SB.fetchOrders(u && u.role !== 'admin' ? u.email : null);
       if (Array.isArray(ords)) {
         DB.topupOrders = ords.map(function(r) {
           return {
@@ -2435,16 +2833,30 @@ window.onload = async function() {
         });
       }
 
+      purgeFakeSeedData();
       saveLocal();
       if (!silent) toast('🟢 Đã đồng bộ dữ liệu Supabase Online!', 'ok');
       updateHeaderAndPill();
 
+      var sig = JSON.stringify({
+        u: curUser ? (DB.accounts[curUser] && DB.accounts[curUser].cash) : 0,
+        cnt: Object.keys(DB.accounts).length,
+        chat: (DB.chat || []).length,
+        auc: (DB.auctions || []).length,
+        cmp: (DB.companies || []).length,
+        ord: (DB.topupOrders || []).map(function(x){ return x.code + ':' + x.status; }).slice(0, 6).join(','),
+        ban: DB.banner || ''
+      });
+      var changed = sig !== lastSyncSignature;
+      lastSyncSignature = sig;
+
       var ae = document.activeElement;
       var isTyping = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
+      var isInteracting = (Date.now() - lastTouchAt) < 2500;
       var inAdminForm = (curView === 'admin' && (admSub === 'sepay' || admSub === 'comm' || admSub === 'events'));
       if (curUser && !silent) {
         renderCurrentView();
-      } else if (curUser && !isTyping && !inAdminForm && ['home','community','friends','topup','admin','corp','shop'].indexOf(curView) >= 0) {
+      } else if (curUser && changed && !isTyping && !isInteracting && !inAdminForm && ['home','community','friends','topup','admin','corp','shop'].indexOf(curView) >= 0) {
         renderCurrentView();
       }
     } catch (e) {
@@ -2532,197 +2944,7 @@ window.onload = async function() {
   setInterval(function() {
     if (!DB || sbOnline || sbSyncing || worldSaving) return;
     syncFromSupabase(true);
-  }, 10000);
-})();
-</script>
-  <script>
-/* ==================== v3.2 HOTFIX: REAL VIETQR + NO FAKE SVG ==================== */
-(function() {
-  var lastQrKey = '';
-  var qrOk = false;
-  var qrLoading = false;
-
-  function jsArg(s) {
-    return "'" + String(s == null ? '' : s)
-      .replace(/\\/g, '\\\\')
-      .replace(/'/g, "\\'")
-      .replace(/"/g, '&quot;')
-      .replace(/</g, '\\x3c')
-      .replace(/>/g, '\\x3e') + "'";
-  }
-
-  function buildQrUrls(cfg, pend) {
-    var bank = String((cfg && cfg.bank) || 'MB').trim().toUpperCase();
-    var acc  = String((cfg && cfg.acc)  || '').replace(/\s+/g, '');
-    var name = String((cfg && cfg.name) || '').trim().toUpperCase();
-    var des  = String((pend && pend.code) || '').trim();
-    var amt  = Math.round(Number(pend && pend.realPrice) || 0);
-    var eBank = encodeURIComponent(bank);
-    var eAcc  = encodeURIComponent(acc);
-    var eName = encodeURIComponent(name);
-    var eDes  = encodeURIComponent(des);
-    return [
-      { label: 'VietQR', url: 'https://img.vietqr.io/image/' + eBank + '-' + eAcc + '-qr_only.png?amount=' + amt + '&addInfo=' + eDes + '&accountName=' + eName },
-      { label: 'VietQR Compact', url: 'https://img.vietqr.io/image/' + eBank + '-' + eAcc + '-compact2.png?amount=' + amt + '&addInfo=' + eDes + '&accountName=' + eName },
-      { label: 'SePay QR', url: 'https://qr.sepay.vn/img?acc=' + eAcc + '&bank=' + eBank + '&amount=' + amt + '&des=' + eDes + '&template=compact' },
-      { label: 'SePay QR', url: 'https://qr.sepay.vn/img?acc=' + eAcc + '&bank=' + eBank + '&amount=' + amt + '&des=' + eDes }
-    ];
-  }
-
-  function loadRealQr(cfg, pend, startIdx) {
-    var img = document.getElementById('realQrImg');
-    var st  = document.getElementById('qrLoadStatus');
-    if (!img) return;
-    var list = buildQrUrls(cfg, pend);
-    var idx = startIdx || 0;
-    qrLoading = true;
-    qrOk = false;
-
-    function next() {
-      if (idx >= list.length) {
-        qrLoading = false;
-        qrOk = false;
-        img.style.display = 'none';
-        if (st) {
-          st.className = 'tx-xs bold c-red mt-1';
-          st.textContent = '⚠️ Không tải được ảnh QR tự động (mạng hoặc trình chặn quảng cáo có thể đang chặn). Hãy bấm "Mở VietQR" bên dưới hoặc copy STK & Nội dung CK để chuyển khoản thủ công.';
-        }
-        return;
-      }
-      var item = list[idx];
-      if (st) {
-        st.className = 'tx-xs muted mt-1';
-        st.textContent = '⏳ Đang tải ' + item.label + ' (' + (idx + 1) + '/' + list.length + ')...';
-      }
-      img.onload = function() {
-        qrLoading = false;
-        qrOk = true;
-        img.style.display = 'block';
-        if (st) {
-          st.className = 'tx-xs bold c-green mt-1';
-          st.textContent = '✅ Mã ' + item.label + ' thật — mở app ngân hàng quét ngay';
-        }
-      };
-      img.onerror = function() {
-        idx++;
-        next();
-      };
-      img.src = item.url;
-    }
-    next();
-  }
-
-  function renderHistoryHtml(myOrders) {
-    return myOrders.length ? myOrders.map(function(o) {
-      var st = o.status === 'paid' ? '<span class="badge b-green">Thành công</span>'
-        : o.status === 'pending' ? '<span class="badge b-gold">Đang chờ</span>'
-        : '<span class="badge b-red">Đã hủy</span>';
-      return '<div class="card-inner mb-1 row-between">' +
-        '<div><div class="mono bold tx-xs c-gold">' + esc(o.code) + '</div>' +
-        '<div class="tx-xs muted">' + Number(o.realPrice).toLocaleString('vi-VN') + 'đ → <b class="c-green">' + fmtVND(o.gameVnd, true) + '</b></div></div>' +
-        '<div style="text-align:right;">' + st + '<div class="tx-xs muted">' + new Date(o.createdAt).toLocaleTimeString('vi-VN') + '</div></div>' +
-      '</div>';
-    }).join('') : '<div class="tx-xs muted">Chưa có giao dịch nạp tiền nào.</div>';
-  }
-
-  window.reloadRealQr = function(startIdx) {
-    var pend = getPendingOrder();
-    if (!pend || !DB || !DB.sepay) return;
-    qrOk = false;
-    qrLoading = false;
-    loadRealQr(DB.sepay, pend, startIdx || 0);
-  };
-
-  renderTopup = function() {
-    var u = me(); if (!u) return;
-    var cfg = DB.sepay || { bank: 'MB', acc: '', name: '' };
-    var pend = getPendingOrder();
-    var myOrders = (DB.topupOrders || []).filter(function(o) { return o.email === u.email; });
-
-    if (pend) {
-      var key = pend.code + '|' + cfg.bank + '|' + cfg.acc + '|' + cfg.name + '|' + pend.realPrice;
-      var existingImg = document.getElementById('realQrImg');
-      if (existingImg && lastQrKey === key && (qrOk || qrLoading)) {
-        var histEl = document.getElementById('topupHistoryBody');
-        if (histEl) histEl.innerHTML = renderHistoryHtml(myOrders);
-        var cd = document.getElementById('qrCountdown');
-        if (cd) cd.textContent = fmtDur(pend.exp - Date.now());
-        return;
-      }
-      lastQrKey = key;
-    } else {
-      lastQrKey = '';
-      qrOk = false;
-      qrLoading = false;
-    }
-
-    var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR / SePay)</div><span class="badge b-green">v3.2 Live</span></div>' +
-      '<div class="tx-xs muted">Quét mã VietQR bằng app ngân hàng — tự động điền đúng số tiền & nội dung chuyển khoản.</div>' +
-    '</div>';
-
-    if (pend) {
-      var urls = buildQrUrls(cfg, pend);
-      html += '<div class="card" style="border-color:var(--gold-border); text-align:center;">' +
-        '<div class="row-between mb-2"><span class="badge b-gold">ĐƠN ĐANG CHỜ THANH TOÁN</span><span class="mono bold c-red">⏳ <span id="qrCountdown">' + fmtDur(pend.exp - Date.now()) + '</span></span></div>' +
-        '<div class="qr-frame" style="min-width:248px; min-height:248px; justify-content:center;">' +
-          '<img id="realQrImg" alt="VietQR" referrerpolicy="no-referrer" style="width:220px; height:220px; object-fit:contain; background:#ffffff; display:none;">' +
-          '<div class="tx-xs bold" style="color:#070b14; margin-top:6px;">VietQR • ' + esc(cfg.bank) + ' • ' + esc(cfg.acc) + '</div>' +
-        '</div>' +
-        '<div id="qrLoadStatus" class="tx-xs muted mt-1">⏳ Đang tải mã QR thật...</div>' +
-        '<div class="row-wrap mt-1" style="justify-content:center;">' +
-          '<a class="btn btn-xs btn-cyan" target="_blank" rel="noopener" href="' + esc(urls[1].url) + '">🔗 Mở VietQR</a>' +
-          '<a class="btn btn-xs" target="_blank" rel="noopener" href="' + esc(urls[2].url) + '">🔗 Mở SePay QR</a>' +
-          '<button class="btn btn-xs btn-gold" onclick="reloadRealQr(0)">↻ Tải lại QR</button>' +
-        '</div>' +
-        '<div class="mt-2 mb-2 tx-xs c-green bold"><span class="live-dot"></span> Đang kiểm tra tự động trên Supabase mỗi 5 giây...</div>' +
-
-        '<div style="text-align:left;" class="mt-2">' +
-          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Ngân hàng</div><div class="bold">' + esc(cfg.bank) + '</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(cfg.bank) + ',\'Ngân hàng\')">📋 Copy</button></div>' +
-          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Số tài khoản</div><div class="mono bold c-cyan">' + esc(cfg.acc) + '</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(cfg.acc) + ',\'STK\')">📋 Copy</button></div>' +
-          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Chủ tài khoản</div><div class="bold">' + esc(cfg.name) + '</div></div></div>' +
-          '<div class="card-inner mb-1 row-between"><div><div class="tx-xs muted">Số tiền chuyển khoản</div><div class="mono xbold c-green">' + Number(pend.realPrice).toLocaleString('vi-VN') + ' ₫</div></div><button class="btn btn-xs" onclick="copyText(' + jsArg(String(pend.realPrice)) + ',\'Số tiền\')">📋 Copy</button></div>' +
-          '<div class="card-inner mb-2 row-between" style="border-color:var(--gold); background:rgba(245,158,11,0.14);"><div><div class="tx-xs c-gold bold">NỘI DUNG CHUYỂN KHOẢN BẮT BUỘC</div><div class="mono xbold tx-md c-gold">' + esc(pend.code) + '</div></div><button class="btn btn-xs btn-gold" onclick="copyText(' + jsArg(pend.code) + ',\'Nội dung CK\')">📋 Copy</button></div>' +
-        '</div>' +
-
-        '<div class="grid-2 mb-1">' +
-          '<button class="btn btn-green btn-full" onclick="checkSepayOrder(' + jsArg(pend.code) + ',false)">🔍 Kiểm Tra Ngay</button>' +
-          '<button class="btn btn-red btn-full" onclick="cancelTopup(' + jsArg(pend.code) + ')">✖ Hủy Đơn</button>' +
-        '</div>' +
-        '<button class="btn btn-cyan btn-full btn-sm" onclick="goView(\'support\')">💬 Báo Lỗi Nạp Tiền Qua Zalo 0358896930</button>' +
-      '</div>';
-    } else {
-      html += '<div class="card">' +
-        '<div class="bold mb-2">Chọn Gói Nạp Tiền VNĐ</div>' +
-        '<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">' +
-          TOPUP_PKGS.map(function(p) {
-            return '<div class="pkg-card ' + (topupSel === p.id ? 'sel' : '') + '" onclick="topupSel=\'' + p.id + '\';renderTopup()">' +
-              '<div class="row-between"><span class="badge ' + p.badge + '">' + p.tag + '</span><span class="mono xbold tx-lg c-green">' + p.realPrice.toLocaleString('vi-VN') + 'đ</span></div>' +
-              '<div class="row-between mt-1"><div class="xbold tx-md c-gold">Nhận ' + p.label + '</div><div class="tx-xs muted mono">(' + p.gameVnd.toLocaleString('vi-VN') + ' ₫)</div></div>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-        '<button class="btn btn-gold btn-full" style="padding:12px; font-size:14px;" onclick="createTopupOrder()">⚡ Tạo Mã QR VietQR</button>' +
-      '</div>';
-    }
-
-    html += '<div class="card"><div class="bold mb-2">📜 Lịch Sử Nạp Tiền (' + myOrders.length + ')</div>' +
-      '<div id="topupHistoryBody">' + renderHistoryHtml(myOrders) + '</div>' +
-    '</div>';
-
-    document.getElementById('view-topup').innerHTML = html;
-    if (pend) loadRealQr(cfg, pend, 0);
-  };
-
-  var origBadges32 = updateServerBadges;
-  updateServerBadges = function() {
-    origBadges32();
-    var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.2</span>';
-    var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v3.2' : '🟡 Local';
-  };
-  updateServerBadges();
+  }, 12000);
 })();
 </script>
   <script>
@@ -3099,7 +3321,7 @@ window.onload = async function() {
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.3 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.6 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3164,129 +3386,155 @@ window.onload = async function() {
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.3</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.6 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v3.3' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v3.6' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v3.4: CORP DAILY/MONTHLY + DIRECT WALLET INTEREST ==================== */
+/* ==================== v3.6 PRO: FIXED DAILY/MONTHLY CORP & WALLET INTEREST + 7-DAY LEDGER ==================== */
 (function() {
-  var DAY_MS = 86400000;
-  var MONTH_MS = 30 * DAY_MS;
-
-  // Cấu hình lãi suất (có thể chỉnh nhanh)
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
     corpRdStep: 0.003,        // +0.3%/ngày mỗi cấp R&D
-    corpMonthBonus: 0.08,     // Thưởng thêm 8% tổng lãi ngày trong 30 ngày (hoặc tính 30 ngày)
+    corpMonthBonus: 0.08,     // Thưởng cuối tháng +8% trên tổng lãi ngày cả tháng
     walletDailyRate: 0.002,   // 0.2%/ngày lãi trực tiếp trên ví (cash)
-    walletMonthlyBonus: 0.05  // Thưởng thêm 5% trên tổng lãi ví 30 ngày
+    walletMonthlyBonus: 0.05  // Thưởng cuối tháng +5% trên tổng lãi ví cả tháng
   };
 
   function dayKey(ts) {
     var d = new Date(ts || Date.now());
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
-
   function monthKey(ts) {
     var d = new Date(ts || Date.now());
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
   }
+  function prevMonthKey(ts) {
+    var d = new Date(ts || Date.now());
+    d.setDate(1);
+    d.setMonth(d.getMonth() - 1);
+    return monthKey(d.getTime());
+  }
+  function msUntilNextDay() {
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+    return Math.max(0, next.getTime() - now.getTime());
+  }
 
   function corpDailyProfit(c, email) {
-    var h = (c.holders || []).find(function(x) { return x.email === email; });
-    var base = h ? Number(h.amount || 0) : Number(c.capital || 0);
+    if (!c) return 0;
+    var h = Array.isArray(c.holders) ? c.holders.find(function(x) { return x && x.email === email; }) : null;
+    var base = h ? Number(h.amount || 0) : (c.owner === email ? Number(c.capital || 0) : 0);
+    if (base <= 0) return 0;
     var rate = CFG.corpDailyBase + Math.max(0, Number(c.rdLvl || 1) - 1) * CFG.corpRdStep;
     return Math.round(base * rate);
   }
+  window.calcCorpDailyProfit = corpDailyProfit;
 
   function walletDailyProfit(u) {
     var cash = Math.max(0, Number(u.cash || 0));
     return Math.round(cash * CFG.walletDailyRate);
   }
 
-  function settleAllInterest() {
-    var u = me();
-    if (!u || !DB) return;
-    if (!u.interestLog) u.interestLog = { corpDay: {}, corpMonth: {}, walletDay: {}, walletMonth: {} };
-
-    var now = Date.now();
-    var dKey = dayKey(now);
-    var mKey = monthKey(now);
-    var totalAdded = 0;
-    var notes = [];
-
-    // 1. Lãi ngày công ty
-    var corpDaySum = 0;
-    (DB.companies || []).forEach(function(c) {
-      if (c.owner !== u.email) return;
-      var k = c.id + ':' + dKey;
-      if (u.interestLog.corpDay[k] != null) return;
-      var p = corpDailyProfit(c, u.email);
-      u.interestLog.corpDay[k] = p;
-      corpDaySum += p;
-    });
-    if (corpDaySum > 0) {
-      totalAdded += corpDaySum;
-      notes.push('Lãi ngày Cty +' + fmtVND(corpDaySum, true));
-    }
-
-    // 2. Lãi trực tiếp trên ví (tính trước khi cộng lãi công ty để tránh tự ăn lãi kép ngay cùng nhịp)
-    var walletDaySum = 0;
-    var wKey = u.email + ':' + dKey;
-    if (u.interestLog.walletDay[wKey] == null) {
-      walletDaySum = walletDailyProfit(u);
-      u.interestLog.walletDay[wKey] = walletDaySum;
-      if (walletDaySum > 0) {
-        totalAdded += walletDaySum;
-        notes.push('Lãi ví +' + fmtVND(walletDaySum, true));
-      }
-    }
-
-    // 3. Thưởng / chốt lãi tháng công ty (1 lần/tháng dựa trên tổng lãi ngày đã chốt trong tháng)
-    var corpMonthBase = 0;
-    Object.keys(u.interestLog.corpDay).forEach(function(k) {
-      if (k.endsWith(':' + dKey.slice(0, 7)) || k.indexOf(mKey) !== -1) {
-        var parts = k.split(':');
-        var kDate = parts[parts.length - 1];
-        if (kDate && kDate.slice(0, 7) === mKey) corpMonthBase += Number(u.interestLog.corpDay[k] || 0);
-      }
-    });
-    var cmKey = u.email + ':' + mKey;
-    if (u.interestLog.corpMonth[cmKey] == null && corpMonthBase > 0) {
-      var cmBonus = Math.round(corpMonthBase * CFG.corpMonthBonus);
-      u.interestLog.corpMonth[cmKey] = cmBonus;
-      if (cmBonus > 0) {
-        totalAdded += cmBonus;
-        notes.push('Thưởng tháng Cty +' + fmtVND(cmBonus, true));
-      }
-    }
-
-    // 4. Thưởng / chốt lãi tháng ví (1 lần/tháng)
-    var walletMonthBase = 0;
-    Object.keys(u.interestLog.walletDay).forEach(function(k) {
+  function sumMonthMap(mapObj, targetMonth) {
+    var sum = 0, days = {};
+    Object.keys(mapObj || {}).forEach(function(k) {
       var parts = k.split(':');
       var kDate = parts[parts.length - 1];
-      if (kDate && kDate.slice(0, 7) === mKey) walletMonthBase += Number(u.interestLog.walletDay[k] || 0);
-    });
-    var wmKey = u.email + ':' + mKey;
-    if (u.interestLog.walletMonth[wmKey] == null && walletMonthBase > 0) {
-      var wmBonus = Math.round(walletMonthBase * CFG.walletMonthlyBonus);
-      u.interestLog.walletMonth[wmKey] = wmBonus;
-      if (wmBonus > 0) {
-        totalAdded += wmBonus;
-        notes.push('Thưởng tháng ví +' + fmtVND(wmBonus, true));
+      if (kDate && kDate.slice(0, 7) === targetMonth) {
+        sum += Number(mapObj[k] || 0);
+        days[kDate] = true;
       }
-    }
+    });
+    return { sum: sum, dayCount: Object.keys(days).length };
+  }
 
-    if (totalAdded > 0) {
-      u.cash = (Number(u.cash) || 0) + totalAdded;
-      saveDB();
-      updateHeaderAndPill();
-      toast('💹 ' + notes.join(' • '), 'ok');
+  function pushHistory(u, entry) {
+    if (!Array.isArray(u.interestHistory)) u.interestHistory = [];
+    u.interestHistory.unshift(entry);
+    if (u.interestHistory.length > 14) u.interestHistory.length = 14;
+  }
+
+  function settleAllInterest() {
+    try {
+      var u = me();
+      if (!u || !DB) return;
+      if (!u.interestLog) u.interestLog = { corpDay: {}, corpMonth: {}, walletDay: {}, walletMonth: {} };
+
+      var now = Date.now();
+      var dKey = dayKey(now);
+      var mKey = monthKey(now);
+      var pmKey = prevMonthKey(now);
+      var totalAdded = 0;
+      var notes = [];
+
+      // 1. Lãi ngày công ty (cả công ty sở hữu và cổ phần góp vào công ty khác)
+      var corpDaySum = 0;
+      (DB.companies || []).forEach(function(c) {
+        var p = corpDailyProfit(c, u.email);
+        if (p <= 0) return;
+        var k = c.id + ':' + dKey;
+        if (u.interestLog.corpDay[k] != null) return;
+        u.interestLog.corpDay[k] = p;
+        corpDaySum += p;
+      });
+      if (corpDaySum > 0) {
+        totalAdded += corpDaySum;
+        notes.push('Lãi Cty +' + fmtVND(corpDaySum, true));
+        pushHistory(u, { day: dKey, type: 'corp_day', label: 'Lãi ngày Công ty', amount: corpDaySum });
+      }
+
+      // 2. Lãi trực tiếp trên ví (tính trên số dư trước khi cộng lãi hôm nay)
+      var wKey = u.email + ':' + dKey;
+      if (u.interestLog.walletDay[wKey] == null) {
+        var walletDaySum = walletDailyProfit(u);
+        u.interestLog.walletDay[wKey] = walletDaySum;
+        if (walletDaySum > 0) {
+          totalAdded += walletDaySum;
+          notes.push('Lãi ví +' + fmtVND(walletDaySum, true));
+          pushHistory(u, { day: dKey, type: 'wallet_day', label: 'Lãi ví trực tiếp', amount: walletDaySum });
+        }
+      }
+
+      // 3. Chốt thưởng tháng đúng kỳ: chỉ chốt cho tháng TRƯỚC đã hoàn thành (hoặc khi đủ >= 28 ngày trong tháng hiện tại)
+      [pmKey, mKey].forEach(function(targetM) {
+        var isCompletedMonth = (targetM === pmKey);
+        var cmStats = sumMonthMap(u.interestLog.corpDay, targetM);
+        var cmKey = u.email + ':' + targetM;
+        if (u.interestLog.corpMonth[cmKey] == null && cmStats.sum > 0 && (isCompletedMonth || cmStats.dayCount >= 28)) {
+          var cmBonus = Math.round(cmStats.sum * CFG.corpMonthBonus);
+          u.interestLog.corpMonth[cmKey] = cmBonus;
+          if (cmBonus > 0) {
+            totalAdded += cmBonus;
+            notes.push('Thưởng tháng ' + targetM + ' Cty +' + fmtVND(cmBonus, true));
+            pushHistory(u, { day: dKey, type: 'corp_month', label: 'Thưởng tháng Cty (' + targetM + ')', amount: cmBonus });
+          }
+        }
+        var wmStats = sumMonthMap(u.interestLog.walletDay, targetM);
+        var wmKey = u.email + ':' + targetM;
+        if (u.interestLog.walletMonth[wmKey] == null && wmStats.sum > 0 && (isCompletedMonth || wmStats.dayCount >= 28)) {
+          var wmBonus = Math.round(wmStats.sum * CFG.walletMonthlyBonus);
+          u.interestLog.walletMonth[wmKey] = wmBonus;
+          if (wmBonus > 0) {
+            totalAdded += wmBonus;
+            notes.push('Thưởng tháng ' + targetM + ' Ví +' + fmtVND(wmBonus, true));
+            pushHistory(u, { day: dKey, type: 'wallet_month', label: 'Thưởng tháng Ví (' + targetM + ')', amount: wmBonus });
+          }
+        }
+      });
+
+      if (totalAdded > 0) {
+        u.cash = (Number(u.cash) || 0) + totalAdded;
+        saveDB();
+        updateHeaderAndPill();
+        showCashFloat(totalAdded);
+        toast('💹 ' + notes.join(' • '), 'ok');
+      }
+    } catch (e) {
+      console.error('settleAllInterest err:', e);
     }
   }
 
@@ -3294,8 +3542,7 @@ window.onload = async function() {
     var now = Date.now();
     var dKey = dayKey(now);
     var mKey = monthKey(now);
-    var mine = (DB.companies || []).filter(function(c) { return c.owner === u.email; });
-    var estCorpDay = mine.reduce(function(s, c) { return s + corpDailyProfit(c, u.email); }, 0);
+    var estCorpDay = (DB.companies || []).reduce(function(s, c) { return s + corpDailyProfit(c, u.email); }, 0);
     var estCorpMonth = estCorpDay * 30 + Math.round(estCorpDay * 30 * CFG.corpMonthBonus);
     var estWalletDay = walletDailyProfit(u);
     var estWalletMonth = estWalletDay * 30 + Math.round(estWalletDay * 30 * CFG.walletMonthlyBonus);
@@ -3304,46 +3551,52 @@ window.onload = async function() {
     var paidCorpDay = Object.keys(log.corpDay).filter(function(k) { return k.endsWith(':' + dKey); })
       .reduce(function(s, k) { return s + Number(log.corpDay[k] || 0); }, 0);
     var paidWalletDay = Number(log.walletDay[u.email + ':' + dKey] || 0);
-    var paidCorpMonth = Number(log.corpMonth[u.email + ':' + mKey] || 0);
-    var paidWalletMonth = Number(log.walletMonth[u.email + ':' + mKey] || 0);
+    var curMCorp = sumMonthMap(log.corpDay, mKey);
+    var curMWallet = sumMonthMap(log.walletDay, mKey);
+    var hist = (u.interestHistory || []).slice(0, 7);
 
-    return '<div class="card-inner mt-2" style="border-color:var(--gold-border);">' +
-      '<div class="bold tx-sm c-gold mb-1">💹 Lãi Ngày • Lãi Tháng • Lãi Ví Trực Tiếp</div>' +
-      '<div class="tx-xs mono">Cty ước tính: <b>+' + fmtVND(estCorpDay, true) + '/ngày</b> • ~<b>+' + fmtVND(estCorpMonth, true) + '/tháng</b></div>' +
-      '<div class="tx-xs mono c-cyan">Ví trực tiếp: <b>+' + fmtVND(estWalletDay, true) + '/ngày</b> • ~<b>+' + fmtVND(estWalletMonth, true) + '/tháng</b></div>' +
-      '<div class="tx-xs muted mt-1">Đã chốt hôm nay: Cty +' + fmtVND(paidCorpDay, true) + ' | Ví +' + fmtVND(paidWalletDay, true) + '</div>' +
-      '<div class="tx-xs muted">Thưởng tháng đã chốt: Cty +' + fmtVND(paidCorpMonth, true) + ' | Ví +' + fmtVND(paidWalletMonth, true) + '</div>' +
+    return '<div class="card mt-2" style="border-color:var(--gold-border);">' +
+      '<div class="row-between mb-1">' +
+        '<div class="bold tx-sm c-gold">💹 Lãi Ngày • Lãi Tháng • Lãi Ví</div>' +
+        '<span class="badge b-cyan">Kỳ sau: ' + fmtDur(msUntilNextDay()) + '</span>' +
+      '</div>' +
+      '<div class="grid-2 mt-1 mb-2">' +
+        '<div class="card-inner"><div class="tx-xs muted">Công ty / cổ phần</div><div class="mono bold tx-xs c-green">+' + fmtVND(estCorpDay, true) + '/ngày</div><div class="mono tx-xs muted">~+' + fmtVND(estCorpMonth, true) + '/tháng</div></div>' +
+        '<div class="card-inner"><div class="tx-xs muted">Ví trực tiếp (0.2%/ng)</div><div class="mono bold tx-xs c-cyan">+' + fmtVND(estWalletDay, true) + '/ngày</div><div class="mono tx-xs muted">~+' + fmtVND(estWalletMonth, true) + '/tháng</div></div>' +
+      '</div>' +
+      '<div class="tx-xs muted">Đã chốt hôm nay (' + dKey + '): <b class="c-green">Cty +' + fmtVND(paidCorpDay, true) + '</b> • <b class="c-cyan">Ví +' + fmtVND(paidWalletDay, true) + '</b></div>' +
+      '<div class="tx-xs muted mt-1">Tích lũy tháng ' + mKey + ': Cty ' + curMCorp.dayCount + '/28 ngày (' + fmtVND(curMCorp.sum, true) + ') • Ví ' + curMWallet.dayCount + '/28 ngày (thưởng cuối tháng +8% / +5%)</div>' +
+      (hist.length ? '<div class="mt-2"><div class="tx-xs bold muted mb-1">📜 Nhật ký nhận lãi gần nhất</div>' +
+        hist.map(function(it) {
+          return '<div class="row-between tx-xs" style="padding:3px 0; border-top:1px solid rgba(148,163,184,0.1);"><span>' + esc(it.day) + ' • ' + esc(it.label) + '</span><b class="mono c-green">+' + fmtVND(it.amount, true) + '</b></div>';
+        }).join('') + '</div>' : '') +
     '</div>';
   }
 
-  // Gắn vào Công ty
+  function injectInterestBox(targetId) {
+    var u = me();
+    if (!u) return;
+    var target = document.getElementById(targetId);
+    if (!target) return;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = buildInterestSummaryBox(u);
+    if (wrap.firstChild) target.appendChild(wrap.firstChild);
+  }
+
   var origRenderCorp = renderCorp;
   renderCorp = function() {
     settleAllInterest();
     origRenderCorp();
-    var u = me();
-    if (!u || corpSub !== 'my') return;
-    var view = document.getElementById('view-corp');
-    if (!view) return;
-    var box = document.createElement('div');
-    box.innerHTML = buildInterestSummaryBox(u);
-    view.appendChild(box.firstChild);
+    if (corpSub === 'my') injectInterestBox('view-corp');
   };
 
-  // Gắn vào Trang chủ / Ví (nếu có view-home hoặc view-bank)
   ['renderHome', 'renderBank'].forEach(function(fnName) {
     if (typeof window[fnName] === 'function') {
       var orig = window[fnName];
       window[fnName] = function() {
         settleAllInterest();
         orig();
-        var u = me();
-        if (!u) return;
-        var target = document.getElementById(fnName === 'renderHome' ? 'view-home' : 'view-bank');
-        if (!target) return;
-        var box = document.createElement('div');
-        box.innerHTML = buildInterestSummaryBox(u);
-        target.appendChild(box.firstChild);
+        injectInterestBox(fnName === 'renderHome' ? 'view-home' : 'view-bank');
       };
     }
   });
@@ -3352,60 +3605,7 @@ window.onload = async function() {
     if (!curUser || !DB) return;
     settleAllInterest();
   }, 60000);
-  setTimeout(settleAllInterest, 1500);
-})();
-</script>
-  <script>
-/* ==================== v3.5: HIDE SEED/FAKE LEADERS IN WORLD BXH ==================== */
-(function() {
-  var FAKE_NAMES = [
-    'vượng vin', 'warren sài gòn', 'thảo viet', 'hùng fpt', 'minh nhựa'
-  ];
-
-  function isFakeLeader(item) {
-    var name = String((item && (item.name || item.displayName || item.email)) || '')
-      .trim().toLowerCase();
-    return FAKE_NAMES.some(function(k) { return name.indexOf(k) !== -1; });
-  }
-
-  function cleanLeadersList() {
-    if (!window.DB) return;
-    if (Array.isArray(DB.leaders)) {
-      DB.leaders = DB.leaders.filter(function(x) { return !isFakeLeader(x); });
-    }
-    if (DB.world && Array.isArray(DB.world.leaders)) {
-      DB.world.leaders = DB.world.leaders.filter(function(x) { return !isFakeLeader(x); });
-    }
-  }
-
-  function hideFakeDomRows() {
-    var view = document.getElementById('view-world');
-    if (!view) return;
-    view.querySelectorAll('*').forEach(function(el) {
-      if (el.children.length === 0 || el.classList.contains('card') || el.classList.contains('card-inner')) {
-        var txt = (el.textContent || '').toLowerCase();
-        if (FAKE_NAMES.some(function(k) { return txt.indexOf(k) !== -1; }) && txt.indexOf('bạn') === -1) {
-          var row = el.closest('.card, .card-inner, tr, li') || el;
-          if (row !== view) row.style.display = 'none';
-        }
-      }
-    });
-  }
-
-  ['renderWorld', 'renderLeaderboard', 'renderTop'].forEach(function(fn) {
-    if (typeof window[fn] === 'function') {
-      var orig = window[fn];
-      window[fn] = function() {
-        cleanLeadersList();
-        var res = orig.apply(this, arguments);
-        hideFakeDomRows();
-        return res;
-      };
-    }
-  });
-
-  cleanLeadersList();
-  setTimeout(hideFakeDomRows, 400);
+  setTimeout(settleAllInterest, 1200);
 })();
 </script>
 </body>

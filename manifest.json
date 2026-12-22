@@ -1,0 +1,10 @@
+{
+  "name": "Đế Chế Tài Chính Online: Vốn Toàn Cầu",
+  "short_name": "Đế Chế VNĐ",
+  "description": "Web game mô phỏng tài chính thời gian thực 1:1 - 195 quốc gia - 100% VNĐ",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#f59e0b"
+}
