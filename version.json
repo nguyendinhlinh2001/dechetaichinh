@@ -1,11 +1,10 @@
 {
-  "version": "4.6.4",
-  "build": 464,
+  "version": "4.6.5",
+  "build": 465,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Đồng bộ biểu đồ chứng khoán thời gian thực (Shared-Epoch Deterministic Engine): mọi tài khoản, thiết bị và khung giờ (1P/5P/15P/1H/1D) chạy giá, nến OHLC, khối lượng, đường MA và Tin Vĩ Mô giống hệt nhau",
-    "Tự động niêm yết tất cả Công ty của người chơi (Công ty Lớn & Công ty Con) lên sàn chứng khoán — định giá theo Vốn, Cấp độ, R&D & Công ty Con",
-    "Đồng bộ lệnh bơm/xả của Admin (marketAdjust) và Tin Vĩ Mô toàn server qua Supabase"
+    "Điều chỉnh Tăng vốn & Góp cổ phần công ty: cho phép nhập số tiền tùy ý kèm các nút chọn nhanh (50tr, 100tr, 500tr, 1 Tỷ, 50% ví, Tối đa)",
+    "Thêm mục Nhận Lãi Suất Ngày (nhập số % lãi suất) ngay trong bảng Dòng Tiền Ngày • Tháng • Chi Phí"
   ]
 }
