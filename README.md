@@ -1,9 +1,6 @@
-# Đế Chế Tài Chính Online — v4.6.3 PRO
+# Đế Chế Tài Chính Online — v4.6.4 PRO
 
-## Cập nhật v4.6.3 PRO (Logo chính thức cho iPhone & Android)
-- Bổ sung bộ 3 tệp logo chuẩn độ phân giải cao: `apple-touch-icon.png` (180×180 cho màn hình chính iPhone), `icon-192.png` và `icon-512.png` (cho PWA & trình duyệt).
-- Gắn tự động vào `<head>` của `index.html`, `manifest.json` và màn hình đăng nhập.
-
-## Cách hiện logo mới trên màn hình chính iPhone
-1. Giải nén `dechetaichinh-v4.6.3.zip` và tải lên GitHub Pages **toàn bộ 6 tệp**: `index.html`, `version.json`, `manifest.json`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`.
-2. Chờ 1–2 phút, xóa biểu tượng cũ trên màn hình chính iPhone → mở lại web trên Safari → bấm **Chia sẻ (Share)** → **Thêm vào MH chính (Add to Home Screen)** để hiện logo mới.
+## Cập nhật v4.6.4 PRO
+- **Biểu đồ chứng khoán thời gian thực đồng bộ 100% giữa mọi tài khoản:** Sử dụng động cơ **Shared-Epoch Deterministic Market Engine** kết hợp hiệu chỉnh đồng hồ HTTP `Date` từ Supabase — mọi tài khoản, mọi máy đều hiển thị giống hệt từng đồng giá, từng cây nến OHLC, khối lượng `KL`, đường MA5/MA10, Heatmap và Tin Vĩ Mô ở mọi khung giờ (`1P / 5P / 15P / 1H / 1D`).
+- **Tự động niêm yết Công ty của người chơi lên sàn chứng khoán:** Tất cả Công ty Lớn & Công ty Con trong `DB.companies` tự động có mã cổ phiếu riêng trên **Bảng Điện → 🏢 CP Người Chơi**, **Biểu Đồ**, **Heatmap**, **Watchlist** và **Mini Game Đoán Nến 15s**; giá gốc được định giá tự động theo Vốn điều lệ, Cấp độ, R&D và số Công ty Con.
+- **Đồng bộ Admin toàn server:** Lệnh bơm/xả giá cổ phiếu (`marketAdjust`) và Tin Vĩ Mô ghim bởi Admin được lưu lên Supabase `game_world` và đồng bộ tức thì cho mọi tài khoản.
