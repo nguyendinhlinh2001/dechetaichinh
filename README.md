@@ -1,8 +1,6 @@
-# Đế Chế Tài Chính Online — v4.6.9 PRO
+# Đế Chế Tài Chính Online — v4.7.0 PRO
 
-## Cập nhật v4.6.9 PRO
-- **Icon nổi Kênh Chat Thế Giới (`🌍` góc phải màn hình):** Bấm vào ở bất kỳ màn hình nào để mở khung chat toàn server, có badge đếm tin nhắn mới chưa đọc.
-- **Sửa lỗi Phát thông báo Event của Admin:** Mỗi khi Admin bấm **Phát** trong mục *Admin → 5. Update & TB*, thông báo sẽ tự động:
-  1. Đẩy thành **tin nhắn Event màu vàng nổi bật** trong **Kênh Chat Thế Giới**.
-  2. **Ghim cố định** trên đầu khung chat thế giới.
-  3. Hiển thị trên **Banner** toàn server (Supabase).
+## Cập nhật v4.7.0 PRO
+- **Đòn Bẩy Margin Toàn Thị Trường (`x1 → x20`):** Áp dụng cho mọi mã cổ phiếu VN, Quốc tế, Cổ phiếu công ty người chơi, Crypto & Vàng. Khi chạm ngưỡng cháy tài khoản sẽ bị thanh lý tự động và có thể truy thu nợ âm vào ví tiền mặt.
+- **Thế Chấp Công Ty (`Công Ty Của Tôi → 🏦 Thế chấp`):** Vay tối đa 70% vốn điều lệ (lãi `1.5%/ngày`, đáo hạn 3 ngày). Quá hạn không trả sẽ bị tịch thu & giải thể công ty.
+- **Quản Lý Nhân Viên Có Tên & Trả Lương (`👥 Nhân sự`):** Mỗi nhân viên ảo/thật đều có tên riêng, chức vụ, mức lương và trạng thái trả lương hằng ngày; chủ công ty phải bấm **Trả lương** từng người hoặc **Trả tất cả**.

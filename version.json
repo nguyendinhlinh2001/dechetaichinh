@@ -1,10 +1,11 @@
 {
-  "version": "4.6.9",
-  "build": 469,
+  "version": "4.7.0",
+  "build": 470,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Thêm Kênh Chat Thế Giới nổi (icon bong bóng góc màn hình) để toàn bộ server trò chuyện và nhận thông báo Event mọi lúc",
-    "Sửa lỗi Admin Phát thông báo Event không hiển thị: đồng bộ ghim lên Kênh Chat Thế Giới, đẩy vào dòng chat và hiển thị Banner nổi bật"
+    "Mở rộng Đòn bẩy Margin (x1, x2, x5, x10, x20) cho TẤT CẢ mã chứng khoán, cổ phiếu doanh nghiệp, crypto & vàng",
+    "Thêm tính năng Thế Chấp Công Ty để vay vốn lớn (tối đa 70% vốn, lãi 1.5%/ngày, đáo hạn 3 ngày; quá hạn bị tịch thu & giải thể)",
+    "Nâng cấp Quản Lý Nhân Viên có tên riêng & bảng lương từng người: chủ công ty phải bấm trả lương cho từng nhân viên hoặc trả tất cả"
   ]
 }
