@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
 <link rel="manifest" href="manifest.json">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.6 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.7 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -324,7 +324,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v3.6 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v3.7 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -392,6 +392,37 @@
     cursor: pointer; font-size: 11px;
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
+
+  /* ==================== 7. v3.7 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  .macro-ticker {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
+    background: rgba(15,23,42,0.92); border: 1px solid rgba(6,182,212,0.35);
+    font-size: 12px;
+  }
+  .macro-ticker.bull { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.09); }
+  .macro-ticker.bear { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.11); }
+  .danger-banner {
+    background: linear-gradient(135deg, rgba(127,29,29,0.92), rgba(69,10,10,0.95));
+    border: 1.5px solid #ef4444; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
+    box-shadow: 0 8px 24px rgba(239,68,68,0.22);
+  }
+  .risk-meter {
+    width: 100%; height: 10px; border-radius: 99px; overflow: hidden;
+    background: rgba(148,163,184,0.18);
+  }
+  .risk-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+  .venture-card {
+    background: linear-gradient(145deg, rgba(30,41,59,0.72), rgba(15,23,42,0.92));
+    border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 12px; margin-bottom: 10px;
+  }
+  .phoenix-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
+    background: linear-gradient(135deg, rgba(239,68,68,0.25), rgba(245,158,11,0.28));
+    color: #fdba74; border: 1px solid rgba(251,146,60,0.55);
+  }
+  .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 </style>
 </head>
 <body>
@@ -406,7 +437,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.6 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.7 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -458,7 +489,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.6</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.7</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -483,6 +514,7 @@
     <section id="view-friends" class="view-sec"></section>
     <section id="view-community" class="view-sec"></section>
     <section id="view-support" class="view-sec"></section>
+    <section id="view-risk" class="view-sec"></section>
     <section id="view-admin" class="view-sec"></section>
   </main>
 
@@ -502,7 +534,7 @@
 <div id="menuBackdrop" class="hidden" onclick="toggleMenu(false)"></div>
 <div id="menuDrawer" class="hidden">
   <div class="row-between mb-2">
-    <div class="xbold tx-lg c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.6 PRO</span></div>
+    <div class="xbold tx-lg c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.7 PRO</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1035,7 +1067,7 @@ let mktSel = 'VIC', mktChartMode = 'candle', mktTf = '1P', mktCat = 'all', mktSu
 let shopSub = 'store', shopCat = 'all', shopQuery = '', shopSort = 'asc';
 let topupSel = 'p10b';
 let foodTab = 'main', foodQuery = '', worldQuery = '', dmPeer = null;
-let bankSub = 'banks', estateSub = 'buy', corpSub = 'my', commSub = 'lb', admSub = 'overview';
+let bankSub = 'banks', estateSub = 'buy', corpSub = 'my', commSub = 'lb', admSub = 'overview', riskSub = 'health';
 let crosshairIdx = -1;
 
 function makeAccount(email, name, passHash, role, cash) {
@@ -1077,6 +1109,10 @@ function migrateAccount(a) {
   if (!Array.isArray(a.interestHistory)) a.interestHistory = [];
   if (!a.streak) a.streak = { count:0, lastDay:'' };
   if (!a.quests) a.quests = { day:'', prog:{}, claimed:{} };
+  if (a.bankruptCount == null) a.bankruptCount = 0;
+  if (!a.phoenixUnlocked) a.phoenixUnlocked = false;
+  if (!a.insurance) a.insurance = { corpUntil: 0, assetUntil: 0, shieldUsedAt: 0 };
+  if (!a.ventureLog) a.ventureLog = { day: '', count: 0, history: [] };
   return a;
 }
 
@@ -1143,7 +1179,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v3.6 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v3.7 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1165,7 +1201,8 @@ const DAILY_QUESTS = [
   { id:'checkin', title:'Điểm danh CEO hôm nay',       goal:1, reward:10000000, rep:10, go:'home' },
   { id:'trade',   title:'Giao dịch 1 lệnh Thị trường', goal:1, reward:20000000, rep:15, go:'market' },
   { id:'eat',     title:'Ăn uống nạp năng lượng HP',   goal:1, reward:12000000, rep:8,  go:'food' },
-  { id:'corp',    title:'Quản lý / đầu tư Công ty',    goal:1, reward:30000000, rep:25, go:'corp' }
+  { id:'corp',    title:'Quản lý / đầu tư Công ty',    goal:1, reward:30000000, rep:25, go:'corp' },
+  { id:'venture', title:'Tham gia 1 Thương vụ mạo hiểm', goal:1, reward:25000000, rep:20, go:'risk' }
 ];
 
 function getTodayKey(ts) {
@@ -1200,11 +1237,11 @@ function trackQuest(id, inc) {
   u.quests.prog[id] = (Number(u.quests.prog[id]) || 0) + (inc || 1);
 }
 function showCashFloat(amount) {
-  if (!amount || amount <= 0) return;
+  if (!amount) return;
   try {
     const el = document.createElement('div');
-    el.className = 'cash-float mono';
-    el.textContent = '+' + fmtVND(amount, true);
+    el.className = 'cash-float mono' + (amount < 0 ? ' neg' : '');
+    el.textContent = (amount > 0 ? '+' : '') + fmtVND(amount, true);
     document.body.appendChild(el);
     setTimeout(function() { el.remove(); }, 1850);
   } catch (e) {}
@@ -1278,7 +1315,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.6 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.7 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1390,8 +1427,8 @@ function calcNetWorth(u) {
   let nw = u.cash || 0;
   Object.keys(u.banks || {}).forEach(function(k){ const b = u.banks[k]; nw += (b.bal||0) + (b.sav||0) - (b.loan||0); });
   Object.keys(u.portfolio || {}).forEach(function(code){
-    const p = u.portfolio[code], m = DB.market.find(function(x){ return x.code === code; });
-    if (m && p.qty > 0) nw += p.qty * m.price;
+    const p = u.portfolio[code], m = (DB.market || []).find(function(x){ return x.code === code; });
+    if (m && p && p.qty > 0) nw += (p.qty * m.price) - (Number(p.debt) || 0);
   });
   (u.houses||[]).forEach(function(h){ nw += h.price; });
   (u.lands||[]).forEach(function(l){ nw += l.price; });
@@ -1512,6 +1549,8 @@ function renderMenu() {
       tile('🍔','rgba(16,185,129,0.22)','Siêu Thị 108 Món','Đồ ăn, Hoa quả, Tủ lạnh',"goView('food')") +
       tile('🏢','rgba(245,158,11,0.18)','Công Ty Toàn Cầu','195 nước & Góp Cổ Phần',"goView('corp')") +
       tile('🏙️','rgba(6,182,212,0.2)','Nhà Đất & Chung Cư','Xây dự án 1:1 & M&A',"goView('estate')") +
+      tile('⚖️','rgba(239,68,68,0.22)','Rủi Ro & Phá Sản','Tín dụng, Xiết nợ, Bảo hiểm',"riskSub='health';goView('risk')") +
+      tile('🎲','rgba(245,158,11,0.24)','Thương Vụ Mạo Hiểm','Đầu tư liều ăn x2-x5 vốn',"riskSub='venture';goView('risk')") +
     '</div>' +
     '<div class="tx-xs muted bold mb-1">CỘNG ĐỒNG ONLINE</div>' +
     '<div class="grid-2 mb-2">' +
@@ -1587,7 +1626,12 @@ function updateHeaderAndPill() {
   pill.classList.remove('danger');
   const pendOrd = getPendingOrder();
   const buildCondo = (u.condos || []).find(function(x){ return x.end > Date.now(); });
-  if (u.hp < 25) {
+  const rInfo = (typeof window.getFinancialRisk === 'function') ? window.getFinancialRisk(u) : { tier: 0 };
+  if (rInfo.tier >= 1) {
+    pill.classList.remove('hidden'); pill.classList.add('danger');
+    pill.textContent = (rInfo.tier >= 2 ? '🚨 NGUY CƠ PHÁ SẢN!' : '⚠️ CẢNH BÁO VỠ NỢ!') + ' Nợ ' + Math.round(rInfo.debtRatio * 100) + '% • Bấm xử lý ngay';
+    pill.dataset.act = 'risk';
+  } else if (u.hp < 25) {
     pill.classList.remove('hidden'); pill.classList.add('danger');
     pill.textContent = '⚠️ Sức khỏe nguy kịch (' + Math.round(u.hp) + '%) • Bấm mua đồ ăn!';
     pill.dataset.act = 'food';
@@ -1669,9 +1713,13 @@ setInterval(function() {
 setInterval(function() {
   if (!DB || !DB.market) return;
   const mult = DB.marketMult || 1;
+  const macroEv = (typeof window.getActiveMacroEvent === 'function') ? window.getActiveMacroEvent() : null;
   DB.market.forEach(function(m) {
     m.prev = m.price;
-    m.price = Math.max(100, Math.round(m.price + (Math.random() - 0.492) * m.vol * 0.55 * mult * m.price));
+    let drift = 0.008;
+    if (macroEv && macroEv.drift && macroEv.drift[m.cat] != null) drift = macroEv.drift[m.cat];
+    if (macroEv && macroEv.codes && macroEv.codes[m.code] != null) drift += macroEv.codes[m.code];
+    m.price = Math.max(100, Math.round(m.price + (Math.random() - 0.5 + drift) * m.vol * 0.55 * mult * m.price));
     const last = m.candles[m.candles.length - 1];
     if (Math.random() < 0.35) {
       m.candles.push({ o:last.c, h:Math.max(last.c, m.price), l:Math.min(last.c, m.price), c:m.price, v:Math.floor(400+Math.random()*4500) });
@@ -1683,6 +1731,9 @@ setInterval(function() {
       last.v += Math.floor(Math.random() * 600);
     }
   });
+  if (curUser && typeof window.checkMarginLiquidations === 'function') {
+    window.checkMarginLiquidations();
+  }
   if (curUser && curView === 'market') {
     if (mktSubTab === 'chart') { drawMarketChart(); updateMarketPriceHeader(); }
     else updateMarketListLive();
@@ -1694,7 +1745,7 @@ function renderCurrentView() {
   const map = {
     home:renderHome, market:renderMarket, bank:renderBank, world:renderWorld, edu:renderEdu,
     topup:renderTopup, shop:renderShop, corp:renderCorp, food:renderFood, estate:renderEstate,
-    friends:renderFriends, community:renderCommunity, support:renderSupport, admin:renderAdmin
+    friends:renderFriends, community:renderCommunity, support:renderSupport, risk:function(){ if (typeof window.renderRisk === 'function') window.renderRisk(); }, admin:renderAdmin
   };
   try {
     if (map[curView]) map[curView]();
@@ -1703,7 +1754,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v3.6 PRO DASHBOARD) ---
+// --- 8.1 HOME (v3.7 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -1737,11 +1788,30 @@ function renderHome() {
       '<div>N' + s.day + '</div><div class="mono">' + Math.round(s.cash / 1e6) + 'tr</div></div>';
   }).join('');
 
+  if (u.bankruptCount > 0 && nw >= 250000000000 && !u.phoenixUnlocked) {
+    u.phoenixUnlocked = true;
+    saveDB();
+    toast('🔥 Chúc mừng mở khóa danh hiệu PHƯỢNG HOÀNG TÁI SINH!', 'ok');
+  }
+  const rInfo = (typeof window.getFinancialRisk === 'function') ? window.getFinancialRisk(u) : { tier:0, creditScore:680, debtRatio:0, totalLoan:0 };
+  const macroHtml = (typeof window.renderMacroTickerHtml === 'function') ? window.renderMacroTickerHtml() : '';
+  const dangerHtml = rInfo.tier >= 1
+    ? '<div class="danger-banner">' +
+        '<div class="row-between mb-1"><div class="xbold tx-sm" style="color:#fecaca;">' + (rInfo.tier >= 2 ? '🚨 BÁO ĐỘNG ĐỎ: NGUY CƠ XIẾT NỢ / PHÁ SẢN' : '⚠️ CẢNH BÁO VỠ NỢ (CẤP 1)') + '</div><span class="badge b-red">Nợ ' + Math.round(rInfo.debtRatio * 100) + '%</span></div>' +
+        '<div class="tx-xs" style="color:#fee2e2;">' + (u.cash < 0 ? 'Tiền mặt đang âm (' + fmtVND(u.cash, true) + '). ' : '') + 'Khóa vay mới & khóa mua đồ xa xỉ. Hãy bán tài sản, trả nợ hoặc mở Trung tâm Rủi ro ngay!</div>' +
+        '<div class="grid-2 mt-2"><button class="btn btn-xs btn-gold" onclick="riskSub=\'health\';goView(\'risk\')">⚖️ Xử Lý Nợ / Phá Sản</button><button class="btn btn-xs btn-green" onclick="goView(\'topup\')">💎 Nạp Vốn Cứu Nguy</button></div>' +
+      '</div>'
+    : '';
+
   document.getElementById('view-home').innerHTML =
+    dangerHtml +
+    macroHtml +
     '<div class="card-gold">' +
       '<div class="row-between">' +
         '<div>' +
-          '<div class="row" style="gap:6px; flex-wrap:wrap;"><span class="rank-pill">' + rk.cur.ico + ' ' + rk.cur.title + '</span>' + (u.role==='admin'?'<span class="badge b-pink">ADMIN</span>':'') + '</div>' +
+          '<div class="row" style="gap:6px; flex-wrap:wrap;"><span class="rank-pill">' + rk.cur.ico + ' ' + rk.cur.title + '</span>' +
+            (u.phoenixUnlocked ? '<span class="phoenix-pill">🔥 Phượng Hoàng Tái Sinh</span>' : (u.bankruptCount > 0 ? '<span class="badge b-cyan">🔄 Tái Khởi Nghiệp (' + u.bankruptCount + ')</span>' : '')) +
+            (u.role==='admin'?'<span class="badge b-pink">ADMIN</span>':'') + '</div>' +
           '<div class="xbold tx-lg mt-1">' + esc(u.name) + '</div>' +
           '<div class="tx-xs muted">' + esc(u.email) + ' • Uy tín: <b class="c-gold mono">' + (u.prestige||0).toLocaleString('vi-VN') + '</b></div>' +
         '</div>' +
@@ -1773,6 +1843,8 @@ function renderHome() {
       '<button class="btn btn-purple" style="padding:12px;" onclick="goView(\'shop\')">🛒 Cửa Hàng Siêu Cấp</button>' +
       '<button class="btn btn-green" style="padding:12px;" onclick="goView(\'food\')">🍔 Siêu Thị 108 Món</button>' +
       '<button class="btn btn-cyan" style="padding:12px;" onclick="goView(\'corp\')">🏢 Thành Lập Công Ty</button>' +
+      '<button class="btn btn-red" style="padding:11px;" onclick="riskSub=\'health\';goView(\'risk\')">⚖️ Rủi Ro & Phá Sản</button>' +
+      '<button class="btn" style="padding:11px; border-color:var(--gold-border); color:var(--gold-hi);" onclick="riskSub=\'venture\';goView(\'risk\')">🎲 Thương Vụ Mạo Hiểm</button>' +
     '</div>' +
 
     '<div class="card">' +
@@ -1975,6 +2047,9 @@ function renderShop() {
 }
 window.buyShopItem = function(id) {
   const u=me(), it=SHOP_ITEMS.find(function(x){return x.id===id;});
+  if (typeof window.getFinancialRisk === 'function' && window.getFinancialRisk(u).tier >= 1) {
+    return toast('⚠️ Đang bị Cảnh báo Vỡ Nợ — tạm khóa mua đồ xa xỉ! Hãy trả nợ trước.', 'err');
+  }
   if(!it||u.cash<it.price)return toast('Không đủ tiền!','err');
   u.cash-=it.price; u.prestige=(u.prestige||0)+it.rep;
   u.garage.unshift(Object.assign({uid:'g_'+Date.now()+'_'+Math.floor(Math.random()*999)},it));
@@ -2018,7 +2093,7 @@ function renderMarket() {
   const pct = ((m.price - m.base) / m.base * 100);
   const pnl = pos.qty > 0 ? (m.price - pos.avg) * pos.qty * (pos.lev || 1) : 0;
 
-  let html = '<div class="pills"><button class="pill ' + (mktSubTab==='chart'?'active':'') + '" onclick="mktSubTab=\'chart\';renderMarket()">🕯️ Biểu Đồ</button><button class="pill ' + (mktSubTab==='board'?'active':'') + '" onclick="mktSubTab=\'board\';renderMarket()">📊 Bảng Điện</button><button class="pill ' + (mktSubTab==='heat'?'active':'') + '" onclick="mktSubTab=\'heat\';renderMarket()">🔥 Heatmap</button><button class="pill ' + (mktSubTab==='watch'?'active':'') + '" onclick="mktSubTab=\'watch\';renderMarket()">⭐ Watchlist</button></div>';
+  let html = ((typeof window.renderMacroTickerHtml === 'function') ? window.renderMacroTickerHtml() : '') + '<div class="pills"><button class="pill ' + (mktSubTab==='chart'?'active':'') + '" onclick="mktSubTab=\'chart\';renderMarket()">🕯️ Biểu Đồ</button><button class="pill ' + (mktSubTab==='board'?'active':'') + '" onclick="mktSubTab=\'board\';renderMarket()">📊 Bảng Điện</button><button class="pill ' + (mktSubTab==='heat'?'active':'') + '" onclick="mktSubTab=\'heat\';renderMarket()">🔥 Heatmap</button><button class="pill ' + (mktSubTab==='watch'?'active':'') + '" onclick="mktSubTab=\'watch\';renderMarket()">⭐ Watchlist</button></div>';
 
   if (mktSubTab === 'chart') {
     const ownedCodes = Object.keys(u.portfolio || {}).filter(function(k){ return u.portfolio[k] && u.portfolio[k].qty > 0; });
@@ -2036,7 +2111,14 @@ function renderMarket() {
     '<div class="row">' + ['1P','5P','15P','1H','1D'].map(function(tf){ return '<button class="btn btn-xs ' + (mktTf===tf?'btn-cyan':'') + '" onclick="mktTf=\'' + tf + '\';renderMarket()">' + tf + '</button>'; }).join('') + '</div></div>' +
     '<div id="ohlcReadout" class="ohlc-bar mono"></div><div class="chart-box"><canvas id="mktCanvas"></canvas></div></div>' +
     '<div class="card"><div class="row-between mb-1"><div class="bold">⚡ Đặt Lệnh Nhanh (' + m.code + ')</div><div class="tx-xs muted">Đang giữ: <strong class="c-gold mono">' + pos.qty.toFixed(4).replace(/\.?0+$/,'') + '</strong></div></div>' +
-    (pos.qty > 0 ? '<div class="tx-xs mb-1">Giá vốn: <span class="mono">' + fmtVND(pos.avg,false) + '</span> • Lãi/Lỗ: <span class="mono bold ' + (pnl>=0?'c-green':'c-red') + '">' + (pnl>=0?'+':'') + fmtVND(pnl,true) + '</span></div>' : '') +
+    (pos.qty > 0 ? (function(){
+      const debt = Number(pos.debt) || 0;
+      const eqNow = (pos.qty * m.price) - debt;
+      const realPnl = debt > 0 ? (eqNow - (Number(pos.collateral) || (pos.qty * pos.avg - debt))) : ((m.price - pos.avg) * pos.qty);
+      const liqP = (debt > 0 && pos.qty > 0) ? Math.round((debt * 1.08) / pos.qty) : 0;
+      return '<div class="tx-xs mb-1">Giá vốn: <span class="mono">' + fmtVND(pos.avg,false) + '</span> • Lãi/Lỗ: <span class="mono bold ' + (realPnl>=0?'c-green':'c-red') + '">' + (realPnl>=0?'+':'') + fmtVND(realPnl,true) + '</span>' +
+        (liqP > 0 ? '<br><span class="c-red bold">🔥 Margin x' + (pos.lev||1) + ' • Giá cháy TK: <span class="mono">' + fmtVND(liqP,false) + '</span> (Nợ sàn: ' + fmtVND(debt,true) + ')</span>' : '') + '</div>';
+    })() : '') +
     '<div class="grid-2 mb-1"><div class="field" style="margin:0;"><label>Số tiền VNĐ</label><input id="ordVnd" type="number" class="input mono" value="10000000"></div>' +
     (m.cat === 'crypto' ? '<div class="field" style="margin:0;"><label>Đòn bẩy Margin</label><select id="ordLev" class="select"><option value="1">x1</option><option value="2">x2 Margin</option><option value="5">x5 Margin</option></select></div>' : '<div class="field" style="margin:0;"><label>Đòn bẩy</label><input class="input" value="x1" disabled></div>') + '</div>' +
     '<div class="row mb-2"><button class="btn btn-xs" onclick="setOrdPct(0.25)">25%</button><button class="btn btn-xs" onclick="setOrdPct(0.5)">50%</button><button class="btn btn-xs" onclick="setOrdPct(1)">100%</button></div>' +
@@ -2165,15 +2247,30 @@ window.placeOrder = function(side) {
   const levEl=document.getElementById('ordLev'), lev=levEl?Number(levEl.value):1;
   if (side === 'buy') {
     if (vnd < 100000 || u.cash < vnd) return toast('Số tiền mua không hợp lệ!', 'err');
-    const qty=(vnd*lev)/m.price, pos=u.portfolio[m.code]||{qty:0,avg:0,lev:1}, nq=pos.qty+qty;
-    pos.avg=((pos.qty*pos.avg)+(qty*m.price))/nq; pos.qty=nq; pos.lev=lev; u.portfolio[m.code]=pos; u.cash-=vnd;
+    if (lev > 1 && typeof window.getFinancialRisk === 'function' && window.getFinancialRisk(u).tier >= 1) {
+      return toast('⚠️ Đang bị Cảnh báo Vỡ Nợ — không được dùng đòn bẩy Margin!', 'err');
+    }
+    const qty=(vnd*lev)/m.price;
+    const pos=u.portfolio[m.code]||{qty:0,avg:0,lev:1,debt:0,collateral:0};
+    const nq=pos.qty+qty;
+    pos.avg=((pos.qty*pos.avg)+(qty*m.price))/nq;
+    pos.qty=nq;
+    pos.debt=(Number(pos.debt)||0) + (vnd * (lev - 1));
+    pos.collateral=(Number(pos.collateral)||0) + vnd;
+    pos.lev=Math.max(pos.lev||1, lev);
+    u.portfolio[m.code]=pos;
+    u.cash-=vnd;
     trackQuest('trade', 1);
-    saveDB(); updateHeaderAndPill(); renderMarket(); toast('✅ Đã mua '+m.code,'ok');
+    saveDB(); updateHeaderAndPill(); renderMarket();
+    toast(lev > 1 ? ('⚡ Đã mở lệnh Margin x'+lev+' '+m.code+' (Cẩn thận giá cháy TK!)') : ('✅ Đã mua '+m.code), 'ok');
   } else {
     const pos=u.portfolio[m.code]; if(!pos||pos.qty<=0)return toast('Chưa giữ '+m.code,'err');
-    const proc=Math.round(pos.qty*m.price); u.cash+=proc; delete u.portfolio[m.code];
+    const gross=pos.qty*m.price, debt=Number(pos.debt)||0;
+    const proc=Math.max(0, Math.round(gross - debt));
+    u.cash+=proc; delete u.portfolio[m.code];
     trackQuest('trade', 1);
-    saveDB(); updateHeaderAndPill(); renderMarket(); toast('💰 Bán hết '+m.code+' thu '+fmtVND(proc,true),'ok');
+    saveDB(); updateHeaderAndPill(); renderMarket();
+    toast('💰 Đóng vị thế '+m.code+' thu về '+fmtVND(proc,true)+(debt>0?' (đã trả nợ sàn '+fmtVND(debt,true)+')':''), 'ok');
   }
 };
 
@@ -2187,11 +2284,16 @@ function renderBank() {
   const u = me(); if (!u) return;
   let html = '<div class="pills"><button class="pill ' + (bankSub==='banks'?'active':'') + '" onclick="bankSub=\'banks\';renderBank()">🏦 3 Ngân Hàng</button><button class="pill ' + (bankSub==='transfer'?'active':'') + '" onclick="bankSub=\'transfer\';renderBank()">💸 Chuyển P2P Online</button><button class="pill ' + (bankSub==='bills'?'active':'') + '" onclick="bankSub=\'bills\';renderBank()">⚡ Hóa Đơn</button><button class="pill" onclick="goView(\'topup\')">💎 Nạp QR SePay</button></div>';
   if (bankSub === 'banks') {
-    const banks = [{id:'MABBank',col:'#f59e0b',desc:'Lãi tiết kiệm 6.8%/năm'},{id:'Vittinbank',col:'#06b6d4',desc:'Ngân hàng Quốc doanh'},{id:'AYEBank',col:'#a855f7',desc:'Ngân hàng Số miễn phí'}];
+    const rInfo = (typeof window.getFinancialRisk === 'function') ? window.getFinancialRisk(u) : { creditScore:680, creditLimit:300000000, bankLoan:0, tier:0 };
+    const remLimit = Math.max(0, rInfo.creditLimit - rInfo.bankLoan);
+    html += '<div class="card-gold"><div class="row-between mb-1"><div class="bold tx-sm">💳 Tín Dụng & Hạn Mức Vay</div><span class="badge '+(rInfo.creditScore>=650?'b-green':rInfo.creditScore>=500?'b-gold':'b-red')+'">Điểm: '+rInfo.creditScore+'/850</span></div>'+
+      '<div class="tx-xs muted">Tổng dư nợ NH: <b class="c-red mono">'+fmtVND(rInfo.bankLoan,true)+'</b> • Hạn mức vay còn lại: <b class="c-gold mono">'+fmtVND(remLimit,true)+'</b></div>'+
+      '<div class="tx-xs muted mt-1">Lãi vay tự động: <b class="c-red">0.8%/ngày</b>. Quá hạn hoặc nợ &gt;70% tài sản sẽ bị Cảnh báo Vỡ Nợ & Xiết nợ!</div></div>';
+    const banks = [{id:'MABBank',col:'#f59e0b',desc:'Lãi tiết kiệm 6.8%/năm • Lãi vay 0.8%/ngày'},{id:'Vittinbank',col:'#06b6d4',desc:'Ngân hàng Quốc doanh • Lãi vay 0.8%/ngày'},{id:'AYEBank',col:'#a855f7',desc:'Ngân hàng Số miễn phí • Lãi vay 0.8%/ngày'}];
     html += banks.map(function(b){
       const acc = u.banks[b.id];
       return '<div class="card" style="border-color:'+b.col+'55;"><div class="row-between mb-1"><div class="xbold tx-md" style="color:'+b.col+';">🏦 '+b.id+'</div>'+(acc?'<span class="badge b-green">STK: '+acc.stk+'</span>':'<span class="badge b-gold">Chưa mở</span>')+'</div><div class="tx-xs muted mb-2">'+b.desc+'</div>'+
-        (acc?'<div class="grid-3 mb-2"><div class="card-inner"><div class="tx-xs muted">Số dư</div><div class="mono bold tx-xs c-gold">'+fmtVND(acc.bal,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Tiết kiệm</div><div class="mono bold tx-xs c-green">'+fmtVND(acc.sav,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Dư nợ</div><div class="mono bold tx-xs c-red">'+fmtVND(acc.loan,true)+'</div></div></div><div class="row-wrap"><button class="btn btn-xs btn-green" onclick="bankAct(\''+b.id+'\',\'dep\')">+ Nạp 50tr</button><button class="btn btn-xs" onclick="bankAct(\''+b.id+'\',\'wd\')">- Rút 50tr</button><button class="btn btn-xs btn-cyan" onclick="bankAct(\''+b.id+'\',\'sav\')">Gửi TK 50tr</button><button class="btn btn-xs btn-gold" onclick="bankAct(\''+b.id+'\',\'loan\')">Vay 100tr</button></div>':'<button class="btn btn-gold btn-full" onclick="openBankModal(\''+b.id+'\')">Đăng Ký Mở '+b.id+'</button>')+'</div>';
+        (acc?'<div class="grid-3 mb-2"><div class="card-inner"><div class="tx-xs muted">Số dư</div><div class="mono bold tx-xs c-gold">'+fmtVND(acc.bal,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Tiết kiệm</div><div class="mono bold tx-xs c-green">'+fmtVND(acc.sav,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Dư nợ</div><div class="mono bold tx-xs c-red">'+fmtVND(acc.loan,true)+'</div></div></div><div class="row-wrap"><button class="btn btn-xs btn-green" onclick="bankAct(\''+b.id+'\',\'dep\')">+ Nạp 50tr</button><button class="btn btn-xs" onclick="bankAct(\''+b.id+'\',\'wd\')">- Rút 50tr</button><button class="btn btn-xs btn-cyan" onclick="bankAct(\''+b.id+'\',\'sav\')">Gửi TK 50tr</button>'+(acc.sav>0?'<button class="btn btn-xs" onclick="bankAct(\''+b.id+'\',\'wdsav\')">Rút TK</button>':'')+'<button class="btn btn-xs btn-gold" onclick="bankAct(\''+b.id+'\',\'loan\')">Vay 100tr</button>'+(acc.loan>0?'<button class="btn btn-xs btn-purple" onclick="bankAct(\''+b.id+'\',\'repay50\')">Trả nợ 50tr</button><button class="btn btn-xs btn-red" onclick="bankAct(\''+b.id+'\',\'repayall\')">Trả hết nợ</button>':'')+'</div>':'<button class="btn btn-gold btn-full" onclick="openBankModal(\''+b.id+'\')">Đăng Ký Mở '+b.id+'</button>')+'</div>';
     }).join('');
   } else if (bankSub === 'transfer') {
     const myBanks = Object.keys(u.banks), peers = Object.values(DB.accounts).filter(function(a){ return a.email !== u.email && !isFakeBotAccount(a); });
@@ -2222,11 +2324,30 @@ window.createBankAcc = function(id) {
 };
 window.bankAct = function(id, act) {
   const u=me(), b=u.banks[id];
+  if (!b) return;
   if(act==='dep'){if(u.cash<5e7)return toast('Không đủ 50tr!','err'); u.cash-=5e7; b.bal+=5e7;}
-  else if(act==='wd'){if(b.bal<5e7)return toast('Không đủ 50tr!','err'); b.bal-=5e7; u.cash+=5e7;}
-  else if(act==='sav'){if(b.bal<5e7)return toast('Không đủ 50tr!','err'); b.bal-=5e7; b.sav+=5e7;}
-  else if(act==='loan'){b.loan+=1e8; u.cash+=1e8;}
-  saveDB(); updateHeaderAndPill(); renderBank(); toast('Giao dịch thành công!','ok');
+  else if(act==='wd'){const amt=Math.min(5e7, b.bal); if(amt<=0)return toast('Số dư NH bằng 0!','err'); b.bal-=amt; u.cash+=amt;}
+  else if(act==='sav'){if(b.bal<5e7)return toast('Không đủ 50tr trong NH!','err'); b.bal-=5e7; b.sav+=5e7;}
+  else if(act==='wdsav'){const amt=Math.min(5e7, b.sav); if(amt<=0)return toast('Tiết kiệm bằng 0!','err'); b.sav-=amt; u.cash+=amt;}
+  else if(act==='loan'){
+    const rInfo = (typeof window.getFinancialRisk === 'function') ? window.getFinancialRisk(u) : { tier:0, creditLimit:5e8, bankLoan:0 };
+    if (rInfo.tier >= 1) return toast('🚫 Đang bị Cảnh báo Vỡ Nợ — ngân hàng từ chối cho vay thêm!', 'err');
+    if (rInfo.bankLoan + 1e8 > rInfo.creditLimit) return toast('🚫 Vượt hạn mức tín dụng (' + fmtVND(rInfo.creditLimit, true) + ')! Tăng tài sản hoặc học lấy bằng để nâng hạn mức.', 'err');
+    b.loan+=1e8; u.cash+=1e8;
+  }
+  else if(act==='repay50'){
+    const pay=Math.min(5e7, b.loan);
+    if(pay<=0)return toast('Không còn dư nợ!','ok');
+    if(u.cash<pay)return toast('Không đủ tiền mặt để trả '+fmtVND(pay,true)+'!','err');
+    u.cash-=pay; b.loan-=pay;
+  }
+  else if(act==='repayall'){
+    const pay=b.loan;
+    if(pay<=0)return toast('Không còn dư nợ!','ok');
+    if(u.cash<pay)return toast('Không đủ '+fmtVND(pay,true)+' để tất toán!','err');
+    u.cash-=pay; b.loan=0;
+  }
+  saveDB(); updateHeaderAndPill(); renderBank(); toast('✅ Giao dịch ngân hàng thành công!','ok');
 };
 window.doTransfer = async function() {
   const u=me(), bk=document.getElementById('tfBank').value, to=document.getElementById('tfTo').value;
@@ -2400,11 +2521,11 @@ function renderCommunity() {
   if (commSub === 'lb') {
     const arr = Object.values(DB.accounts)
       .filter(function(a){ return !isFakeBotAccount(a); })
-      .map(function(a){ const nw = calcNetWorth(a); return {name:a.name, nw:nw, rank:getCeoRank(nw).cur, isMe:a.email===curUser}; })
+      .map(function(a){ const nw = calcNetWorth(a); return {name:a.name, nw:nw, rank:getCeoRank(nw).cur, phoenix:!!a.phoenixUnlocked, bc:Number(a.bankruptCount)||0, isMe:a.email===curUser}; })
       .sort(function(a,b){return b.nw-a.nw;});
     html += '<div class="card">'+(arr.length ? arr.map(function(a,i){
       const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
-      return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+medal+' '+esc(a.name)+(a.isMe?' <span class="badge b-gold">BẠN</span>':' <span class="badge b-green">Online</span>')+'</div><div class="tx-xs muted">'+a.rank.ico+' '+a.rank.title+'</div></div><div class="mono bold c-gold">'+fmtVND(a.nw,true)+'</div></div>';
+      return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-sm">'+medal+' '+esc(a.name)+(a.isMe?' <span class="badge b-gold">BẠN</span>':' <span class="badge b-green">Online</span>')+(a.phoenix?' <span class="phoenix-pill">🔥</span>':'')+'</div><div class="tx-xs muted">'+a.rank.ico+' '+a.rank.title+(a.bc>0?' • Phá sản: '+a.bc:'')+'</div></div><div class="mono bold c-gold">'+fmtVND(a.nw,true)+'</div></div>';
     }).join('') : '<div class="tx-xs muted">Chưa có người chơi nào trên BXH.</div>')+'</div>';
   } else if (commSub === 'chat') {
     html += '<div class="card"><div style="max-height:240px; overflow-y:auto; margin-bottom:10px;">'+DB.chat.map(function(c){return '<div class="card-inner mb-1 tx-xs"><b class="c-gold">'+esc(c.from)+':</b> '+esc(c.text)+'</div>';}).join('')+'</div><div class="row"><input id="gChatIn" class="input" placeholder="Nhập tin nhắn toàn server..."><button class="btn btn-gold" onclick="sendGlobalChat()">Gửi</button></div></div>';
@@ -2459,6 +2580,8 @@ function renderAdmin() {
         '<button class="btn btn-red btn-sm" onclick="admAct(\'hp\',5)">⚠️ Test Đói 5%</button>'+
         '<button class="btn btn-gold btn-sm" onclick="admAct(\'edu\')">🎓 Xong Khóa Học</button>'+
         '<button class="btn btn-purple btn-sm" onclick="admAct(\'condo\')">🏗️ Nghiệm Thu Chung Cư</button>'+
+        '<button class="btn btn-red btn-sm" onclick="admAct(\'debt_test\')">⚠️ Test Vỡ Nợ (-100tr)</button>'+
+        '<button class="btn btn-red btn-sm" onclick="admAct(\'macro_crash\')">📉 Bật Khủng Hoảng Vĩ Mô</button>'+
       '</div></div>';
   } else if (admSub === 'users') {
     html += '<div class="card">'+humans.map(function(a){
@@ -2489,7 +2612,13 @@ window.saveSepayCfg = function() {
   saveDB(true); toast('💾 Đã lưu cấu hình SePay lên Supabase!','ok');
 };
 window.admAct = function(t, v) {
-  const u=me(); if(t==='cash')u.cash=Math.max(0,u.cash+v); else if(t==='hp')u.hp=v; else if(t==='edu'){if(u.activeEdu)u.activeEdu.end=Date.now()-1000;else u.k12Done=12;} else if(t==='condo')u.condos.forEach(function(c){c.end=Date.now()-1000;});
+  const u=me();
+  if(t==='cash')u.cash=Math.max(0,u.cash+v);
+  else if(t==='hp')u.hp=v;
+  else if(t==='edu'){if(u.activeEdu)u.activeEdu.end=Date.now()-1000;else u.k12Done=12;}
+  else if(t==='condo')u.condos.forEach(function(c){c.end=Date.now()-1000;});
+  else if(t==='debt_test'){u.cash=-100000000; if(typeof window.evaluateBankruptcyState==='function') window.evaluateBankruptcyState(true);}
+  else if(t==='macro_crash'){if(typeof window.triggerMacroCrash==='function') window.triggerMacroCrash();}
   saveDB(); updateHeaderAndPill(); renderAdmin(); toast('🛡️ Đã thực thi!','ok');
 };
 window.admBanner = function() { DB.banner=(document.getElementById('admBanIn').value||'').trim(); saveDB(true); updateHeaderAndPill(); toast('📢 Đã phát Banner toàn server!','ok'); };
@@ -2512,7 +2641,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.6 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.7 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -2568,7 +2697,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v3.6 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v3.7 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -2617,11 +2746,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.6 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.7 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v3.6' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v3.7' : '🟡 Local';
     }
   };
 
@@ -3321,7 +3450,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.6 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.7 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3386,22 +3515,24 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.6 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.7 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v3.6' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v3.7' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v3.6 PRO: FIXED DAILY/MONTHLY CORP & WALLET INTEREST + 7-DAY LEDGER ==================== */
+/* ==================== v3.7 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
     corpRdStep: 0.003,        // +0.3%/ngày mỗi cấp R&D
     corpMonthBonus: 0.08,     // Thưởng cuối tháng +8% trên tổng lãi ngày cả tháng
-    walletDailyRate: 0.002,   // 0.2%/ngày lãi trực tiếp trên ví (cash)
-    walletMonthlyBonus: 0.05  // Thưởng cuối tháng +5% trên tổng lãi ví cả tháng
+    walletDailyRate: 0.002,   // 0.2%/ngày lãi trực tiếp trên ví (khi tiền mặt dương)
+    walletMonthlyBonus: 0.05, // Thưởng cuối tháng +5% trên tổng lãi ví cả tháng
+    loanDailyRate: 0.008,     // 0.8%/ngày lãi vay ngân hàng
+    luxuryUpkeepRate: 0.0008  // 0.08%/ngày phí bảo dưỡng xe sang & nhà ở
   };
 
   function dayKey(ts) {
@@ -3439,13 +3570,27 @@ window.onload = bootApp;
     return Math.round(cash * CFG.walletDailyRate);
   }
 
+  function dailyLoanInterest(u) {
+    var totalLoan = 0;
+    Object.keys(u.banks || {}).forEach(function(k) { totalLoan += Number((u.banks[k] && u.banks[k].loan) || 0); });
+    return Math.round(totalLoan * CFG.loanDailyRate);
+  }
+
+  function dailyLuxuryUpkeep(u) {
+    var val = 0;
+    (u.houses || []).forEach(function(h) { val += Number(h.price || 0); });
+    (u.garage || []).forEach(function(g) { if (g.cat === 'vehicle' && Number(g.price || 0) >= 500000000) val += Number(g.price || 0); });
+    return Math.round(val * CFG.luxuryUpkeepRate);
+  }
+
   function sumMonthMap(mapObj, targetMonth) {
     var sum = 0, days = {};
     Object.keys(mapObj || {}).forEach(function(k) {
       var parts = k.split(':');
       var kDate = parts[parts.length - 1];
       if (kDate && kDate.slice(0, 7) === targetMonth) {
-        sum += Number(mapObj[k] || 0);
+        var v = Number(mapObj[k] || 0);
+        if (v > 0) sum += v;
         days[kDate] = true;
       }
     });
@@ -3455,51 +3600,87 @@ window.onload = bootApp;
   function pushHistory(u, entry) {
     if (!Array.isArray(u.interestHistory)) u.interestHistory = [];
     u.interestHistory.unshift(entry);
-    if (u.interestHistory.length > 14) u.interestHistory.length = 14;
+    if (u.interestHistory.length > 16) u.interestHistory.length = 16;
   }
 
   function settleAllInterest() {
     try {
       var u = me();
       if (!u || !DB) return;
-      if (!u.interestLog) u.interestLog = { corpDay: {}, corpMonth: {}, walletDay: {}, walletMonth: {} };
+      if (!u.interestLog) u.interestLog = { corpDay: {}, corpMonth: {}, walletDay: {}, walletMonth: {}, costDay: {} };
+      if (!u.interestLog.costDay) u.interestLog.costDay = {};
 
       var now = Date.now();
       var dKey = dayKey(now);
       var mKey = monthKey(now);
       var pmKey = prevMonthKey(now);
-      var totalAdded = 0;
+      var netDelta = 0;
       var notes = [];
+      var degCount = Array.isArray(u.degrees) ? u.degrees.length : 0;
+      var corpInsured = u.insurance && Number(u.insurance.corpUntil || 0) > now;
+      var macroEv = (typeof window.getActiveMacroEvent === 'function') ? window.getActiveMacroEvent() : null;
 
-      // 1. Lãi ngày công ty (cả công ty sở hữu và cổ phần góp vào công ty khác)
-      var corpDaySum = 0;
+      // 1. Doanh thu / Biến cố Công ty theo ngày (có rủi ro lỗ thật, giảm bởi R&D + Bằng cấp + Bảo hiểm)
+      var corpDayNet = 0;
       (DB.companies || []).forEach(function(c) {
-        var p = corpDailyProfit(c, u.email);
-        if (p <= 0) return;
+        var baseProfit = corpDailyProfit(c, u.email);
+        if (baseProfit <= 0) return;
         var k = c.id + ':' + dKey;
         if (u.interestLog.corpDay[k] != null) return;
-        u.interestLog.corpDay[k] = p;
-        corpDaySum += p;
+        var rdLvl = Math.max(1, Number(c.rdLvl || 1));
+        var crisisChance = Math.max(0.04, 0.18 - (rdLvl - 1) * 0.025 - degCount * 0.02 + (macroEv && macroEv.corpRisk ? macroEv.corpRisk : 0));
+        var roll = Math.random();
+        var actual = baseProfit;
+        var tag = 'Lãi Cty';
+        if (roll < crisisChance) {
+          var rawLoss = Math.round(baseProfit * 0.65);
+          actual = -(corpInsured ? Math.round(rawLoss * 0.25) : rawLoss);
+          tag = corpInsured ? 'Biến cố Cty (BH giảm 75%)' : 'Biến cố / Phạt thuế Cty';
+        } else if (roll > 0.80) {
+          actual = Math.round(baseProfit * 1.35);
+          tag = 'Cty bùng nổ (+35%)';
+        }
+        u.interestLog.corpDay[k] = actual;
+        corpDayNet += actual;
+        pushHistory(u, { day: dKey, type: actual >= 0 ? 'corp_day' : 'corp_loss', label: tag + ' (' + c.name + ')', amount: actual });
       });
-      if (corpDaySum > 0) {
-        totalAdded += corpDaySum;
-        notes.push('Lãi Cty +' + fmtVND(corpDaySum, true));
-        pushHistory(u, { day: dKey, type: 'corp_day', label: 'Lãi ngày Công ty', amount: corpDaySum });
+      if (corpDayNet !== 0) {
+        netDelta += corpDayNet;
+        notes.push((corpDayNet >= 0 ? 'Cty +' : 'Biến cố Cty ') + fmtVND(corpDayNet, true));
       }
 
-      // 2. Lãi trực tiếp trên ví (tính trên số dư trước khi cộng lãi hôm nay)
+      // 2. Lãi trực tiếp trên ví (chỉ khi số dư dương)
       var wKey = u.email + ':' + dKey;
       if (u.interestLog.walletDay[wKey] == null) {
         var walletDaySum = walletDailyProfit(u);
         u.interestLog.walletDay[wKey] = walletDaySum;
         if (walletDaySum > 0) {
-          totalAdded += walletDaySum;
+          netDelta += walletDaySum;
           notes.push('Lãi ví +' + fmtVND(walletDaySum, true));
           pushHistory(u, { day: dKey, type: 'wallet_day', label: 'Lãi ví trực tiếp', amount: walletDaySum });
         }
       }
 
-      // 3. Chốt thưởng tháng đúng kỳ: chỉ chốt cho tháng TRƯỚC đã hoàn thành (hoặc khi đủ >= 28 ngày trong tháng hiện tại)
+      // 3. Khấu trừ Lãi vay ngân hàng (0.8%/ngày) & Phí bảo dưỡng tài sản xa xỉ (0.08%/ngày)
+      var cKey = u.email + ':' + dKey;
+      if (u.interestLog.costDay[cKey] == null) {
+        var loanInt = dailyLoanInterest(u);
+        var upkeep = dailyLuxuryUpkeep(u);
+        var totalCost = loanInt + upkeep;
+        u.interestLog.costDay[cKey] = totalCost;
+        if (loanInt > 0) {
+          netDelta -= loanInt;
+          notes.push('Lãi vay -' + fmtVND(loanInt, true));
+          pushHistory(u, { day: dKey, type: 'loan_int', label: 'Lãi vay ngân hàng (0.8%)', amount: -loanInt });
+        }
+        if (upkeep > 0) {
+          netDelta -= upkeep;
+          notes.push('Bảo dưỡng -' + fmtVND(upkeep, true));
+          pushHistory(u, { day: dKey, type: 'upkeep', label: 'Phí bảo dưỡng BĐS & Siêu xe', amount: -upkeep });
+        }
+      }
+
+      // 4. Chốt thưởng tháng đúng kỳ (tháng trước hoàn thành hoặc >= 28 ngày)
       [pmKey, mKey].forEach(function(targetM) {
         var isCompletedMonth = (targetM === pmKey);
         var cmStats = sumMonthMap(u.interestLog.corpDay, targetM);
@@ -3508,7 +3689,7 @@ window.onload = bootApp;
           var cmBonus = Math.round(cmStats.sum * CFG.corpMonthBonus);
           u.interestLog.corpMonth[cmKey] = cmBonus;
           if (cmBonus > 0) {
-            totalAdded += cmBonus;
+            netDelta += cmBonus;
             notes.push('Thưởng tháng ' + targetM + ' Cty +' + fmtVND(cmBonus, true));
             pushHistory(u, { day: dKey, type: 'corp_month', label: 'Thưởng tháng Cty (' + targetM + ')', amount: cmBonus });
           }
@@ -3519,19 +3700,22 @@ window.onload = bootApp;
           var wmBonus = Math.round(wmStats.sum * CFG.walletMonthlyBonus);
           u.interestLog.walletMonth[wmKey] = wmBonus;
           if (wmBonus > 0) {
-            totalAdded += wmBonus;
+            netDelta += wmBonus;
             notes.push('Thưởng tháng ' + targetM + ' Ví +' + fmtVND(wmBonus, true));
             pushHistory(u, { day: dKey, type: 'wallet_month', label: 'Thưởng tháng Ví (' + targetM + ')', amount: wmBonus });
           }
         }
       });
 
-      if (totalAdded > 0) {
-        u.cash = (Number(u.cash) || 0) + totalAdded;
+      if (netDelta !== 0) {
+        u.cash = (Number(u.cash) || 0) + netDelta;
         saveDB();
         updateHeaderAndPill();
-        showCashFloat(totalAdded);
-        toast('💹 ' + notes.join(' • '), 'ok');
+        showCashFloat(netDelta);
+        toast((netDelta >= 0 ? '💹 ' : '⚠️ ') + notes.join(' • '), netDelta >= 0 ? 'ok' : 'err');
+        if (typeof window.evaluateBankruptcyState === 'function') {
+          window.evaluateBankruptcyState(false);
+        }
       }
     } catch (e) {
       console.error('settleAllInterest err:', e);
@@ -3546,6 +3730,8 @@ window.onload = bootApp;
     var estCorpMonth = estCorpDay * 30 + Math.round(estCorpDay * 30 * CFG.corpMonthBonus);
     var estWalletDay = walletDailyProfit(u);
     var estWalletMonth = estWalletDay * 30 + Math.round(estWalletDay * 30 * CFG.walletMonthlyBonus);
+    var estLoanDay = dailyLoanInterest(u);
+    var estUpkeepDay = dailyLuxuryUpkeep(u);
 
     var log = u.interestLog || { corpDay: {}, corpMonth: {}, walletDay: {}, walletMonth: {} };
     var paidCorpDay = Object.keys(log.corpDay).filter(function(k) { return k.endsWith(':' + dKey); })
@@ -3557,18 +3743,22 @@ window.onload = bootApp;
 
     return '<div class="card mt-2" style="border-color:var(--gold-border);">' +
       '<div class="row-between mb-1">' +
-        '<div class="bold tx-sm c-gold">💹 Lãi Ngày • Lãi Tháng • Lãi Ví</div>' +
+        '<div class="bold tx-sm c-gold">💹 Dòng Tiền Ngày • Tháng • Chi Phí</div>' +
         '<span class="badge b-cyan">Kỳ sau: ' + fmtDur(msUntilNextDay()) + '</span>' +
       '</div>' +
       '<div class="grid-2 mt-1 mb-2">' +
         '<div class="card-inner"><div class="tx-xs muted">Công ty / cổ phần</div><div class="mono bold tx-xs c-green">+' + fmtVND(estCorpDay, true) + '/ngày</div><div class="mono tx-xs muted">~+' + fmtVND(estCorpMonth, true) + '/tháng</div></div>' +
         '<div class="card-inner"><div class="tx-xs muted">Ví trực tiếp (0.2%/ng)</div><div class="mono bold tx-xs c-cyan">+' + fmtVND(estWalletDay, true) + '/ngày</div><div class="mono tx-xs muted">~+' + fmtVND(estWalletMonth, true) + '/tháng</div></div>' +
       '</div>' +
-      '<div class="tx-xs muted">Đã chốt hôm nay (' + dKey + '): <b class="c-green">Cty +' + fmtVND(paidCorpDay, true) + '</b> • <b class="c-cyan">Ví +' + fmtVND(paidWalletDay, true) + '</b></div>' +
-      '<div class="tx-xs muted mt-1">Tích lũy tháng ' + mKey + ': Cty ' + curMCorp.dayCount + '/28 ngày (' + fmtVND(curMCorp.sum, true) + ') • Ví ' + curMWallet.dayCount + '/28 ngày (thưởng cuối tháng +8% / +5%)</div>' +
-      (hist.length ? '<div class="mt-2"><div class="tx-xs bold muted mb-1">📜 Nhật ký nhận lãi gần nhất</div>' +
+      ((estLoanDay + estUpkeepDay) > 0
+        ? '<div class="card-inner mb-2 tx-xs" style="border-color:rgba(239,68,68,0.35);"><span class="c-red bold">📉 Chi phí cố định/ngày: -' + fmtVND(estLoanDay + estUpkeepDay, true) + '</span> (Lãi vay: ' + fmtVND(estLoanDay, true) + ' • Bảo dưỡng: ' + fmtVND(estUpkeepDay, true) + ')</div>'
+        : '') +
+      '<div class="tx-xs muted">Đã chốt hôm nay (' + dKey + '): <b class="' + (paidCorpDay >= 0 ? 'c-green' : 'c-red') + '">Cty ' + (paidCorpDay >= 0 ? '+' : '') + fmtVND(paidCorpDay, true) + '</b> • <b class="c-cyan">Ví +' + fmtVND(paidWalletDay, true) + '</b></div>' +
+      '<div class="tx-xs muted mt-1">Tích lũy tháng ' + mKey + ': Cty ' + curMCorp.dayCount + '/28 ngày • Ví ' + curMWallet.dayCount + '/28 ngày (thưởng cuối tháng +8% / +5%)</div>' +
+      (hist.length ? '<div class="mt-2"><div class="tx-xs bold muted mb-1">📜 Sổ cái thu / chi gần nhất</div>' +
         hist.map(function(it) {
-          return '<div class="row-between tx-xs" style="padding:3px 0; border-top:1px solid rgba(148,163,184,0.1);"><span>' + esc(it.day) + ' • ' + esc(it.label) + '</span><b class="mono c-green">+' + fmtVND(it.amount, true) + '</b></div>';
+          var pos = Number(it.amount || 0) >= 0;
+          return '<div class="row-between tx-xs" style="padding:3px 0; border-top:1px solid rgba(148,163,184,0.1);"><span>' + esc(it.day) + ' • ' + esc(it.label) + '</span><b class="mono ' + (pos ? 'c-green' : 'c-red') + '">' + (pos ? '+' : '') + fmtVND(it.amount, true) + '</b></div>';
         }).join('') + '</div>' : '') +
     '</div>';
   }
@@ -3606,6 +3796,454 @@ window.onload = bootApp;
     settleAllInterest();
   }, 60000);
   setTimeout(settleAllInterest, 1200);
+})();
+</script>
+  <script>
+/* ==================== v3.7 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+(function() {
+  /* --- 1. GLOBAL MACRO EVENTS --- */
+  var MACRO_EVENTS = [
+    { id:'calm',     mood:'neutral', ico:'🌐', title:'Thị trường toàn cầu ổn định', desc:'Dòng vốn luân chuyển đều ở 195 quốc gia.', drift:{ vn:0.008, intl:0.008, crypto:0.008, gold:0.006 }, corpRisk:0 },
+    { id:'fed_cut',  mood:'bull',    ico:'🏦', title:'FED cắt giảm lãi suất 0.5%', desc:'Cổ phiếu Quốc tế & Crypto hút dòng tiền mạnh!', drift:{ vn:0.03, intl:0.09, crypto:0.12, gold:0.02 }, corpRisk:-0.03 },
+    { id:'ai_boom',  mood:'bull',    ico:'🤖', title:'Cơn sốt AI toàn cầu bùng nổ', desc:'FPT, NVDA, MSFT, AAPL tăng tốc mạnh mẽ!', drift:{ vn:0.03, intl:0.07, crypto:0.04, gold:0 }, codes:{ FPT:0.14, NVDA:0.16, MSFT:0.10, AAPL:0.09 }, corpRisk:-0.04 },
+    { id:'oil_gold', mood:'neutral', ico:'🛢️', title:'Căng thẳng năng lượng Trung Đông', desc:'Vàng SJC, XAU & Dầu Brent tăng vọt, chứng khoán rung lắc.', drift:{ vn:-0.02, intl:-0.03, crypto:-0.02, gold:0.13 }, corpRisk:0.03 },
+    { id:'vn_stim',  mood:'bull',    ico:'🇻🇳', title:'Gói kích thích tăng trưởng VN', desc:'Chứng khoán Việt Nam khởi sắc toàn diện!', drift:{ vn:0.12, intl:0.01, crypto:0.02, gold:0.01 }, corpRisk:-0.03 },
+    { id:'bank_run', mood:'bear',    ico:'🚨', title:'Khủng hoảng thanh khoản ngân hàng', desc:'Thị trường đỏ sàn! Cảnh giác cháy Margin & nợ vay!', drift:{ vn:-0.10, intl:-0.11, crypto:-0.14, gold:0.06 }, corpRisk:0.10 },
+    { id:'re_freeze',mood:'bear',    ico:'🏚️', title:'Bất động sản đóng băng cục bộ', desc:'Cổ phiếu BĐS lao dốc, rủi ro vận hành doanh nghiệp tăng.', drift:{ vn:-0.04, intl:-0.02, crypto:-0.02, gold:0.03 }, codes:{ VIC:-0.14, VHM:-0.15 }, corpRisk:0.07 },
+    { id:'cryp_dump',mood:'bear',    ico:'⚡', title:'Cú sập chớp nhoáng thị trường Crypto', desc:'BTC, ETH, SOL bán tháo mạnh — lệnh x5 cực dễ cháy!', drift:{ vn:0, intl:-0.01, crypto:-0.20, gold:0.04 }, corpRisk:0.02 }
+  ];
+
+  var curMacro = MACRO_EVENTS[0];
+  var nextMacroAt = Date.now() + 75000;
+
+  function rotateMacroEvent(forceBear) {
+    if (forceBear) {
+      var bears = MACRO_EVENTS.filter(function(e) { return e.mood === 'bear'; });
+      curMacro = bears[Math.floor(Math.random() * bears.length)];
+    } else {
+      var pool = MACRO_EVENTS.filter(function(e) { return e.id !== curMacro.id; });
+      curMacro = pool[Math.floor(Math.random() * pool.length)];
+    }
+    nextMacroAt = Date.now() + 75000;
+    if (curUser) {
+      toast(curMacro.ico + ' Tin Vĩ Mô: ' + curMacro.title, curMacro.mood === 'bear' ? 'err' : 'ok');
+      if (curView === 'home' || curView === 'market') renderCurrentView();
+    }
+  }
+  window.getActiveMacroEvent = function() { return curMacro; };
+  window.triggerMacroCrash = function() { rotateMacroEvent(true); };
+  window.renderMacroTickerHtml = function() {
+    var cls = curMacro.mood === 'bull' ? 'bull' : curMacro.mood === 'bear' ? 'bear' : '';
+    var rem = Math.max(0, Math.round((nextMacroAt - Date.now()) / 1000));
+    return '<div class="macro-ticker ' + cls + '">' +
+      '<div style="font-size:20px; flex-shrink:0;">' + curMacro.ico + '</div>' +
+      '<div style="min-width:0; flex:1;"><div class="bold tx-xs">' + esc(curMacro.title) + ' <span class="muted mono">(' + rem + 's)</span></div><div class="tx-xs muted">' + esc(curMacro.desc) + '</div></div>' +
+    '</div>';
+  };
+  setInterval(function() { if (Date.now() >= nextMacroAt) rotateMacroEvent(false); }, 5000);
+
+  /* --- 2. MARGIN CRYPTO LIQUIDATION & MARGIN CALL --- */
+  var lastMarginWarnAt = {};
+  window.checkMarginLiquidations = function() {
+    var u = me();
+    if (!u || !u.portfolio || !DB || !DB.market) return;
+    var liquidated = [];
+    Object.keys(u.portfolio).forEach(function(code) {
+      var pos = u.portfolio[code];
+      if (!pos || pos.qty <= 0 || !(Number(pos.debt) > 0)) return;
+      var m = DB.market.find(function(x) { return x.code === code; });
+      if (!m) return;
+      var liqPrice = (Number(pos.debt) * 1.08) / pos.qty;
+      if (m.price <= liqPrice) {
+        liquidated.push({ code: code, price: m.price, lost: Number(pos.collateral) || Math.round(pos.qty * pos.avg - pos.debt) });
+        delete u.portfolio[code];
+      } else if (m.price <= liqPrice * 1.06 && (!lastMarginWarnAt[code] || Date.now() - lastMarginWarnAt[code] > 20000)) {
+        lastMarginWarnAt[code] = Date.now();
+        toast('⚠️ MARGIN CALL ' + code + '! Giá sắp chạm ngưỡng cháy TK (' + fmtVND(liqPrice, false) + ')', 'err');
+      }
+    });
+    if (liquidated.length) {
+      saveDB();
+      updateHeaderAndPill();
+      var summary = liquidated.map(function(x) { return x.code + ' (mất ' + fmtVND(x.lost, true) + ')'; }).join(', ');
+      openModal(
+        '<div style="text-align:center;">' +
+          '<div style="font-size:44px;">💥</div>' +
+          '<div class="xbold tx-lg c-red mt-1">CHÁY TÀI KHOẢN MARGIN!</div>' +
+          '<div class="tx-sm muted mt-1 mb-2">Vị thế đòn bẩy đã bị sàn thanh lý tự động do chạm giá cháy: <b class="c-gold">' + esc(summary) + '</b>.</div>' +
+          '<button class="btn btn-gold btn-full" onclick="closeModal();renderCurrentView()">Đã Hiểu</button>' +
+        '</div>'
+      );
+      if (typeof window.evaluateBankruptcyState === 'function') window.evaluateBankruptcyState(false);
+    }
+  };
+
+  /* --- 3. FINANCIAL RISK & 3-TIER BANKRUPTCY ENGINE --- */
+  window.getFinancialRisk = function(u) {
+    u = u || me();
+    if (!u) return { tier:0, creditScore:680, creditLimit:2e8, bankLoan:0, marginDebt:0, totalLoan:0, grossAssets:0, nw:0, debtRatio:0 };
+    var bankLoan = 0, bankPos = 0, marginDebt = 0, portVal = 0, propVal = 0, garVal = 0;
+    Object.keys(u.banks || {}).forEach(function(k) {
+      var b = u.banks[k];
+      if (!b) return;
+      bankLoan += Number(b.loan) || 0;
+      bankPos += Math.max(0, (Number(b.bal) || 0) + (Number(b.sav) || 0));
+    });
+    Object.keys(u.portfolio || {}).forEach(function(code) {
+      var p = u.portfolio[code];
+      var m = (DB && DB.market) ? DB.market.find(function(x) { return x.code === code; }) : null;
+      if (p && m && p.qty > 0) {
+        portVal += p.qty * m.price;
+        marginDebt += Number(p.debt) || 0;
+      }
+    });
+    (u.houses || []).forEach(function(h) { propVal += Number(h.price) || 0; });
+    (u.lands || []).forEach(function(l) { propVal += Number(l.price) || 0; });
+    (u.garage || []).forEach(function(g) { garVal += (Number(g.price) || 0) * 0.85; });
+
+    var cash = Number(u.cash) || 0;
+    var grossAssets = Math.max(0, cash) + bankPos + portVal + propVal + garVal;
+    var totalLoan = bankLoan + marginDebt + (cash < 0 ? Math.abs(cash) : 0);
+    var nw = calcNetWorth(u);
+    var debtRatio = totalLoan > 0 ? Math.min(2, totalLoan / Math.max(1, grossAssets)) : 0;
+
+    var degs = Array.isArray(u.degrees) ? u.degrees.length : 0;
+    var score = 680 + degs * 30 + Math.min(80, Math.floor((Number(u.prestige) || 0) / 250)) - Math.round(debtRatio * 240) - (Number(u.bankruptCount) || 0) * 60 - (cash < 0 ? 90 : 0);
+    score = Math.max(300, Math.min(850, score));
+
+    var creditLimit = Math.max(200000000, Math.round(Math.max(0, nw) * 0.65 + degs * 150000000));
+    var tier = 0;
+    if (nw <= 0) tier = 3;
+    else if (cash < -50000000 || (totalLoan > 0 && debtRatio >= 0.95)) tier = 2;
+    else if (cash < 0 || (totalLoan > 0 && debtRatio >= 0.70)) tier = 1;
+
+    return {
+      tier: tier, creditScore: score, creditLimit: creditLimit,
+      bankLoan: bankLoan, marginDebt: marginDebt, totalLoan: totalLoan,
+      grossAssets: grossAssets, nw: nw, debtRatio: debtRatio
+    };
+  };
+
+  var lastSeizeAt = 0;
+  window.evaluateBankruptcyState = function(forceCheck) {
+    var u = me();
+    if (!u) return;
+    var r = window.getFinancialRisk(u);
+    if (r.tier < 2) return;
+    if (!forceCheck && Date.now() - lastSeizeAt < 15000) return;
+
+    // Check Asset Insurance Shield before forced seizure
+    var now = Date.now();
+    if (r.tier === 2 && u.insurance && Number(u.insurance.assetUntil || 0) > now && (now - Number(u.insurance.shieldUsedAt || 0) > 86400000)) {
+      u.insurance.shieldUsedAt = now;
+      lastSeizeAt = now;
+      saveDB();
+      toast('🛡️ Bảo Hiểm Chống Xiết Nợ đã kích hoạt! Bạn có thêm 24h để xoay vốn trả nợ!', 'ok');
+      return;
+    }
+
+    // Tier 2: Forced Liquidation (Cổ phiếu -> Đồ hiệu/Xe -> Nhà/Đất -> Tiền gửi NH)
+    var seized = [];
+    function needCash() {
+      var rr = window.getFinancialRisk(u);
+      return (u.cash < 0) || (rr.bankLoan > 0 && rr.debtRatio >= 0.90);
+    }
+
+    // A. Rút tiền NH / tiết kiệm về trả nợ trước
+    Object.keys(u.banks || {}).forEach(function(k) {
+      if (!needCash()) return;
+      var b = u.banks[k];
+      if (b.bal > 0) { u.cash += b.bal; seized.push('Trích ' + fmtVND(b.bal, true) + ' từ ' + k); b.bal = 0; }
+      if (needCash() && b.sav > 0) { u.cash += b.sav; seized.push('Tất toán TK ' + fmtVND(b.sav, true) + ' tại ' + k); b.sav = 0; }
+    });
+
+    // B. Thanh lý danh mục chứng khoán
+    Object.keys(u.portfolio || {}).forEach(function(code) {
+      if (!needCash()) return;
+      var p = u.portfolio[code];
+      var m = (DB.market || []).find(function(x) { return x.code === code; });
+      if (p && m && p.qty > 0) {
+        var net = Math.max(0, Math.round(p.qty * m.price - (Number(p.debt) || 0)));
+        u.cash += net;
+        seized.push('Phát mãi CK ' + code + ' (+' + fmtVND(net, true) + ')');
+        delete u.portfolio[code];
+      }
+    });
+
+    // C. Phát mãi đồ hiệu / siêu xe (70% giá)
+    while (needCash() && u.garage && u.garage.length > 0) {
+      var g = u.garage.pop();
+      if (u.equipped && u.equipped[g.cat] && u.equipped[g.cat].uid === g.uid) u.equipped[g.cat] = null;
+      var gv = Math.round((Number(g.price) || 0) * 0.70);
+      u.cash += gv;
+      seized.push('Xiết nợ ' + g.name + ' (+' + fmtVND(gv, true) + ')');
+    }
+
+    // D. Phát mãi nhà & đất (75% giá)
+    while (needCash() && u.houses && u.houses.length > 0) {
+      var h = u.houses.pop();
+      var hv = Math.round((Number(h.price) || 0) * 0.75);
+      u.cash += hv;
+      seized.push('Phát mãi ' + h.name + ' (+' + fmtVND(hv, true) + ')');
+    }
+    while (needCash() && u.lands && u.lands.length > 0) {
+      var l = u.lands.pop();
+      var lv = Math.round((Number(l.price) || 0) * 0.75);
+      u.cash += lv;
+      seized.push('Phát mãi ' + l.name + ' (+' + fmtVND(lv, true) + ')');
+    }
+
+    // Tự động trừ nợ ngân hàng nếu có tiền mặt dương sau phát mãi
+    Object.keys(u.banks || {}).forEach(function(k) {
+      var b = u.banks[k];
+      if (b && b.loan > 0 && u.cash > 0) {
+        var pay = Math.min(u.cash, b.loan);
+        u.cash -= pay; b.loan -= pay;
+      }
+    });
+
+    lastSeizeAt = now;
+    saveDB();
+    updateHeaderAndPill();
+
+    var after = window.getFinancialRisk(u);
+    if (after.nw <= 0) {
+      window.openBankruptcyCourtModal(seized);
+    } else if (seized.length > 0) {
+      openModal(
+        '<div style="text-align:center;">' +
+          '<div style="font-size:40px;">🔨</div>' +
+          '<div class="xbold tx-lg c-red mt-1">BIÊN BẢN CƯỠNG CHẾ XIẾT NỢ</div>' +
+          '<div class="tx-xs muted mt-1 mb-2">Ngân hàng đã phát mãi tài sản để thanh toán nợ quá hạn:</div>' +
+          '<div style="text-align:left; max-height:180px; overflow-y:auto;" class="card-inner mb-2">' +
+            seized.map(function(s) { return '<div class="tx-xs mb-1">• ' + esc(s) + '</div>'; }).join('') +
+          '</div>' +
+          '<div class="tx-xs c-gold bold mb-2">Số dư còn lại: ' + fmtVND(u.cash, true) + '</div>' +
+          '<button class="btn btn-gold btn-full" onclick="closeModal();renderCurrentView()">Tôi Đã Hiểu</button>' +
+        '</div>'
+      );
+    }
+  };
+
+  window.openBankruptcyCourtModal = function(seizedLog) {
+    var u = me(); if (!u) return;
+    openModal(
+      '<div style="text-align:center;">' +
+        '<div style="font-size:46px;">⚖️</div>' +
+        '<div class="xbold tx-lg c-red mt-1">TÒA ÁN TUYÊN BỐ PHÁ SẢN!</div>' +
+        '<div class="tx-xs muted mt-1 mb-2">Tài sản ròng đã chạm đáy (' + fmtVND(calcNetWorth(u), true) + ') và mất khả năng thanh toán nợ.</div>' +
+        (seizedLog && seizedLog.length ? '<div style="text-align:left; max-height:110px; overflow-y:auto;" class="card-inner mb-2">' + seizedLog.map(function(s){ return '<div class="tx-xs">• ' + esc(s) + '</div>'; }).join('') + '</div>' : '') +
+        '<div class="card-inner mb-2" style="text-align:left; border-color:var(--gold-border);">' +
+          '<div class="bold tx-xs c-gold mb-1">📜 Quy Chế Tái Khởi Nghiệp:</div>' +
+          '<div class="tx-xs">• Xóa toàn bộ nợ xấu & đóng cửa công ty thua lỗ.</div>' +
+          '<div class="tx-xs">• Trừ <b>30% Uy tín</b>, ghi nhận lịch sử phá sản.</div>' +
+          '<div class="tx-xs c-green">• <b>GIỮ NGUYÊN:</b> Bằng cấp học tập 1:1, Hộ chiếu & Dấu mộc quốc gia!</div>' +
+          '<div class="tx-xs c-cyan">• Cấp vốn cứu trợ <b>50.000.000 ₫</b> để làm lại cuộc đời (Cày lên 250 Tỷ mở khóa <b>🔥 Phượng Hoàng Tái Sinh</b>).</div>' +
+        '</div>' +
+        '<button class="btn btn-gold btn-full" style="padding:12px;" onclick="confirmBankruptcyRestart()">🔄 Ký Biên Bản & Tái Khởi Nghiệp (50tr ₫)</button>' +
+      '</div>'
+    );
+  };
+
+  window.confirmBankruptcyRestart = function() {
+    var u = me(); if (!u) return;
+    // Clear debts, negative cash, risky positions & player-owned companies
+    u.cash = 50000000;
+    u.hp = Math.max(50, Number(u.hp) || 50);
+    u.prestige = Math.round((Number(u.prestige) || 0) * 0.70);
+    u.bankruptCount = (Number(u.bankruptCount) || 0) + 1;
+    Object.keys(u.banks || {}).forEach(function(k) {
+      u.banks[k].bal = 0; u.banks[k].sav = 0; u.banks[k].loan = 0;
+    });
+    u.portfolio = {};
+    u.garage = [];
+    u.equipped = { vehicle:null, phone:null, jewelry:null, watch:null };
+    u.houses = [];
+    u.lands = [];
+    u.condos = [];
+    u.maOwned = [];
+    if (Array.isArray(DB.companies)) {
+      DB.companies = DB.companies.filter(function(c) { return c && c.owner !== u.email; });
+    }
+    if (!DB.audit) DB.audit = [];
+    DB.audit.unshift(new Date().toLocaleTimeString('vi-VN') + ' • Tuyên bố phá sản: ' + u.name + ' (Lần ' + u.bankruptCount + ')');
+    saveDB(true);
+    closeModal();
+    updateHeaderAndPill();
+    goView('home');
+    toast('🔄 Đã tái khởi nghiệp với 50.000.000 ₫! Chúc CEO sớm trở thành Phượng Hoàng Tái Sinh!', 'ok');
+  };
+
+  /* --- 4. VENTURE DEALS (HIGH RISK / HIGH REWARD) --- */
+  var VENTURE_DEALS = [
+    { id:'vd1', ico:'🤖', name:'Startup AI Hạt Giống',       stake:50000000,   winRate:0.52, mult:2.6, lossPct:0.80, repWin:35, desc:'Gọi vốn vòng Seed công nghệ AI tạo sinh.' },
+    { id:'vd2', ico:'⛏️', name:'Khai Thác Mỏ Đất Hiếm',      stake:150000000,  winRate:0.45, mult:3.2, lossPct:0.85, repWin:70, desc:'Lợi nhuận khổng lồ nếu trúng trữ lượng lớn.' },
+    { id:'vd3', ico:'🎬', name:'Đầu Tư Phim Bom Tấn',        stake:300000000,  winRate:0.48, mult:2.8, lossPct:0.75, repWin:110, desc:'Thắng phòng vé toàn cầu hoặc lỗ nặng.' },
+    { id:'vd4', ico:'🌐', name:'Quỹ Thanh Khoản DeFi',       stake:500000000,  winRate:0.38, mult:4.0, lossPct:0.95, repWin:180, desc:'Siêu lợi nhuận x4 nhưng nguy cơ mất gần hết vốn.' },
+    { id:'vd5', ico:'🏝️', name:'Khu Nghỉ Dưỡng Đảo Ngọc',    stake:1000000000, winRate:0.50, mult:2.7, lossPct:0.70, repWin:320, desc:'Dự án du lịch tỷ đô — rủi ro pháp lý cao.' },
+    { id:'vd6', ico:'🚢', name:'Đấu Thầu Cảng Biển Quốc Tế', stake:3000000000, winRate:0.35, mult:4.8, lossPct:0.90, repWin:750, desc:'Thương vụ đổi đời x4.8 hoặc đẩy tập đoàn vào khủng hoảng.' }
+  ];
+
+  function ensureVentureLog(u) {
+    var tk = getTodayKey();
+    if (!u.ventureLog || u.ventureLog.day !== tk) {
+      u.ventureLog = { day: tk, count: 0, history: (u.ventureLog && u.ventureLog.history) ? u.ventureLog.history.slice(0, 8) : [] };
+    }
+  }
+
+  window.playVentureDeal = function(id) {
+    var u = me(); if (!u) return;
+    ensureVentureLog(u);
+    if (u.ventureLog.count >= 5) return toast('Hôm nay bạn đã thực hiện tối đa 5 thương vụ mạo hiểm!', 'err');
+    var d = VENTURE_DEALS.find(function(x) { return x.id === id; });
+    if (!d) return;
+    if (u.cash < d.stake) return toast('Không đủ tiền mặt ' + fmtVND(d.stake, true) + '!', 'err');
+    if (!requireHP(6)) return;
+
+    var degBonus = Math.min(0.08, (Array.isArray(u.degrees) ? u.degrees.length : 0) * 0.02);
+    var finalRate = Math.min(0.75, d.winRate + degBonus);
+    var win = Math.random() < finalRate;
+
+    u.ventureLog.count++;
+    trackQuest('venture', 1);
+
+    if (win) {
+      var profit = Math.round(d.stake * (d.mult - 1));
+      u.cash += profit;
+      u.prestige = (Number(u.prestige) || 0) + d.repWin;
+      u.ventureLog.history.unshift({ name: d.name, win: true, delta: profit, ts: Date.now() });
+      showCashFloat(profit);
+      toast('🎉 THẮNG ĐẬM ' + d.name + '! Lãi +' + fmtVND(profit, true) + ' & +' + d.repWin + ' Uy tín!', 'ok');
+    } else {
+      var lost = Math.round(d.stake * d.lossPct);
+      u.cash -= lost;
+      u.ventureLog.history.unshift({ name: d.name, win: false, delta: -lost, ts: Date.now() });
+      showCashFloat(-lost);
+      toast('💥 THẤT BẠI ' + d.name + '! Thiệt hại -' + fmtVND(lost, true), 'err');
+    }
+    if (u.ventureLog.history.length > 8) u.ventureLog.history.length = 8;
+    saveDB();
+    updateHeaderAndPill();
+    window.evaluateBankruptcyState(false);
+    renderRisk();
+  };
+
+  /* --- 5. INSURANCE PACKAGES --- */
+  window.buyInsurance = function(kind) {
+    var u = me(); if (!u) return;
+    if (!u.insurance) u.insurance = { corpUntil: 0, assetUntil: 0, shieldUsedAt: 0 };
+    var price = kind === 'corp' ? 25000000 : 40000000;
+    if (u.cash < price) return toast('Không đủ ' + fmtVND(price, true) + '!', 'err');
+    u.cash -= price;
+    var baseTime = Math.max(Date.now(), Number(kind === 'corp' ? u.insurance.corpUntil : u.insurance.assetUntil) || 0);
+    if (kind === 'corp') u.insurance.corpUntil = baseTime + 7 * 86400000;
+    else u.insurance.assetUntil = baseTime + 7 * 86400000;
+    saveDB();
+    updateHeaderAndPill();
+    renderRisk();
+    toast('🛡️ Đã kích hoạt bảo hiểm 7 ngày thành công!', 'ok');
+  };
+
+  window.emergencyQuickSellAll = function() {
+    var u = me(); if (!u) return;
+    var gained = 0;
+    Object.keys(u.portfolio || {}).forEach(function(code) {
+      var p = u.portfolio[code];
+      var m = (DB.market || []).find(function(x) { return x.code === code; });
+      if (p && m && p.qty > 0) {
+        gained += Math.max(0, Math.round(p.qty * m.price - (Number(p.debt) || 0)));
+        delete u.portfolio[code];
+      }
+    });
+    if (gained <= 0) return toast('Không có cổ phiếu/Crypto nào để bán nhanh!', 'err');
+    u.cash += gained;
+    saveDB();
+    updateHeaderAndPill();
+    renderRisk();
+    toast('💰 Đã bán cắt lỗ toàn bộ danh mục thu ' + fmtVND(gained, true) + '!', 'ok');
+  };
+
+  /* --- 6. RENDER RISK, BANKRUPTCY, VENTURE & INSURANCE VIEW --- */
+  window.renderRisk = function() {
+    var u = me(); if (!u) return;
+    ensureVentureLog(u);
+    var r = window.getFinancialRisk(u);
+    var now = Date.now();
+    var degBonusPct = Math.min(8, (Array.isArray(u.degrees) ? u.degrees.length : 0) * 2);
+
+    var html = window.renderMacroTickerHtml() +
+      '<div class="pills">' +
+        '<button class="pill ' + (riskSub === 'health' ? 'active' : '') + '" onclick="riskSub=\'health\';renderRisk()">⚖️ Rủi Ro & Phá Sản</button>' +
+        '<button class="pill ' + (riskSub === 'venture' ? 'active' : '') + '" onclick="riskSub=\'venture\';renderRisk()">🎲 Thương Vụ (' + (5 - u.ventureLog.count) + '/5)</button>' +
+        '<button class="pill ' + (riskSub === 'insure' ? 'active' : '') + '" onclick="riskSub=\'insure\';renderRisk()">🛡️ Bảo Hiểm</button>' +
+      '</div>';
+
+    if (riskSub === 'health') {
+      var tierTxt = r.tier === 0 ? '🟢 An Toàn Tài Chính' : r.tier === 1 ? '🟠 Cấp 1: Cảnh Báo Vỡ Nợ' : r.tier === 2 ? '🔴 Cấp 2: Nguy Cơ Xiết Nợ' : '⚖️ Cấp 3: Đủ Điều Kiện Phá Sản';
+      var tierCol = r.tier === 0 ? '#10b981' : r.tier === 1 ? '#f59e0b' : '#ef4444';
+      var pctBar = Math.min(100, Math.round(r.debtRatio * 100));
+      html += '<div class="card" style="border-color:' + tierCol + '88;">' +
+        '<div class="row-between mb-2"><div class="bold tx-md">⚖️ Chỉ Số An Toàn Tài Chính</div><span class="badge ' + (r.tier === 0 ? 'b-green' : r.tier === 1 ? 'b-gold' : 'b-red') + '">' + tierTxt + '</span></div>' +
+        '<div class="grid-2 mb-2">' +
+          '<div class="card-inner"><div class="tx-xs muted">Điểm Tín Dụng</div><div class="mono xbold tx-md c-gold">' + r.creditScore + ' / 850</div></div>' +
+          '<div class="card-inner"><div class="tx-xs muted">Tổng Nợ (NH + Margin)</div><div class="mono xbold tx-md c-red">' + fmtVND(r.totalLoan, true) + '</div></div>' +
+        '</div>' +
+        '<div class="row-between tx-xs mb-1"><span>Tỷ lệ Nợ / Tài sản (Nguy hiểm &ge;70%)</span><span class="mono bold" style="color:' + tierCol + ';">' + pctBar + '%</span></div>' +
+        '<div class="risk-meter mb-2"><div class="risk-fill" style="width:' + pctBar + '%; background:' + tierCol + ';"></div></div>' +
+        '<div class="tx-xs muted mb-2">• Số lần phá sản: <b>' + (u.bankruptCount || 0) + '</b> • Danh hiệu Phượng Hoàng Tái Sinh: ' + (u.phoenixUnlocked ? '<b class="c-gold">🔥 ĐÃ MỞ KHÓA</b>' : '<b>Chưa mở</b> (Phá sản rồi cày lại lên 250 Tỷ)') + '</div>' +
+        '<div class="grid-2 mb-2">' +
+          '<button class="btn btn-cyan btn-sm" onclick="bankSub=\'banks\';goView(\'bank\')">🏦 Trả Nợ Ngân Hàng</button>' +
+          '<button class="btn btn-gold btn-sm" onclick="emergencyQuickSellAll()">📉 Bán Cắt Lỗ CK</button>' +
+        '</div>' +
+        (r.nw <= 0 || u.cash < 0
+          ? '<button class="btn btn-red btn-full" onclick="openBankruptcyCourtModal([])">⚖️ Nộp Đơn Tuyên Bố Phá Sản & Tái Khởi Nghiệp (50tr)</button>'
+          : '<div class="tx-xs muted" style="text-align:center;">Chỉ có thể nộp đơn phá sản khi tiền mặt âm hoặc tài sản ròng &le; 0.</div>') +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="bold tx-sm mb-1">📘 Luật Phá Sản 3 Cấp Độ</div>' +
+        '<div class="tx-xs muted mb-1">1. <b>Cảnh báo Vỡ Nợ:</b> Tiền mặt âm hoặc nợ &ge;70% tài sản → Khóa vay mới & khóa mua đồ xa xỉ.</div>' +
+        '<div class="tx-xs muted mb-1">2. <b>Cưỡng chế Xiết Nợ:</b> Tiền mặt &lt;-50tr hoặc nợ &ge;95% → Ngân hàng tự động phát mãi Cổ phiếu → Xe/Đồ hiệu (70%) → Nhà/Đất (75%).</div>' +
+        '<div class="tx-xs muted">3. <b>Tuyên bố Phá Sản:</b> Tài sản ròng &le;0 → Xóa sạch nợ, trừ 30% Uy tín, giữ nguyên Bằng cấp & Hộ chiếu, cấp vốn 50tr làm lại!</div>' +
+      '</div>';
+    } else if (riskSub === 'venture') {
+      html += '<div class="card-gold">' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🎲 Thương Vụ Đầu Tư Mạo Hiểm</div><span class="badge b-cyan">Còn ' + (5 - u.ventureLog.count) + '/5 lượt hôm nay</span></div>' +
+        '<div class="tx-xs muted">Lợi nhuận gấp 2.6x – 4.8x nhưng thất bại có thể mất 70%–95% vốn. Học lấy bằng ĐH/CFA/MBA/PhD tăng tỷ lệ thắng (hiện cộng <b class="c-green">+' + degBonusPct + '%</b>).</div>' +
+      '</div>';
+      html += VENTURE_DEALS.map(function(d) {
+        var effRate = Math.min(75, Math.round((d.winRate * 100) + degBonusPct));
+        return '<div class="venture-card">' +
+          '<div class="row-between mb-1"><div class="bold tx-sm">' + d.ico + ' ' + d.name + '</div><span class="badge b-gold">Thắng x' + d.mult + '</span></div>' +
+          '<div class="tx-xs muted mb-1">' + d.desc + '</div>' +
+          '<div class="row-between tx-xs mb-2"><span>Tỷ lệ thắng: <b class="c-green mono">' + effRate + '%</b></span><span>Rủi ro mất: <b class="c-red mono">-' + Math.round(d.lossPct * 100) + '%</b></span></div>' +
+          '<button class="btn btn-gold btn-full btn-sm" onclick="playVentureDeal(\'' + d.id + '\')" ' + (u.ventureLog.count >= 5 ? 'disabled' : '') + '>Đầu Tư ' + fmtVND(d.stake, true) + ' (-6% HP)</button>' +
+        '</div>';
+      }).join('');
+      if (u.ventureLog.history && u.ventureLog.history.length) {
+        html += '<div class="card"><div class="bold tx-sm mb-1">📜 Lịch Sử Thương Vụ Gần Nhất</div>' +
+          u.ventureLog.history.map(function(h) {
+            return '<div class="row-between tx-xs" style="padding:4px 0; border-top:1px solid rgba(148,163,184,0.1);"><span>' + (h.win ? '✅ ' : '💥 ') + esc(h.name) + '</span><b class="mono ' + (h.win ? 'c-green' : 'c-red') + '">' + (h.delta >= 0 ? '+' : '') + fmtVND(h.delta, true) + '</b></div>';
+          }).join('') + '</div>';
+      }
+    } else {
+      var corpRem = Math.max(0, Number((u.insurance && u.insurance.corpUntil) || 0) - now);
+      var assetRem = Math.max(0, Number((u.insurance && u.insurance.assetUntil) || 0) - now);
+      html += '<div class="card">' +
+        '<div class="bold tx-md c-cyan mb-2">🛡️ Bảo Hiểm Quản Trị Rủi Ro</div>' +
+        '<div class="card-inner mb-2">' +
+          '<div class="row-between mb-1"><div class="bold tx-sm">🏢 Bảo Hiểm Doanh Nghiệp (7 ngày)</div>' + (corpRem > 0 ? '<span class="badge b-green">Còn ' + fmtDur(corpRem) + '</span>' : '<span class="badge b-red">Chưa mua</span>') + '</div>' +
+          '<div class="tx-xs muted mb-2">Giảm <b>75%</b> thiệt hại mỗi khi công ty gặp biến cố, phạt thuế hoặc khủng hoảng vĩ mô.</div>' +
+          '<button class="btn btn-cyan btn-full btn-sm" onclick="buyInsurance(\'corp\')">Mua / Gia Hạn (25.000.000 ₫)</button>' +
+        '</div>' +
+        '<div class="card-inner">' +
+          '<div class="row-between mb-1"><div class="bold tx-sm">🏛️ Bảo Hiểm Chống Xiết Nợ (7 ngày)</div>' + (assetRem > 0 ? '<span class="badge b-green">Còn ' + fmtDur(assetRem) + '</span>' : '<span class="badge b-red">Chưa mua</span>') + '</div>' +
+          '<div class="tx-xs muted mb-2">Chặn 1 lần cưỡng chế xiết nợ tự động và gia hạn thêm 24h để bạn kịp xoay vốn cứu tập đoàn.</div>' +
+          '<button class="btn btn-gold btn-full btn-sm" onclick="buyInsurance(\'asset\')">Mua / Gia Hạn (40.000.000 ₫)</button>' +
+        '</div>' +
+      '</div>';
+    }
+    document.getElementById('view-risk').innerHTML = html;
+  };
 })();
 </script>
 </body>
