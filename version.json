@@ -1,0 +1,12 @@
+{
+  "version": "3.8.0",
+  "build": 380,
+  "releaseDate": "2026-12-22",
+  "force": false,
+  "changelog": [
+    "Tự động phát hiện & thông báo khi có phiên bản mới (version.json + Supabase Realtime + index.html)",
+    "Nút Cập Nhật Ngay tự động phá bộ nhớ đệm (cache) trên Safari iPhone & ứng dụng PWA",
+    "Bảng Có Gì Mới tự hiện 1 lần sau khi người chơi cập nhật xong",
+    "Khu Phát Hành Phiên Bản trong Quản Trị Admin — báo cập nhật toàn server trong 8 giây"
+  ]
+}
