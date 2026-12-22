@@ -1,12 +1,10 @@
 {
-  "version": "4.7.1",
-  "build": 471,
+  "version": "4.7.2",
+  "build": 472,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Thu gọn các nút chức năng lớn trên Trang Chủ vào trong Menu (☰)",
-    "Thêm trạng thái Online / Offline & thời gian hoạt động gần nhất cho Bạn Bè",
-    "Chỉnh chu kỳ Tiền Lãi Chờ Rút từ 5 tiếng xuống 1 tiếng/lần kèm đồng hồ đếm ngược trực tiếp",
-    "Hiển thị toàn bộ danh sách nhân viên trong Công Ty không bị cắt ngắn"
+    "Xóa cụm 4 nút menu ở giữa Trang Chủ cho gọn gàng",
+    "Đưa Công ty & Mini Games xuống thanh điều hướng dưới cùng (Trang chủ • Thị trường • Ngân hàng • Công ty • Games • Menu)"
   ]
 }
