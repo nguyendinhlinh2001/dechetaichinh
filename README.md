@@ -1,12 +1,11 @@
-# Đế Chế Tài Chính Online — v3.8 PRO
+# Đế Chế Tài Chính Online — v4.0 PRO
 
-## Hệ thống thông báo phiên bản mới (3 kênh tự động)
-1. **Tự động qua `version.json`:** Mỗi lần ra bản mới, chỉ cần nâng số `"version"` và `"changelog"` trong `version.json` rồi tải lên cùng `index.html`. Game tự quét lúc mở trang, mỗi 60 giây và khi người chơi quay lại tab Safari/PWA.
-2. **Đẩy tức thì qua Quản Trị Admin (Supabase Realtime):** Vào **Quản Trị Admin → 4. Thông Báo & Update**, nhập số phiên bản mới + ghi chú tính năng + chọn Bắt buộc/Khuyến nghị → bấm **Phát Thông Báo Update**. Tất cả người chơi đang mở game sẽ thấy thông báo trong vòng **8 giây**.
-3. **Dự phòng qua `<meta name="app-version">` trong `index.html`:** Kể cả khi bạn chỉ tải lên `index.html` mới (có đổi số version) mà quên sửa `version.json` hay bấm ở Admin, game vẫn tự nhận ra bản mới và hiện thanh cập nhật.
+## Tính năng mới bản v4.0 PRO
+- **Phân chức vụ công ty 8 cấp tăng cấp từ từ:** Nhân viên Chính thức → Chuyên viên → Chuyên viên Cao cấp → Trưởng nhóm → Trưởng phòng → Phó Giám đốc → Giám đốc Điều hành (COO) → Tổng Giám đốc Tập đoàn (tối đa 10 ca/ngày, tích lũy EXP + Uy tín + Học vấn để thăng chức từng bậc).
+- **Điều kiện tốt nghiệp Đại học & Đặc cách 100 Tỷ:** Mọi cấp chức vụ đều yêu cầu tốt nghiệp Đại học trở lên mới được xin việc. Có nút **🎓 Tốt Nghiệp Đại Học Luôn (100 Tỷ ₫)** ngay trong mục Học Tập.
+- **Hệ thống Đóng Thuế Nhà Nước:** Thuế TNCN (10% lương), Thuế TNDN (15% lãi & cổ tức công ty), Thuế Tài sản & Xa xỉ phẩm (0.15%/ngày); phạt chậm nộp 5%/ngày, quá hạn ≥3 ngày khóa mở công ty mới & cộng vào chỉ số Rủi ro/Phá sản; đóng đủ thuế được thưởng Uy tín.
 
-## Quy trình ra bản cập nhật mới từ lần sau (trên iPhone)
-1. Tải tệp `index.html` mới (và `version.json` mới) lên kho GitHub `dechetaichinh` → **Commit changes**.
-2. Chờ 1–2 phút cho GitHub Pages xuất bản xong.
-3. (Tùy chọn để báo ngay lập tức trong 8 giây) Mở game → **Quản Trị Admin → 4. Thông Báo & Update** → nhập số phiên bản mới + nội dung → bấm **🚀 Phát Thông Báo Update**.
-4. Người chơi bấm **⚡ Cập Nhật Ngay** sẽ tự động xả cache Safari/PWA và tải đúng bản mới nhất, sau đó hiện 1 lần bảng **🎉 Đã Cập Nhật Thành Công** kèm danh sách tính năng mới.
+## Cách cập nhật lên GitHub Pages trên iPhone
+1. Giải nén `dechetaichinh-v4.0.zip` trong ứng dụng **Tệp (Files)** để lấy đúng tên `index.html` và `version.json`.
+2. Vào kho GitHub `dechetaichinh` → bấm `...` cạnh nút `Code` → **Upload files** → tải đè `index.html` và `version.json` → **Commit changes**.
+3. Chờ 1–2 phút, người chơi ở bản cũ sẽ tự nhận thông báo cập nhật lên `v4.0.0`.

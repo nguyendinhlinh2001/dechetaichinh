@@ -1,12 +1,12 @@
 {
-  "version": "3.9.0",
-  "build": 390,
+  "version": "4.0.0",
+  "build": 400,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Hệ thống Phân Cấp Công Ty 5 cấp (Khởi Nghiệp → Siêu Tập Đoàn Toàn Cầu) kèm nút Thăng Cấp tăng lãi ngày",
-    "Giới hạn tối đa 5 Công ty Lớn tại mỗi quốc gia — mở thêm chuyển sang mô hình Công ty Con trực thuộc Công ty Mẹ",
-    "Chỉ tiêu (KPI) bắt buộc mỗi lần mở công ty (Vốn, Uy tín, Bằng cấp, Không nợ xấu) hiển thị checklist ✅/❌ trực quan",
-    "Công ty Con mở rộng theo cấp Công ty Mẹ và cộng thưởng cộng hưởng lợi nhuận"
+    "Phân chức vụ công ty 8 cấp tăng từ từ (Nhân viên → Chuyên viên → Trưởng nhóm → Trưởng phòng → Phó GĐ → COO → Tổng Giám Đốc)",
+    "Bắt buộc tốt nghiệp Đại học trở lên mới được đi xin việc làm — bổ sung Đặc cách Tốt nghiệp nhanh Đại học (100 Tỷ ₫)",
+    "Hệ thống Đóng Thuế Nhà Nước (Thuế TNCN 10%, Thuế TNDN 15%, Thuế Tài sản 0.15%/ngày), phạt chậm nộp 5%/ngày & thưởng Uy tín khi đóng đủ thuế",
+    "Tích hợp nợ thuế vào Chỉ số Rủi ro/Phá sản và thêm ô Cục Thuế + Việc Làm gọn đẹp trong Menu 4 cột"
   ]
 }
