@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="4.6.8">
+<meta name="app-version" content="4.6.9">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.6.8 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.6.9 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -353,7 +353,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v4.6.8 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v4.6.9 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -422,7 +422,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v4.6.8 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v4.6.9 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -453,7 +453,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v4.6.8 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v4.6.9 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -479,7 +479,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v4.6.8 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v4.6.9 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -560,6 +560,66 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.4);
   }
   .mg-card-bj.red { color: #dc2626; }
+
+  /* ==================== 10. v4.6.9 PRO: FLOATING WORLD CHAT ==================== */
+  #wcFab {
+    position: fixed; right: 14px; bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+    z-index: 560; width: 50px; height: 50px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+    color: #fff; font-size: 22px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 22px rgba(14,165,233,0.45), 0 0 0 2px rgba(7,11,20,0.65);
+    cursor: pointer; touch-action: manipulation;
+    transition: transform 0.12s ease;
+  }
+  #wcFab:active { transform: scale(0.92); }
+  #wcFabBadge {
+    position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px;
+    padding: 0 5px; border-radius: 99px; background: #ef4444; color: #fff;
+    font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid #070b14;
+  }
+  #wcOverlay {
+    position: fixed; inset: 0; z-index: 820; background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center;
+    padding: 12px 10px calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  #wcPanel {
+    width: 100%; max-width: 480px; max-height: 78vh;
+    background: #0f172a; border: 1.5px solid var(--gold-border);
+    border-radius: 20px; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.85);
+  }
+  .wc-hdr {
+    padding: 11px 14px; background: rgba(7,11,20,0.94);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .wc-pin {
+    padding: 8px 12px; font-size: 12px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(239,68,68,0.14));
+    border-bottom: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+  }
+  .wc-msgs {
+    flex: 1; min-height: 220px; max-height: 48vh; overflow-y: auto;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .wc-msg {
+    padding: 8px 10px; border-radius: 12px;
+    background: rgba(30,41,59,0.72); border: 1px solid rgba(148,163,184,0.14);
+    font-size: 12.5px; word-break: break-word;
+  }
+  .wc-msg.event {
+    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(127,29,29,0.35));
+    border-color: rgba(251,191,36,0.55);
+  }
+  .wc-msg.me {
+    background: rgba(14,165,233,0.18); border-color: rgba(56,189,248,0.4);
+  }
+  .wc-foot {
+    padding: 10px 12px; background: rgba(7,11,20,0.94);
+    border-top: 1px solid var(--border); display: flex; gap: 6px; align-items: center;
+  }
 </style>
 </head>
 <body>
@@ -575,7 +635,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.6.8 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.6.9 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -627,7 +687,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.6.8</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.6.9</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -661,6 +721,7 @@
   </main>
 
   <div id="livePill" class="hidden" onclick="onLivePillClick()"></div>
+  <button id="wcFab" title="Kênh Chat Thế Giới" onclick="openWorldChat()">🌍<span id="wcFabBadge" class="hidden">0</span></button>
 
   <nav class="fb-dock">
     <button id="dock-home" class="dock-btn active" onclick="goView('home')"><span class="ico">🏠</span><span>Trang chủ</span></button>
@@ -677,7 +738,7 @@
 <div id="menuDrawer" class="hidden">
   <div class="menu-handle"></div>
   <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.6.8</span></div>
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.6.9</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -686,6 +747,21 @@
 <!-- MODAL -->
 <div id="modalOverlay" class="hidden" onclick="if(event.target===this)closeModal()">
   <div class="modal-box" id="modalBody"></div>
+</div>
+<!-- FLOATING WORLD CHAT DRAWER -->
+<div id="wcOverlay" class="hidden" onclick="if(event.target===this)closeWorldChat()">
+  <div id="wcPanel">
+    <div class="wc-hdr">
+      <div><div class="bold tx-sm c-gold">🌍 Kênh Chat Thế Giới</div><div class="tx-xs muted">Toàn bộ server • Sự kiện Admin thông báo tại đây</div></div>
+      <button class="btn btn-xs" onclick="closeWorldChat()">✕ Đóng</button>
+    </div>
+    <div id="wcPinBox" class="wc-pin hidden"></div>
+    <div id="wcMsgsBox" class="wc-msgs"></div>
+    <div class="wc-foot">
+      <input id="wcInput" class="input" placeholder="Nhắn tin kênh thế giới..." onkeydown="if(event.key==='Enter')sendWorldChatMsg()">
+      <button class="btn btn-gold" style="flex-shrink:0;" onclick="sendWorldChatMsg()">Gửi</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1331,7 +1407,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v4.6.8 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v4.6.9 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1467,7 +1543,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.6.8 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.6.9 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1707,7 +1783,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '4.6.8';
+  const ver = window.APP_VERSION || '4.6.9';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -1931,7 +2007,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v4.6.8 PRO DASHBOARD) ---
+// --- 8.1 HOME (v4.6.9 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -3272,10 +3348,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '4.6.8');
+    const relVer = rel.version || (window.APP_VERSION || '4.6.9');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.8') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.9') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -3316,7 +3392,20 @@ window.admAct = function(t, v) {
   else if(t==='macro_crash'){if(typeof window.triggerMacroCrash==='function') window.triggerMacroCrash();}
   saveDB(); updateHeaderAndPill(); renderAdmin(); toast('🛡️ Đã thực thi!','ok');
 };
-window.admBanner = function() { DB.banner=(document.getElementById('admBanIn').value||'').trim(); saveDB(true); updateHeaderAndPill(); toast('📢 Đã phát Banner toàn server!','ok'); };
+window.admBanner = function() {
+  var msg = (document.getElementById('admBanIn').value || '').trim();
+  DB.banner = msg;
+  if (msg) {
+    if (!Array.isArray(DB.chat)) DB.chat = [];
+    DB.chat.push({ from: '📢 SỰ KIỆN ADMIN', text: msg, isEvent: true, ts: Date.now() });
+    if (DB.chat.length > 80) DB.chat = DB.chat.slice(-80);
+  }
+  saveDB(true);
+  updateHeaderAndPill();
+  if (typeof window.renderWorldChatMessages === 'function') window.renderWorldChatMessages();
+  if (msg && typeof window.showEventBannerToast === 'function') window.showEventBannerToast(msg);
+  toast(msg ? '📢 Đã phát thông báo Event lên Banner & Kênh Chat Thế Giới!' : 'Đã xóa Banner thông báo!', 'ok');
+};
 window.admAddAuction = function() {
   const n=(document.getElementById('nAucName').value||'').trim(), b=Number(document.getElementById('nAucBid').value)||0;
   if(!n||b<1e6)return toast('Nhập đầy đủ tên & giá!','err');
@@ -3336,7 +3425,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.6.8 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.6.9 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -3392,7 +3481,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v4.6.8 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v4.6.9 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -3453,11 +3542,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6.8 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6.9 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v4.6.8' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v4.6.9' : '🟡 Local';
     }
   };
 
@@ -4170,7 +4259,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.6.8 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.6.9 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -4235,15 +4324,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6.8 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6.9 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v4.6.8' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v4.6.9' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v4.6.9 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
@@ -4576,7 +4665,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v4.6.9 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -5081,14 +5170,14 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v4.6.9 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '4.6.8';
-  var APP_BUILD   = 468;
+  var APP_VERSION = '4.6.9';
+  var APP_BUILD   = 469;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Thêm Quỹ Từ Thiện Toàn Server (Cộng đồng → ❤️ Quỹ Từ Thiện): người chơi có thể chuyển khoản/quyên góp số tiền tùy ý, không có lãi và mất trắng hoàn toàn.',
-    'Lưu lịch sử đóng góp Quỹ Từ Thiện trên Supabase game_world để Admin sử dụng làm Event.'
+    'Thêm Kênh Chat Thế Giới nổi (icon bong bóng góc màn hình) để toàn bộ server trò chuyện và nhận thông báo Event mọi lúc.',
+    'Sửa lỗi Admin Phát thông báo Event không hiển thị: mỗi khi Admin phát thông báo, hệ thống đồng thời ghim lên Kênh Chat Thế Giới, đẩy vào dòng chat và hiển thị Banner đỏ nổi bật trên màn hình.'
   ];
 
   window.APP_VERSION = APP_VERSION;
@@ -5401,7 +5490,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v4.6.9 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -5746,7 +5835,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v4.6.9 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -6085,7 +6174,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.6.8 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.6.9 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -6205,10 +6294,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '4.6.8');
+      var relVer = rel.version || (window.APP_VERSION || '4.6.9');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.8') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.9') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -6259,7 +6348,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v4.6.9 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -6939,7 +7028,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v4.6.9 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -7674,7 +7763,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
+/* ==================== v4.6.9 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
 (function() {
   var K12_EXAMS = {
     1: [
@@ -7784,7 +7873,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
+/* ==================== v4.6.9 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
 (function() {
   var MARKET_EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0);
   var TICK_MS = 1500;
@@ -8112,7 +8201,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
+/* ==================== v4.6.9 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
 (function() {
   var FIVE_HOURS_MS = 5 * 3600 * 1000;
 
@@ -8347,7 +8436,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6.8 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
+/* ==================== v4.6.9 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
 (function() {
   window.donateCharityFund = function() {
     var u = me(); if (!u || !DB) return;
@@ -8378,6 +8467,104 @@ window.onload = bootApp;
     renderCommunity();
     toast('❤️ Đã chuyển ' + fmtVND(amt, true) + ' vào Quỹ Từ Thiện (không lãi, không hoàn lại)!', 'ok');
   };
+})();
+</script>
+  <script>
+/* ==================== v4.6.9 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
+(function() {
+  var wcOpen = false;
+  var wcLastSeenCount = 0;
+
+  window.openWorldChat = function() {
+    wcOpen = true;
+    var ov = document.getElementById('wcOverlay');
+    if (ov) ov.classList.remove('hidden');
+    wcLastSeenCount = (DB && Array.isArray(DB.chat)) ? DB.chat.length : 0;
+    updateWcBadge();
+    window.renderWorldChatMessages();
+  };
+
+  window.closeWorldChat = function() {
+    wcOpen = false;
+    var ov = document.getElementById('wcOverlay');
+    if (ov) ov.classList.add('hidden');
+  };
+
+  function updateWcBadge() {
+    var b = document.getElementById('wcFabBadge');
+    if (!b || !DB || !Array.isArray(DB.chat)) return;
+    if (wcOpen) {
+      wcLastSeenCount = DB.chat.length;
+      b.classList.add('hidden');
+      return;
+    }
+    var unread = Math.max(0, DB.chat.length - wcLastSeenCount);
+    if (unread > 0) {
+      b.textContent = unread > 99 ? '99+' : String(unread);
+      b.classList.remove('hidden');
+    } else {
+      b.classList.add('hidden');
+    }
+  }
+
+  window.renderWorldChatMessages = function() {
+    if (!DB) return;
+    updateWcBadge();
+    var pin = document.getElementById('wcPinBox');
+    if (pin) {
+      if (DB.banner && String(DB.banner).trim()) {
+        pin.innerHTML = '<b>📌 SỰ KIỆN / THÔNG BÁO ADMIN:</b> ' + esc(DB.banner);
+        pin.classList.remove('hidden');
+      } else {
+        pin.classList.add('hidden');
+      }
+    }
+    var box = document.getElementById('wcMsgsBox');
+    if (!box) return;
+    var u = me();
+    var msgs = Array.isArray(DB.chat) ? DB.chat.slice(-60) : [];
+    if (!msgs.length) {
+      box.innerHTML = '<div class="tx-xs muted" style="text-align:center; padding:24px 0;">Chưa có tin nhắn nào. Hãy là người đầu tiên chào cả server!</div>';
+      return;
+    }
+    box.innerHTML = msgs.map(function(m) {
+      var isEv = !!m.isEvent || String(m.from || '').indexOf('SỰ KIỆN') >= 0 || String(m.from || '').indexOf('ADMIN') >= 0;
+      var isMe = u && m.from === u.name && !isEv;
+      var cls = 'wc-msg' + (isEv ? ' event' : (isMe ? ' me' : ''));
+      var tStr = m.ts ? new Date(m.ts).toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit' }) : '';
+      return '<div class="' + cls + '">' +
+        '<div class="row-between tx-xs mb-1"><b class="' + (isEv ? 'c-gold' : (isMe ? 'c-cyan' : 'c-green')) + '">' + esc(m.from || 'Ẩn danh') + '</b><span class="muted mono">' + tStr + '</span></div>' +
+        '<div>' + esc(m.text || '') + '</div>' +
+      '</div>';
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  };
+
+  window.sendWorldChatMsg = function() {
+    var u = me(); if (!u || !DB) return;
+    var inp = document.getElementById('wcInput');
+    var txt = ((inp && inp.value) || '').trim();
+    if (!txt) return;
+    if (!Array.isArray(DB.chat)) DB.chat = [];
+    DB.chat.push({ from: u.name, text: txt, ts: Date.now() });
+    if (DB.chat.length > 80) DB.chat = DB.chat.slice(-80);
+    if (inp) inp.value = '';
+    wcLastSeenCount = DB.chat.length;
+    saveDB(true);
+    window.renderWorldChatMessages();
+    if (curView === 'community' && commSub === 'chat') renderCommunity();
+  };
+
+  window.showEventBannerToast = function(msg) {
+    toast('📢 ' + msg, 'ok');
+  };
+
+  // Make sure livePill shows DB.banner reliably when present even if user has minor non-critical alerts
+  setInterval(function() {
+    if (!curUser || !DB) return;
+    updateWcBadge();
+    if (wcOpen) window.renderWorldChatMessages();
+  }, 3000);
 })();
 </script>
 </body>

@@ -1,10 +1,10 @@
 {
-  "version": "4.6.8",
-  "build": 468,
+  "version": "4.6.9",
+  "build": 469,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Thêm Quỹ Từ Thiện Toàn Server (Cộng đồng → ❤️ Quỹ Từ Thiện): người chơi có thể chuyển khoản/quyên góp số tiền tùy ý, không có lãi và mất trắng hoàn toàn",
-    "Lưu lịch sử đóng góp Quỹ Từ Thiện trên Supabase game_world để Admin sử dụng làm Event"
+    "Thêm Kênh Chat Thế Giới nổi (icon bong bóng góc màn hình) để toàn bộ server trò chuyện và nhận thông báo Event mọi lúc",
+    "Sửa lỗi Admin Phát thông báo Event không hiển thị: đồng bộ ghim lên Kênh Chat Thế Giới, đẩy vào dòng chat và hiển thị Banner nổi bật"
   ]
 }
