@@ -7,8 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
+<meta name="app-version" content="3.8.0">
 <link rel="manifest" href="manifest.json">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.7 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v3.8 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -324,7 +325,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v3.7 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v3.8 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -393,7 +394,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v3.7 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v3.8 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -423,11 +424,38 @@
     color: #fdba74; border: 1px solid rgba(251,146,60,0.55);
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
+
+  /* ==================== 8. v3.8 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  #updateBar {
+    position: fixed; left: 10px; right: 10px;
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    z-index: 540; max-width: 940px; margin: 0 auto;
+    padding: 10px 12px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(15,23,42,0.97), rgba(42,30,10,0.97));
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65), 0 0 18px rgba(245,158,11,0.28);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    animation: fadeSlideIn 0.25s ease-out;
+  }
+  .upd-list {
+    margin: 6px 0 0; padding-left: 18px; text-align: left;
+  }
+  .upd-list li {
+    margin-bottom: 5px; font-size: 12.5px; color: #e2e8f0;
+  }
+  .textarea {
+    width: 100%; padding: 10px 12px; border-radius: 11px;
+    background: rgba(7,11,20,0.9); color: var(--text);
+    border: 1px solid rgba(148,163,184,0.22); font-size: 13px; outline: none;
+    resize: vertical; min-height: 78px; font-family: inherit;
+  }
+  .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 </style>
 </head>
 <body>
 
 <div id="toastWrap"></div>
+<div id="updateBar" class="hidden"></div>
 
 <!-- ==================== AUTH SCREEN (CLEAN GMAIL ONLY) ==================== -->
 <div id="authScreen">
@@ -437,7 +465,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.7 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v3.8 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -489,7 +517,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.7</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v3.8</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -534,7 +562,7 @@
 <div id="menuBackdrop" class="hidden" onclick="toggleMenu(false)"></div>
 <div id="menuDrawer" class="hidden">
   <div class="row-between mb-2">
-    <div class="xbold tx-lg c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.7 PRO</span></div>
+    <div class="xbold tx-lg c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v3.8 PRO</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -623,6 +651,7 @@ const SB = {
       megaProjects: DB.megaProjects || [],
       banner: DB.banner || '',
       marketMult: DB.marketMult || 1,
+      appRelease: DB.appRelease || null,
       audit: (DB.audit || []).slice(0, 40)
     };
     try {
@@ -1179,7 +1208,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v3.7 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v3.8 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1315,7 +1344,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.7 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v3.8 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1364,6 +1393,7 @@ async function syncFromSupabase(silent) {
       if (w.megaProjects && w.megaProjects.length) DB.megaProjects = w.megaProjects;
       if (w.banner !== undefined) DB.banner = w.banner;
       if (w.marketMult) DB.marketMult = w.marketMult;
+      if (w.appRelease !== undefined) DB.appRelease = w.appRelease;
       if (w.audit) DB.audit = w.audit;
     } else {
       await SB.saveWorld();
@@ -1563,6 +1593,7 @@ function renderMenu() {
       tile('👤','rgba(148,163,184,0.2)','Hồ Sơ CEO','Thẻ Khoe CEO / Đổi MK','openProfileModal()') +
       tile('🎧','rgba(6,182,212,0.22)','Hỗ Trợ Zalo','0358896930',"goView('support')") +
       tile('🔄','rgba(16,185,129,0.2)','Đồng Bộ Supabase','Cập nhật dữ liệu thật','manualSync()') +
+      tile('🚀','rgba(245,158,11,0.22)','Phiên Bản v3.8.0','Kiểm tra cập nhật & Tin mới','openVersionModal()') +
       (u.role === 'admin' ? tile('🛡️','rgba(239,68,68,0.25)','Quản Trị Admin','6 Phân khu toàn server',"goView('admin')") : '') +
     '</div>';
 }
@@ -1754,7 +1785,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v3.7 PRO DASHBOARD) ---
+// --- 8.1 HOME (v3.8 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -2566,7 +2597,7 @@ function renderAdmin() {
     '<button class="pill '+(admSub==='overview'?'active':'')+'" onclick="admSub=\'overview\';renderAdmin()">1. Tổng Quan</button>'+
     '<button class="pill '+(admSub==='users'?'active':'')+'" onclick="admSub=\'users\';renderAdmin()">2. Tài Khoản ('+humans.length+')</button>'+
     '<button class="pill '+(admSub==='eco'?'active':'')+'" onclick="admSub=\'eco\';renderAdmin()">3. Kinh Tế</button>'+
-    '<button class="pill '+(admSub==='comm'?'active':'')+'" onclick="admSub=\'comm\';renderAdmin()">4. Banner & Chat</button>'+
+    '<button class="pill '+(admSub==='comm'?'active':'')+'" onclick="admSub=\'comm\';renderAdmin()">4. Thông Báo & Update</button>'+
     '<button class="pill '+(admSub==='events'?'active':'')+'" onclick="admSub=\'events\';renderAdmin()">5. Đấu Giá/Dự Án</button>'+
     '<button class="pill '+(admSub==='sepay'?'active':'')+'" onclick="admSub=\'sepay\';renderAdmin()">6. SePay ('+pendOrders.length+')</button>'+
   '</div>';
@@ -2591,7 +2622,22 @@ function renderAdmin() {
   } else if (admSub === 'eco') {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
-    html += '<div class="card"><div class="field"><label>Banner Thông Báo Toàn Server (Supabase)</label><div class="row"><input id="admBanIn" class="input" value="'+esc(DB.banner)+'"><button class="btn btn-gold" onclick="admBanner()">Phát</button></div></div><button class="btn btn-red btn-sm btn-full" onclick="DB.chat=[];saveDB(true);toast(\'Đã xóa phòng chat!\',\'ok\')">🗑️ Xóa Sạch Phòng Chat Thế Giới</button></div>';
+    const rel = DB.appRelease || {};
+    const relVer = rel.version || (window.APP_VERSION || '3.8.0');
+    const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
+    html += '<div class="card-gold">' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '3.8.0') + '</span></div>' +
+      '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
+      (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
+      '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
+      '<div class="field"><label>Nội dung cập nhật (mỗi dòng 1 tính năng mới)</label><textarea id="admRelNotes" class="textarea" placeholder="VD:\nThêm sự kiện mới\nTối ưu tốc độ trên iPhone\nSửa lỗi...">' + esc(relNotes) + '</textarea></div>' +
+      '<div class="row-between mb-2"><span class="tx-xs bold">Bắt buộc người chơi tải lại ngay (Force Update)</span><label class="switch"><input id="admRelForce" type="checkbox" ' + (rel.force ? 'checked' : '') + '><span class="slider"></span></label></div>' +
+      '<div class="grid-2">' +
+        '<button class="btn btn-gold btn-full" onclick="admPublishRelease()">🚀 Phát Thông Báo Update</button>' +
+        '<button class="btn btn-red btn-full" onclick="admClearRelease()">🗑️ Tắt Thông Báo</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="card"><div class="field"><label>Banner Thông Báo Toàn Server (Supabase)</label><div class="row"><input id="admBanIn" class="input" value="'+esc(DB.banner)+'"><button class="btn btn-gold" onclick="admBanner()">Phát</button></div></div><button class="btn btn-red btn-sm btn-full" onclick="DB.chat=[];saveDB(true);toast(\'Đã xóa phòng chat!\',\'ok\')">🗑️ Xóa Sạch Phòng Chat Thế Giới</button></div>';
   } else if (admSub === 'events') {
     html += '<div class="card"><div class="bold mb-2">🔨 Tạo Đấu Giá VIP Mới</div><div class="field"><label>Tên vật phẩm</label><input id="nAucName" class="input" placeholder="VD: Đảo Tư Nhân Phú Quốc"></div><div class="field"><label>Giá khởi điểm (VNĐ)</label><input id="nAucBid" type="number" class="input mono" value="50000000000"></div><button class="btn btn-gold btn-full" onclick="admAddAuction()">Đăng Lên Sàn Đấu Giá</button></div>';
   } else {
@@ -2641,7 +2687,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.7 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v3.8 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -2697,7 +2743,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v3.7 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v3.8 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -2746,11 +2792,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.7 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.8 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v3.7' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v3.8' : '🟡 Local';
     }
   };
 
@@ -2808,6 +2854,7 @@ window.onload = bootApp;
       megaProjects: DB.megaProjects || [],
       banner: DB.banner || '',
       marketMult: DB.marketMult || 1,
+      appRelease: DB.appRelease || null,
       audit: (DB.audit || []).slice(0, 40)
     };
     var payload = {
@@ -2915,7 +2962,9 @@ window.onload = bootApp;
           if (Array.isArray(w.megaProjects) && w.megaProjects.length) DB.megaProjects = w.megaProjects;
           if (w.banner !== undefined) DB.banner = w.banner;
           if (w.marketMult) DB.marketMult = w.marketMult;
+          if (w.appRelease !== undefined) DB.appRelease = w.appRelease;
           if (Array.isArray(w.audit)) DB.audit = w.audit;
+          if (typeof window.checkSupabaseRelease === 'function') window.checkSupabaseRelease();
         }
       } else if (worldDirty) {
         SB.saveWorld();
@@ -3450,7 +3499,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.7 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v3.8 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3515,15 +3564,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.7 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v3.8 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v3.7' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v3.8' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v3.7 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v3.8 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
@@ -3799,7 +3848,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v3.7 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v3.8 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -4244,6 +4293,328 @@ window.onload = bootApp;
     }
     document.getElementById('view-risk').innerHTML = html;
   };
+})();
+</script>
+  <script>
+/* ==================== v3.8 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+(function() {
+  var APP_VERSION = '3.8.0';
+  var APP_BUILD   = 380;
+  var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
+  var APP_CHANGELOG = [
+    'Tự động phát hiện & thông báo khi có phiên bản mới (3 kênh: version.json + Supabase Realtime + index.html).',
+    'Nút "Cập Nhật Ngay" tự động phá bộ nhớ đệm (cache) trên Safari iPhone & ứng dụng PWA.',
+    'Popup "Có Gì Mới" tự hiển thị 1 lần sau khi người chơi cập nhật xong.',
+    'Khu Phát Hành Phiên Bản trong Quản Trị Admin — báo cập nhật toàn server trong 8 giây.'
+  ];
+
+  window.APP_VERSION = APP_VERSION;
+  window.APP_BUILD = APP_BUILD;
+  window.APP_CHANGELOG = APP_CHANGELOG;
+
+  var pendingUpdate = null;
+  var updateModalShownFor = '';
+  var updateDismissedFor = '';
+
+  // Clean ?v=...&t=... cache-buster params from address bar after reload
+  try {
+    if (window.location && window.location.search && window.location.search.indexOf('v=') !== -1 && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + (window.location.hash || ''));
+    }
+  } catch (e) {}
+
+  function parseVer(v) {
+    return String(v || '0').replace(/^[^0-9]*/, '').split('.').map(function(n) {
+      var x = parseInt(n, 10);
+      return isNaN(x) ? 0 : x;
+    });
+  }
+
+  function compareVer(a, b) {
+    var pa = parseVer(a), pb = parseVer(b);
+    var len = Math.max(pa.length, pb.length);
+    for (var i = 0; i < len; i++) {
+      var va = pa[i] || 0, vb = pb[i] || 0;
+      if (va > vb) return 1;
+      if (va < vb) return -1;
+    }
+    return 0;
+  }
+
+  function normalizeNotes(notes) {
+    if (Array.isArray(notes)) return notes.map(function(s) { return String(s || '').trim(); }).filter(Boolean);
+    if (typeof notes === 'string') return notes.split(/\r?\n/).map(function(s) { return s.replace(/^[-•*]\s*/, '').trim(); }).filter(Boolean);
+    return [];
+  }
+
+  function renderUpdateBar() {
+    var bar = document.getElementById('updateBar');
+    if (!bar) return;
+    if (!pendingUpdate) {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+    bar.classList.remove('hidden');
+    bar.innerHTML =
+      '<div style="min-width:0; flex:1;">' +
+        '<div class="bold tx-xs c-gold">🚀 Có phiên bản mới v' + esc(pendingUpdate.version) + (pendingUpdate.force ? ' (Bắt buộc)' : '') + '</div>' +
+        '<div class="tx-xs muted" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc((pendingUpdate.notes && pendingUpdate.notes[0]) || 'Bấm cập nhật để tải tính năng & bản vá mới nhất!') + '</div>' +
+      '</div>' +
+      '<div class="row" style="gap:5px; flex-shrink:0;">' +
+        '<button class="btn btn-xs" onclick="openPendingUpdateModal()">Chi tiết</button>' +
+        '<button class="btn btn-xs btn-gold" onclick="applyAppUpdate()">⚡ Cập nhật</button>' +
+      '</div>';
+  }
+
+  window.openPendingUpdateModal = function() {
+    if (!pendingUpdate) return;
+    var u = pendingUpdate;
+    var notesHtml = (u.notes && u.notes.length)
+      ? '<ul class="upd-list">' + u.notes.map(function(n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>'
+      : '<div class="tx-xs muted mt-1">Bao gồm cải tiến hiệu năng, sửa lỗi và nội dung mới nhất từ nhà phát triển.</div>';
+    openModal(
+      '<div style="text-align:center;">' +
+        '<div style="font-size:44px;">🚀</div>' +
+        '<div class="xbold tx-lg c-gold mt-1">ĐÃ CÓ PHIÊN BẢN MỚI v' + esc(u.version) + '!</div>' +
+        '<div class="tx-xs muted mt-1">Bản bạn đang dùng: <b class="mono">v' + esc(APP_VERSION) + '</b> → Bản mới: <b class="c-green mono">v' + esc(u.version) + '</b></div>' +
+        '<div class="card-inner mt-2 mb-2" style="text-align:left; border-color:var(--gold-border);">' +
+          '<div class="bold tx-xs c-cyan">✨ Nội dung cập nhật mới:</div>' +
+          notesHtml +
+        '</div>' +
+        '<button class="btn btn-gold btn-full mb-1" style="padding:12px; font-size:14px;" onclick="applyAppUpdate()">⚡ Cập Nhật & Tải Lại Ngay</button>' +
+        (!u.force ? '<button class="btn btn-full btn-sm" onclick="dismissUpdateModal()">Để sau (vẫn giữ thanh thông báo)</button>' : '<div class="tx-xs c-red bold mt-1">Bản cập nhật bắt buộc để đồng bộ dữ liệu chính xác.</div>') +
+      '</div>'
+    );
+  };
+
+  window.dismissUpdateModal = function() {
+    if (pendingUpdate) updateDismissedFor = pendingUpdate.version;
+    closeModal();
+  };
+
+  window.applyAppUpdate = async function() {
+    try { if (typeof saveDB === 'function') saveDB(false); } catch (e) {}
+    toast('⚡ Đang tải phiên bản mới nhất...', 'ok');
+    try {
+      if ('caches' in window && caches.keys) {
+        var keys = await caches.keys();
+        await Promise.all(keys.map(function(k) { return caches.delete(k); }));
+      }
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(function(r) { return r.unregister(); }));
+      }
+    } catch (e) {}
+    var targetVer = (pendingUpdate && pendingUpdate.version) ? pendingUpdate.version : String(Date.now());
+    var url = window.location.pathname + '?v=' + encodeURIComponent(targetVer) + '&t=' + Date.now();
+    window.location.replace(url);
+  };
+
+  function handleCandidateRelease(candidate) {
+    if (!candidate || !candidate.version) return false;
+    var ver = String(candidate.version).trim().replace(/^v/i, '');
+    var buildNum = Number(candidate.build) || 0;
+    var isNewer = compareVer(ver, APP_VERSION) > 0 || (compareVer(ver, APP_VERSION) === 0 && buildNum > APP_BUILD);
+    if (!isNewer) return false;
+
+    var notes = normalizeNotes(candidate.notes || candidate.changelog);
+    if (!pendingUpdate || compareVer(ver, pendingUpdate.version) > 0 || (ver === pendingUpdate.version && notes.length > (pendingUpdate.notes || []).length)) {
+      pendingUpdate = {
+        version: ver,
+        build: buildNum,
+        force: !!candidate.force,
+        notes: notes,
+        source: candidate.source || 'server'
+      };
+    } else if (candidate.force) {
+      pendingUpdate.force = true;
+    }
+
+    renderUpdateBar();
+
+    // Auto-open modal once per version (or always if forced)
+    var modalOpen = !document.getElementById('modalOverlay').classList.contains('hidden');
+    if (pendingUpdate.force || (updateModalShownFor !== pendingUpdate.version && updateDismissedFor !== pendingUpdate.version && !modalOpen)) {
+      updateModalShownFor = pendingUpdate.version;
+      window.openPendingUpdateModal();
+    }
+    return true;
+  }
+
+  // Channel 2: Check Supabase game_world.data.appRelease
+  window.checkSupabaseRelease = function() {
+    if (!DB || !DB.appRelease || !DB.appRelease.version) return false;
+    return handleCandidateRelease({
+      version: DB.appRelease.version,
+      build: DB.appRelease.build || 0,
+      force: !!DB.appRelease.force,
+      notes: DB.appRelease.notes,
+      source: 'supabase'
+    });
+  };
+
+  // Channel 1 + Channel 3: Fetch ./version.json (and optional index.html meta fallback)
+  var checkingFiles = false;
+  window.checkForAppUpdates = async function(manual, includeHtmlFallback) {
+    if (checkingFiles) return;
+    checkingFiles = true;
+    var found = false;
+    try {
+      // Check Supabase release first
+      if (window.checkSupabaseRelease()) found = true;
+
+      // Channel 1: version.json (fast, tiny, cache-busted)
+      try {
+        var ctrl = new AbortController();
+        var t1 = setTimeout(function() { ctrl.abort(); }, 4500);
+        var res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(t1);
+        if (res.ok) {
+          var data = await res.json();
+          if (data && data.version) {
+            if (handleCandidateRelease({
+              version: data.version,
+              build: data.build || 0,
+              force: !!data.force,
+              notes: data.changelog || data.notes,
+              source: 'version.json'
+            })) found = true;
+          }
+        }
+      } catch (e) {}
+
+      // Channel 3: Fallback check <meta name="app-version"> inside live index.html (catches updates even if version.json wasn't updated)
+      if (!found && (manual || includeHtmlFallback)) {
+        try {
+          var ctrl2 = new AbortController();
+          var t2 = setTimeout(function() { ctrl2.abort(); }, 5000);
+          var res2 = await fetch('./index.html?chk=' + Date.now(), { cache: 'no-store', signal: ctrl2.signal });
+          clearTimeout(t2);
+          if (res2.ok) {
+            var txt = await res2.text();
+            var m = txt.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+            if (m && m[1]) {
+              if (handleCandidateRelease({
+                version: m[1],
+                notes: ['Phiên bản mới v' + m[1] + ' vừa được tải lên máy chủ GitHub Pages.'],
+                source: 'index.html'
+              })) found = true;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (manual) {
+        if (found) {
+          window.openPendingUpdateModal();
+        } else {
+          toast('✅ Bạn đang dùng phiên bản mới nhất (v' + APP_VERSION + ')!', 'ok');
+        }
+      }
+    } finally {
+      checkingFiles = false;
+    }
+  };
+
+  // Player-facing Version & Changelog Modal (from Menu)
+  window.openVersionModal = function() {
+    toggleMenu(false);
+    var notesHtml = '<ul class="upd-list">' + APP_CHANGELOG.map(function(n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+    openModal(
+      '<div style="text-align:center;">' +
+        '<div style="font-size:38px;">🚀</div>' +
+        '<div class="xbold tx-lg c-gold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>' +
+        '<div class="mt-1"><span class="badge b-green">Phiên bản hiện tại: v' + esc(APP_VERSION) + ' PRO</span></div>' +
+        (pendingUpdate
+          ? '<div class="card-inner mt-2" style="border-color:var(--gold); background:rgba(245,158,11,0.14);"><div class="bold tx-xs c-gold">⚡ Phát hiện bản mới v' + esc(pendingUpdate.version) + '!</div><button class="btn btn-gold btn-full btn-sm mt-1" onclick="applyAppUpdate()">Cập Nhật Ngay</button></div>'
+          : '') +
+        '<div class="card-inner mt-2 mb-2" style="text-align:left;">' +
+          '<div class="bold tx-xs c-cyan">✨ Có gì mới ở bản v' + esc(APP_VERSION) + ':</div>' +
+          notesHtml +
+        '</div>' +
+        '<button class="btn btn-cyan btn-full mb-1" onclick="checkForAppUpdates(true, true)">🔍 Kiểm Tra Phiên Bản Mới Ngay</button>' +
+        '<button class="btn btn-full btn-sm" onclick="closeModal()">Đóng</button>' +
+      '</div>'
+    );
+  };
+
+  // Post-Update "What's New" Welcome Modal (shows once when returning player opens a newer version)
+  function showWhatsNewIfUpgraded() {
+    try {
+      var prev = localStorage.getItem(SEEN_VER_KEY);
+      localStorage.setItem(SEEN_VER_KEY, APP_VERSION);
+      if (prev && compareVer(APP_VERSION, prev) > 0 && !pendingUpdate) {
+        var notesHtml = '<ul class="upd-list">' + APP_CHANGELOG.map(function(n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+        openModal(
+          '<div style="text-align:center;">' +
+            '<div style="font-size:44px;">🎉</div>' +
+            '<div class="xbold tx-lg c-gold mt-1">ĐÃ CẬP NHẬT LÊN v' + esc(APP_VERSION) + ' PRO!</div>' +
+            '<div class="tx-xs muted mt-1">Nâng cấp thành công từ bản v' + esc(prev) + '</div>' +
+            '<div class="card-inner mt-2 mb-2" style="text-align:left; border-color:var(--gold-border);">' +
+              '<div class="bold tx-xs c-green">✨ Tính năng mới trong bản này:</div>' +
+              notesHtml +
+            '</div>' +
+            '<button class="btn btn-gold btn-full" style="padding:11px;" onclick="closeModal()">Trải Nghiệm Ngay</button>' +
+          '</div>'
+        );
+      }
+    } catch (e) {}
+  }
+
+  // Admin Release Publisher Actions
+  window.admPublishRelease = async function() {
+    var vEl = document.getElementById('admRelVer');
+    var nEl = document.getElementById('admRelNotes');
+    var fEl = document.getElementById('admRelForce');
+    var ver = ((vEl && vEl.value) || '').trim().replace(/^v/i, '');
+    if (!/^\d+(\.\d+){1,2}$/.test(ver)) {
+      return toast('⚠️ Số phiên bản phải có dạng VD: 3.8.1 hoặc 3.9.0!', 'err');
+    }
+    var notes = normalizeNotes(nEl ? nEl.value : '');
+    if (!notes.length) notes = ['Cập nhật tính năng mới & tối ưu hệ thống.'];
+    DB.appRelease = {
+      version: ver,
+      notes: notes,
+      force: !!(fEl && fEl.checked),
+      publishedAt: Date.now()
+    };
+    if (!DB.audit) DB.audit = [];
+    DB.audit.unshift(new Date().toLocaleTimeString('vi-VN') + ' • Phát hành thông báo v' + ver);
+    saveLocal();
+    var ok = sbOnline ? await SB.saveWorld() : false;
+    renderAdmin();
+    if (ok) toast('🚀 Đã phát thông báo phiên bản v' + ver + ' tới toàn bộ người chơi!', 'ok');
+    else toast('⚠️ Đã lưu cục bộ — kiểm tra kết nối Supabase để phát toàn server!', 'err');
+  };
+
+  window.admClearRelease = async function() {
+    DB.appRelease = null;
+    pendingUpdate = null;
+    renderUpdateBar();
+    saveLocal();
+    if (sbOnline) await SB.saveWorld();
+    renderAdmin();
+    toast('🗑️ Đã tắt thông báo cập nhật trên server!', 'ok');
+  };
+
+  // Lifecycle hooks: initial check + periodic check + app resume on iPhone
+  setTimeout(function() {
+    showWhatsNewIfUpgraded();
+    window.checkForAppUpdates(false, false);
+  }, 1600);
+
+  var pollCycle = 0;
+  setInterval(function() {
+    pollCycle++;
+    window.checkForAppUpdates(false, pollCycle % 3 === 0);
+  }, 60000);
+
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible') {
+      window.checkForAppUpdates(false, false);
+    }
+  });
 })();
 </script>
 </body>
