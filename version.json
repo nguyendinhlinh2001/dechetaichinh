@@ -1,10 +1,12 @@
 {
-  "version": "4.0.1",
-  "build": 401,
+  "version": "4.1.0",
+  "build": 410,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Nâng cấp Chuyển Tiền P2P Online: cho phép nhập trực tiếp địa chỉ @gmail.com người nhận thay vì chọn từ danh sách công khai",
-    "Tự động kiểm tra & hiển thị tên người nhận theo thời gian thực khi nhập đúng Gmail, chống chuyển nhầm và bảo mật thông tin người chơi"
+    "Nâng cấp Trung Tâm Admin Toàn Quyền (8 phân khu) — điều khiển toàn bộ tính năng, luật chơi và kinh tế toàn server trực tiếp từ điện thoại",
+    "Công tắc Bật/Tắt tức thì từng tính năng (Thị trường, Ngân hàng, P2P, Công ty, Việc làm, Học tập, Thuế, Nạp SePay, Chế độ Bảo trì)",
+    "Chỉnh trực tiếp lãi suất, thuế suất, giới hạn Cty/nước, giá tốt nghiệp nhanh, hệ số lương, khuyến mãi nạp & chọn Tin Vĩ Mô toàn server",
+    "Quản trị sâu từng tài khoản (tiền, uy tín, bằng cấp, chức vụ, xóa nợ/thuế), phát quà toàn server (Airdrop) và quản lý mọi Công ty/Đấu giá"
   ]
 }

@@ -1,10 +1,10 @@
-# Đế Chế Tài Chính Online — v4.0.1 PRO
+# Đế Chế Tài Chính Online — v4.1 PRO
 
-## Cập nhật v4.0.1 PRO
-- **Chuyển tiền P2P Online bằng cách nhập Gmail:** Thay danh sách chọn công khai bằng ô nhập trực tiếp `@gmail.com` người nhận, tự động xác minh và hiện tên người nhận theo thời gian thực, đồng thời kiểm tra trực tiếp trên Supabase trước khi chuyển.
-- Giữ nguyên toàn bộ tính năng v4.0 PRO (Phân chức vụ 8 cấp, Yêu cầu tốt nghiệp Đại học + Đặc cách 100 Tỷ, Đóng Thuế Nhà Nước, Phân cấp Công ty, Phá sản 3 cấp độ và Tự động thông báo phiên bản mới).
+## Tính năng mới bản v4.1 PRO (Admin Toàn Quyền)
+- **8 phân khu quản trị toàn diện trên iPhone:** Bật/Tắt từng tính năng & Chế độ Bảo Trì, Quản trị sâu từng tài khoản + Airdrop toàn server, Chỉnh trực tiếp mọi thông số Kinh tế/Lãi suất/Thuế/Lương/Tin Vĩ Mô, Quản lý mọi Công ty & Chợ đồ cũ P2P, Phát hành bản cập nhật & Banner, Tạo/Đóng Đấu giá & Siêu dự án, Cấu hình & Duyệt SePay, và Nhật ký hệ thống.
+- Mọi thay đổi trong Admin đều tự động lưu lên **Supabase (`game_world.data.gameConfig`)** và áp dụng tức thì cho toàn bộ người chơi.
 
 ## Cập nhật lên GitHub Pages trên iPhone
-1. Giải nén `dechetaichinh-v4.0.1.zip` trong ứng dụng **Tệp (Files)** để lấy đúng tên `index.html` và `version.json`.
+1. Giải nén `dechetaichinh-v4.1.zip` trong ứng dụng **Tệp (Files)** để lấy đúng tên `index.html` và `version.json`.
 2. Vào kho GitHub `dechetaichinh` → bấm `...` cạnh nút `Code` → **Upload files** → tải đè `index.html` và `version.json` → **Commit changes**.
-3. Chờ 1–2 phút, người chơi ở `v4.0.0` sẽ tự nhận thông báo cập nhật lên `v4.0.1`.
+3. Chờ 1–2 phút, người chơi ở `v4.0.x` sẽ tự nhận thông báo cập nhật lên `v4.1.0`.
