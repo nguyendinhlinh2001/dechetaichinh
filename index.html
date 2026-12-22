@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="4.6.0">
+<meta name="app-version" content="4.6.1">
 <link rel="manifest" href="manifest.json">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.6 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.6.1 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -351,7 +351,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v4.6 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v4.6.1 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -420,7 +420,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v4.6 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v4.6.1 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -451,7 +451,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v4.6 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v4.6.1 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -477,7 +477,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v4.6 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v4.6.1 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -573,7 +573,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.6 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.6.1 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -625,7 +625,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.6</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.6.1</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -675,7 +675,7 @@
 <div id="menuDrawer" class="hidden">
   <div class="menu-handle"></div>
   <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.6</span></div>
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.6.1</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1325,7 +1325,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v4.6 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v4.6.1 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1461,7 +1461,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.6 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.6.1 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1697,7 +1697,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '4.6.0';
+  const ver = window.APP_VERSION || '4.6.1';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -1822,6 +1822,10 @@ function updateHeaderAndPill() {
     pill.classList.remove('hidden');
     pill.textContent = '✈️ Đang bay đến ' + dest.flag + ' ' + dest.name + ' • ' + fmtDur(u.flight.end - Date.now());
     pill.dataset.act = 'world';
+  } else if (u.activeEdu && u.activeEdu.type === 'k12' && u.activeEdu.end <= Date.now()) {
+    pill.classList.remove('hidden');
+    pill.textContent = '📝 Học xong ' + u.activeEdu.label + ' • Bấm làm Bài Kiểm Tra Lên Lớp!';
+    pill.dataset.act = 'edu';
   } else if (u.activeEdu && u.activeEdu.end > Date.now()) {
     pill.classList.remove('hidden');
     pill.textContent = '🎓 Đang học: ' + u.activeEdu.label + ' • ' + fmtDur(u.activeEdu.end - Date.now());
@@ -1866,11 +1870,19 @@ setInterval(function() {
     if (curView === 'world' || curView === 'home') renderCurrentView();
   }
   if (u.activeEdu && u.activeEdu.end <= Date.now()) {
-    if (u.activeEdu.type === 'k12') u.k12Done = Math.max(u.k12Done, u.activeEdu.grade);
-    else if (u.degrees.indexOf(u.activeEdu.id) < 0) u.degrees.push(u.activeEdu.id);
-    toast('🎓 Hoàn thành: ' + u.activeEdu.label + '!', 'ok');
-    u.activeEdu = null; saveDB();
-    if (curView === 'edu' || curView === 'home') renderCurrentView();
+    if (u.activeEdu.type === 'k12') {
+      if (!u.activeEdu.notified) {
+        u.activeEdu.notified = true;
+        saveDB();
+        toast('📝 Đã học xong ' + u.activeEdu.label + '! Vào Học Tập để làm Bài Kiểm Tra Lên Lớp!', 'ok');
+        if (curView === 'edu' || curView === 'home') renderCurrentView();
+      }
+    } else {
+      if (u.degrees.indexOf(u.activeEdu.id) < 0) u.degrees.push(u.activeEdu.id);
+      toast('🎓 Hoàn thành: ' + u.activeEdu.label + '!', 'ok');
+      u.activeEdu = null; saveDB();
+      if (curView === 'edu' || curView === 'home') renderCurrentView();
+    }
   }
   if (tickCount % 45 === 0 && u.hp > 0) { u.hp = Math.max(0, u.hp - 1); checkAutoEat(u); saveDB(); }
   if (tickCount % 15 === 0) {
@@ -1932,7 +1944,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v4.6 PRO DASHBOARD) ---
+// --- 8.1 HOME (v4.6.1 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -2633,8 +2645,12 @@ function renderEdu() {
   const hasUni = hasUniversityDegree(u);
   let html = '<div class="card-gold">' +
     '<div class="row-between"><div class="bold tx-md">🎓 Học Tập Thời Gian Thực 1:1</div>' + (hasUni ? '<span class="badge b-green">✅ Đủ điều kiện đi làm</span>' : '<span class="badge b-red">🔒 Chưa TN Đại học</span>') + '</div>' +
-    '<div class="tx-xs muted mt-1">• Lớp 1→12: <b>24 giờ/lớp</b> • Đại học/CFA/MBA/Tiến sĩ: <b>5 ngày (120 giờ)/bậc</b><br>• <b class="c-gold">Quy định:</b> Bắt buộc <b>tốt nghiệp Đại học trở lên</b> mới có thể đi xin việc làm ở mọi cấp chức vụ.</div>' +
-    (u.activeEdu ? '<div class="card-inner mt-2"><div class="bold tx-sm c-gold">⏳ Đang học: ' + esc(u.activeEdu.label) + '</div><div class="mono tx-xs c-cyan mt-1">Còn lại: ' + fmtDur(u.activeEdu.end - Date.now()) + '</div></div>' : '') +
+    '<div class="tx-xs muted mt-1">• Lớp 1→12: <b>15 phút/lớp + Bài Kiểm Tra Kiến Thức Thực Tế</b> • Đại học/CFA/MBA/Tiến sĩ: <b>5 ngày (120 giờ)/bậc</b><br>• <b class="c-gold">Quy định:</b> Bắt buộc <b>tốt nghiệp Đại học trở lên</b> mới có thể đi xin việc làm ở mọi cấp chức vụ.</div>' +
+    (u.activeEdu
+      ? (u.activeEdu.type === 'k12' && u.activeEdu.end <= Date.now()
+          ? '<div class="card-inner mt-2" style="border-color:#10b981; background:rgba(16,185,129,0.14);"><div class="bold tx-sm c-green">📝 Đã Học Xong ' + esc(u.activeEdu.label) + ' — Sẵn Sàng Kiểm Tra!</div><div class="tx-xs muted mt-1 mb-2">Trả lời đúng tối thiểu <b>2/3 câu hỏi kiến thức thực tế</b> để lên lớp.</div><button class="btn btn-green btn-full btn-sm" onclick="openK12Exam(' + u.activeEdu.grade + ')">📝 Làm Bài Kiểm Tra Lên Lớp ' + u.activeEdu.grade + '</button></div>'
+          : '<div class="card-inner mt-2"><div class="bold tx-sm c-gold">⏳ Đang học: ' + esc(u.activeEdu.label) + '</div><div class="mono tx-xs c-cyan mt-1">Còn lại: ' + fmtDur(u.activeEdu.end - Date.now()) + '</div></div>')
+      : '') +
     (!hasUni
       ? '<div class="card-inner mt-2" style="border-color:var(--gold); background:rgba(245,158,11,0.10);">' +
           '<div class="bold tx-xs c-gold mb-1">⚡ Đặc Cách Tốt Nghiệp Đại Học Ngay (Không Cần Chờ 1:1)</div>' +
@@ -2652,7 +2668,7 @@ function renderEdu() {
   }).join('')+'</div>';
   document.getElementById('view-edu').innerHTML = html;
 }
-window.startK12 = function(g) { const u=me(); if(u.activeEdu)return toast('Đang học!','err'); if(!requireHP(5))return; u.activeEdu={type:'k12',grade:g,label:'Lớp '+g,end:Date.now()+86400000}; saveDB(); updateHeaderAndPill(); renderEdu(); toast('📚 Bắt đầu Lớp '+g+' (24h)!','ok'); };
+window.startK12 = function(g) { const u=me(); if(u.activeEdu)return toast('Đang có khóa học chưa hoàn thành!','err'); if(!requireHP(5))return; u.activeEdu={type:'k12',grade:g,label:'Lớp '+g,end:Date.now()+900000,notified:false}; saveDB(); updateHeaderAndPill(); renderEdu(); toast('📚 Bắt đầu học Lớp '+g+' (15 phút)! Hết giờ sẽ làm bài kiểm tra lên lớp.','ok'); };
 window.startUni = function(id) { const u=me(); if(u.k12Done<12)return toast('Cần tốt nghiệp Lớp 12!','err'); if(u.activeEdu)return toast('Đang học!','err'); const d=UNI_DEGREES.find(function(x){return x.id===id;}); if(u.cash<d.fee)return toast('Không đủ học phí!','err'); if(!requireHP(10))return; u.cash-=d.fee; u.activeEdu={type:'uni',id:d.id,label:d.name,end:Date.now()+432000000}; saveDB(); updateHeaderAndPill(); renderEdu(); toast('🏛️ Bắt đầu '+d.name,'ok'); };
 
 // --- 8.8 COMPANY HIERARCHY (5 TIERS, MAX 5 MAJOR/COUNTRY, SUBSIDIARIES & KPIs) ---
@@ -3054,10 +3070,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '4.6.0');
+    const relVer = rel.version || (window.APP_VERSION || '4.6.1');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.0') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.1') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -3118,7 +3134,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.6 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.6.1 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -3174,7 +3190,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v4.6 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v4.6.1 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -3223,11 +3239,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6.1 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v4.6' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v4.6.1' : '🟡 Local';
     }
   };
 
@@ -3932,7 +3948,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.6 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.6.1 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3997,15 +4013,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6.1 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v4.6' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v4.6.1' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v4.6 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v4.6.1 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
@@ -4299,7 +4315,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v4.6.1 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -4762,15 +4778,14 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v4.6.1 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '4.6.0';
-  var APP_BUILD   = 460;
+  var APP_VERSION = '4.6.1';
+  var APP_BUILD   = 461;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Ra mắt Bảng Theo Dõi Sự Phát Triển Thành Phố & Các Doanh Nghiệp ngay trong Toàn Cảnh 3D: theo dõi 5 Cấp Đô Thị (Thị Trấn → Siêu Đô Thị Tương Lai), GDP, tổng vốn đầu tư và mật độ doanh nghiệp.',
-    'Tòa nhà 3D tự động mọc cao và phát sáng rực rỡ hơn theo mức độ phát triển thực tế của thành phố & doanh nghiệp tại quốc gia đó.',
-    'Bổ sung danh sách chi tiết các Doanh Nghiệp (Công ty Lớn & Công ty Con) đang phát triển tại thành phố, kèm nút Góp Cổ Phần nhanh.'
+    'Giảm thời gian học từ Lớp 1 đến Lớp 12 xuống chỉ còn 15 phút / lớp (thay vì 24 giờ).',
+    'Bổ sung Bài Kiểm Tra Lên Lớp (36 câu hỏi kiến thức thực tế ngoài đời thực từ Lớp 1 → Lớp 12): Toán, Tiếng Việt, Lịch sử, Địa lý, Vật lý, Hóa học, Sinh học & Tài chính thực tế — đạt ≥ 2/3 câu để lên lớp.'
   ];
 
   window.APP_VERSION = APP_VERSION;
@@ -5083,7 +5098,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v4.6.1 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -5428,7 +5443,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v4.6.1 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -5762,7 +5777,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.6 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.6.1 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -5875,10 +5890,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '4.6.0');
+      var relVer = rel.version || (window.APP_VERSION || '4.6.1');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.0') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.1') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -5929,7 +5944,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v4.6.1 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -6605,7 +6620,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.6 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v4.6.1 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -7336,6 +7351,116 @@ window.onload = bootApp;
       if (curView === 'city') drawAerialCityCanvas();
       else { clearInterval(cityAnimId); cityAnimId = null; }
     }, 50);
+  };
+})();
+</script>
+  <script>
+/* ==================== v4.6.1 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
+(function() {
+  var K12_EXAMS = {
+    1: [
+      { q: 'Một tuần lễ có bao nhiêu ngày?', opts: ['5 ngày', '7 ngày', '10 ngày', '12 ngày'], ans: 1 },
+      { q: 'Phép tính: 15 + 8 bằng bao nhiêu?', opts: ['21', '22', '23', '24'], ans: 2 },
+      { q: 'Khi thấy đèn giao thông chuyển sang màu ĐỎ, người đi đường phải làm gì?', opts: ['Đi nhanh hơn', 'Dừng lại', 'Rẽ trái', 'Bấm còi liên tục'], ans: 1 }
+    ],
+    2: [
+      { q: 'Một ngày có bao nhiêu giờ?', opts: ['12 giờ', '20 giờ', '24 giờ', '30 giờ'], ans: 2 },
+      { q: 'Phép nhân: 6 × 7 bằng bao nhiêu?', opts: ['36', '42', '48', '54'], ans: 1 },
+      { q: 'Thủ đô của nước Việt Nam là thành phố nào?', opts: ['TP. Hồ Chí Minh', 'Đà Nẵng', 'Hà Nội', 'Hải Phòng'], ans: 2 }
+    ],
+    3: [
+      { q: '1 ki-lô-mét (km) bằng bao nhiêu mét (m)?', opts: ['100 m', '500 m', '1.000 m', '10.000 m'], ans: 2 },
+      { q: 'Chu vi hình vuông có cạnh dài 9 cm là bao nhiêu?', opts: ['18 cm', '27 cm', '36 cm', '81 cm'], ans: 2 },
+      { q: 'Cơ quan nào trong cơ thể người có nhiệm vụ bơm máu đi nuôi cơ thể?', opts: ['Phổi', 'Dạ dày', 'Tim', 'Gan'], ans: 2 }
+    ],
+    4: [
+      { q: 'Năm nhuận có bao nhiêu ngày?', opts: ['364 ngày', '365 ngày', '366 ngày', '367 ngày'], ans: 2 },
+      { q: 'Hai con sông lớn nhất tạo nên hai đồng bằng châu thổ của Việt Nam là gì?', opts: ['Sông Hồng và Sông Mê Kông', 'Sông Đà và Sông Lô', 'Sông Hương và Sông Hàn', 'Sông Mã và Sông Cả'], ans: 0 },
+      { q: 'Nếu mua 4 quyển vở giá 12.000 ₫/quyển và đưa tờ 100.000 ₫, bạn được thối lại bao nhiêu?', opts: ['48.000 ₫', '52.000 ₫', '58.000 ₫', '62.000 ₫'], ans: 1 }
+    ],
+    5: [
+      { q: 'Diện tích hình tam giác có đáy 10 cm và chiều cao 6 cm là bao nhiêu?', opts: ['16 cm²', '30 cm²', '60 cm²', '120 cm²'], ans: 1 },
+      { q: 'Chiến thắng Điện Biên Phủ lịch sử của Việt Nam diễn ra vào năm nào?', opts: ['1945', '1954', '1968', '1975'], ans: 1 },
+      { q: 'Trong tự nhiên, cây xanh quang hợp hấp thụ khí nào và thải ra khí Oxi?', opts: ['Khí Nitơ', 'Khí Cacbonic (CO₂)', 'Khí Hiđrô', 'Khí Mêtan'], ans: 1 }
+    ],
+    6: [
+      { q: 'Trái Đất quay quanh trục của nó một vòng mất khoảng bao lâu?', opts: ['12 giờ', '24 giờ', '30 ngày', '365 ngày'], ans: 1 },
+      { q: 'Số nào sau đây là số nguyên tố?', opts: ['9', '15', '17', '21'], ans: 2 },
+      { q: 'Nước tinh khiết sôi ở nhiệt độ bao nhiêu độ C (ở áp suất tiêu chuẩn)?', opts: ['50°C', '80°C', '100°C', '120°C'], ans: 2 }
+    ],
+    7: [
+      { q: 'Tổng ba góc trong một tam giác luôn bằng bao nhiêu độ?', opts: ['90°', '180°', '270°', '360°'], ans: 1 },
+      { q: 'Đơn vị đo cường độ dòng điện trong thực tế là gì?', opts: ['Vôn (V)', 'Ampe (A)', 'Oát (W)', 'Ôm (Ω)'], ans: 1 },
+      { q: 'Châu lục nào có diện tích lớn nhất trên Trái Đất?', opts: ['Châu Phi', 'Châu Mỹ', 'Châu Á', 'Châu Âu'], ans: 2 }
+    ],
+    8: [
+      { q: 'Công thức hóa học của nước là gì?', opts: ['CO₂', 'H₂O', 'NaCl', 'O₂'], ans: 1 },
+      { q: 'Công thức tính vận tốc trung bình (v) theo quãng đường (s) và thời gian (t) là gì?', opts: ['v = s × t', 'v = s / t', 'v = t / s', 'v = s + t'], ans: 1 },
+      { q: 'Một món hàng giá 500.000 ₫ được giảm giá 20%, giá sau khi giảm là bao nhiêu?', opts: ['350.000 ₫', '400.000 ₫', '420.000 ₫', '480.000 ₫'], ans: 1 }
+    ],
+    9: [
+      { q: 'Trong tam giác vuông có hai cạnh góc vuông là 3 cm và 4 cm, cạnh huyền dài bao nhiêu?', opts: ['5 cm', '6 cm', '7 cm', '8 cm'], ans: 0 },
+      { q: 'Công suất tiêu thụ điện của các thiết bị gia dụng thường đo bằng đơn vị nào?', opts: ['Ampe (A)', 'Oát (W) hoặc kW', 'Vôn (V)', 'Jun (J)'], ans: 1 },
+      { q: 'Ngày Quốc khánh nước Cộng hòa Xã hội Chủ nghĩa Việt Nam là ngày nào?', opts: ['30/4', '19/5', '2/9', '22/12'], ans: 2 }
+    ],
+    10: [
+      { q: 'Theo Định luật II Newton, lực tác dụng lên vật được tính bằng công thức nào?', opts: ['F = m / a', 'F = m × a', 'F = a / m', 'F = m + a'], ans: 1 },
+      { q: 'Trong bảng tuần hoàn hóa học, ký hiệu hóa học của Vàng là gì?', opts: ['Ag', 'Fe', 'Au', 'Cu'], ans: 2 },
+      { q: 'Lạm phát trong kinh tế thực tế có nghĩa là gì?', opts: ['Giá cả hàng hóa giảm mạnh', 'Mức giá chung tăng lên, sức mua của đồng tiền giảm', 'Lãi suất ngân hàng bằng 0%', 'Tỷ giá ngoại tệ cố định'], ans: 1 }
+    ],
+    11: [
+      { q: 'Gửi tiết kiệm 100 triệu ₫ với lãi suất đơn 6%/năm, sau 1 năm tiền lãi nhận được là bao nhiêu?', opts: ['600.000 ₫', '6.000.000 ₫', '16.000.000 ₫', '60.000.000 ₫'], ans: 1 },
+      { q: 'Nhóm máu nào được gọi là nhóm máu chuyên cho (có thể truyền hồng cầu cho mọi nhóm máu khác)?', opts: ['Nhóm A', 'Nhóm B', 'Nhóm AB', 'Nhóm O'], ans: 3 },
+      { q: 'Trong quản lý tài chính cá nhân, "Lãi kép" nghĩa là gì?', opts: ['Tiền lãi kỳ trước nhập vào gốc để sinh lãi tiếp ở kỳ sau', 'Vay hai ngân hàng cùng lúc', 'Lãi suất giảm dần theo năm', 'Phí phạt trả nợ chậm'], ans: 0 }
+    ],
+    12: [
+      { q: 'Chỉ số GDP của một quốc gia dùng để đo lường điều gì?', opts: ['Tổng dân số của quốc gia', 'Tổng giá trị hàng hóa và dịch vụ cuối cùng sản xuất trong lãnh thổ một năm', 'Tổng diện tích đất nông nghiệp', 'Số lượng ngân hàng thương mại'], ans: 1 },
+      { q: 'Trên thị trường chứng khoán, cổ tức (Dividend) là gì?', opts: ['Tiền phạt khi bán cổ phiếu sớm', 'Phần lợi nhuận sau thuế công ty chia cho cổ đông', 'Phí mở tài khoản chứng khoán', 'Khoản vay ngân hàng của doanh nghiệp'], ans: 1 },
+      { q: 'Nguyên tắc quan trọng nhất để giảm rủi ro khi đầu tư tài chính ngoài đời thực là gì?', opts: ['Dồn toàn bộ tiền vào một mã duy nhất', 'Vay nợ tối đa để đầu tư', 'Đa dạng hóa danh mục và quản trị rủi ro vốn', 'Chỉ mua khi giá đã tăng gấp 10 lần'], ans: 2 }
+    ]
+  };
+
+  window.openK12Exam = function(grade) {
+    var u = me(); if (!u) return;
+    if (!u.activeEdu || u.activeEdu.type !== 'k12' || u.activeEdu.grade !== grade) return;
+    if (u.activeEdu.end > Date.now()) return toast('Chưa học đủ 15 phút!', 'err');
+    var qs = K12_EXAMS[grade] || K12_EXAMS[1];
+    var html = '<div class="row-between mb-2"><div class="bold tx-md c-gold">📝 Bài Kiểm Tra Lên Lớp ' + grade + '</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
+      '<div class="tx-xs muted mb-2">Kiến thức thực tế ngoài đời thực • Trả lời đúng tối thiểu <b>2/3 câu</b> để hoàn thành Lớp ' + grade + '!</div>';
+    qs.forEach(function(item, qi) {
+      html += '<div class="card-inner mb-2">' +
+        '<div class="bold tx-xs mb-1">Câu ' + (qi + 1) + ': ' + esc(item.q) + '</div>' +
+        item.opts.map(function(opt, oi) {
+          return '<label style="display:flex; align-items:center; gap:7px; padding:4px 0; font-size:12px; cursor:pointer;">' +
+            '<input type="radio" name="k12q_' + qi + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
+        }).join('') +
+      '</div>';
+    });
+    html += '<button class="btn btn-gold btn-full" style="padding:11px;" onclick="submitK12Exam(' + grade + ')">✅ Nộp Bài Kiểm Tra</button>';
+    openModal(html);
+  };
+
+  window.submitK12Exam = function(grade) {
+    var u = me(); if (!u) return;
+    var qs = K12_EXAMS[grade] || K12_EXAMS[1];
+    var correct = 0;
+    for (var i = 0; i < qs.length; i++) {
+      var sel = document.querySelector('input[name="k12q_' + i + '"]:checked');
+      if (!sel) return toast('Vui lòng chọn đáp án cho cả 3 câu hỏi!', 'err');
+      if (Number(sel.value) === qs[i].ans) correct++;
+    }
+    if (correct >= 2) {
+      u.k12Done = Math.max(Number(u.k12Done) || 0, grade);
+      u.activeEdu = null;
+      u.prestige = (Number(u.prestige) || 0) + 15;
+      saveDB();
+      closeModal();
+      updateHeaderAndPill();
+      renderEdu();
+      toast('🎉 Chúc mừng ĐẬU Lớp ' + grade + ' (' + correct + '/3 câu đúng) • +15 Uy tín!', 'ok');
+    } else {
+      toast('❌ Chưa đạt (' + correct + '/3 câu đúng, cần ≥ 2/3). Hãy làm lại bài kiểm tra!', 'err');
+    }
   };
 })();
 </script>

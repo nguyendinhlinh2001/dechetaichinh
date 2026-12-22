@@ -1,11 +1,10 @@
 {
-  "version": "4.6.0",
-  "build": 460,
+  "version": "4.6.1",
+  "build": 461,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Ra mắt Bảng Theo Dõi Sự Phát Triển Thành Phố & Các Doanh Nghiệp ngay trong Toàn Cảnh 3D: 5 Cấp Đô Thị, GDP, tổng vốn đầu tư và mật độ doanh nghiệp",
-    "Tòa nhà 3D tự động mọc cao hơn theo cấp độ phát triển thực tế của thành phố",
-    "Bổ sung danh sách chi tiết các Doanh Nghiệp (Công ty Lớn & Công ty Con) đang hoạt động kèm nút Góp Cổ Phần nhanh"
+    "Giảm thời gian học từ Lớp 1 đến Lớp 12 xuống chỉ còn 15 phút / lớp (thay vì 24 giờ)",
+    "Bổ sung Bài Kiểm Tra Lên Lớp (36 câu hỏi kiến thức thực tế ngoài đời thực từ Lớp 1 → Lớp 12) — đạt ≥ 2/3 câu để lên lớp và nhận +15 Uy tín"
   ]
 }

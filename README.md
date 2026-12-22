@@ -1,6 +1,5 @@
-# Đế Chế Tài Chính Online — v4.6 PRO
+# Đế Chế Tài Chính Online — v4.6.1 PRO
 
-## Tính năng mới bản v4.6 PRO
-- **Theo dõi Sự Phát Triển Thành Phố (5 Cấp Đô Thị):** Tự động tính điểm phát triển từ số lượng công ty, vốn điều lệ, cấp R&D, nhà đất, chung cư và siêu dự án để nâng cấp thành phố từ **Cấp 1 (Thị Trấn Mới Nổi)** → **Cấp 5 (Siêu Đô Thị Tương Lai)**; hiển thị **GDP ước tính**, **Tổng vốn doanh nghiệp**, **Dân số** và **Tốc độ tăng trưởng/ngày**.
-- **Thành phố 3D mọc cao theo phát triển thật:** Cấp đô thị càng cao, các tòa nhà chọc trời 3D trong bản đồ xoay 360° càng vươn cao và rực rỡ.
-- **Theo dõi Các Doanh Nghiệp:** Tab **🏢 Các Doanh Nghiệp** liệt kê toàn bộ Công ty Lớn & Công ty Con đang phát triển tại quốc gia đang xem (hoặc Top doanh nghiệp toàn cầu), hiển thị CEO, ngành nghề, cấp công ty, R&D, lãi/ngày và nút **Góp Cổ Phần 50tr** ngay lập tức.
+## Cập nhật v4.6.1 PRO
+- **Học Lớp 1 → Lớp 12 chỉ còn 15 phút/lớp:** Thay vì phải chờ 24 giờ mỗi lớp, người chơi chỉ cần học **15 phút** cho mỗi lớp phổ thông.
+- **Bài Kiểm Tra Kiến Thức Thực Tế Ngoài Đời Thực (36 câu hỏi cho 12 lớp):** Hết 15 phút học, người chơi bấm **📝 Làm Bài Kiểm Tra Lên Lớp** gồm 3 câu trắc nghiệm kiến thức thực tế (Toán, Tiếng Việt, Lịch sử, Địa lý, Vật lý, Hóa học, Sinh học & Tài chính thực tế). Đạt **≥ 2/3 câu** để lên lớp và nhận **+15 Uy tín** (nếu chưa đạt có thể thi lại ngay không mất 15 phút học).
