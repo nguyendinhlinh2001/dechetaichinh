@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="4.5.0">
+<meta name="app-version" content="4.6.0">
 <link rel="manifest" href="manifest.json">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.5 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.6 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -351,7 +351,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v4.5 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v4.6 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -420,7 +420,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v4.5 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v4.6 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -451,7 +451,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v4.5 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v4.6 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -477,7 +477,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v4.5 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v4.6 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -573,7 +573,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.5 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.6 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -625,7 +625,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.5</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.6</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -675,7 +675,7 @@
 <div id="menuDrawer" class="hidden">
   <div class="menu-handle"></div>
   <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.5</span></div>
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.6</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1325,7 +1325,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v4.5 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v4.6 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1461,7 +1461,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.5 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.6 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1697,7 +1697,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '4.5.0';
+  const ver = window.APP_VERSION || '4.6.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -1932,7 +1932,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v4.5 PRO DASHBOARD) ---
+// --- 8.1 HOME (v4.6 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -3054,10 +3054,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '4.5.0');
+    const relVer = rel.version || (window.APP_VERSION || '4.6.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.5.0') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -3118,7 +3118,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.5 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.6 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -3174,7 +3174,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v4.5 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v4.6 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -3223,11 +3223,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.5 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v4.5' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v4.6' : '🟡 Local';
     }
   };
 
@@ -3932,7 +3932,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.5 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.6 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3997,15 +3997,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.5 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.6 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v4.5' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v4.6' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v4.5 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v4.6 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
@@ -4299,7 +4299,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.5 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v4.6 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -4762,14 +4762,15 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.5 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v4.6 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '4.5.0';
-  var APP_BUILD   = 450;
+  var APP_VERSION = '4.6.0';
+  var APP_BUILD   = 460;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Nâng cấp Toàn Cảnh Thành Phố lên đồ họa 3D Xoay 360° cực đẹp (vuốt trực tiếp trên màn hình iPhone để xoay góc nhìn, phóng to/thu nhỏ và xem Ngày/Đêm).',
-    'Các tòa nhà chọc trời 3D có cửa kính phát sáng, Trụ sở Tập đoàn HQ có tháp ăng-ten & sân đỗ trực thăng, Ngân hàng 3D, Trại Giam có đèn pha xoay và sông cầu 3D có du thuyền & trực thăng bay.'
+    'Ra mắt Bảng Theo Dõi Sự Phát Triển Thành Phố & Các Doanh Nghiệp ngay trong Toàn Cảnh 3D: theo dõi 5 Cấp Đô Thị (Thị Trấn → Siêu Đô Thị Tương Lai), GDP, tổng vốn đầu tư và mật độ doanh nghiệp.',
+    'Tòa nhà 3D tự động mọc cao và phát sáng rực rỡ hơn theo mức độ phát triển thực tế của thành phố & doanh nghiệp tại quốc gia đó.',
+    'Bổ sung danh sách chi tiết các Doanh Nghiệp (Công ty Lớn & Công ty Con) đang phát triển tại thành phố, kèm nút Góp Cổ Phần nhanh.'
   ];
 
   window.APP_VERSION = APP_VERSION;
@@ -5082,7 +5083,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.5 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v4.6 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -5427,7 +5428,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.5 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v4.6 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -5761,7 +5762,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.5 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.6 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -5874,10 +5875,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '4.5.0');
+      var relVer = rel.version || (window.APP_VERSION || '4.6.0');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.5.0') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.6.0') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -5928,7 +5929,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.5 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v4.6 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -6604,7 +6605,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.5 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v4.6 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -7026,7 +7027,10 @@ window.onload = bootApp;
     });
 
     // 5. COLLECT ALL 3D OBJECTS & SORT BACK-TO-FRONT (PAINTER'S ALGORITHM)
-    var myCorps = (DB.companies || []).filter(function(x) { return x && x.owner === u.email && x.country === (cityCountry || u.country); });
+    var allCountryCorps = (DB.companies || []).filter(function(x) { return x && x.country === (cityCountry || u.country); });
+    var myCorps = allCountryCorps.filter(function(x) { return x.owner === u.email; });
+    var cityDev = calcCityDevelopment(cityCountry || u.country, u);
+    var devHeightMult = 0.72 + (cityDev.level * 0.14);
     var items = [];
 
     // 3D Bridges over river
@@ -7133,8 +7137,8 @@ window.onload = bootApp;
             });
           } else {
             // MODERN 3D SKYSCRAPERS / RESIDENTIAL TOWERS
-            var h1 = 36 + Math.round(rnd(idx * 17) * 58);
-            var h2 = 24 + Math.round(rnd(idx * 29) * 34);
+            var h1 = Math.round((34 + rnd(idx * 17) * 54) * devHeightMult);
+            var h2 = Math.round((22 + rnd(idx * 29) * 32) * devHeightMult);
             var pal = isDay
               ? [['#94a3b8','#64748b','#475569'], ['#cbd5e1','#94a3b8','#64748b'], ['#67e8f9','#0891b2','#155e75']]
               : [['#334155','#1e293b','#0f172a'], ['#475569','#334155','#1e293b'], ['#1e3a8a','#172554','#0f172a']];
@@ -7199,8 +7203,51 @@ window.onload = bootApp;
     ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('🛰️ 3D • ' + ct.flag + ' ' + (cityProvince || ct.name) + ' (' + (isDay ? '☀️ Ngày' : '🌙 Đêm') + ')', 15, 22);
     ctx.fillStyle = '#cbd5e1'; ctx.font = '10px monospace';
-    ctx.fillText('Cty: ' + myCorps.length + ' • Nhà: ' + (u.houses||[]).length + ' • CC: ' + (u.condos||[]).length + ' • Vuốt xoay 360°', 15, 37);
+    ctx.fillText('Cấp ' + cityDev.level + '/5 • ' + allCountryCorps.length + ' DN • GDP: ' + fmtVND(cityDev.gdp, true), 15, 37);
   }
+
+  var citySubTab = 'dev'; // 'dev' | 'biz'
+  var CITY_TIERS = [
+    { lv:1, name:'Thị Trấn Mới Nổi',         ico:'🌱', minScore:0,   desc:'Hạ tầng cơ bản, chờ đón các tập đoàn đầu tiên rót vốn.' },
+    { lv:2, name:'Đô Thị Thương Mại',        ico:'🏬', minScore:120, desc:'Giao thương sôi động, nhiều doanh nghiệp vừa bắt đầu mở rộng.' },
+    { lv:3, name:'Thành Phố Hiện Đại',       ico:'🏙️', minScore:320, desc:'Cao ốc mọc san sát, hệ thống ngân hàng và BĐS phát triển mạnh.' },
+    { lv:4, name:'Trung Tâm Tài Chính',      ico:'💎', minScore:650, desc:'Quy tụ các tập đoàn tỷ đô, dòng vốn toàn cầu chảy mạnh mỗi ngày.' },
+    { lv:5, name:'Siêu Đô Thị Tương Lai',    ico:'👑', minScore:1100,desc:'Đỉnh cao phồn vinh — trung tâm kinh tế dẫn đầu 195 quốc gia!' }
+  ];
+
+  function calcCityDevelopment(code, u) {
+    var allCorps = (DB.companies || []).filter(function(c) { return c && c.country === code; });
+    var totalCap = allCorps.reduce(function(s, c) { return s + (Number(c.capital) || 0); }, 0);
+    var totalRd = allCorps.reduce(function(s, c) { return s + (Number(c.rdLvl) || 1); }, 0);
+    var totalTier = allCorps.reduce(function(s, c) { return s + (Number(c.tier) || 1); }, 0);
+    var myHouses = (u && u.country === code) ? (u.houses || []).length : 0;
+    var myCondos = (u && u.country === code) ? (u.condos || []).length : 0;
+    var megaPct = (DB.megaProjects || []).reduce(function(s, p) { return s + Math.min(100, Math.round((p.raised / Math.max(1, p.goal)) * 100)); }, 0);
+
+    var score = allCorps.length * 45 + totalTier * 22 + totalRd * 12 + Math.floor(totalCap / 50000000000) * 18 + myHouses * 25 + myCondos * 60 + Math.round(megaPct * 0.8);
+    var cur = CITY_TIERS[0], next = CITY_TIERS[1];
+    for (var i = 0; i < CITY_TIERS.length; i++) {
+      if (score >= CITY_TIERS[i].minScore) {
+        cur = CITY_TIERS[i];
+        next = CITY_TIERS[i + 1] || null;
+      }
+    }
+    var pct = next ? Math.min(100, Math.max(0, Math.round((score - cur.minScore) / (next.minScore - cur.minScore) * 100))) : 100;
+    var gdp = 50000000000 + totalCap * 1.45 + (myHouses * 8000000000) + (myCondos * 45000000000);
+    var dailyGrowth = (1.2 + Math.min(8.5, allCorps.length * 0.65 + totalRd * 0.18)).toFixed(1);
+    var pop = 120000 + score * 1850;
+    return {
+      level: cur.lv, tier: cur, next: next, score: score, pct: pct,
+      corps: allCorps, totalCap: totalCap, totalRd: totalRd,
+      gdp: gdp, dailyGrowth: dailyGrowth, pop: pop,
+      myHouses: myHouses, myCondos: myCondos
+    };
+  }
+
+  window.setCitySubTab = function(t) {
+    citySubTab = t;
+    renderCityAerial();
+  };
 
   window.renderCityAerial = function() {
     var u = me(); if (!u) return;
@@ -7208,10 +7255,55 @@ window.onload = bootApp;
     var provs = getProvincesForCountry(cityCountry);
     if (!cityProvince || provs.indexOf(cityProvince) < 0) cityProvince = provs[0];
     var ct = getCountry(cityCountry);
+    var dev = calcCityDevelopment(cityCountry, u);
+
+    var panelHtml = '';
+    if (citySubTab === 'dev') {
+      panelHtml = '<div class="card">' +
+        '<div class="row-between mb-1"><div class="bold tx-sm c-gold">' + dev.tier.ico + ' Cấp ' + dev.level + '/5: ' + dev.tier.name + '</div><span class="badge b-green">+' + dev.dailyGrowth + '%/ngày</span></div>' +
+        '<div class="tx-xs muted mb-2">' + dev.tier.desc + '</div>' +
+        (dev.next
+          ? '<div class="mb-2"><div class="row-between tx-xs muted mb-1"><span>Tiến độ lên <b>' + dev.next.ico + ' ' + dev.next.name + '</b></span><span class="mono c-gold">' + dev.score + '/' + dev.next.minScore + ' điểm (' + dev.pct + '%)</span></div><div class="prog-track"><div class="prog-bar" style="width:' + dev.pct + '%;"></div></div></div>'
+          : '<div class="tx-xs c-gold bold mb-2">👑 Thành phố đã đạt cấp độ phát triển tối đa!</div>') +
+        '<div class="grid-2 mb-2">' +
+          '<div class="card-inner"><div class="tx-xs muted">GDP Ước Tính</div><div class="mono bold tx-sm c-green">' + fmtVND(dev.gdp, true) + '</div></div>' +
+          '<div class="card-inner"><div class="tx-xs muted">Tổng Vốn Doanh Nghiệp</div><div class="mono bold tx-sm c-gold">' + fmtVND(dev.totalCap, true) + '</div></div>' +
+          '<div class="card-inner"><div class="tx-xs muted">Dân Số Đô Thị</div><div class="mono bold tx-sm c-cyan">' + dev.pop.toLocaleString('vi-VN') + '</div></div>' +
+          '<div class="card-inner"><div class="tx-xs muted">Số Doanh Nghiệp</div><div class="mono bold tx-sm c-purple">' + dev.corps.length + ' công ty</div></div>' +
+        '</div>' +
+        '<div class="tx-xs muted">💡 Mở thêm Công ty, nâng R&D, mua Nhà/Xây Chung Cư và góp Siêu Dự Án để thành phố mọc cao ốc 3D rực rỡ hơn!</div>' +
+      '</div>';
+    } else {
+      var list = dev.corps.slice().sort(function(a, b) { return (Number(b.capital) || 0) - (Number(a.capital) || 0); });
+      var showingGlobal = false;
+      if (!list.length && (DB.companies || []).length) {
+        list = DB.companies.slice().sort(function(a, b) { return (Number(b.capital) || 0) - (Number(a.capital) || 0); }).slice(0, 12);
+        showingGlobal = true;
+      }
+      panelHtml = '<div class="card">' +
+        '<div class="row-between mb-2"><div class="bold tx-sm c-cyan">🏢 ' + (showingGlobal ? 'Top Doanh Nghiệp Toàn Cầu' : ('Doanh Nghiệp Tại ' + ct.flag + ' ' + ct.name)) + ' (' + list.length + ')</div><button class="btn btn-xs btn-gold" onclick="corpSub=\'new\';goView(\'corp\')">+ Mở Cty</button></div>' +
+        (showingGlobal ? '<div class="tx-xs muted mb-2">Chưa có doanh nghiệp nào tại ' + ct.name + '. Đang hiển thị các doanh nghiệp phát triển mạnh nhất toàn server:</div>' : '') +
+        (list.length ? list.map(function(c, idx) {
+          var cCt = getCountry(c.country);
+          var tInfo = getCorpTierInfo(c);
+          var dp = (typeof window.calcCorpDailyProfit === 'function') ? window.calcCorpDailyProfit(c, c.owner) : Math.round((Number(c.capital) || 0) * 0.015);
+          var isMine = c.owner === u.email;
+          return '<div class="card-inner mb-2">' +
+            '<div class="row-between mb-1"><div class="bold tx-xs">#' + (idx + 1) + ' ' + (c.type === 'sub' ? '🌿 ' : '🏢 ') + cCt.flag + ' ' + esc(c.name) + ' <span class="badge b-gold">Cấp ' + tInfo.tier + '</span></div><b class="mono tx-xs c-gold">' + fmtVND(c.capital, true) + '</b></div>' +
+            '<div class="tx-xs muted mb-1">CEO: <b>' + esc(c.ownerName) + '</b> • ' + esc(c.industry) + ' • R&D Lv.' + (c.rdLvl || 1) + ' • Lãi/ngày: <b class="c-green">+' + fmtVND(dp, true) + '</b></div>' +
+            '<div class="row">' +
+              (isMine
+                ? '<button class="btn btn-xs btn-cyan" onclick="corpSub=\'my\';goView(\'corp\')">⚙️ Quản Lý Cty</button>'
+                : '<button class="btn btn-xs btn-gold" onclick="investCorp(\'' + c.id + '\',50000000);renderCityAerial()">🤝 Góp Cổ Phần 50tr</button>') +
+            '</div>' +
+          '</div>';
+        }).join('') : '<div class="tx-xs muted">Chưa có doanh nghiệp nào trên server. Hãy là CEO đầu tiên thành lập tập đoàn!</div>') +
+      '</div>';
+    }
 
     var html = '<div class="card-gold">' +
       '<div class="row-between mb-1"><div class="xbold tx-md c-gold">🏙️ Toàn Cảnh Thành Phố 3D (Xoay 360°)</div><span class="badge b-cyan">' + provs.length + ' Tỉnh/Vùng</span></div>' +
-      '<div class="tx-xs muted mb-2">Vuốt trực tiếp trên bản đồ 3D để xoay góc nhìn, phóng to/thu nhỏ và chiêm ngưỡng Trụ sở HQ, Ngân hàng, Trại Giam & Sông Cầu của 195 quốc gia.</div>' +
+      '<div class="tx-xs muted mb-2">Vuốt trên bản đồ 3D để xoay 360° & theo dõi sự phát triển thực tế của thành phố cùng các doanh nghiệp.</div>' +
       '<div class="grid-2">' +
         '<div class="field" style="margin:0;"><label>Quốc Gia (195 nước)</label><select class="select" onchange="onCityCountryChange(this.value)">' +
           COUNTRIES.map(function(c) { return '<option value="' + c.code + '" ' + (c.code === cityCountry ? 'selected' : '') + '>' + c.flag + ' ' + c.name + '</option>'; }).join('') +
@@ -7229,11 +7321,12 @@ window.onload = bootApp;
         '<button class="btn btn-xs" onclick="zoomCity3D(0.15)">🔍+</button>' +
         '<button class="btn btn-xs" onclick="zoomCity3D(-0.15)">🔍-</button>' +
       '</div>' +
-      '<div class="grid-2 mt-2">' +
-        '<button class="btn btn-gold btn-sm" onclick="corpSub=\'new\';goView(\'corp\')">🏢 Mở Cty Tại Đây</button>' +
-        '<button class="btn btn-cyan btn-sm" onclick="goView(\'estate\')">🏙️ Mua Nhà / Xây CC</button>' +
-      '</div>' +
-    '</div>';
+    '</div>' +
+    '<div class="pills">' +
+      '<button class="pill ' + (citySubTab === 'dev' ? 'active' : '') + '" onclick="setCitySubTab(\'dev\')">📊 Phát Triển Thành Phố (Cấp ' + dev.level + ')</button>' +
+      '<button class="pill ' + (citySubTab === 'biz' ? 'active' : '') + '" onclick="setCitySubTab(\'biz\')">🏢 Các Doanh Nghiệp (' + dev.corps.length + ')</button>' +
+    '</div>' +
+    panelHtml;
 
     document.getElementById('view-city').innerHTML = html;
     bindCity3DTouch();
