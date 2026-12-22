@@ -1,12 +1,10 @@
 {
-  "version": "4.0.0",
-  "build": 400,
+  "version": "4.0.1",
+  "build": 401,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Phân chức vụ công ty 8 cấp tăng từ từ (Nhân viên → Chuyên viên → Trưởng nhóm → Trưởng phòng → Phó GĐ → COO → Tổng Giám Đốc)",
-    "Bắt buộc tốt nghiệp Đại học trở lên mới được đi xin việc làm — bổ sung Đặc cách Tốt nghiệp nhanh Đại học (100 Tỷ ₫)",
-    "Hệ thống Đóng Thuế Nhà Nước (Thuế TNCN 10%, Thuế TNDN 15%, Thuế Tài sản 0.15%/ngày), phạt chậm nộp 5%/ngày & thưởng Uy tín khi đóng đủ thuế",
-    "Tích hợp nợ thuế vào Chỉ số Rủi ro/Phá sản và thêm ô Cục Thuế + Việc Làm gọn đẹp trong Menu 4 cột"
+    "Nâng cấp Chuyển Tiền P2P Online: cho phép nhập trực tiếp địa chỉ @gmail.com người nhận thay vì chọn từ danh sách công khai",
+    "Tự động kiểm tra & hiển thị tên người nhận theo thời gian thực khi nhập đúng Gmail, chống chuyển nhầm và bảo mật thông tin người chơi"
   ]
 }
