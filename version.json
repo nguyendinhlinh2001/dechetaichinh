@@ -1,11 +1,12 @@
 {
-  "version": "4.3.0",
-  "build": 430,
+  "version": "4.4.0",
+  "build": 440,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Nâng cấp Tài Xỉu lên Xúc Xắc Thật 3D có chấm đỏ/đen (mặt 1 và 4 chấm đỏ chuẩn sòng bài) kèm hiệu ứng lắc bát xúc xắc kịch tính",
-    "Nâng cấp Vòng Quay Tỷ Phú với bàn xoay 8 ô quay thật có kim chỉ và độ khó cao (có ô Trượt mất trắng, hoàn 30%–60%, nổ x3.5–x10 cực hiếm)",
-    "Cân bằng tăng độ khó toàn bộ 8 Mini Games (tỷ lệ trúng thực tế hơn, chống cày tiền lạm phát, giữ vững giá trị VNĐ toàn server)"
+    "Điều kiện lập công ty mới (mọi ngành): bắt buộc đủ 100 Tỷ ₫ và Không nợ xấu (người chơi mới vẫn được tặng 500 triệu ₫ khởi nghiệp)",
+    "Lộ trình 12 nghề tăng cấp từ thấp lên cao (sau khi học hết Lớp 12 & Đại học): Bán Hoa Quả → Công Nhân → Tài Xế → Bán Hàng → Văn Phòng → ... → Tổng Giám Đốc",
+    "Ra mắt hệ thống Đi Tù (Trại Giam Quốc Gia): bắt giam khi trốn thuế ≥5 ngày hoặc phi vụ ngầm thất bại; có lao động cải tạo giảm án & nộp tiền bảo lãnh",
+    "Ra mắt Toàn Cảnh Thành Phố nhìn từ trên cao (Aerial City View) có đầy đủ 63 tỉnh thành Việt Nam và danh sách tỉnh/bang cho cả 195 quốc gia"
   ]
 }
