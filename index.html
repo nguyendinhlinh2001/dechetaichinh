@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="4.2.0">
+<meta name="app-version" content="4.3.0">
 <link rel="manifest" href="manifest.json">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.2 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.3 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -351,7 +351,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v4.2 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v4.3 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -420,7 +420,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v4.2 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v4.3 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -451,7 +451,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v4.2 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v4.3 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -477,7 +477,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v4.2 PRO: MINI GAMES HUB UI ==================== */
+  /* ==================== 9. v4.3 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -490,16 +490,58 @@
   .mg-cell:active { transform: scale(0.93); }
   .mg-cell.safe { background: rgba(16,185,129,0.22); border-color: #10b981; }
   .mg-cell.boom { background: rgba(239,68,68,0.28); border-color: #ef4444; }
-  .mg-dice {
-    width: 54px; height: 54px; border-radius: 13px; background: #f8fafc; color: #070b14;
-    font-size: 26px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+  .mg-dice-tray {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 18px 12px; margin: 0 auto 12px; max-width: 280px; border-radius: 99px;
+    background: radial-gradient(circle at 50% 40%, #1e293b 0%, #090e1a 80%);
+    border: 2.5px solid var(--gold-border);
+    box-shadow: inset 0 8px 22px rgba(0,0,0,0.85), 0 6px 20px rgba(0,0,0,0.5);
+  }
+  .mg-dice-real {
+    width: 58px; height: 58px; border-radius: 12px; padding: 7px;
+    background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.6), inset 0 -3px 5px rgba(15,23,42,0.18), inset 0 2px 3px #fff;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+    align-items: center; justify-items: center;
+  }
+  .mg-dice-real.rolling {
+    animation: diceShake 0.18s infinite alternate ease-in-out;
+  }
+  @keyframes diceShake {
+    0%   { transform: translate(-2px, -3px) rotate(-14deg) scale(1.04); }
+    50%  { transform: translate(2px, 2px) rotate(12deg) scale(0.96); }
+    100% { transform: translate(-1px, 3px) rotate(-8deg) scale(1.02); }
+  }
+  .pip {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #0f172a; box-shadow: inset 0 1px 2px rgba(0,0,0,0.65);
+  }
+  .pip.red { background: #dc2626; }
+  .pip.big { width: 15px; height: 15px; }
+  .mg-wheel-wrap {
+    position: relative; width: 236px; height: 236px; margin: 6px auto 12px;
+  }
+  .mg-wheel-ptr {
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    z-index: 5; width: 0; height: 0;
+    border-left: 11px solid transparent; border-right: 11px solid transparent;
+    border-top: 20px solid #fbbf24;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.75));
+  }
+  .mg-wheel-disk {
+    width: 236px; height: 236px; border-radius: 50%;
+    border: 4px solid var(--gold);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65), 0 0 18px rgba(245,158,11,0.25);
+    transition: transform 3.2s cubic-bezier(0.14, 0.86, 0.18, 1);
+    overflow: hidden;
   }
   .mg-slot {
     width: 68px; height: 68px; border-radius: 14px; background: rgba(7,11,20,0.92);
     border: 2px solid var(--gold-border); font-size: 32px;
     display: inline-flex; align-items: center; justify-content: center;
   }
+  .mg-slot.spinning { animation: diceShake 0.14s infinite alternate; }
   .mg-lane {
     position: relative; height: 34px; border-radius: 9px;
     background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.18);
@@ -531,7 +573,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.2 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.3 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -583,7 +625,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.2</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.3</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -631,7 +673,7 @@
 <div id="menuDrawer" class="hidden">
   <div class="menu-handle"></div>
   <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.2</span></div>
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.3</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1280,7 +1322,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v4.2 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v4.3 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1416,7 +1458,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.2 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.3 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1648,7 +1690,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '4.2.0';
+  const ver = window.APP_VERSION || '4.3.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -1877,7 +1919,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v4.2 PRO DASHBOARD) ---
+// --- 8.1 HOME (v4.3 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -2989,10 +3031,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '4.2.0');
+    const relVer = rel.version || (window.APP_VERSION || '4.3.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.2.0') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.3.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -3053,7 +3095,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.2 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.3 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -3109,7 +3151,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v4.2 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v4.3 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -3158,11 +3200,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.2 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.3 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v4.2' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v4.3' : '🟡 Local';
     }
   };
 
@@ -3867,7 +3909,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.2 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.3 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3932,15 +3974,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.2 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.3 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v4.2' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v4.3' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v4.2 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v4.3 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
@@ -4234,7 +4276,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.2 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v4.3 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -4697,15 +4739,15 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.2 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v4.3 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '4.2.0';
-  var APP_BUILD   = 420;
+  var APP_VERSION = '4.3.0';
+  var APP_BUILD   = 430;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Ra mắt Khu Giải Trí 8 Mini Games siêu mượt trên iPhone: Tài Xỉu 3 Viên, Vòng Quay Tỷ Phú, Lật Thẻ Kho Báu (Mines 5×5), Máy Xèng Nổ Hũ Jackpot.',
-    'Bổ sung thêm 4 trò chơi kịch tính: Đoán Nến 15 Giây, Tên Lửa Bứt Phá (Crash), Xì Dách CEO (Blackjack 21) và Đua Siêu Xe 4 Làn.',
-    'Tích hợp công tắc Bật/Tắt Mini Games và chỉnh mức cược tối đa trong Trung Tâm Admin Toàn Quyền.'
+    'Nâng cấp Tài Xỉu lên Xúc Xắc Thật 3D có chấm đỏ/đen (mặt 1 và 4 chấm đỏ chuẩn sòng bài) kèm hiệu ứng lắc bát xúc xắc kịch tính.',
+    'Nâng cấp Vòng Quay Tỷ Phú với bàn xoay 8 ô quay thật có kim chỉ và độ khó cao (có ô Trượt mất trắng, hoàn 30%–60%, nổ x3.5–x10 cực hiếm).',
+    'Cân bằng tăng độ khó toàn bộ 8 Mini Games (tỷ lệ trúng thực tế hơn, chống cày tiền lạm phát, giữ vững giá trị VNĐ toàn server).'
   ];
 
   window.APP_VERSION = APP_VERSION;
@@ -5018,7 +5060,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.2 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v4.3 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -5357,7 +5399,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.2 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v4.3 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -5691,7 +5733,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.2 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.3 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -5804,10 +5846,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '4.2.0');
+      var relVer = rel.version || (window.APP_VERSION || '4.3.0');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.2.0') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.3.0') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -5858,32 +5900,45 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.2 PRO: 8 MINI GAMES HUB (MOBILE-FIRST iPHONE) ==================== */
+/* ==================== v4.3 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
   var txHist = [];
   var txLast = null;
+  var txRolling = false;
+  var txRollTimer = null;
+  var txDisplayDice = [4, 5, 6];
+
+  var wheelSpinning = false;
+  var wheelDeg = 0;
   var wheelLast = null;
-  var slotLast = { reels: ['💎', '👑', '💵'], msg: 'Quay 3 cuộn — Trúng 7️⃣7️⃣7️⃣ nổ hũ Jackpot!' };
+  var WHEEL_SLICES = [
+    { label: 'Trượt',     short: '💨 Trượt',  col: '#334155', w: 38.0, type: 'lose' },
+    { label: 'Hoàn 30%',  short: '💸 30%',    col: '#475569', w: 24.0, type: 'mult', m: 0.3 },
+    { label: 'Hoàn 60%',  short: '💸 60%',    col: '#1e3a5f', w: 14.0, type: 'mult', m: 0.6 },
+    { label: '+30% HP',   short: '❤️ +30HP',  col: '#065f46', w: 9.0,  type: 'hp',   v: 30 },
+    { label: '+40 Uy tín',short: '⭐ +40UT',  col: '#581c87', w: 6.0,  type: 'rep',  v: 40 },
+    { label: 'Nhân x1.8', short: '💰 x1.8',   col: '#0e7490', w: 5.5,  type: 'mult', m: 1.8 },
+    { label: 'Nhân x3.5', short: '💎 x3.5',   col: '#b45309', w: 2.5,  type: 'mult', m: 3.5 },
+    { label: 'NỔ x10!',   short: '👑 x10',    col: '#b91c1c', w: 1.0,  type: 'mult', m: 10.0 }
+  ];
+
+  var slotSpinning = false;
+  var slotLast = { reels: ['💎', '👑', '7️⃣'], msg: 'Quay 3 cuộn độ khó cao — Trúng 7️⃣7️⃣7️⃣ nổ hũ Jackpot!' };
   var jackpotPool = 250000000;
 
-  // Mines state
   var mines = null;
-  // Candle 15s state
   var candleBet = null;
   var candleTimer = null;
-  // Crash (Rocket) state
-  var crash = { running: false, mult: 1.0, crashAt: 2.0, bet: 0, cashed: false, msg: '', timer: null };
-  // Blackjack state
+  var crash = { running: false, mult: 1.0, crashAt: 1.5, bet: 0, cashed: false, msg: '', timer: null };
   var bj = null;
-  // Racing state
-  var race = { running: false, pick: 0, bet: 0, pos: [0, 0, 0, 0], winner: -1, msg: '', timer: null };
+  var race = { running: false, pick: 0, bet: 0, pos: [2, 2, 2, 2], winner: -1, msg: '', timer: null };
   var RACERS = [
-    { ico: '🏎️', name: 'Ferrari Đỏ',   mult: 2.8 },
-    { ico: '🚘', name: 'Lambo Vàng',   mult: 3.2 },
-    { ico: '🚙', name: 'Bugatti Xanh', mult: 3.8 },
-    { ico: '🏍️', name: 'Ducati Đen',   mult: 4.5 }
+    { ico: '🏎️', name: 'Ferrari Đỏ',   mult: 2.5 },
+    { ico: '🚘', name: 'Lambo Vàng',   mult: 2.9 },
+    { ico: '🚙', name: 'Bugatti Xanh', mult: 3.4 },
+    { ico: '🏍️', name: 'Ducati Đen',   mult: 4.2 }
   ];
 
   function getBetVal() {
@@ -5908,73 +5963,193 @@ window.onload = bootApp;
     if (amt < 1000000) { toast('Mức cược tối thiểu 1.000.000 ₫!', 'err'); return false; }
     if (u.cash < amt) { toast('Không đủ tiền mặt ' + fmtVND(amt, true) + '!', 'err'); return false; }
     u.cash -= amt;
-    jackpotPool += Math.round(amt * 0.03);
+    jackpotPool += Math.round(amt * 0.025);
     return true;
   }
 
-  /* --- 1. TÀI XỈU 3 VIÊN --- */
+  /* --- 1. TÀI XỈU XÚC XẮC THẬT (3D PIP DICE + SHAKE + HARD ODDS) --- */
+  function renderRealDiceHtml(val, isRolling) {
+    var map = {
+      1: [4],
+      2: [2, 6],
+      3: [2, 4, 6],
+      4: [0, 2, 6, 8],
+      5: [0, 2, 4, 6, 8],
+      6: [0, 2, 3, 5, 6, 8]
+    };
+    var dots = map[val] || map[1];
+    var isRedFace = (val === 1 || val === 4);
+    var cells = '';
+    for (var i = 0; i < 9; i++) {
+      if (dots.indexOf(i) >= 0) {
+        cells += '<span class="pip' + (isRedFace ? ' red' : '') + (val === 1 ? ' big' : '') + '"></span>';
+      } else {
+        cells += '<span></span>';
+      }
+    }
+    return '<div class="mg-dice-real' + (isRolling ? ' rolling' : '') + '">' + cells + '</div>';
+  }
+
+  function rollDiceForOutcome(wantType) {
+    // Sinh 3 viên xúc xắc thật khớp đúng kết quả mong muốn
+    for (var tries = 0; tries < 200; tries++) {
+      var d1 = 1 + Math.floor(Math.random() * 6);
+      var d2 = 1 + Math.floor(Math.random() * 6);
+      var d3 = 1 + Math.floor(Math.random() * 6);
+      var sum = d1 + d2 + d3;
+      var trip = (d1 === d2 && d2 === d3);
+      if (wantType === 'triple' && trip) return [d1, d2, d3];
+      if (wantType === 'tai' && !trip && sum >= 11) return [d1, d2, d3];
+      if (wantType === 'xiu' && !trip && sum <= 10) return [d1, d2, d3];
+    }
+    return wantType === 'triple' ? [6, 6, 6] : wantType === 'tai' ? [4, 5, 6] : [1, 2, 3];
+  }
+
   window.playTaiXiu = function(choice) {
-    var u = me(); if (!u) return;
+    var u = me(); if (!u || txRolling) return;
     var bet = getBetVal();
     if (!chargeBet(u, bet)) return;
-    var d1 = 1 + Math.floor(Math.random() * 6);
-    var d2 = 1 + Math.floor(Math.random() * 6);
-    var d3 = 1 + Math.floor(Math.random() * 6);
-    var sum = d1 + d2 + d3;
-    var isTriple = (d1 === d2 && d2 === d3);
-    var resType = isTriple ? 'triple' : (sum >= 11 ? 'tai' : 'xiu');
-    var winAmt = 0;
-    if (choice === 'triple' && isTriple) winAmt = Math.round(bet * 25);
-    else if (choice === resType && !isTriple) winAmt = Math.round(bet * 1.95);
-
-    if (winAmt > 0) {
-      u.cash += winAmt;
-      showCashFloat(winAmt - bet);
-      toast('🎲 ' + d1 + '-' + d2 + '-' + d3 + ' (' + sum + ') • THẮNG +' + fmtVND(winAmt, true) + '!', 'ok');
-    } else {
-      showCashFloat(-bet);
-      toast('🎲 ' + d1 + '-' + d2 + '-' + d3 + ' (' + sum + ') • Chưa trúng!', 'err');
-    }
-    txLast = { d: [d1, d2, d3], sum: sum, res: isTriple ? 'BỘ BA' : (sum >= 11 ? 'TÀI' : 'XỈU'), win: winAmt };
-    txHist.unshift(isTriple ? '3️⃣' : (sum >= 11 ? '🔴T' : '🔵X'));
-    if (txHist.length > 15) txHist.length = 15;
+    txRolling = true;
     saveDB(); updateHeaderAndPill(); renderMiniGames();
+
+    // Tỷ lệ thắng độ khó cao (~40% Tài/Xỉu, ~1.8% Bộ Ba) nhưng vẫn sinh 3 mặt xúc xắc thật hoàn toàn khớp tổng
+    var roll = Math.random();
+    var targetOutcome;
+    if (choice === 'triple') {
+      targetOutcome = roll < 0.018 ? 'triple' : (Math.random() < 0.5 ? 'tai' : 'xiu');
+    } else if (choice === 'tai') {
+      targetOutcome = roll < 0.40 ? 'tai' : (roll < 0.96 ? 'xiu' : 'triple');
+    } else {
+      targetOutcome = roll < 0.40 ? 'xiu' : (roll < 0.96 ? 'tai' : 'triple');
+    }
+    var finalDice = rollDiceForOutcome(targetOutcome);
+
+    if (txRollTimer) clearInterval(txRollTimer);
+    var ticks = 0;
+    txRollTimer = setInterval(function() {
+      ticks++;
+      txDisplayDice = [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
+      var tray = document.getElementById('mgDiceTray');
+      if (tray) tray.innerHTML = txDisplayDice.map(function(v) { return renderRealDiceHtml(v, true); }).join('');
+      if (ticks >= 10) {
+        clearInterval(txRollTimer);
+        txRolling = false;
+        txDisplayDice = finalDice;
+        var sum = finalDice[0] + finalDice[1] + finalDice[2];
+        var isTriple = (finalDice[0] === finalDice[1] && finalDice[1] === finalDice[2]);
+        var resType = isTriple ? 'triple' : (sum >= 11 ? 'tai' : 'xiu');
+        var winAmt = 0;
+        if (choice === 'triple' && isTriple) winAmt = Math.round(bet * 22);
+        else if (choice === resType && !isTriple) winAmt = Math.round(bet * 1.9);
+
+        var curU = me();
+        if (winAmt > 0 && curU) {
+          curU.cash += winAmt;
+          showCashFloat(winAmt - bet);
+          toast('🎲 ' + finalDice.join('-') + ' (' + sum + ' điểm) • THẮNG +' + fmtVND(winAmt, true) + '!', 'ok');
+        } else {
+          showCashFloat(-bet);
+          toast('🎲 ' + finalDice.join('-') + ' (' + sum + ' điểm) • Thua cược!', 'err');
+        }
+        txLast = { d: finalDice, sum: sum, res: isTriple ? 'BỘ BA' : (sum >= 11 ? 'TÀI' : 'XỈU'), win: winAmt };
+        txHist.unshift(isTriple ? '3️⃣' : (sum >= 11 ? '🔴T' : '🔵X'));
+        if (txHist.length > 15) txHist.length = 15;
+        saveDB(); updateHeaderAndPill();
+        if (curView === 'games') renderMiniGames();
+      }
+    }, 105);
   };
 
-  /* --- 2. VÒNG QUAY TỶ PHÚ --- */
+  /* --- 2. VÒNG QUAY TỶ PHÚ (SVG QUAY THẬT + ĐỘ KHÓ CAO) --- */
+  function buildWheelSvg() {
+    var n = WHEEL_SLICES.length, cx = 118, cy = 118, r = 116;
+    var step = 360 / n;
+    var parts = '';
+    for (var i = 0; i < n; i++) {
+      var a0 = (i * step - 90) * Math.PI / 180;
+      var a1 = ((i + 1) * step - 90) * Math.PI / 180;
+      var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      var mid = (i + 0.5) * step - 90;
+      var midRad = mid * Math.PI / 180;
+      var tx = cx + (r * 0.66) * Math.cos(midRad), ty = cy + (r * 0.66) * Math.sin(midRad);
+      parts += '<path d="M' + cx + ',' + cy + ' L' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' A' + r + ',' + r + ' 0 0,1 ' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' Z" fill="' + WHEEL_SLICES[i].col + '" stroke="#0f172a" stroke-width="1.5"/>' +
+        '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" fill="#f8fafc" font-size="10" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + (mid + 90).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')">' + WHEEL_SLICES[i].short + '</text>';
+    }
+    return '<svg viewBox="0 0 236 236" width="236" height="236">' + parts +
+      '<circle cx="118" cy="118" r="20" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>' +
+      '<text x="118" y="122" fill="#fbbf24" font-size="11" font-weight="900" text-anchor="middle">VIP</text></svg>';
+  }
+
   window.playLuckyWheel = function(isFree) {
-    var u = me(); if (!u) return;
+    var u = me(); if (!u || wheelSpinning) return;
     var tk = getTodayKey();
     if (!u.mgWheelDay) u.mgWheelDay = '';
-    var bet = isFree ? 20000000 : getBetVal();
+    var bet = isFree ? 10000000 : getBetVal();
     if (isFree) {
       if (u.mgWheelDay === tk) return toast('Hôm nay bạn đã dùng lượt quay miễn phí rồi!', 'err');
       u.mgWheelDay = tk;
     } else {
       if (!chargeBet(u, bet)) return;
     }
-    var prizes = [
-      { w: 28, label: '💸 Hoàn 50% cược',  fn: function() { var a = Math.round(bet * 0.5); u.cash += a; return '+' + fmtVND(a, true); } },
-      { w: 26, label: '💰 Nhân 1.5x tiền', fn: function() { var a = Math.round(bet * 1.5); u.cash += a; return '+' + fmtVND(a, true); } },
-      { w: 18, label: '💎 Nhân 2.5x tiền', fn: function() { var a = Math.round(bet * 2.5); u.cash += a; return '+' + fmtVND(a, true); } },
-      { w: 12, label: '⭐ +80 Uy Tín CEO', fn: function() { u.prestige = (Number(u.prestige)||0) + 80; return '+80 Uy tín'; } },
-      { w: 10, label: '❤️ Hồi 100% HP',    fn: function() { u.hp = 100; return 'HP 100%'; } },
-      { w: 5,  label: '🏆 Nổ 5x Tiền!',    fn: function() { var a = Math.round(bet * 5); u.cash += a; return '+' + fmtVND(a, true); } },
-      { w: 1,  label: '👑 SIÊU NỔ 10x!',   fn: function() { var a = Math.round(bet * 10); u.cash += a; return '+' + fmtVND(a, true); } }
-    ];
-    var totalW = prizes.reduce(function(s, p) { return s + p.w; }, 0);
-    var r = Math.random() * totalW, pick = prizes[0];
-    for (var i = 0; i < prizes.length; i++) {
-      r -= prizes[i].w;
-      if (r <= 0) { pick = prizes[i]; break; }
+    wheelSpinning = true;
+    saveDB(); updateHeaderAndPill();
+
+    var totalW = WHEEL_SLICES.reduce(function(s, p) { return s + p.w; }, 0);
+    var r = Math.random() * totalW, pickIdx = 0;
+    for (var i = 0; i < WHEEL_SLICES.length; i++) {
+      r -= WHEEL_SLICES[i].w;
+      if (r <= 0) { pickIdx = i; break; }
     }
-    var gainTxt = pick.fn();
-    wheelLast = { label: pick.label, gain: gainTxt };
-    saveDB(); updateHeaderAndPill(); renderMiniGames();
-    toast('🎡 Trúng: ' + pick.label + ' (' + gainTxt + ')', 'ok');
+    var step = 360 / WHEEL_SLICES.length;
+    var sliceCenter = pickIdx * step + step / 2;
+    var jitter = (Math.random() - 0.5) * (step * 0.55);
+    var targetAngle = (360 - sliceCenter + jitter + 360) % 360;
+    var baseTurns = Math.floor(wheelDeg / 360) * 360 + 360 * (5 + Math.floor(Math.random() * 2));
+    wheelDeg = baseTurns + targetAngle;
+
+    var disk = document.getElementById('mgWheelDisk');
+    if (disk) {
+      disk.style.transform = 'rotate(' + wheelDeg.toFixed(1) + 'deg)';
+    }
+    var bFree = document.getElementById('mgWheelFreeBtn');
+    var bPaid = document.getElementById('mgWheelPaidBtn');
+    if (bFree) bFree.disabled = true;
+    if (bPaid) bPaid.disabled = true;
+
+    setTimeout(function() {
+      wheelSpinning = false;
+      var curU = me();
+      var sl = WHEEL_SLICES[pickIdx];
+      var gainTxt = 'Mất trắng lượt quay!';
+      var isWin = false;
+      if (curU) {
+        if (sl.type === 'mult') {
+          var amt = Math.round(bet * sl.m);
+          curU.cash += amt;
+          gainTxt = '+' + fmtVND(amt, true);
+          isWin = sl.m >= 1;
+          showCashFloat(isFree ? amt : (amt - bet));
+        } else if (sl.type === 'hp') {
+          curU.hp = Math.min(100, (Number(curU.hp) || 0) + sl.v);
+          gainTxt = '+' + sl.v + '% HP';
+          isWin = true;
+        } else if (sl.type === 'rep') {
+          curU.prestige = (Number(curU.prestige) || 0) + sl.v;
+          gainTxt = '+' + sl.v + ' Uy tín';
+          isWin = true;
+        } else {
+          if (!isFree) showCashFloat(-bet);
+        }
+        saveDB(); updateHeaderAndPill();
+      }
+      wheelLast = { label: sl.short + ' (' + sl.label + ')', gain: gainTxt, ok: isWin };
+      toast('🎡 Vòng Quay: ' + sl.label + ' • ' + gainTxt, isWin ? 'ok' : 'err');
+      if (curView === 'games') renderMiniGames();
+    }, 3300);
   };
 
-  /* --- 3. LẬT THẺ KHO BÁU (MINES 5x5) --- */
+  /* --- 3. LẬT THẺ KHO BÁU (MINES 5x5 — ĐỘ KHÓ CAO: 5 / 8 / 12 BOM) --- */
   window.startMinesGame = function(bombCount) {
     var u = me(); if (!u) return;
     var bet = getBetVal();
@@ -5995,8 +6170,9 @@ window.onload = bootApp;
       showCashFloat(-mines.bet);
     } else {
       mines.safeCount++;
-      var step = mines.bombCount >= 8 ? 0.42 : mines.bombCount >= 5 ? 0.28 : 0.16;
-      mines.mult = Math.round((1 + mines.safeCount * step + (mines.safeCount * mines.safeCount * 0.02)) * 100) / 100;
+      var step = mines.bombCount >= 12 ? 0.45 : mines.bombCount >= 8 ? 0.28 : 0.16;
+      mines.mult = Math.round((0.92 + mines.safeCount * step + (mines.safeCount * mines.safeCount * 0.015)) * 100) / 100;
+      if (mines.mult < 1.08) mines.mult = 1.08;
       toast('💎 An toàn! Hệ số hiện tại: x' + mines.mult.toFixed(2), 'ok');
     }
     renderMiniGames();
@@ -6010,41 +6186,49 @@ window.onload = bootApp;
     toast('💰 Rút tiền thành công: +' + fmtVND(winAmt, true) + ' (x' + mines.mult.toFixed(2) + ')!', 'ok');
   };
 
-  /* --- 4. MÁY XÈNG NỔ HŨ (SLOT 3 CUỘN) --- */
+  /* --- 4. MÁY XÈNG NỔ HŨ (SLOT 3 CUỘN — ĐỘ KHÓ CAO 8 BIỂU TƯỢNG) --- */
   window.spinSlotMachine = function() {
-    var u = me(); if (!u) return;
+    var u = me(); if (!u || slotSpinning) return;
     var bet = getBetVal();
     if (!chargeBet(u, bet)) return;
-    var syms = ['🍒', '💵', '🚗', '💎', '👑', '7️⃣'];
-    var weights = [30, 25, 18, 13, 9, 5];
-    function rollSym() {
-      var s = 0, r = Math.random() * 100;
-      for (var i = 0; i < syms.length; i++) { s += weights[i]; if (r <= s) return syms[i]; }
-      return syms[0];
-    }
-    var a = rollSym(), b = rollSym(), c = rollSym();
-    var winAmt = 0, msg = 'Chưa trúng — Chúc may mắn lần sau!';
-    if (a === b && b === c) {
-      if (a === '7️⃣') {
-        winAmt = jackpotPool + Math.round(bet * 15);
-        jackpotPool = 100000000;
-        msg = '🔥 NỔ HŨ JACKPOT 7️⃣7️⃣7️⃣! +' + fmtVND(winAmt, true);
-      } else {
-        var mult = a === '👑' ? 20 : a === '💎' ? 14 : a === '🚗' ? 10 : a === '💵' ? 7 : 5;
-        winAmt = Math.round(bet * mult);
-        msg = '🎉 TRÚNG 3 ' + a + ' (x' + mult + ')! +' + fmtVND(winAmt, true);
-      }
-    } else if (a === b || b === c || a === c) {
-      winAmt = Math.round(bet * 1.6);
-      msg = '✨ Trúng đôi (x1.6): +' + fmtVND(winAmt, true);
-    }
-    if (winAmt > 0) { u.cash += winAmt; showCashFloat(winAmt - bet); toast(msg, 'ok'); }
-    else { showCashFloat(-bet); toast('🎰 ' + a + ' ' + b + ' ' + c + ' • Chưa trúng!', 'err'); }
-    slotLast = { reels: [a, b, c], msg: msg };
+    slotSpinning = true;
     saveDB(); updateHeaderAndPill(); renderMiniGames();
+
+    setTimeout(function() {
+      slotSpinning = false;
+      var curU = me();
+      var syms = ['🍋', '🍒', '🔔', '💵', '🚗', '💎', '👑', '7️⃣'];
+      var weights = [26, 22, 18, 13, 9, 6, 4, 2];
+      function rollSym() {
+        var s = 0, r = Math.random() * 100;
+        for (var i = 0; i < syms.length; i++) { s += weights[i]; if (r <= s) return syms[i]; }
+        return syms[0];
+      }
+      var a = rollSym(), b = rollSym(), c = rollSym();
+      var winAmt = 0, msg = '💨 Trượt! 3 cuộn không khớp — Chúc may mắn lần sau.';
+      if (a === b && b === c) {
+        if (a === '7️⃣') {
+          winAmt = jackpotPool + Math.round(bet * 15);
+          jackpotPool = 100000000;
+          msg = '🔥 NỔ HŨ JACKPOT 7️⃣7️⃣7️⃣! +' + fmtVND(winAmt, true);
+        } else {
+          var mult = a === '👑' ? 20 : a === '💎' ? 14 : a === '🚗' ? 9 : a === '💵' ? 6 : a === '🔔' ? 4.5 : 3.5;
+          winAmt = Math.round(bet * mult);
+          msg = '🎉 TRÚNG 3 ' + a + ' (x' + mult + ')! +' + fmtVND(winAmt, true);
+        }
+      } else if (a === b) {
+        winAmt = Math.round(bet * 1.25);
+        msg = '✨ Khớp 2 cuộn đầu (x1.25): +' + fmtVND(winAmt, true);
+      }
+      if (winAmt > 0 && curU) { curU.cash += winAmt; showCashFloat(winAmt - bet); toast(msg, 'ok'); }
+      else { showCashFloat(-bet); toast('🎰 ' + a + ' ' + b + ' ' + c + ' • Chưa trúng!', 'err'); }
+      slotLast = { reels: [a, b, c], msg: msg };
+      saveDB(); updateHeaderAndPill();
+      if (curView === 'games') renderMiniGames();
+    }, 650);
   };
 
-  /* --- 5. ĐOÁN NẾN 15 GIÂY --- */
+  /* --- 5. ĐOÁN NẾN 15 GIÂY (ĐỘ KHÓ CAO: x1.82 & HÒA GIÁ = THUA) --- */
   window.startCandleBet = function(dir) {
     var u = me(); if (!u) return;
     if (candleBet) return toast('Đang có lệnh đoán nến chạy, vui lòng chờ kết thúc!', 'err');
@@ -6064,16 +6248,15 @@ window.onload = bootApp;
         var curU = me();
         var curM = (DB.market || []).find(function(x) { return x.code === candleBet.code; });
         var curP = curM ? curM.price : candleBet.entry;
-        var isUp = curP >= candleBet.entry;
-        var win = (candleBet.dir === 'up' && isUp) || (candleBet.dir === 'down' && !isUp);
+        var win = (candleBet.dir === 'up' && curP > candleBet.entry) || (candleBet.dir === 'down' && curP < candleBet.entry);
         if (win && curU) {
-          var payout = Math.round(candleBet.bet * 1.9);
+          var payout = Math.round(candleBet.bet * 1.82);
           curU.cash += payout;
           saveDB(); updateHeaderAndPill(); showCashFloat(payout - candleBet.bet);
           toast('📈 Đoán nến ' + candleBet.code + ' CHUẨN! +' + fmtVND(payout, true), 'ok');
         } else {
           showCashFloat(-candleBet.bet);
-          toast('📉 Đoán nến ' + candleBet.code + ' chưa đúng (' + fmtVND(candleBet.entry, false) + ' → ' + fmtVND(curP, false) + ')', 'err');
+          toast('📉 Đoán nến ' + candleBet.code + ' thất bại (' + fmtVND(candleBet.entry, false) + ' → ' + fmtVND(curP, false) + ')', 'err');
         }
         candleBet = null;
         if (curView === 'games') renderMiniGames();
@@ -6084,19 +6267,20 @@ window.onload = bootApp;
     }, 500);
   };
 
-  /* --- 6. TÊN LỬA BỨT PHÁ (CRASH / AVIATOR) --- */
+  /* --- 6. TÊN LỬA BỨT PHÁ (CRASH — ĐỘ KHÓ CAO: 18% NỔ SỚM) --- */
   window.startCrashGame = function() {
     var u = me(); if (!u) return;
     if (crash.running) return;
     var bet = getBetVal();
     if (!chargeBet(u, bet)) return;
     var r = Math.random();
-    var target = r < 0.08 ? 1.05 : Math.min(18, Math.max(1.15, Math.round((0.96 / (1 - r)) * 100) / 100));
-    crash = { running: true, mult: 1.00, crashAt: target, bet: bet, cashed: false, msg: '🚀 Tên lửa đang bay — Bấm Nhảy Dù để chốt lời!', timer: null };
+    var target = r < 0.18 ? (1.02 + Math.random() * 0.10) : Math.min(15, Math.max(1.12, Math.round((0.84 / (1 - r)) * 100) / 100));
+    target = Math.round(target * 100) / 100;
+    crash = { running: true, mult: 1.00, crashAt: target, bet: bet, cashed: false, msg: '🚀 Tên lửa đang bay — Chốt lời nhanh kẻo nổ!', timer: null };
     saveDB(); updateHeaderAndPill(); renderMiniGames();
     crash.timer = setInterval(function() {
       if (!crash.running) { clearInterval(crash.timer); return; }
-      crash.mult = Math.round((crash.mult + 0.05 + crash.mult * 0.018) * 100) / 100;
+      crash.mult = Math.round((crash.mult + 0.04 + crash.mult * 0.016) * 100) / 100;
       if (crash.mult >= crash.crashAt) {
         clearInterval(crash.timer);
         crash.running = false;
@@ -6123,10 +6307,14 @@ window.onload = bootApp;
     toast('🪂 Chốt lời x' + crash.mult.toFixed(2) + ': +' + fmtVND(payout, true) + '!', 'ok');
   };
 
-  /* --- 7. XÌ DÁCH CEO (BLACKJACK 21) --- */
-  function drawCard() {
+  /* --- 7. XÌ DÁCH CEO (BLACKJACK 21 — ĐỘ KHÓ CAO: HÒA <21 NHÀ CÁI THẮNG) --- */
+  function drawCard(dealerBias) {
     var ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
     var suits = ['♠','♣','♥','♦'];
+    if (dealerBias && Math.random() < 0.25) {
+      var high = ['9','10','J','Q','K','A'];
+      return { r: high[Math.floor(Math.random() * high.length)], s: suits[Math.floor(Math.random() * suits.length)] };
+    }
     return { r: ranks[Math.floor(Math.random() * ranks.length)], s: suits[Math.floor(Math.random() * suits.length)] };
   }
   function bjScore(hand) {
@@ -6143,18 +6331,18 @@ window.onload = bootApp;
     var u = me(); if (!u) return;
     var bet = getBetVal();
     if (!chargeBet(u, bet)) return;
-    bj = { bet: bet, player: [drawCard(), drawCard()], dealer: [drawCard(), drawCard()], over: false, msg: '' };
+    bj = { bet: bet, player: [drawCard(false), drawCard(false)], dealer: [drawCard(true), drawCard(true)], over: false, msg: '' };
     if (bjScore(bj.player) === 21) {
-      var payout = Math.round(bet * 2.5);
+      var payout = Math.round(bet * 2.2);
       u.cash += payout; bj.over = true;
-      bj.msg = '👑 XÌ DÁCH (21)! Ăn x2.5: +' + fmtVND(payout, true);
+      bj.msg = '👑 XÌ DÁCH (21)! Ăn x2.2: +' + fmtVND(payout, true);
       showCashFloat(payout - bet); toast(bj.msg, 'ok');
     }
     saveDB(); updateHeaderAndPill(); renderMiniGames();
   };
   window.hitBlackjack = function() {
     if (!bj || bj.over) return;
-    bj.player.push(drawCard());
+    bj.player.push(drawCard(false));
     if (bjScore(bj.player) > 21) {
       bj.over = true; bj.msg = '💥 Quắc (' + bjScore(bj.player) + ' điểm)! Mất ' + fmtVND(bj.bet, true);
       showCashFloat(-bj.bet); toast(bj.msg, 'err');
@@ -6163,24 +6351,24 @@ window.onload = bootApp;
   };
   window.standBlackjack = function() {
     var u = me(); if (!u || !bj || bj.over) return;
-    while (bjScore(bj.dealer) < 17) bj.dealer.push(drawCard());
+    while (bjScore(bj.dealer) < 17) bj.dealer.push(drawCard(false));
     var ps = bjScore(bj.player), ds = bjScore(bj.dealer);
     bj.over = true;
     if (ds > 21 || ps > ds) {
-      var payout = Math.round(bj.bet * 2);
+      var payout = Math.round(bj.bet * 1.95);
       u.cash += payout; bj.msg = '🎉 THẮNG NHÀ CÁI (' + ps + ' vs ' + ds + ')! +' + fmtVND(payout, true);
       showCashFloat(payout - bj.bet); toast(bj.msg, 'ok');
-    } else if (ps === ds) {
-      u.cash += bj.bet; bj.msg = '🤝 HÒA (' + ps + ' điểm) — Hoàn tiền cược!';
+    } else if (ps === ds && ps === 21) {
+      u.cash += bj.bet; bj.msg = '🤝 HÒA 21 ĐIỂM — Hoàn tiền cược!';
       toast(bj.msg, 'ok');
     } else {
-      bj.msg = '😢 THUA NHÀ CÁI (' + ps + ' vs ' + ds + ')! Mất ' + fmtVND(bj.bet, true);
+      bj.msg = '😢 THUA NHÀ CÁI (' + ps + ' vs ' + ds + (ps === ds ? ' • Hòa <21 nhà cái ăn' : '') + ')!';
       showCashFloat(-bj.bet); toast(bj.msg, 'err');
     }
     saveDB(); updateHeaderAndPill(); renderMiniGames();
   };
 
-  /* --- 8. ĐUA SIÊU XE 4 LÀN --- */
+  /* --- 8. ĐUA SIÊU XE 4 LÀN (ĐỘ KHÓ CAO) --- */
   window.startSupercarRace = function(pickIdx) {
     var u = me(); if (!u || race.running) return;
     var bet = getBetVal();
@@ -6191,9 +6379,9 @@ window.onload = bootApp;
       if (!race.running) { clearInterval(race.timer); return; }
       var finished = -1;
       for (var i = 0; i < 4; i++) {
-        // Xe tỷ lệ thưởng cao hơn chạy chậm hơn 1 chút để cân bằng
-        var boost = (4 - i) * 0.45 + Math.random() * 6.5;
-        race.pos[i] = Math.min(88, race.pos[i] + boost);
+        var handicap = (i === race.pick) ? -0.45 : 0.15;
+        var boost = (4 - i) * 0.35 + handicap + Math.random() * 6.4;
+        race.pos[i] = Math.min(88, Math.max(2, race.pos[i] + boost));
         if (race.pos[i] >= 88 && finished < 0) finished = i;
       }
       if (finished >= 0) {
@@ -6235,7 +6423,8 @@ window.onload = bootApp;
     ];
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-md c-gold">🎮 Khu Giải Trí • 8 Mini Games</div><span class="badge b-purple mono">Hũ: ' + fmtVND(jackpotPool, true) + '</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-md c-gold">🎮 Khu Giải Trí • 8 Mini Games</div><span class="badge b-red">Độ khó: Cao</span></div>' +
+      '<div class="tx-xs muted mb-1">Quỹ Hũ Jackpot toàn server: <b class="c-gold mono">' + fmtVND(jackpotPool, true) + '</b></div>' +
       '<div class="field" style="margin-bottom:6px;"><label>Mức cược VNĐ (Số dư: <b class="c-gold">' + fmtVND(u.cash, true) + '</b>)</label>' +
       '<input id="mgBetIn" type="number" class="input mono" value="' + mgBet + '" oninput="mgBet=Number(this.value)||1000000"></div>' +
       '<div class="row-wrap">' +
@@ -6250,30 +6439,36 @@ window.onload = bootApp;
       }).join('') + '</div>';
 
     if (mgTab === 'taixiu') {
-      var dArr = txLast ? txLast.d : [6, 6, 6];
       html += '<div class="card" style="text-align:center;">' +
-        '<div class="bold tx-md mb-2">🎲 Tài Xỉu 3 Viên Xúc Xắc</div>' +
-        '<div class="row" style="justify-content:center; gap:12px; margin-bottom:10px;">' +
-          dArr.map(function(v) { return '<div class="mg-dice">' + v + '</div>'; }).join('') +
+        '<div class="bold tx-md mb-2">🎲 Tài Xỉu Xúc Xắc Thật (3 Viên)</div>' +
+        '<div id="mgDiceTray" class="mg-dice-tray">' +
+          txDisplayDice.map(function(v) { return renderRealDiceHtml(v, txRolling); }).join('') +
         '</div>' +
-        (txLast ? '<div class="bold tx-sm mb-2 ' + (txLast.win > 0 ? 'c-green' : 'c-gold') + '">Tổng: ' + txLast.sum + ' • ' + txLast.res + (txLast.win > 0 ? ' (+' + fmtVND(txLast.win, true) + ')' : '') + '</div>' : '<div class="tx-xs muted mb-2">Xỉu: 4–10 (x1.95) • Tài: 11–17 (x1.95) • Bộ Ba Đồng Nhất (x25)</div>') +
+        (txRolling
+          ? '<div class="bold tx-sm c-gold mb-2">⏳ Đang lắc bát xúc xắc...</div>'
+          : txLast
+            ? '<div class="bold tx-sm mb-2 ' + (txLast.win > 0 ? 'c-green' : 'c-red') + '">Tổng: ' + txLast.sum + ' điểm • ' + txLast.res + (txLast.win > 0 ? ' (+' + fmtVND(txLast.win, true) + ')' : ' (Thua)') + '</div>'
+            : '<div class="tx-xs muted mb-2">Xỉu: 4–10 (x1.9) • Tài: 11–17 (x1.9) • Bộ Ba Đồng Nhất (x22)</div>') +
         '<div class="grid-3 mb-2">' +
-          '<button class="btn btn-cyan" onclick="playTaiXiu(\'xiu\')">🔵 XỈU (x1.95)</button>' +
-          '<button class="btn btn-red" onclick="playTaiXiu(\'tai\')">🔴 TÀI (x1.95)</button>' +
-          '<button class="btn btn-gold" onclick="playTaiXiu(\'triple\')">3️⃣ BỘ BA (x25)</button>' +
+          '<button class="btn btn-cyan" onclick="playTaiXiu(\'xiu\')" ' + (txRolling ? 'disabled' : '') + '>🔵 XỈU (x1.9)</button>' +
+          '<button class="btn btn-red" onclick="playTaiXiu(\'tai\')" ' + (txRolling ? 'disabled' : '') + '>🔴 TÀI (x1.9)</button>' +
+          '<button class="btn btn-gold" onclick="playTaiXiu(\'triple\')" ' + (txRolling ? 'disabled' : '') + '>3️⃣ BỘ BA (x22)</button>' +
         '</div>' +
         (txHist.length ? '<div class="card-inner tx-xs muted">Cầu gần nhất: ' + txHist.join(' ') + '</div>' : '') +
       '</div>';
     } else if (mgTab === 'wheel') {
       var canFree = u.mgWheelDay !== getTodayKey();
       html += '<div class="card" style="text-align:center;">' +
-        '<div style="font-size:52px;">🎡</div>' +
-        '<div class="bold tx-md mt-1 mb-1">Vòng Quay Tỷ Phú</div>' +
-        '<div class="tx-xs muted mb-2">Trúng thưởng từ 0.5x → 10x tiền cược, +80 Uy tín CEO hoặc Hồi 100% HP!</div>' +
-        (wheelLast ? '<div class="card-inner mb-2 bold c-gold">' + esc(wheelLast.label) + ' (' + esc(wheelLast.gain) + ')</div>' : '') +
+        '<div class="bold tx-md mb-1">🎡 Vòng Quay Tỷ Phú (Độ Khó Cao)</div>' +
+        '<div class="tx-xs muted mb-1">Có ô Trượt mất trắng (38%) — Nổ x3.5 / x10 cực hiếm!</div>' +
+        '<div class="mg-wheel-wrap">' +
+          '<div class="mg-wheel-ptr"></div>' +
+          '<div id="mgWheelDisk" class="mg-wheel-disk" style="transform:rotate(' + wheelDeg.toFixed(1) + 'deg);">' + buildWheelSvg() + '</div>' +
+        '</div>' +
+        (wheelLast ? '<div class="card-inner mb-2 bold tx-xs ' + (wheelLast.ok ? 'c-green' : 'c-red') + '">' + esc(wheelLast.label) + ' → ' + esc(wheelLast.gain) + '</div>' : '') +
         '<div class="grid-2">' +
-          '<button class="btn btn-green btn-full" onclick="playLuckyWheel(true)" ' + (canFree ? '' : 'disabled') + '>' + (canFree ? '🎁 Quay Miễn Phí (1/ngày)' : '✓ Đã Quay Miễn Phí') + '</button>' +
-          '<button class="btn btn-gold btn-full" onclick="playLuckyWheel(false)">⚡ Quay Theo Mức Cược</button>' +
+          '<button id="mgWheelFreeBtn" class="btn btn-green btn-full" onclick="playLuckyWheel(true)" ' + (canFree && !wheelSpinning ? '' : 'disabled') + '>' + (canFree ? '🎁 Miễn Phí (1/ngày)' : '✓ Đã Quay Hôm Nay') + '</button>' +
+          '<button id="mgWheelPaidBtn" class="btn btn-gold btn-full" onclick="playLuckyWheel(false)" ' + (wheelSpinning ? 'disabled' : '') + '>⚡ Quay Theo Cược</button>' +
         '</div>' +
       '</div>';
     } else if (mgTab === 'mines') {
@@ -6281,11 +6476,11 @@ window.onload = bootApp;
         '<div class="row-between mb-2"><div class="bold tx-sm">💣 Lật Thẻ Kho Báu (Mines 5×5)</div>' +
         (mines && !mines.over ? '<span class="badge b-green mono">x' + mines.mult.toFixed(2) + ' • ' + fmtVND(Math.round(mines.bet * mines.mult), true) + '</span>' : '') + '</div>';
       if (!mines || mines.over) {
-        html += '<div class="tx-xs muted mb-2">Chọn số lượng bom để bắt đầu ván mới (càng nhiều bom hệ số nhân càng khủng):</div>' +
+        html += '<div class="tx-xs muted mb-2">Chọn độ khó (số bom càng nhiều, rủi ro & thưởng càng lớn):</div>' +
           '<div class="grid-3 mb-2">' +
-            '<button class="btn btn-sm btn-green" onclick="startMinesGame(3)">3 Bom (Dễ)</button>' +
-            '<button class="btn btn-sm btn-gold" onclick="startMinesGame(5)">5 Bom (Vừa)</button>' +
-            '<button class="btn btn-sm btn-red" onclick="startMinesGame(8)">8 Bom (Khó)</button>' +
+            '<button class="btn btn-sm btn-green" onclick="startMinesGame(5)">5 Bom (Vừa)</button>' +
+            '<button class="btn btn-sm btn-gold" onclick="startMinesGame(8)">8 Bom (Khó)</button>' +
+            '<button class="btn btn-sm btn-red" onclick="startMinesGame(12)">12 Bom (Cực Khó)</button>' +
           '</div>';
       }
       if (mines) {
@@ -6305,18 +6500,18 @@ window.onload = bootApp;
       html += '</div>';
     } else if (mgTab === 'slot') {
       html += '<div class="card" style="text-align:center;">' +
-        '<div class="bold tx-md mb-1">🎰 Máy Xèng Nổ Hũ Jackpot</div>' +
+        '<div class="bold tx-md mb-1">🎰 Máy Xèng Nổ Hũ Jackpot (8 Biểu Tượng)</div>' +
         '<div class="tx-xs c-gold mono mb-2">Quỹ Hũ Jackpot (7️⃣7️⃣7️⃣): <b>' + fmtVND(jackpotPool, false) + '</b></div>' +
         '<div class="row" style="justify-content:center; gap:10px; margin-bottom:12px;">' +
-          slotLast.reels.map(function(s) { return '<div class="mg-slot">' + s + '</div>'; }).join('') +
+          slotLast.reels.map(function(s) { return '<div class="mg-slot' + (slotSpinning ? ' spinning' : '') + '">' + s + '</div>'; }).join('') +
         '</div>' +
-        '<div class="card-inner mb-2 tx-xs bold c-cyan">' + esc(slotLast.msg) + '</div>' +
-        '<button class="btn btn-gold btn-full" style="padding:12px;" onclick="spinSlotMachine()">🎰 QUAY XÈNG NGAY</button>' +
+        '<div class="card-inner mb-2 tx-xs bold c-cyan">' + esc(slotSpinning ? '⏳ Đang quay cuộn xèng...' : slotLast.msg) + '</div>' +
+        '<button class="btn btn-gold btn-full" style="padding:12px;" onclick="spinSlotMachine()" ' + (slotSpinning ? 'disabled' : '') + '>🎰 QUAY XÈNG NGAY</button>' +
       '</div>';
     } else if (mgTab === 'candle') {
       html += '<div class="card">' +
-        '<div class="bold tx-md mb-1">📈 Đoán Nến 15 Giây (Ăn x1.9)</div>' +
-        '<div class="tx-xs muted mb-2">Dự đoán sau 15 giây giá thực tế trên thị trường sẽ Tăng hay Giảm so với lúc vào lệnh.</div>' +
+        '<div class="bold tx-md mb-1">📈 Đoán Nến 15 Giây (Ăn x1.82)</div>' +
+        '<div class="tx-xs muted mb-2">Phải tăng/giảm đúng chiều sau 15 giây (hòa giá = Nhà cái thắng).</div>' +
         '<div class="field"><label>Chọn Mã Tài Sản</label><select id="mgCandleCode" class="select">' +
           ['BTC','ETH','SJC','VIC','FPT'].map(function(c) {
             var mm = (DB.market || []).find(function(x) { return x.code === c; });
@@ -6325,14 +6520,14 @@ window.onload = bootApp;
         '</select></div>' +
         (candleBet
           ? '<div class="card-inner mb-2" style="text-align:center; border-color:var(--gold);"><div class="bold c-gold">⏳ Đang chạy lệnh ' + candleBet.code + ' (' + (candleBet.dir==='up'?'🟢 TĂNG':'🔴 GIẢM') + ')</div><div id="mgCandleSec" class="mono xbold tx-xl c-cyan mt-1">' + Math.max(0, Math.ceil((candleBet.end - Date.now())/1000)) + 's</div></div>'
-          : '<div class="grid-2"><button class="btn btn-green btn-full" onclick="startCandleBet(\'up\')">🟢 ĐOÁN TĂNG (x1.9)</button><button class="btn btn-red btn-full" onclick="startCandleBet(\'down\')">🔴 ĐOÁN GIẢM (x1.9)</button></div>') +
+          : '<div class="grid-2"><button class="btn btn-green btn-full" onclick="startCandleBet(\'up\')">🟢 ĐOÁN TĂNG (x1.82)</button><button class="btn btn-red btn-full" onclick="startCandleBet(\'down\')">🔴 ĐOÁN GIẢM (x1.82)</button></div>') +
       '</div>';
     } else if (mgTab === 'crash') {
       html += '<div class="card" style="text-align:center;">' +
-        '<div class="bold tx-md mb-1">🚀 Tên Lửa Bứt Phá (Crash)</div>' +
+        '<div class="bold tx-md mb-1">🚀 Tên Lửa Bứt Phá (Độ Khó Cao)</div>' +
         '<div style="font-size:46px;">🚀</div>' +
         '<div id="mgCrashMult" class="mono xbold" style="font-size:34px; color:' + (crash.running ? '#34d399' : '#fbbf24') + ';">x' + crash.mult.toFixed(2) + '</div>' +
-        (crash.msg ? '<div class="tx-xs muted mb-2">' + esc(crash.msg) + '</div>' : '<div class="tx-xs muted mb-2">Hệ số tăng liên tục — Bấm Nhảy Dù chốt lời trước khi tên lửa nổ!</div>') +
+        (crash.msg ? '<div class="tx-xs muted mb-2">' + esc(crash.msg) + '</div>' : '<div class="tx-xs muted mb-2">Cảnh báo: Tên lửa có thể nổ bất ngờ ngay ở x1.02 — Tham là cháy!</div>') +
         (crash.running
           ? '<button id="mgCrashCashBtn" class="btn btn-green btn-full" style="padding:12px;" onclick="cashoutCrashGame()">🪂 Nhảy Dù Chốt ' + fmtVND(Math.round(crash.bet * crash.mult), true) + '</button>'
           : '<button class="btn btn-gold btn-full" style="padding:12px;" onclick="startCrashGame()">🚀 Phóng Tên Lửa</button>') +
@@ -6348,7 +6543,7 @@ window.onload = bootApp;
       html += '<div class="card" style="text-align:center;">' +
         '<div class="bold tx-md mb-2">🃏 Xì Dách CEO (Blackjack 21)</div>';
       if (!bj) {
-        html += '<div class="tx-xs muted mb-2">Đấu điểm 21 với Nhà cái — Thắng ăn x2, Xì Dách (21 điểm 2 lá) ăn x2.5!</div>' +
+        html += '<div class="tx-xs muted mb-2">Thắng ăn x1.95 • Xì Dách ăn x2.2 • Hòa dưới 21 điểm Nhà cái thắng!</div>' +
           '<button class="btn btn-gold btn-full" style="padding:12px;" onclick="startBlackjack()">🃏 Chia Bài Ngay</button>';
       } else {
         html += '<div class="tx-xs muted mb-1">Bài Nhà Cái ' + (bj.over ? '(' + bjScore(bj.dealer) + ' điểm)' : '(?)') + '</div>' +
@@ -6363,7 +6558,7 @@ window.onload = bootApp;
       html += '</div>';
     } else {
       html += '<div class="card">' +
-        '<div class="bold tx-md mb-2">🏎️ Đua Siêu Xe 4 Làn (Trực Tiếp)</div>' +
+        '<div class="bold tx-md mb-2">🏎️ Đua Siêu Xe 4 Làn (Độ Khó Cao)</div>' +
         RACERS.map(function(rc, i) {
           return '<div class="mg-lane"><span class="tx-xs muted" style="z-index:1;">' + rc.name + ' (x' + rc.mult + ')</span><div id="mgRacer' + i + '" class="mg-racer" style="left:' + race.pos[i] + '%;">' + rc.ico + '</div></div>';
         }).join('') +
