@@ -1,10 +1,11 @@
 {
-  "version": "4.6.5",
-  "build": 465,
+  "version": "4.6.6",
+  "build": 466,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Điều chỉnh Tăng vốn & Góp cổ phần công ty: cho phép nhập số tiền tùy ý kèm các nút chọn nhanh (50tr, 100tr, 500tr, 1 Tỷ, 50% ví, Tối đa)",
-    "Thêm mục Nhận Lãi Suất Ngày (nhập số % lãi suất) ngay trong bảng Dòng Tiền Ngày • Tháng • Chi Phí"
+    "Xóa tính năng Chia cổ tức trong Công Ty",
+    "Tăng chi phí Nâng R&D từ 30 triệu ₫ lên 500 triệu ₫",
+    "Cho phép nhập số tiền tùy ý ở tất cả các mục Công Ty (Tăng vốn, Góp vốn, Rút vốn) và Ngân Hàng (Nạp, Rút, Gửi TK, Rút TK, Vay vốn, Trả nợ) kèm nút chọn nhanh"
   ]
 }
