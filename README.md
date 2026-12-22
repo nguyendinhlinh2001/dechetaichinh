@@ -1,6 +1,7 @@
-# Đế Chế Tài Chính Online — v4.6.7 PRO
+# Đế Chế Tài Chính Online — v4.6.8 PRO
 
-## Cập nhật v4.6.7 PRO
-- **Tiền Lãi Chờ Rút & Chu Kỳ 5 Tiếng:** Hiển thị rõ số tiền lãi chờ rút trong bảng Dòng Tiền. Cứ **5 tiếng** hệ thống cộng dồn lãi một lần từ Công ty, Cổ phần & Ví trực tiếp. Bấm **`💸 Rút Lãi`** để nhận về ví và số chờ rút tự động về **0 ₫**.
-- **Tuyển Nhân Viên Công Ty (Ảo + Người Thật):** Bấm nút **`👥 Nhân sự`** trên thẻ công ty để tuyển nhân viên ảo (tăng hiệu suất lãi `+0.4% → +2.2%`) hoặc mời người chơi thật online trên Supabase (`+1.5%` lãi).
-- **Biểu Đồ Phát Triển Công Ty:** Hiển thị sparkline ngay trên thẻ công ty và bấm **`📈 Biểu đồ`** để xem chi tiết tăng trưởng vốn.
+## Cập nhật v4.6.8 PRO
+- **Quỹ Từ Thiện Toàn Server (`Cộng đồng → ❤️ Quỹ Từ Thiện`):**
+  - Người chơi có thể nhập số tiền tùy ý (từ `100.000 ₫`) hoặc chọn nhanh (`10tr`, `50tr`, `100tr`, `500tr`, `1 Tỷ`) để chuyển khoản vào quỹ.
+  - Tiền chuyển vào **không có lãi** và **mất trắng hoàn toàn** (không thể rút lại).
+  - Toàn bộ tổng quỹ và lịch sử đóng góp được đồng bộ lên Supabase `game_world.charityFund` để Admin sử dụng làm Event.

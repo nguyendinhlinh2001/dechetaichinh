@@ -1,12 +1,10 @@
 {
-  "version": "4.6.7",
-  "build": 467,
+  "version": "4.6.8",
+  "build": 468,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Phần Nhận Lãi hiển thị rõ số tiền chờ rút (pendingInterest); bấm Rút Lãi sẽ cộng vào ví và đặt lại về 0 ₫",
-    "Các nguồn lãi (Công ty, Cổ phần, Ví trực tiếp) được cộng dồn tự động mỗi 5 tiếng một lần",
-    "Thêm tính năng Tuyển Nhân Viên cho công ty (vừa nhân viên ảo AI vừa người chơi thật online Supabase)",
-    "Thêm Biểu Đồ Phát Triển Công Ty (SVG) ngay trên từng thẻ công ty"
+    "Thêm Quỹ Từ Thiện Toàn Server (Cộng đồng → ❤️ Quỹ Từ Thiện): người chơi có thể chuyển khoản/quyên góp số tiền tùy ý, không có lãi và mất trắng hoàn toàn",
+    "Lưu lịch sử đóng góp Quỹ Từ Thiện trên Supabase game_world để Admin sử dụng làm Event"
   ]
 }
