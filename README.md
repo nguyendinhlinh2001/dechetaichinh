@@ -1,6 +1,7 @@
-# Đế Chế Tài Chính Online — v4.7.0 PRO
+# Đế Chế Tài Chính Online — v4.7.1 PRO
 
-## Cập nhật v4.7.0 PRO
-- **Đòn Bẩy Margin Toàn Thị Trường (`x1 → x20`):** Áp dụng cho mọi mã cổ phiếu VN, Quốc tế, Cổ phiếu công ty người chơi, Crypto & Vàng. Khi chạm ngưỡng cháy tài khoản sẽ bị thanh lý tự động và có thể truy thu nợ âm vào ví tiền mặt.
-- **Thế Chấp Công Ty (`Công Ty Của Tôi → 🏦 Thế chấp`):** Vay tối đa 70% vốn điều lệ (lãi `1.5%/ngày`, đáo hạn 3 ngày). Quá hạn không trả sẽ bị tịch thu & giải thể công ty.
-- **Quản Lý Nhân Viên Có Tên & Trả Lương (`👥 Nhân sự`):** Mỗi nhân viên ảo/thật đều có tên riêng, chức vụ, mức lương và trạng thái trả lương hằng ngày; chủ công ty phải bấm **Trả lương** từng người hoặc **Trả tất cả**.
+## Cập nhật v4.7.1 PRO
+- **Thu gọn vào Menu:** Trang chủ chỉ giữ lại 4 nút chính (`Nạp Tiền QR`, `Công Ty`, `Mini Games`, `Mở Tất Cả Menu`). Toàn bộ các mục còn lại nằm gọn trong nút **☰ Menu**.
+- **Trạng thái Online/Offline Bạn Bè:** Hiển thị `🟢 Online` nếu hoạt động trong 2 phút gần nhất, hoặc `⚫ Offline • X phút/giờ trước` kèm mốc giờ hoạt động cuối.
+- **Chu kỳ Tiền Lãi Chờ Rút 1 Tiếng:** Rút ngắn từ 5 tiếng xuống **1 tiếng/lần**, có **đồng hồ đếm ngược từng giây** ngay trên thẻ Dòng Tiền.
+- **Danh Sách Nhân Viên Đầy Đủ:** Bỏ giới hạn chiều cao cuộn ngắn để xem toàn bộ nhân viên trong công ty.
