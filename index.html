@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="4.4.0">
+<meta name="app-version" content="4.5.0">
 <link rel="manifest" href="manifest.json">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.4 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.5 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -351,7 +351,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v4.4 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v4.5 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -420,7 +420,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v4.4 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v4.5 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -451,7 +451,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v4.4 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v4.5 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -477,7 +477,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v4.4 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v4.5 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -573,7 +573,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.4 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.5 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -625,7 +625,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.4</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.5</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -675,7 +675,7 @@
 <div id="menuDrawer" class="hidden">
   <div class="menu-handle"></div>
   <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.4</span></div>
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.5</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1325,7 +1325,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v4.4 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v4.5 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1461,7 +1461,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.4 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.5 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1697,7 +1697,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '4.4.0';
+  const ver = window.APP_VERSION || '4.5.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -1932,7 +1932,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v4.4 PRO DASHBOARD) ---
+// --- 8.1 HOME (v4.5 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -3054,10 +3054,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '4.4.0');
+    const relVer = rel.version || (window.APP_VERSION || '4.5.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.4.0') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.5.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -3118,7 +3118,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.4 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.5 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -3174,7 +3174,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v4.4 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v4.5 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -3223,11 +3223,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.4 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.5 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v4.4' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v4.5' : '🟡 Local';
     }
   };
 
@@ -3932,7 +3932,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.4 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.5 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -3997,15 +3997,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.4 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.5 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v4.4' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v4.5' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v4.4 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v4.5 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.015,     // 1.5%/ngày cơ bản
@@ -4299,7 +4299,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.4 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v4.5 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -4762,16 +4762,14 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.4 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v4.5 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '4.4.0';
-  var APP_BUILD   = 440;
+  var APP_VERSION = '4.5.0';
+  var APP_BUILD   = 450;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Điều kiện lập công ty mới (mọi ngành): bắt buộc đủ 100 Tỷ ₫ và Không nợ xấu (người chơi mới vẫn được tặng 500 triệu ₫ khởi nghiệp).',
-    'Lộ trình 12 nghề tăng cấp từ thấp lên cao (sau khi học hết Lớp 12 & Đại học): Bán Hoa Quả → Công Nhân → Tài Xế → Bán Hàng → Văn Phòng → ... → Tổng Giám Đốc.',
-    'Ra mắt hệ thống Đi Tù (Trại Giam Quốc Gia): bắt giam khi trốn thuế ≥5 ngày hoặc phi vụ ngầm thất bại; có lao động cải tạo giảm án & nộp tiền bảo lãnh.',
-    'Ra mắt Toàn Cảnh Thành Phố nhìn từ trên cao (Aerial City View) có đầy đủ 63 tỉnh thành Việt Nam và danh sách tỉnh/bang cho cả 195 quốc gia.'
+    'Nâng cấp Toàn Cảnh Thành Phố lên đồ họa 3D Xoay 360° cực đẹp (vuốt trực tiếp trên màn hình iPhone để xoay góc nhìn, phóng to/thu nhỏ và xem Ngày/Đêm).',
+    'Các tòa nhà chọc trời 3D có cửa kính phát sáng, Trụ sở Tập đoàn HQ có tháp ăng-ten & sân đỗ trực thăng, Ngân hàng 3D, Trại Giam có đèn pha xoay và sông cầu 3D có du thuyền & trực thăng bay.'
   ];
 
   window.APP_VERSION = APP_VERSION;
@@ -5084,7 +5082,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.4 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v4.5 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -5429,7 +5427,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.4 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v4.5 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -5763,7 +5761,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.4 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.5 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -5876,10 +5874,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '4.4.0');
+      var relVer = rel.version || (window.APP_VERSION || '4.5.0');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.4.0') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.5.0') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -5930,7 +5928,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.4 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v4.5 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -6606,7 +6604,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.4 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v4.5 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -6773,6 +6771,12 @@ window.onload = bootApp;
   var cityProvince = '';
   var cityAnimId = null;
   var cityTick = 0;
+  var cityYaw = 0.68;       // Góc xoay ngang 360° (radian)
+  var cityPitch = 0.58;     // Độ nghiêng camera 3D
+  var cityZoom = 1.0;       // Mức phóng to/thu nhỏ
+  var cityAutoSpin = true;  // Tự xoay chậm điện ảnh
+  var cityLightMode = 'auto'; // 'auto' | 'day' | 'night'
+  var cityDrag = { active: false, lastX: 0, lastY: 0 };
 
   window.onCityCountryChange = function(code) {
     cityCountry = code;
@@ -6784,138 +6788,418 @@ window.onload = bootApp;
     cityProvince = prov;
     renderCityAerial();
   };
+  window.toggleCitySpin = function() {
+    cityAutoSpin = !cityAutoSpin;
+    var btn = document.getElementById('btnCitySpin');
+    if (btn) btn.textContent = cityAutoSpin ? '⏸️ Dừng Xoay' : '🔄 Tự Xoay 360°';
+  };
+  window.cycleCityLight = function() {
+    cityLightMode = cityLightMode === 'auto' ? 'night' : (cityLightMode === 'night' ? 'day' : 'auto');
+    var btn = document.getElementById('btnCityLight');
+    if (btn) btn.textContent = cityLightMode === 'auto' ? '🌗 Tự động 1:1' : (cityLightMode === 'night' ? '🌙 Đêm Lung Linh' : '☀️ Ban Ngày');
+    drawAerialCityCanvas();
+  };
+  window.zoomCity3D = function(delta) {
+    cityZoom = Math.max(0.75, Math.min(1.45, Math.round((cityZoom + delta) * 100) / 100));
+    drawAerialCityCanvas();
+  };
+
+  function bindCity3DTouch() {
+    var cv = document.getElementById('cityAerialCanvas');
+    if (!cv || cv._bound3d) return;
+    cv._bound3d = true;
+    function startDrag(x, y) {
+      cityDrag.active = true;
+      cityDrag.lastX = x;
+      cityDrag.lastY = y;
+      cityAutoSpin = false;
+      var btn = document.getElementById('btnCitySpin');
+      if (btn) btn.textContent = '🔄 Tự Xoay 360°';
+    }
+    function moveDrag(x, y) {
+      if (!cityDrag.active) return;
+      var dx = x - cityDrag.lastX;
+      var dy = y - cityDrag.lastY;
+      cityDrag.lastX = x;
+      cityDrag.lastY = y;
+      cityYaw += dx * 0.011;
+      cityPitch = Math.max(0.36, Math.min(0.85, cityPitch + dy * 0.005));
+      drawAerialCityCanvas();
+    }
+    function endDrag() { cityDrag.active = false; }
+
+    cv.addEventListener('mousedown', function(e) { startDrag(e.clientX, e.clientY); });
+    window.addEventListener('mousemove', function(e) { moveDrag(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', endDrag);
+    cv.addEventListener('touchstart', function(e) {
+      if (e.touches && e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    cv.addEventListener('touchmove', function(e) {
+      if (e.touches && e.touches[0]) {
+        e.preventDefault();
+        moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+    cv.addEventListener('touchend', endDrag);
+  }
 
   function drawAerialCityCanvas() {
     var cv = document.getElementById('cityAerialCanvas');
     if (!cv) return;
     var u = me(); if (!u) return;
-    var dpr = window.devicePixelRatio || 1;
-    var w = cv.clientWidth || 340, h = 290;
-    cv.width = w * dpr; cv.height = h * dpr;
+
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = cv.clientWidth || 340, H = 340;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+    }
     var ctx = cv.getContext('2d');
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var ct = getCountry(cityCountry || u.country || 'VN');
     var clk = getCountryClock(ct.tz);
-    var isDay = clk.isDay;
+    var isDay = cityLightMode === 'day' ? true : (cityLightMode === 'night' ? false : clk.isDay);
 
-    // Seed deterministic layout from country + province name
+    if (cityAutoSpin && !cityDrag.active) cityYaw += 0.0045;
+    cityTick++;
+
+    // Seed deterministic skyline per country + province
     var seedStr = (cityCountry || 'VN') + ':' + (cityProvince || '');
     var seed = 0;
     for (var s = 0; s < seedStr.length; s++) seed = ((seed << 5) - seed + seedStr.charCodeAt(s)) | 0;
     function rnd(k) {
-      var x = Math.sin(seed * 0.01 + k * 12.9898) * 43758.5453;
+      var x = Math.sin(seed * 0.013 + k * 12.9898) * 43758.5453;
       return x - Math.floor(x);
     }
 
-    // 1. Ground base (top-down aerial grass/concrete)
-    ctx.fillStyle = isDay ? '#1e3a2f' : '#0b1322';
-    ctx.fillRect(0, 0, w, h);
-
-    // 2. River running through the city
-    ctx.fillStyle = isDay ? '#0284c7' : '#082f49';
-    ctx.beginPath();
-    ctx.moveTo(0, h * (0.68 + rnd(1) * 0.12));
-    ctx.bezierCurveTo(w * 0.35, h * 0.52, w * 0.65, h * 0.85, w, h * (0.62 + rnd(2) * 0.12));
-    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
-    ctx.fill();
-
-    // 3. City Road Grid (Top-down avenues)
-    ctx.fillStyle = isDay ? '#334155' : '#1e293b';
-    var cols = 4, rows = 3;
-    var gx = w / cols, gy = (h * 0.72) / rows;
-    for (var c = 1; c < cols; c++) ctx.fillRect(c * gx - 6, 0, 12, h);
-    for (var r = 1; r <= rows; r++) ctx.fillRect(0, r * gy - 6, w, 12);
-
-    // Dashed lane lines
-    ctx.strokeStyle = isDay ? 'rgba(248,250,252,0.45)' : 'rgba(251,191,36,0.35)';
-    ctx.setLineDash([5, 5]); ctx.lineWidth = 1;
-    for (var c = 1; c < cols; c++) {
-      ctx.beginPath(); ctx.moveTo(c * gx, 0); ctx.lineTo(c * gx, h); ctx.stroke();
+    // 1. 3D SKY & ATMOSPHERE
+    var sky = ctx.createLinearGradient(0, 0, 0, H);
+    if (isDay) {
+      sky.addColorStop(0, '#0ea5e9');
+      sky.addColorStop(0.55, '#38bdf8');
+      sky.addColorStop(1, '#bae6fd');
+    } else {
+      sky.addColorStop(0, '#020617');
+      sky.addColorStop(0.52, '#0f172a');
+      sky.addColorStop(1, '#1e1b4b');
     }
-    for (var r = 1; r <= rows; r++) {
-      ctx.beginPath(); ctx.moveTo(0, r * gy); ctx.lineTo(w, r * gy); ctx.stroke();
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Stars at night / Sun glow at day
+    if (!isDay) {
+      ctx.fillStyle = 'rgba(248,250,252,0.75)';
+      for (var st = 0; st < 28; st++) {
+        var sx = rnd(st + 200) * W, sy = rnd(st + 300) * (H * 0.45);
+        var twinkle = 0.5 + 0.5 * Math.sin(cityTick * 0.08 + st);
+        ctx.globalAlpha = twinkle * 0.85;
+        ctx.fillRect(sx, sy, st % 3 === 0 ? 2 : 1.2, st % 3 === 0 ? 2 : 1.2);
+      }
+      ctx.globalAlpha = 1;
+    } else {
+      var sunG = ctx.createRadialGradient(W * 0.84, 38, 4, W * 0.84, 38, 56);
+      sunG.addColorStop(0, 'rgba(254,240,138,0.95)');
+      sunG.addColorStop(0.4, 'rgba(253,224,71,0.35)');
+      sunG.addColorStop(1, 'rgba(253,224,71,0)');
+      ctx.fillStyle = sunG;
+      ctx.fillRect(W * 0.6, 0, W * 0.4, 110);
     }
-    ctx.setLineDash([]);
 
-    // 4. City Blocks & Rooftops (Top-down 2.5D shadow + roof)
-    var myCorps = (DB.companies || []).filter(function(x) { return x && x.owner === u.email && x.country === (cityCountry || u.country); });
-    var blockIdx = 0;
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        blockIdx++;
-        var bx = c * gx + 10, by = r * gy + 10;
-        var bw = gx - 20, bh = gy - 20;
-        if (bw < 18 || bh < 18) continue;
+    // 3D Projection helpers (origin at city center (0,0,0))
+    var cosY = Math.cos(cityYaw), sinY = Math.sin(cityYaw);
+    var scale = Math.min(W, H) * 0.00295 * cityZoom;
+    var cxScreen = W * 0.5;
+    var cyScreen = H * 0.60;
 
-        var isPark = (blockIdx === 3 || blockIdx === 10);
-        if (isPark) {
-          ctx.fillStyle = isDay ? '#15803d' : '#14532d';
-          ctx.fillRect(bx, by, bw, bh);
-          ctx.fillStyle = isDay ? '#22c55e' : '#166534';
-          for (var t = 0; t < 4; t++) {
-            ctx.beginPath();
-            ctx.arc(bx + 10 + rnd(blockIdx * 7 + t) * (bw - 20), by + 10 + rnd(blockIdx * 11 + t) * (bh - 20), 6, 0, Math.PI * 2);
-            ctx.fill();
+    function proj(x, y, z) {
+      var rx = x * cosY - y * sinY;
+      var ry = x * sinY + y * cosY;
+      var sx = cxScreen + rx * scale;
+      var sy = cyScreen + (ry * cityPitch - z) * scale;
+      return { x: sx, y: sy, depth: ry };
+    }
+
+    function drawPoly(pts, fill, stroke, lw) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 0.8; ctx.stroke(); }
+    }
+
+    // Draw 3D Prism (Box) with automatic back-face culling + optional windows
+    function drawBox3D(cx, cy, z0, bw, bd, bh, colTop, colSideA, colSideB, opts) {
+      var hw = bw / 2, hd = bd / 2, z1 = z0 + bh;
+      var b0 = proj(cx - hw, cy - hd, z0), b1 = proj(cx + hw, cy - hd, z0), b2 = proj(cx + hw, cy + hd, z0), b3 = proj(cx - hw, cy + hd, z0);
+      var t0 = proj(cx - hw, cy - hd, z1), t1 = proj(cx + hw, cy - hd, z1), t2 = proj(cx + hw, cy + hd, z1), t3 = proj(cx - hw, cy + hd, z1);
+
+      // Determine visible faces from camera view direction (cam looks toward -ry, so normals with dot(n, [sinY, cosY]) > 0 face camera)
+      var faces = [
+        { vis: -cosY > 0, pts: [b0, b1, t1, t0], col: colSideA, p0: [cx - hw, cy - hd], p1: [cx + hw, cy - hd] }, // North (-y)
+        { vis:  cosY > 0, pts: [b3, b2, t2, t3], col: colSideA, p0: [cx - hw, cy + hd], p1: [cx + hw, cy + hd] }, // South (+y)
+        { vis: -sinY > 0, pts: [b0, b3, t3, t0], col: colSideB, p0: [cx - hw, cy - hd], p1: [cx - hw, cy + hd] }, // West (-x)
+        { vis:  sinY > 0, pts: [b1, b2, t2, t1], col: colSideB, p0: [cx + hw, cy - hd], p1: [cx + hw, cy + hd] }  // East (+x)
+      ];
+
+      for (var fi = 0; fi < faces.length; fi++) {
+        var f = faces[fi];
+        if (!f.vis) continue;
+        drawPoly(f.pts, f.col, isDay ? 'rgba(15,23,42,0.18)' : 'rgba(2,6,23,0.45)', 0.7);
+
+        // Draw crisp 3D illuminated window rows on skyscrapers
+        if (opts && opts.windows && bh >= 28) {
+          var floors = Math.min(9, Math.max(2, Math.floor(bh / 13)));
+          var colsW = opts.winCols || 3;
+          ctx.strokeStyle = opts.winCol || (isDay ? 'rgba(224,242,254,0.55)' : 'rgba(253,224,71,0.72)');
+          ctx.lineWidth = Math.max(1.2, 2.0 * cityZoom);
+          for (var fl = 1; fl <= floors; fl++) {
+            var wz = z0 + (bh * fl) / (floors + 1);
+            for (var wc = 0; wc < colsW; wc++) {
+              if (!isDay && rnd(cx * 3 + cy * 5 + fl * 7 + wc * 11 + fi) < 0.28) continue;
+              var u0 = (wc + 0.22) / colsW, u1 = (wc + 0.78) / colsW;
+              var wx0 = f.p0[0] + (f.p1[0] - f.p0[0]) * u0;
+              var wy0 = f.p0[1] + (f.p1[1] - f.p0[1]) * u0;
+              var wx1 = f.p0[0] + (f.p1[0] - f.p0[0]) * u1;
+              var wy1 = f.p0[1] + (f.p1[1] - f.p0[1]) * u1;
+              var wp0 = proj(wx0, wy0, wz), wp1 = proj(wx1, wy1, wz);
+              ctx.beginPath(); ctx.moveTo(wp0.x, wp0.y); ctx.lineTo(wp1.x, wp1.y); ctx.stroke();
+            }
           }
-          continue;
         }
+      }
 
-        // Building shadow
-        ctx.fillStyle = 'rgba(0,0,0,0.42)';
-        ctx.fillRect(bx + 5, by + 5, bw, bh);
+      // Roof top face
+      drawPoly([t0, t1, t2, t3], colTop, isDay ? 'rgba(255,255,255,0.22)' : 'rgba(148,163,184,0.2)', 0.7);
 
-        // Special landmarks
-        var isCorpTower = (blockIdx === 2 && myCorps.length > 0);
-        var isJailBlock = (blockIdx === 12);
-        var isBankBlock = (blockIdx === 6);
-
-        if (isCorpTower) {
-          ctx.fillStyle = '#f59e0b';
-          ctx.fillRect(bx, by, bw, bh);
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(bx + 5, by + 5, bw - 10, bh - 10);
-          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('🏢 HQ', bx + bw / 2, by + bh / 2 + 4);
-        } else if (isBankBlock) {
-          ctx.fillStyle = '#0284c7';
-          ctx.fillRect(bx, by, bw, bh);
-          ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('🏦 BANK', bx + bw / 2, by + bh / 2 + 4);
-        } else if (isJailBlock) {
-          ctx.fillStyle = '#7f1d1d';
-          ctx.fillRect(bx, by, bw, bh);
-          ctx.fillStyle = '#fecaca'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('⛓️ JAIL', bx + bw / 2, by + bh / 2 + 4);
-        } else {
-          var roofCol = isDay
-            ? (rnd(blockIdx) > 0.5 ? '#475569' : '#64748b')
-            : (rnd(blockIdx) > 0.5 ? '#1e293b' : '#334155');
-          ctx.fillStyle = roofCol;
-          ctx.fillRect(bx, by, bw, bh);
-          // Rooftop AC / helipad / lights
-          ctx.fillStyle = isDay ? 'rgba(255,255,255,0.22)' : 'rgba(251,191,36,0.45)';
-          ctx.fillRect(bx + 6, by + 6, Math.max(6, bw * 0.25), Math.max(5, bh * 0.25));
+      // Optional roof details (Helipad / Spire / Label)
+      if (opts && opts.spire) {
+        var rC = proj(cx, cy, z1), rTip = proj(cx, cy, z1 + 28);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(rC.x, rC.y); ctx.lineTo(rTip.x, rTip.y); ctx.stroke();
+        if (Math.floor(cityTick / 15) % 2 === 0) {
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(rTip.x, rTip.y, 2.8, 0, Math.PI * 2); ctx.fill();
         }
+      }
+      if (opts && opts.label) {
+        var lc = proj(cx, cy, z1 + (opts.spire ? 34 : 10));
+        ctx.font = 'bold ' + Math.round(10 * Math.min(1.15, cityZoom)) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        var tw = ctx.measureText(opts.label).width + 10;
+        ctx.fillStyle = 'rgba(7,11,20,0.78)';
+        ctx.fillRect(lc.x - tw / 2, lc.y - 10, tw, 15);
+        ctx.fillStyle = opts.labelCol || '#fbbf24';
+        ctx.fillText(opts.label, lc.x, lc.y + 1);
       }
     }
 
-    // 5. Moving cars on avenues (animated)
-    cityTick++;
-    for (var v = 0; v < 5; v++) {
-      var laneY = ((v % rows) + 1) * gy - 2;
-      var carX = ((cityTick * (1.8 + v * 0.5) + v * 80) % (w + 30)) - 15;
-      ctx.fillStyle = v % 2 === 0 ? '#fbbf24' : '#38bdf8';
-      ctx.fillRect(carX, laneY, 9, 4);
+    // 2. 3D FLOATING ISLAND PLATFORM (THICK SLAB)
+    var S = 185;
+    drawBox3D(0, 0, -18, S * 2, S * 2, 18,
+      isDay ? '#166534' : '#0f172a',
+      isDay ? '#334155' : '#090e1a',
+      isDay ? '#1e293b' : '#050811'
+    );
+
+    // 3. SHIMMERING 3D RIVER CHANNEL ACROSS THE CITY (y from 92 to 150)
+    var rivPts = [proj(-S, 92, 0.5), proj(S, 92, 0.5), proj(S, 152, 0.5), proj(-S, 152, 0.5)];
+    drawPoly(rivPts, isDay ? '#0284c7' : '#082f49', null);
+    // Animated water shimmer lines
+    ctx.strokeStyle = isDay ? 'rgba(186,230,253,0.45)' : 'rgba(56,189,248,0.32)';
+    ctx.lineWidth = 1.2;
+    for (var rw = 0; rw < 7; rw++) {
+      var rxPos = -S + ((cityTick * 1.4 + rw * 58) % (S * 2));
+      var ryPos = 104 + (rw % 3) * 16;
+      var pA = proj(rxPos, ryPos, 1), pB = proj(Math.min(S, rxPos + 22), ryPos, 1);
+      ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
     }
 
-    // 6. Top-left Aerial HUD overlay
-    ctx.fillStyle = 'rgba(7,11,20,0.78)';
-    ctx.fillRect(8, 8, Math.min(w - 16, 230), 34);
-    ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('🛰️ ' + ct.flag + ' ' + (cityProvince || ct.name) + ' (' + (isDay ? '☀️ Ngày' : '🌙 Đêm') + ')', 14, 22);
-    ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
-    ctx.fillText('Cty tại nước này: ' + myCorps.length + ' • Nhà: ' + (u.houses||[]).length + ' • CC: ' + (u.condos||[]).length, 14, 36);
+    // 4. 3D AVENUE ROAD GRID
+    var roadCol = isDay ? '#334155' : '#1e293b';
+    [-65, 65].forEach(function(rx) {
+      drawPoly([proj(rx - 10, -S, 0.6), proj(rx + 10, -S, 0.6), proj(rx + 10, S, 0.6), proj(rx - 10, S, 0.6)], roadCol);
+    });
+    [-70, 22].forEach(function(ry) {
+      drawPoly([proj(-S, ry - 10, 0.6), proj(S, ry - 10, 0.6), proj(S, ry + 10, 0.6), proj(-S, ry + 10, 0.6)], roadCol);
+    });
+
+    // 5. COLLECT ALL 3D OBJECTS & SORT BACK-TO-FRONT (PAINTER'S ALGORITHM)
+    var myCorps = (DB.companies || []).filter(function(x) { return x && x.owner === u.email && x.country === (cityCountry || u.country); });
+    var items = [];
+
+    // 3D Bridges over river
+    [-65, 65].forEach(function(bx) {
+      items.push({
+        cx: bx, cy: 122,
+        draw: function() {
+          drawBox3D(bx, 122, 1, 22, 66, 6, isDay ? '#64748b' : '#334155', '#475569', '#1e293b');
+          // Bridge glowing side rails
+          var r1 = proj(bx - 10, 90, 9), r2 = proj(bx - 10, 154, 9);
+          var r3 = proj(bx + 10, 90, 9), r4 = proj(bx + 10, 154, 9);
+          ctx.strokeStyle = isDay ? '#e2e8f0' : '#fbbf24'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(r1.x, r1.y); ctx.lineTo(r2.x, r2.y); ctx.moveTo(r3.x, r3.y); ctx.lineTo(r4.x, r4.y); ctx.stroke();
+        }
+      });
+    });
+
+    // Animated 3D Yacht on the river
+    var boatX = -S + ((cityTick * 1.1) % (S * 2));
+    items.push({
+      cx: boatX, cy: 124,
+      draw: function() {
+        drawBox3D(boatX, 124, 1, 22, 9, 5, '#f8fafc', '#cbd5e1', '#94a3b8');
+        drawBox3D(boatX - 2, 124, 6, 10, 6, 5, '#38bdf8', '#0284c7', '#0369a1');
+      }
+    });
+
+    // 3x3 City District Grid (x in [-125, 0, 125], y in [-125, -24, 58])
+    var xs = [-125, 0, 125], ys = [-125, -24, 58];
+    var bIdx = 0;
+    for (var yi = 0; yi < ys.length; yi++) {
+      for (var xi = 0; xi < xs.length; xi++) {
+        bIdx++;
+        (function(gx, gy, idx) {
+          if (idx === 5) {
+            // CENTER: 🏢 PLAYER HQ SUPERTALL SKYSCRAPER
+            var hqH = 88 + Math.min(60, myCorps.length * 16);
+            items.push({
+              cx: gx, cy: gy,
+              draw: function() {
+                drawBox3D(gx, gy, 0.8, 56, 56, hqH * 0.65,
+                  isDay ? '#f59e0b' : '#b45309',
+                  isDay ? '#d97706' : '#78350f',
+                  isDay ? '#b45309' : '#451a03',
+                  { windows: true, winCols: 4, winCol: isDay ? '#fef3c7' : '#fde047' }
+                );
+                drawBox3D(gx, gy, 0.8 + hqH * 0.65, 38, 38, hqH * 0.35,
+                  '#fbbf24', '#d97706', '#92400e',
+                  { windows: true, winCols: 3, winCol: '#fef08a', spire: true, label: myCorps.length ? ('🏢 HQ (' + myCorps.length + ')') : '🏢 TRUNG TÂM', labelCol: '#fbbf24' }
+                );
+              }
+            });
+          } else if (idx === 2) {
+            // 🏦 CENTRAL BANK 3D
+            items.push({
+              cx: gx, cy: gy,
+              draw: function() {
+                drawBox3D(gx, gy, 0.8, 56, 48, 64,
+                  isDay ? '#38bdf8' : '#0369a1',
+                  isDay ? '#0284c7' : '#0c4a6e',
+                  isDay ? '#0369a1' : '#082f49',
+                  { windows: true, winCols: 4, winCol: '#bae6fd', label: '🏦 BANK', labelCol: '#38bdf8' }
+                );
+              }
+            });
+          } else if (idx === 9) {
+            // ⛓️ NATIONAL PRISON 3D + SEARCHLIGHT
+            items.push({
+              cx: gx, cy: gy,
+              draw: function() {
+                drawBox3D(gx, gy, 0.8, 58, 44, 28,
+                  '#991b1b', '#7f1d1d', '#450a0a',
+                  { windows: true, winCols: 3, winCol: '#fca5a5', label: '⛓️ TRẠI GIAM', labelCol: '#f87171' }
+                );
+                // Watchtower
+                drawBox3D(gx + 22, gy - 15, 0.8, 12, 12, 42, '#dc2626', '#991b1b', '#450a0a');
+                if (!isDay) {
+                  var wt = proj(gx + 22, gy - 15, 43);
+                  var ang = cityTick * 0.05;
+                  var bEnd = proj(gx + 22 + Math.cos(ang) * 70, gy - 15 + Math.sin(ang) * 70, 2);
+                  ctx.strokeStyle = 'rgba(254,240,138,0.28)'; ctx.lineWidth = 10;
+                  ctx.beginPath(); ctx.moveTo(wt.x, wt.y); ctx.lineTo(bEnd.x, bEnd.y); ctx.stroke();
+                }
+              }
+            });
+          } else if (idx === 3 || idx === 7) {
+            // 🌳 3D CENTRAL PARK WITH TREES
+            items.push({
+              cx: gx, cy: gy,
+              draw: function() {
+                drawBox3D(gx, gy, 0.8, 58, 48, 3, isDay ? '#22c55e' : '#14532d', '#15803d', '#166534');
+                for (var t = 0; t < 4; t++) {
+                  var tx = gx - 16 + (t % 2) * 32 + (rnd(idx * 5 + t) - 0.5) * 6;
+                  var ty = gy - 10 + Math.floor(t / 2) * 20;
+                  var baseP = proj(tx, ty, 4), topP = proj(tx, ty, 17);
+                  ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2.5;
+                  ctx.beginPath(); ctx.moveTo(baseP.x, baseP.y); ctx.lineTo(topP.x, topP.y); ctx.stroke();
+                  ctx.fillStyle = isDay ? '#16a34a' : '#15803d';
+                  ctx.beginPath(); ctx.arc(topP.x, topP.y - 3, 7 * cityZoom, 0, Math.PI * 2); ctx.fill();
+                  ctx.fillStyle = isDay ? '#4ade80' : '#22c55e';
+                  ctx.beginPath(); ctx.arc(topP.x - 2, topP.y - 5, 4 * cityZoom, 0, Math.PI * 2); ctx.fill();
+                }
+              }
+            });
+          } else {
+            // MODERN 3D SKYSCRAPERS / RESIDENTIAL TOWERS
+            var h1 = 36 + Math.round(rnd(idx * 17) * 58);
+            var h2 = 24 + Math.round(rnd(idx * 29) * 34);
+            var pal = isDay
+              ? [['#94a3b8','#64748b','#475569'], ['#cbd5e1','#94a3b8','#64748b'], ['#67e8f9','#0891b2','#155e75']]
+              : [['#334155','#1e293b','#0f172a'], ['#475569','#334155','#1e293b'], ['#1e3a8a','#172554','#0f172a']];
+            var pSel = pal[idx % pal.length];
+            items.push({
+              cx: gx - 12, cy: gy - 6,
+              draw: function() {
+                drawBox3D(gx - 12, gy - 6, 0.8, 30, 28, h1, pSel[0], pSel[1], pSel[2], { windows: true, winCols: 3 });
+              }
+            });
+            items.push({
+              cx: gx + 15, cy: gy + 8,
+              draw: function() {
+                drawBox3D(gx + 15, gy + 8, 0.8, 24, 22, h2, pSel[0], pSel[1], pSel[2], { windows: true, winCols: 2 });
+              }
+            });
+          }
+        })(xs[xi], ys[yi], bIdx);
+      }
+    }
+
+    // Animated 3D Cars on Avenues
+    for (var v = 0; v < 4; v++) {
+      (function(vi) {
+        var isVert = vi < 2;
+        var pos = -S + ((cityTick * (2.2 + vi * 0.4) + vi * 95) % (S * 2));
+        var vx = isVert ? (vi === 0 ? -65 : 65) : pos;
+        var vy = isVert ? pos : (vi === 2 ? -70 : 22);
+        items.push({
+          cx: vx, cy: vy,
+          draw: function() {
+            var cCol = vi === 0 ? '#ef4444' : vi === 1 ? '#fbbf24' : vi === 2 ? '#38bdf8' : '#a855f7';
+            drawBox3D(vx, vy, 1, isVert ? 6 : 11, isVert ? 11 : 6, 4.5, cCol, '#1e293b', '#0f172a');
+          }
+        });
+      })(v);
+    }
+
+    // Painter's Sort by depth (farther first -> closer on top)
+    items.sort(function(a, b) {
+      var da = a.cx * sinY + a.cy * cosY;
+      var db = b.cx * sinY + b.cy * cosY;
+      return da - db;
+    });
+    for (var k = 0; k < items.length; k++) items[k].draw();
+
+    // 6. FLYING 3D HELICOPTER OVERHEAD
+    var hAng = cityTick * 0.025;
+    var hx = Math.cos(hAng) * 115, hy = Math.sin(hAng) * 95;
+    var hP = proj(hx, hy, 138);
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.ellipse(hP.x, hP.y, 7, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(248,250,252,0.85)'; ctx.lineWidth = 1.4;
+    var rSpin = Math.sin(cityTick * 0.9) * 11;
+    ctx.beginPath(); ctx.moveTo(hP.x - rSpin, hP.y - 4); ctx.lineTo(hP.x + rSpin, hP.y - 4); ctx.stroke();
+
+    // 7. CLEAN 3D HUD OVERLAY (TOP-LEFT)
+    ctx.fillStyle = 'rgba(7,11,20,0.74)';
+    ctx.fillRect(8, 8, Math.min(W - 16, 226), 36);
+    ctx.strokeStyle = 'rgba(245,158,11,0.45)'; ctx.lineWidth = 1;
+    ctx.strokeRect(8, 8, Math.min(W - 16, 226), 36);
+    ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('🛰️ 3D • ' + ct.flag + ' ' + (cityProvince || ct.name) + ' (' + (isDay ? '☀️ Ngày' : '🌙 Đêm') + ')', 15, 22);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '10px monospace';
+    ctx.fillText('Cty: ' + myCorps.length + ' • Nhà: ' + (u.houses||[]).length + ' • CC: ' + (u.condos||[]).length + ' • Vuốt xoay 360°', 15, 37);
   }
 
   window.renderCityAerial = function() {
@@ -6926,8 +7210,8 @@ window.onload = bootApp;
     var ct = getCountry(cityCountry);
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-md c-gold">🛰️ Toàn Cảnh Thành Phố Từ Trên Cao</div><span class="badge b-cyan">' + provs.length + ' Tỉnh/Vùng</span></div>' +
-      '<div class="tx-xs muted mb-2">Quan sát toàn cảnh kiến trúc, đường phố, trụ sở công ty, ngân hàng & trại giam từ góc nhìn vệ tinh 1:1 cho đầy đủ các tỉnh/bang của 195 quốc gia.</div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-md c-gold">🏙️ Toàn Cảnh Thành Phố 3D (Xoay 360°)</div><span class="badge b-cyan">' + provs.length + ' Tỉnh/Vùng</span></div>' +
+      '<div class="tx-xs muted mb-2">Vuốt trực tiếp trên bản đồ 3D để xoay góc nhìn, phóng to/thu nhỏ và chiêm ngưỡng Trụ sở HQ, Ngân hàng, Trại Giam & Sông Cầu của 195 quốc gia.</div>' +
       '<div class="grid-2">' +
         '<div class="field" style="margin:0;"><label>Quốc Gia (195 nước)</label><select class="select" onchange="onCityCountryChange(this.value)">' +
           COUNTRIES.map(function(c) { return '<option value="' + c.code + '" ' + (c.code === cityCountry ? 'selected' : '') + '>' + c.flag + ' ' + c.name + '</option>'; }).join('') +
@@ -6938,8 +7222,13 @@ window.onload = bootApp;
       '</div>' +
     '</div>' +
     '<div class="card" style="padding:10px;">' +
-      '<canvas id="cityAerialCanvas" style="width:100%; height:290px; display:block; border-radius:12px; border:1px solid var(--gold-border);"></canvas>' +
-      '<div class="row-between mt-2 tx-xs muted"><span>🏢 Trụ sở HQ • 🏦 Ngân hàng • ⛓️ Trại giam • 🌳 Công viên</span><span class="c-gold bold">' + ct.flag + ' ' + esc(cityProvince) + '</span></div>' +
+      '<canvas id="cityAerialCanvas" style="width:100%; height:340px; display:block; border-radius:14px; border:1.5px solid var(--gold-border); touch-action:none; cursor:grab;"></canvas>' +
+      '<div class="row-wrap mt-2" style="justify-content:center;">' +
+        '<button id="btnCitySpin" class="btn btn-xs btn-gold" onclick="toggleCitySpin()">' + (cityAutoSpin ? '⏸️ Dừng Xoay' : '🔄 Tự Xoay 360°') + '</button>' +
+        '<button id="btnCityLight" class="btn btn-xs btn-purple" onclick="cycleCityLight()">' + (cityLightMode==='auto'?'🌗 Tự động 1:1':cityLightMode==='night'?'🌙 Đêm Lung Linh':'☀️ Ban Ngày') + '</button>' +
+        '<button class="btn btn-xs" onclick="zoomCity3D(0.15)">🔍+</button>' +
+        '<button class="btn btn-xs" onclick="zoomCity3D(-0.15)">🔍-</button>' +
+      '</div>' +
       '<div class="grid-2 mt-2">' +
         '<button class="btn btn-gold btn-sm" onclick="corpSub=\'new\';goView(\'corp\')">🏢 Mở Cty Tại Đây</button>' +
         '<button class="btn btn-cyan btn-sm" onclick="goView(\'estate\')">🏙️ Mua Nhà / Xây CC</button>' +
@@ -6947,12 +7236,13 @@ window.onload = bootApp;
     '</div>';
 
     document.getElementById('view-city').innerHTML = html;
+    bindCity3DTouch();
     drawAerialCityCanvas();
     if (cityAnimId) clearInterval(cityAnimId);
     cityAnimId = setInterval(function() {
       if (curView === 'city') drawAerialCityCanvas();
       else { clearInterval(cityAnimId); cityAnimId = null; }
-    }, 120);
+    }, 50);
   };
 })();
 </script>

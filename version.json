@@ -1,12 +1,10 @@
 {
-  "version": "4.4.0",
-  "build": 440,
+  "version": "4.5.0",
+  "build": 450,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Điều kiện lập công ty mới (mọi ngành): bắt buộc đủ 100 Tỷ ₫ và Không nợ xấu (người chơi mới vẫn được tặng 500 triệu ₫ khởi nghiệp)",
-    "Lộ trình 12 nghề tăng cấp từ thấp lên cao (sau khi học hết Lớp 12 & Đại học): Bán Hoa Quả → Công Nhân → Tài Xế → Bán Hàng → Văn Phòng → ... → Tổng Giám Đốc",
-    "Ra mắt hệ thống Đi Tù (Trại Giam Quốc Gia): bắt giam khi trốn thuế ≥5 ngày hoặc phi vụ ngầm thất bại; có lao động cải tạo giảm án & nộp tiền bảo lãnh",
-    "Ra mắt Toàn Cảnh Thành Phố nhìn từ trên cao (Aerial City View) có đầy đủ 63 tỉnh thành Việt Nam và danh sách tỉnh/bang cho cả 195 quốc gia"
+    "Nâng cấp Toàn Cảnh Thành Phố lên đồ họa 3D Xoay 360° cực đẹp (vuốt trực tiếp trên màn hình iPhone để xoay góc nhìn, phóng to/thu nhỏ và đổi Ngày/Đêm)",
+    "Các tòa nhà chọc trời 3D có cửa kính phát sáng, Trụ sở Tập đoàn HQ có tháp ăng-ten & đèn hiệu, Ngân hàng 3D, Trại Giam có đèn pha xoay và sông cầu 3D có du thuyền & trực thăng bay"
   ]
 }

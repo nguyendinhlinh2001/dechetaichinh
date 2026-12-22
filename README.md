@@ -1,7 +1,6 @@
-# Đế Chế Tài Chính Online — v4.4 PRO
+# Đế Chế Tài Chính Online — v4.5 PRO
 
-## Tính năng mới bản v4.4 PRO
-- **Điều kiện lập công ty (mọi ngành):** Yêu cầu đủ tối thiểu **100 Tỷ ₫** và **Không nợ xấu** (người chơi mới đăng ký vẫn nhận **500.000.000 ₫** khởi nghiệp).
-- **12 cấp nghề nghiệp từ thấp lên cao:** Học hết Lớp 12 + Đại học (hoặc Đặc cách 100 Tỷ) → bắt đầu từ **Bán Hoa Quả / Hàng Rong** → **Công Nhân** → **Tài Xế** → **Bán Hàng** → **Văn Phòng** → ... → **Tổng Giám Đốc Tập Đoàn**.
-- **Hệ thống Đi Tù (Trại Giam Quốc Gia):** Trốn thuế quá hạn ≥5 ngày hoặc phi vụ ngầm thất bại sẽ bị bắt giam; hỗ trợ **Cải tạo giảm án** và **Nộp tiền bảo lãnh tại ngoại**.
-- **Toàn Cảnh Thành Phố nhìn từ trên cao (Aerial City View):** Bản đồ vệ tinh 2D sống động theo ngày/đêm với đầy đủ **63 tỉnh thành Việt Nam** và danh sách tỉnh/bang cho cả **195 quốc gia**.
+## Nâng cấp v4.5 PRO (Toàn Cảnh Thành Phố 3D Xoay 360°)
+- **Đồ họa 3D chân thực chạy mượt trên Safari iPhone:** Nâng cấp bản đồ thành phố từ 2D phẳng lên **khối 3D đa tầng** có chiều sâu, bóng đổ, cửa sổ kính phát sáng về đêm và nền trời Ngày/Đêm 1:1.
+- **Tương tác 360° trực tiếp:** Vuốt tay trên bản đồ để xoay toàn cảnh 360° và nghiêng góc camera; kèm nút **Tự xoay 360°**, **Chuyển Ngày / Đêm lung linh** và **Phóng to / Thu nhỏ**.
+- **Công trình 3D sống động:** Trụ sở **🏢 HQ** cao tầng màu vàng kim có tháp ăng-ten nhấp nháy (cao dần theo số công ty), **🏦 Ngân hàng 3D**, **⛓️ Trại Giam 3D** có tháp canh chiếu đèn pha xoay ban đêm, công viên cây xanh 3D, sông cầu 3D có du thuyền, xe cộ và trực thăng bay vòng quanh thành phố.
