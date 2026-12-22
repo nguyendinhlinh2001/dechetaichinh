@@ -1,9 +1,9 @@
 {
-  "version": "4.6.2",
-  "build": 462,
+  "version": "4.6.3",
+  "build": 463,
   "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Hạ điều kiện vốn thành lập công ty mới từ 100 Tỷ ₫ xuống chỉ còn 1 Tỷ ₫ (áp dụng cho cả Công ty Lớn, Công ty Con và ngành Tài chính Fintech)"
+    "Bổ sung bộ Logo chính thức (Đế Chế VNĐ — Vương Miện Vàng) cho màn hình chính iPhone (apple-touch-icon), Android PWA (icon-192, icon-512) và màn hình đăng nhập"
   ]
 }

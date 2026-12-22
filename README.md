@@ -1,7 +1,9 @@
-# Đế Chế Tài Chính Online — v4.6.2 PRO
+# Đế Chế Tài Chính Online — v4.6.3 PRO
 
-## Cập nhật v4.6.2 PRO
-- **Hạ điều kiện vốn thành lập công ty từ 100 Tỷ ₫ xuống 1 Tỷ ₫:**
-  - Công ty Lớn đầu tiên (Slot 1): **1 Tỷ ₫** (Slot 2: 2 Tỷ, Slot 3: 5 Tỷ, Slot 4: 10 Tỷ, Slot 5: 25 Tỷ).
-  - Ngành Tài chính Fintech: **1 Tỷ ₫**.
-  - Công ty Con: từ **1 Tỷ ₫** (+500 triệu ₫ mỗi công ty con tiếp theo).
+## Cập nhật v4.6.3 PRO (Logo chính thức cho iPhone & Android)
+- Bổ sung bộ 3 tệp logo chuẩn độ phân giải cao: `apple-touch-icon.png` (180×180 cho màn hình chính iPhone), `icon-192.png` và `icon-512.png` (cho PWA & trình duyệt).
+- Gắn tự động vào `<head>` của `index.html`, `manifest.json` và màn hình đăng nhập.
+
+## Cách hiện logo mới trên màn hình chính iPhone
+1. Giải nén `dechetaichinh-v4.6.3.zip` và tải lên GitHub Pages **toàn bộ 6 tệp**: `index.html`, `version.json`, `manifest.json`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`.
+2. Chờ 1–2 phút, xóa biểu tượng cũ trên màn hình chính iPhone → mở lại web trên Safari → bấm **Chia sẻ (Share)** → **Thêm vào MH chính (Add to Home Screen)** để hiện logo mới.
