@@ -1,12 +1,11 @@
 {
-  "version": "5.1.0",
-  "build": 510,
+  "version": "5.1.1",
+  "build": 511,
   "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Bất Động Sản P2P: xây chung cư rồi đăng bán từng căn hộ hoặc bán trọn cả tòa chung cư cho người chơi khác; thêm mua đất nền tự xây Nhà ở & Biệt thự",
-    "Giá điện EVN 6 bậc, nước sạch, mạng Internet cáp quang, phí quản lý & sinh hoạt phí chuẩn 100% đời thực tại cả Việt Nam và nước ngoài",
-    "Bắt buộc chọn Đất nước sinh sống khi đăng ký/định cư; sang nước ngoài bắt buộc thuê Khách sạn (miễn thuê nếu sở hữu nhà tại nước đó)",
-    "Đồng bộ Live trực tiếp với Thế Giới Thực: tỷ giá ngoại tệ (open.er-api.com), giá Crypto & Vàng quốc tế (CoinGecko/Binance) và khung luật thuế từng quốc gia"
+    "Sửa triệt để lỗi Admin Reset tài khoản người chơi về ban đầu không xóa sạch tiền, đất đai, nhà cửa, ngân hàng, cổ phiếu & công ty",
+    "Chặn hoàn toàn lỗi máy người chơi đang online tự lưu đè ngược tài sản cũ lên Supabase sau khi Admin reset",
+    "Thay hộp thoại confirm() gốc (hay bị chặn trên iPhone PWA) bằng cửa sổ xác nhận trực tiếp ngay trong Trang Quản Trị Admin"
   ]
 }

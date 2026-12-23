@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Admin Đế Chế">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.1.0 PRO</title>
+<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.1.1 PRO</title>
 <style>
   :root {
     --bg: #04070e;
@@ -241,7 +241,7 @@
     <div style="text-align:center; margin-bottom:16px;">
       <div style="font-size:42px;">🛡️</div>
       <div class="xbold tx-xl mt-1">ADMIN CONTROL CENTER</div>
-      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.1.0 PRO</div>
+      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.1.1 PRO</div>
       <div id="gateStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối Supabase...</span></div>
     </div>
     <div class="field">
@@ -292,7 +292,7 @@ const SUPABASE_URL = 'https://ilxzsfctdtikqwamfepx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_29XVWqRk_KfgFYi-Hkle-A_jKJ2prLn';
 const ADMIN_EMAIL  = 'linhdinh063@gmail.com';
 const STORE_KEY    = 'dctc_online_v5_clean';
-const APP_VERSION  = '5.1.0';
+const APP_VERSION  = '5.1.1';
 
 const DEFAULT_GAME_CFG = {
   features: {
@@ -489,17 +489,24 @@ const SB = {
       data: u,
       updated_at: new Date().toISOString()
     };
-    await this.req('game_users?on_conflict=email', 'POST', payload, { 'Prefer': 'resolution=merge-duplicates,return=minimal' });
-    // Also update local game cache if present
+    var res = await this.req('game_users?on_conflict=email', 'POST', payload, { 'Prefer': 'resolution=merge-duplicates,return=representation' });
+    if (!Array.isArray(res) || !res.length) {
+      await this.req('game_users?email=eq.' + encodeURIComponent(u.email), 'PATCH', payload, { 'Prefer': 'return=representation' });
+    }
+    // Update local game cache + trigger cross-tab instant reload on same device
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         var ldb = JSON.parse(raw);
         if (ldb && ldb.accounts) {
           ldb.accounts[u.email] = u;
+          ldb.companies = worldData.companies || ldb.companies || [];
+          ldb.usedMarket = worldData.usedMarket || ldb.usedMarket || [];
+          ldb.condoMarket = worldData.condoMarket || ldb.condoMarket || [];
           localStorage.setItem(STORE_KEY, JSON.stringify(ldb));
         }
       }
+      localStorage.setItem(STORE_KEY + '_adm_ping', String(nowTs));
     } catch (e) {}
     return true;
   },
@@ -747,6 +754,7 @@ function renderTabUsers(users) {
           '<button class="btn btn-xs btn-red" onclick="openCashModal(\'' + esc(u.email) + '\',\'sub\')">➖ Trừ Tiền</button>' +
           '<button class="btn btn-xs btn-red" style="background:#7f1d1d;" onclick="zeroUserCash(\'' + esc(u.email) + '\')">🗑️ Xóa Tiền (0₫)</button>' +
           '<button class="btn btn-xs btn-gold" onclick="openDeepEditor(\'' + esc(u.email) + '\')">⚙️ Quản Trị Sâu</button>' +
+          '<button class="btn btn-xs btn-purple" onclick="resetFullAccount(\'' + esc(u.email) + '\')">🔄 Reset Trắng</button>' +
           '<button class="btn btn-xs btn-purple" onclick="toggleUserRole(\'' + esc(u.email) + '\')">Đổi Quyền</button>' +
           '<button class="btn btn-xs btn-red" onclick="toggleUserBan(\'' + esc(u.email) + '\')">' + (u.banned ? 'Mở Khóa' : 'Khóa TK') + '</button>' +
         '</div>' +
@@ -1124,31 +1132,141 @@ window.saveDeepEditor = async function(email) {
   toast('💾 Đã lưu hồ sơ ' + u.name + ' & ép đồng bộ ngay!', 'ok');
 };
 
-window.resetFullAccount = async function(email) {
+window.resetFullAccount = function(email) {
   var u = usersMap[email]; if (!u) return;
-  if (!confirm('Reset toàn bộ tài sản, ngân hàng, cổ phiếu & công ty của ' + u.name + ' về 500 Triệu ₫?')) return;
-  u.cash = 500000000; u.hp = 100; u.prestige = 0; u.banks = {}; u.portfolio = {};
-  u.garage = []; u.equipped = { vehicle:null, phone:null, jewelry:null, watch:null };
-  u.houses = []; u.lands = []; u.condos = []; u.maOwned = [];
-  u.tax = { due:0, pitDue:0, citDue:0, propDue:0, penalty:0, overdueDays:0, lastDay:'', totalPaid:0, history:[] };
-  u.jail = { until:0, reason:'', bail:0, count:0, history:[] };
-  worldData.companies = (worldData.companies || []).filter(function(c) { return c && c.owner !== email; });
-  await SB.upsertUser(u);
-  addAudit('Reset trắng TK: ' + u.name);
-  await SB.saveWorld();
-  closeModal(); renderPortal();
-  toast('🔄 Đã reset trắng tài khoản ' + u.name + '!', 'ok');
+  openModal(
+    '<div style="text-align:center;">' +
+      '<div style="font-size:40px;">🔄</div>' +
+      '<div class="xbold tx-lg c-red mt-1">XÁC NHẬN RESET TRẮNG TÀI KHOẢN</div>' +
+      '<div class="tx-sm bold mt-1">' + esc(u.name) + ' <span class="muted">(' + esc(u.email) + ')</span></div>' +
+      '<div class="card-inner mt-2 mb-2 tx-xs muted" style="text-align:left; border-color:rgba(244,63,94,0.45);">' +
+        '<div>• Đặt lại <b>Tiền mặt về 500.000.000 ₫</b>, Uy tín về 0, HP về 100%.</div>' +
+        '<div>• Xóa sạch <b>100% Nhà, Biệt thự, Đất nền, Chung cư, Đồ hiệu, Xe, Tủ lạnh</b>.</div>' +
+        '<div>• Xóa sạch <b>Ngân hàng, Tiết kiệm, Dư nợ, Cổ phiếu/Crypto, Thuế, Tù tội</b>.</div>' +
+        '<div>• Xóa sạch <b>Học vấn, Bằng cấp, Nghề nghiệp, Hộ chiếu, Khách sạn</b>.</div>' +
+        '<div>• Giải thể toàn bộ <b>Công ty sở hữu, Cổ phần góp & Tin đăng P2P</b>.</div>' +
+      '</div>' +
+      '<button id="btnExecReset" class="btn btn-red btn-full mb-1" style="padding:12px;" onclick="execResetFullAccount(\'' + esc(email) + '\')">✅ Xác Nhận Reset Trắng Ngay</button>' +
+      '<button class="btn btn-full btn-sm" onclick="closeModal()">Hủy bỏ</button>' +
+    '</div>'
+  );
 };
 
-window.deleteAccountForever = async function(email) {
+window.execResetFullAccount = async function(email) {
+  var oldU = usersMap[email]; if (!oldU) return;
+  var btn = document.getElementById('btnExecReset');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ ĐANG RESET & ĐỒNG BỘ SUPABASE...'; }
+  try {
+    var nowTs = Date.now();
+    var homeC = oldU.homeCountry || 'VN';
+    var fresh = {
+      email: oldU.email,
+      name: oldU.name,
+      passHash: oldU.passHash,
+      role: oldU.email === ADMIN_EMAIL ? 'admin' : (oldU.role || 'user'),
+      banned: false,
+      cash: 500000000,
+      hp: 100,
+      autoEat: true,
+      prestige: 0,
+      homeCountry: homeC,
+      country: homeC,
+      passport: null,
+      flight: null,
+      hotel: null,
+      k12Done: 0,
+      degrees: [],
+      activeEdu: null,
+      banks: {},
+      portfolio: {},
+      watchlist: ['VIC','FPT','BTC','SJC'],
+      fridge: {},
+      garage: [],
+      equipped: { vehicle:null, phone:null, jewelry:null, watch:null },
+      houses: [],
+      lands: [],
+      condos: [],
+      buildingVillas: [],
+      maOwned: [],
+      bills: { kwh:120, water:15, autoPay:true, lastAt:nowTs },
+      friends: [],
+      dms: {},
+      interestLog: { corpDay:{}, corpMonth:{}, walletDay:{}, walletMonth:{}, costDay:{} },
+      interestHistory: [],
+      pendingInterest: 0,
+      lastAccrueAt: nowTs,
+      streak: { count:0, lastDay:'' },
+      quests: { day:'', prog:{}, claimed:{} },
+      bankruptCount: 0,
+      phoenixUnlocked: false,
+      insurance: { corpUntil:0, assetUntil:0, shieldUsedAt:0 },
+      ventureLog: { day:'', count:0, history:[] },
+      career: { employed:false, employer:'', rank:1, exp:0, shiftsDay:'', shiftsCount:0, totalEarned:0 },
+      tax: { due:0, pitDue:0, citDue:0, propDue:0, penalty:0, overdueDays:0, lastDay:'', totalPaid:0, history:[] },
+      jail: { until:0, reason:'', bail:0, count:0, history:[] },
+      createdAt: oldU.createdAt || nowTs,
+      lastSeen: oldU.lastSeen || 0,
+      resetAt: nowTs,
+      adminUpdatedAt: nowTs,
+      adminCashUpdatedAt: nowTs
+    };
+
+    // Clean owned companies, shares held in other companies, and all P2P listings
+    worldData.companies = (worldData.companies || []).filter(function(c) { return c && c.owner !== email; });
+    worldData.companies.forEach(function(c) {
+      if (Array.isArray(c.holders)) {
+        var removedAmt = 0;
+        c.holders = c.holders.filter(function(h) {
+          if (h && h.email === email) { removedAmt += Number(h.amount || 0); return false; }
+          return true;
+        });
+        if (removedAmt > 0) c.capital = Math.max(0, (Number(c.capital) || 0) - removedAmt);
+      }
+    });
+    worldData.usedMarket = (worldData.usedMarket || []).filter(function(x) { return x && x.seller !== email; });
+    worldData.condoMarket = (worldData.condoMarket || []).filter(function(x) { return x && x.seller !== email; });
+
+    usersMap[email] = fresh;
+    await SB.upsertUser(fresh);
+    addAudit('Reset trắng 100% TK: ' + fresh.name + ' (' + email + ')');
+    await SB.saveWorld();
+    closeModal(); renderPortal();
+    toast('🔄 Đã reset trắng 100% tài khoản ' + fresh.name + ' (hiệu lực ngay)!', 'ok');
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = '✅ Xác Nhận Reset Trắng Ngay'; }
+    toast('❌ Lỗi reset lên Supabase: ' + (e && e.message ? e.message : e), 'err');
+  }
+};
+
+window.deleteAccountForever = function(email) {
   if (email === ADMIN_EMAIL) return toast('Không thể xóa Admin gốc!', 'err');
-  if (!confirm('XÓA VĨNH VIỄN tài khoản ' + email + ' khỏi Supabase?')) return;
-  await SB.deleteUser(email);
-  worldData.companies = (worldData.companies || []).filter(function(c) { return c && c.owner !== email; });
-  addAudit('Xóa vĩnh viễn TK: ' + email);
-  await SB.saveWorld();
-  closeModal(); renderPortal();
-  toast('❌ Đã xóa vĩnh viễn ' + email + ' khỏi Supabase!', 'ok');
+  openModal(
+    '<div style="text-align:center;">' +
+      '<div style="font-size:40px;">❌</div>' +
+      '<div class="xbold tx-lg c-red mt-1">XÓA VĨNH VIỄN TÀI KHOẢN?</div>' +
+      '<div class="tx-sm muted mt-1 mb-2">Tài khoản <b>' + esc(email) + '</b> và mọi công ty/tin rao của họ sẽ bị xóa vĩnh viễn khỏi Supabase.</div>' +
+      '<button id="btnExecDel" class="btn btn-red btn-full mb-1" onclick="execDeleteAccountForever(\'' + esc(email) + '\')">🗑️ Xóa Vĩnh Viễn Ngay</button>' +
+      '<button class="btn btn-full btn-sm" onclick="closeModal()">Hủy</button>' +
+    '</div>'
+  );
+};
+
+window.execDeleteAccountForever = async function(email) {
+  var btn = document.getElementById('btnExecDel');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ ĐANG XÓA...'; }
+  try {
+    await SB.deleteUser(email);
+    worldData.companies = (worldData.companies || []).filter(function(c) { return c && c.owner !== email; });
+    worldData.usedMarket = (worldData.usedMarket || []).filter(function(x) { return x && x.seller !== email; });
+    worldData.condoMarket = (worldData.condoMarket || []).filter(function(x) { return x && x.seller !== email; });
+    addAudit('Xóa vĩnh viễn TK: ' + email);
+    await SB.saveWorld();
+    closeModal(); renderPortal();
+    toast('❌ Đã xóa vĩnh viễn ' + email + ' khỏi Supabase!', 'ok');
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = '🗑️ Xóa Vĩnh Viễn Ngay'; }
+    toast('❌ Lỗi xóa tài khoản: ' + (e && e.message ? e.message : e), 'err');
+  }
 };
 
 window.toggleUserRole = async function(email) {
