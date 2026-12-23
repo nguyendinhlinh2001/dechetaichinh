@@ -1,9 +1,12 @@
 {
-  "version": "4.6.3",
-  "build": 463,
-  "releaseDate": "2026-12-22",
+  "version": "5.1.0",
+  "build": 510,
+  "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Bổ sung bộ Logo chính thức (Đế Chế VNĐ — Vương Miện Vàng) cho màn hình chính iPhone (apple-touch-icon), Android PWA (icon-192, icon-512) và màn hình đăng nhập"
+    "Bất Động Sản P2P: xây chung cư rồi đăng bán từng căn hộ hoặc bán trọn cả tòa chung cư cho người chơi khác; thêm mua đất nền tự xây Nhà ở & Biệt thự",
+    "Giá điện EVN 6 bậc, nước sạch, mạng Internet cáp quang, phí quản lý & sinh hoạt phí chuẩn 100% đời thực tại cả Việt Nam và nước ngoài",
+    "Bắt buộc chọn Đất nước sinh sống khi đăng ký/định cư; sang nước ngoài bắt buộc thuê Khách sạn (miễn thuê nếu sở hữu nhà tại nước đó)",
+    "Đồng bộ Live trực tiếp với Thế Giới Thực: tỷ giá ngoại tệ (open.er-api.com), giá Crypto & Vàng quốc tế (CoinGecko/Binance) và khung luật thuế từng quốc gia"
   ]
 }
