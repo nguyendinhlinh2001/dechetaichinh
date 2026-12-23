@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="5.1.3">
+<meta name="app-version" content="5.2.0">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.1.3 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.2.0 PRO (Light Edition)</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -353,7 +353,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v5.1.3 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v5.2.0 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -422,7 +422,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v5.1.3 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v5.2.0 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -453,7 +453,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v5.1.3 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v5.2.0 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -479,7 +479,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v5.1.3 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v5.2.0 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -561,7 +561,7 @@
   }
   .mg-card-bj.red { color: #dc2626; }
 
-  /* ==================== 10. v5.1.3 PRO: FLOATING WORLD CHAT ==================== */
+  /* ==================== 10. v5.2.0 PRO: FLOATING WORLD CHAT ==================== */
   #wcFab {
     position: fixed; right: 14px; bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     z-index: 560; width: 50px; height: 50px; border-radius: 50%;
@@ -621,7 +621,7 @@
     border-top: 1px solid var(--border); display: flex; gap: 6px; align-items: center;
   }
 
-  /* ==================== 11. v5.1.3 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
+  /* ==================== 11. v5.2.0 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
   :root {
     --bg: #04070e;
     --bg-2: #0a101d;
@@ -972,7 +972,7 @@
     backdrop-filter: blur(12px);
   }
 
-  /* ==================== 12. v5.1.3 PRO: iOS SAFARI / PWA FIXED-BAR VIEWPORT LOCK ==================== */
+  /* ==================== 12. v5.2.0 PRO: iOS SAFARI / PWA FIXED-BAR VIEWPORT LOCK ==================== */
   html, body {
     height: auto !important;
     min-height: 100% !important;
@@ -1008,9 +1008,327 @@
     -webkit-transform: translate3d(0, 0, 0);
     transform: translate3d(0, 0, 0);
   }
+
+  /* ==================== 13. v5.2.0 PRO: CLEAN LIGHT FINTECH OVERHAUL & SINGLE ≡ MENU ==================== */
+  .fb-dock { display: none !important; height: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+  #appShell {
+    padding-top: calc(66px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #wcFab {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+  }
+  #livePill {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+  }
+  .top-header { padding-left: 8px !important; padding-right: 8px !important; gap: 5px !important; }
+  .top-header .hp-pill { padding: 4px 7px !important; font-size: 10.5px !important; }
+  .top-header .cash-pill { padding: 4px 8px !important; font-size: 11px !important; }
+  .top-header .nap-pill { padding: 4px 8px !important; font-size: 11px !important; }
+  .menu-equiv-btn {
+    width: 38px; height: 38px; border-radius: 11px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(20,29,48,0.85); color: #f8fafc;
+    font-size: 21px; font-weight: 800; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; padding: 0;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .menu-equiv-btn:active { transform: scale(0.94); }
+  .hp-pill.hp-danger { border-color: #ef4444 !important; color: #f87171 !important; }
+
+  /* Left Slide-Over Navigation Drawer (Native ≡ Experience) */
+  #menuDrawer {
+    top: 0 !important; left: 0 !important; right: auto !important; bottom: 0 !important;
+    width: min(86vw, 336px) !important; max-height: 100vh !important; height: 100vh !important;
+    border-radius: 0 22px 22px 0 !important;
+    border-top: none !important;
+    border-right: 1px solid var(--border) !important;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 12px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 12px 0 40px rgba(15, 23, 42, 0.25) !important;
+    animation: slideDrawerIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes slideDrawerIn {
+    from { transform: translateX(-28px); opacity: 0.7; }
+    to   { transform: translateX(0); opacity: 1; }
+  }
+  #menuDrawer .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #menuDrawer .menu-tile {
+    flex-direction: row !important; align-items: center !important;
+    text-align: left !important; padding: 9px 10px !important; gap: 9px !important;
+  }
+  #menuDrawer .menu-ico { width: 32px !important; height: 32px !important; font-size: 16px !important; }
+  #menuDrawer .menu-ttl { font-size: 12px !important; -webkit-line-clamp: 1 !important; }
+  #menuDrawer .menu-sub { font-size: 10px !important; }
+
+  /* ---------- CLEAN LIGHT FINTECH THEME (DEFAULT) ---------- */
+  body.theme-light {
+    --bg: #F1F5F9;
+    --bg-2: #F8FAFC;
+    --card: #FFFFFF;
+    --card-inner: #F8FAFC;
+    --border: #E2E8F0;
+    --gold: #D97706;
+    --gold-hi: #B45309;
+    --gold-lo: #92400E;
+    --gold-border: rgba(217, 119, 6, 0.36);
+    --text: #0F172A;
+    --muted: #64748B;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #2563EB;
+    --purple: #7C3AED;
+    --pink: #DB2777;
+    background-color: #F1F5F9 !important;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 10% -5%, rgba(37, 99, 235, 0.08), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 95% 5%, rgba(5, 150, 105, 0.07), transparent 55%),
+      radial-gradient(ellipse 65% 40% at 50% 105%, rgba(217, 119, 6, 0.06), transparent 60%) !important;
+    color: #0F172A !important;
+  }
+  body.theme-light #appShell { background: transparent !important; color: #0F172A !important; }
+  body.theme-light #authScreen {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.14), transparent 45%),
+      radial-gradient(circle at 82% 88%, rgba(5, 150, 105, 0.12), transparent 45%),
+      #F1F5F9 !important;
+    color: #0F172A !important;
+  }
+  body.theme-light .auth-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10) !important;
+  }
+  body.theme-light .auth-switch {
+    background: #F1F5F9 !important;
+    border: 1px solid #E2E8F0 !important;
+  }
+  body.theme-light .auth-tab { color: #64748B !important; }
+  body.theme-light .auth-tab.active {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.26) !important;
+  }
+  body.theme-light .top-header {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+    color: #0F172A !important;
+  }
+  body.theme-light .menu-equiv-btn {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+  }
+  body.theme-light .hp-pill {
+    background: #ECFDF5 !important;
+    border: 1px solid #A7F3D0 !important;
+    color: #047857 !important;
+  }
+  body.theme-light .hp-pill.hp-danger {
+    background: #FEF2F2 !important;
+    border-color: #FECACA !important;
+    color: #DC2626 !important;
+  }
+  body.theme-light .cash-pill {
+    background: #FFFBEB !important;
+    border: 1px solid #FCD34D !important;
+    color: #B45309 !important;
+  }
+  body.theme-light .nap-pill {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25) !important;
+  }
+  body.theme-light .adm-quick-pill {
+    background: #FEF2F2 !important;
+    border: 1px solid #FECACA !important;
+    color: #DC2626 !important;
+  }
+  body.theme-light .card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+    color: #0F172A !important;
+  }
+  body.theme-light .card-gold {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 55%, #EFF6FF 100%) !important;
+    border: 1px solid #FCD34D !important;
+    box-shadow: 0 4px 16px rgba(217, 119, 6, 0.09) !important;
+    color: #0F172A !important;
+  }
+  body.theme-light .card-gold::before {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.14), transparent 68%) !important;
+  }
+  body.theme-light .card-inner {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+  }
+  body.theme-light .btn {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+  body.theme-light .btn-gold {
+    background: linear-gradient(135deg, #F59E0B, #D97706) !important;
+    border: none !important; color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25) !important;
+  }
+  body.theme-light .btn-green {
+    background: linear-gradient(135deg, #10B981, #059669) !important;
+    border: none !important; color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22) !important;
+  }
+  body.theme-light .btn-cyan {
+    background: linear-gradient(135deg, #3B82F6, #2563EB) !important;
+    border: none !important; color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22) !important;
+  }
+  body.theme-light .btn-purple {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED) !important;
+    border: none !important; color: #FFFFFF !important;
+  }
+  body.theme-light .btn-red {
+    background: linear-gradient(135deg, #EF4444, #DC2626) !important;
+    border: none !important; color: #FFFFFF !important;
+  }
+  body.theme-light .input,
+  body.theme-light .select,
+  body.theme-light .textarea {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+  body.theme-light .input:focus,
+  body.theme-light .select:focus,
+  body.theme-light .textarea:focus {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+  }
+  body.theme-light .pill {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #475569 !important;
+  }
+  body.theme-light .pill.active {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+  }
+  body.theme-light .b-gold { background: #FEF3C7 !important; color: #92400E !important; border-color: #FCD34D !important; }
+  body.theme-light .b-green { background: #D1FAE5 !important; color: #065F46 !important; border-color: #6EE7B7 !important; }
+  body.theme-light .b-red { background: #FEE2E2 !important; color: #991B1B !important; border-color: #FCA5A5 !important; }
+  body.theme-light .b-cyan { background: #DBEAFE !important; color: #1E40AF !important; border-color: #93C5FD !important; }
+  body.theme-light .b-purple { background: #EDE9FE !important; color: #5B21B6 !important; border-color: #C4B5FD !important; }
+  body.theme-light .b-pink { background: #FCE7F3 !important; color: #9D174D !important; border-color: #F9A8D4 !important; }
+  body.theme-light .rank-pill { background: #FEF3C7 !important; color: #92400E !important; border-color: #F59E0B !important; }
+  body.theme-light .phoenix-pill { background: #FFEDD5 !important; color: #9A3412 !important; border-color: #FB923C !important; }
+  body.theme-light .prog-track, body.theme-light .risk-meter, body.theme-light .alloc-bar { background: #E2E8F0 !important; }
+  body.theme-light .quest-row { background: #F8FAFC !important; border-color: #E2E8F0 !important; }
+  body.theme-light .quest-row.done { background: #ECFDF5 !important; border-color: #6EE7B7 !important; }
+  body.theme-light .streak-day { background: #F8FAFC !important; border-color: #E2E8F0 !important; color: #64748B !important; }
+  body.theme-light .streak-day.claimed { background: #D1FAE5 !important; border-color: #10B981 !important; color: #065F46 !important; }
+  body.theme-light .streak-day.today { background: #FEF3C7 !important; border-color: #D97706 !important; color: #92400E !important; }
+  body.theme-light .port-chip { background: #F8FAFC !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+  body.theme-light .port-chip.sel { background: #EFF6FF !important; border-color: #2563EB !important; }
+  body.theme-light .macro-ticker { background: #FFFFFF !important; border-color: #BFDBFE !important; color: #0F172A !important; box-shadow: 0 2px 8px rgba(15,23,42,0.04) !important; }
+  body.theme-light .macro-ticker.bull { background: #ECFDF5 !important; border-color: #6EE7B7 !important; }
+  body.theme-light .macro-ticker.bear { background: #FEF2F2 !important; border-color: #FCA5A5 !important; }
+  body.theme-light .venture-card { background: #FFFFFF !important; border-color: #E2E8F0 !important; }
+  body.theme-light .chart-box { background: #FFFFFF !important; border-color: #E2E8F0 !important; }
+  body.theme-light .ohlc-bar { background: #F8FAFC !important; border: 1px solid #E2E8F0 !important; color: #0F172A !important; }
+  body.theme-light .pkg-card { background: #F8FAFC !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+  body.theme-light .pkg-card.sel { background: #FFFBEB !important; border-color: #D97706 !important; }
+  body.theme-light .ceo-flex-card { background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 55%, #FFFBEB 100%) !important; border-color: #D97706 !important; color: #0F172A !important; }
+  body.theme-light #menuBackdrop { background: rgba(15, 23, 42, 0.36) !important; }
+  body.theme-light #menuDrawer { background: #FFFFFF !important; color: #0F172A !important; border-right: 1px solid #E2E8F0 !important; }
+  body.theme-light .menu-tile { background: #F8FAFC !important; border-color: #E2E8F0 !important; color: #0F172A !important; }
+  body.theme-light .menu-tile:active { background: #EFF6FF !important; border-color: #2563EB !important; }
+  body.theme-light #modalOverlay { background: rgba(15, 23, 42, 0.42) !important; }
+  body.theme-light .modal-box { background: #FFFFFF !important; border-color: #CBD5E1 !important; color: #0F172A !important; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18) !important; }
+  body.theme-light .toast { background: #0F172A !important; color: #FFFFFF !important; border-color: #334155 !important; }
+  body.theme-light .toast.ok { background: #059669 !important; color: #FFFFFF !important; border-color: #059669 !important; border-right-color: #A7F3D0 !important; }
+  body.theme-light .toast.err { background: #DC2626 !important; color: #FFFFFF !important; border-color: #DC2626 !important; border-right-color: #FECACA !important; }
+  body.theme-light .cash-float { background: #FFFFFF !important; border-color: #059669 !important; color: #059669 !important; box-shadow: 0 4px 14px rgba(15,23,42,0.12) !important; }
+  body.theme-light .cash-float.neg { border-color: #DC2626 !important; color: #DC2626 !important; }
+  body.theme-light #livePill { background: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14) !important; }
+  body.theme-light #livePill.danger { background: #FEF2F2 !important; color: #991B1B !important; border-color: #EF4444 !important; }
+  body.theme-light .lp-fold { background: #E2E8F0 !important; color: #0F172A !important; }
+  body.theme-light #updateBar { background: #FFFFFF !important; color: #0F172A !important; border-color: #D97706 !important; box-shadow: 0 10px 28px rgba(15,23,42,0.14) !important; }
+  body.theme-light .upd-list li { color: #334155 !important; }
+  body.theme-light #wcFab { background: linear-gradient(135deg, #2563EB, #1D4ED8) !important; border-color: #FFFFFF !important; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36) !important; }
+  body.theme-light #wcOverlay { background: rgba(15, 23, 42, 0.42) !important; }
+  body.theme-light #wcPanel { background: #FFFFFF !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+  body.theme-light .wc-hdr, body.theme-light .wc-foot { background: #F8FAFC !important; border-color: #E2E8F0 !important; }
+  body.theme-light .wc-pin { background: #FFFBEB !important; color: #92400E !important; border-color: #FCD34D !important; }
+  body.theme-light .wc-msg { background: #F8FAFC !important; border-color: #E2E8F0 !important; color: #0F172A !important; }
+  body.theme-light .wc-msg.me { background: #EFF6FF !important; border-color: #93C5FD !important; }
+  body.theme-light .wc-msg.event { background: #FFFBEB !important; border-color: #FCD34D !important; }
+  body.theme-light .mg-cell { background: #F1F5F9 !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
+  body.theme-light .mg-lane { background: #F8FAFC !important; border-color: #CBD5E1 !important; }
+  body.theme-light .mg-slot { background: #F8FAFC !important; border-color: #CBD5E1 !important; }
+  body.theme-light .switch .slider { background: #CBD5E1 !important; border-color: transparent !important; }
+  body.theme-light .switch input:checked + .slider { background: #10B981 !important; }
+  body.theme-light .danger-banner { color: #FFFFFF !important; }
+  body.theme-light .danger-banner .muted { color: #FEE2E2 !important; }
+
+  /* ---------- v5.2.0 EDU, CERTIFICATES & JOB MATCHING UI ---------- */
+  .edu-subj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
+  @media (max-width: 390px) { .edu-subj-grid { grid-template-columns: 1fr; } }
+  .edu-step { border: 1px solid var(--border); background: var(--card-inner); border-radius: 13px; padding: 11px 12px; margin-bottom: 8px; }
+  .edu-step.done { border-color: rgba(5, 150, 105, 0.45); background: rgba(5, 150, 105, 0.06); }
+  .edu-qopt {
+    display: block; width: 100%; text-align: left;
+    padding: 10px 12px; border-radius: 11px; margin-bottom: 6px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .edu-qopt.sel { border-color: var(--cyan); background: rgba(37, 99, 235, 0.10); color: var(--cyan); }
+  .cert-card {
+    border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    border: 2px solid #F59E0B;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 55%, #EFF6FF 100%);
+    color: #0F172A; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.10);
+  }
+  body.theme-dark .cert-card {
+    background: linear-gradient(135deg, rgba(42,30,10,0.92), rgba(15,23,42,0.95));
+    color: #F8FAFC;
+  }
+  .cert-card.school {
+    border-color: #2563EB;
+    background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 60%, #ECFDF5 100%);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.09);
+  }
+  body.theme-dark .cert-card.school {
+    background: linear-gradient(135deg, rgba(14,34,66,0.92), rgba(15,23,42,0.95));
+  }
+  .cert-card.skill {
+    border-color: #059669;
+    background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 60%, #EFF6FF 100%);
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.09);
+  }
+  body.theme-dark .cert-card.skill {
+    background: linear-gradient(135deg, rgba(6,48,36,0.92), rgba(15,23,42,0.95));
+  }
+  .cert-seal {
+    width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+    background: #FEF3C7; border: 2px solid #D97706;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .cert-card.school .cert-seal { background: #DBEAFE; border-color: #2563EB; }
+  .cert-card.skill .cert-seal { background: #D1FAE5; border-color: #059669; }
+
 </style>
 </head>
-<body>
+<body class="theme-light">
 
 <div id="toastWrap"></div>
 <div id="updateBar" class="hidden"></div>
@@ -1023,7 +1341,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.1.3 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.2.0 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -1091,10 +1409,11 @@
 <!-- ==================== APP SHELL ==================== -->
 <div id="appShell" class="hidden">
   <header class="top-header">
+    <button id="hdrMenuBtn" class="menu-equiv-btn" type="button" onclick="toggleMenu(true)" aria-label="Mở menu điều hướng">≡</button>
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.1.3</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.2.0</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -1112,6 +1431,7 @@
     <section id="view-bank" class="view-sec"></section>
     <section id="view-world" class="view-sec"></section>
     <section id="view-edu" class="view-sec"></section>
+    <section id="view-degrees" class="view-sec"></section>
     <section id="view-topup" class="view-sec"></section>
     <section id="view-shop" class="view-sec"></section>
     <section id="view-corp" class="view-sec"></section>
@@ -1131,7 +1451,7 @@
   <div id="livePill" class="hidden" onclick="onLivePillClick()"></div>
   <button id="wcFab" title="Kênh Chat Thế Giới" onclick="openWorldChat()">🌍<span id="wcFabBadge" class="hidden">0</span></button>
 
-  <nav class="fb-dock">
+  <nav class="fb-dock hidden" aria-hidden="true">
     <button id="dock-home" class="dock-btn active" onclick="goView('home')"><span class="ico">🏠</span><span>Trang chủ</span></button>
     <button id="dock-market" class="dock-btn" onclick="goView('market')"><span class="ico">📈</span><span>Thị trường</span></button>
     <button id="dock-bank" class="dock-btn" onclick="goView('bank')"><span class="ico">🏦</span><span>Ngân hàng</span></button>
@@ -1144,10 +1464,9 @@
 <!-- MENU FOLDER DRAWER -->
 <div id="menuBackdrop" class="hidden" onclick="toggleMenu(false)"></div>
 <div id="menuDrawer" class="hidden">
-  <div class="menu-handle"></div>
-  <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v5.1.3</span></div>
-    <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
+  <div class="row-between mb-2" style="padding-bottom:8px; border-bottom:1px solid var(--border);">
+    <div><div class="xbold tx-md">≡ Menu Điều Hướng</div><div class="tx-xs muted">Đế Chế Tài Chính <span class="badge b-green">v5.2.0</span></div></div>
+    <button class="btn btn-xs" onclick="toggleMenu(false)">✕</button>
   </div>
   <div id="menuContent"></div>
 </div>
@@ -1749,6 +2068,10 @@ function migrateAccount(a) {
   if (!a.career) a.career = { employed: false, employer: '', rank: 1, exp: 0, shiftsDay: '', shiftsCount: 0, totalEarned: 0 };
   if (!a.tax) a.tax = { due: 0, pitDue: 0, citDue: 0, propDue: 0, penalty: 0, overdueDays: 0, lastDay: '', totalPaid: 0, history: [] };
   if (!a.jail) a.jail = { until: 0, reason: '', bail: 0, count: 0, history: [] };
+  if (!Array.isArray(a.certs)) a.certs = [];
+  if (!Array.isArray(a.degreeRecords)) a.degreeRecords = [];
+  if (!a.eduProgress || typeof a.eduProgress !== 'object') a.eduProgress = { lessonDoneFor: 0, practiceDoneFor: 0 };
+  if (typeof window.syncDegreeRecords === 'function') window.syncDegreeRecords(a);
   return a;
 }
 
@@ -1815,7 +2138,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v5.1.3 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v5.2.0 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1951,7 +2274,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.1.3 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.2.0 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -2181,7 +2504,7 @@ window.goView = function(v) {
   document.querySelectorAll('.dock-btn').forEach(function(b){ b.classList.remove('active'); });
   const dock = document.getElementById('dock-' + v);
   if (dock) dock.classList.add('active');
-  else document.getElementById('dock-menu').classList.add('active');
+  else { const _dm = document.getElementById('dock-menu'); if (_dm) _dm.classList.add('active'); }
   window.scrollTo(0, 0);
   renderCurrentView();
 };
@@ -2194,7 +2517,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '5.1.3';
+  const ver = window.APP_VERSION || '5.2.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -2202,35 +2525,48 @@ function renderMenu() {
       (sub ? '<div class="menu-sub">' + sub + '</div>' : '') +
     '</button>';
   }
+  if (typeof window.syncDegreeRecords === 'function') window.syncDegreeRecords(u);
+  const _degCnt = Array.isArray(u.degreeRecords) ? u.degreeRecords.length : 0;
+  const _k12 = Number(u.k12Done) || 0;
+  const _isLight = document.body.classList.contains('theme-light');
   document.getElementById('menuContent').innerHTML =
+    '<div class="menu-sec-lbl">Điều hướng chính</div>' +
+    '<div class="menu-grid mb-1">' +
+      tile('🏠','rgba(37,99,235,0.12)','Trang Chủ','Tổng quan',"goView('home')") +
+      tile('📈','rgba(5,150,105,0.14)','Thị Trường','Live & Margin',"goView('market')") +
+      tile('🏦','rgba(217,119,6,0.14)','Ngân Hàng','TK & Điện',"goView('bank')") +
+      tile('🏢','rgba(37,99,235,0.12)','Công Ty','195 nước',"corpSub='my';goView('corp')") +
+      tile('🎓','rgba(37,99,235,0.16)','Học Tập',(_k12>=12?'Cổng ĐH+':'Lớp '+(_k12+1)+'/12'),"goView('edu')") +
+      tile('📜','rgba(217,119,6,0.18)','Bằng Cấp',_degCnt + ' văn bằng',"goView('degrees')") +
+      tile('👔','rgba(5,150,105,0.16)','Xin Việc','Đối chiếu bằng',"corpSub='career';goView('corp')") +
+      tile('🎮','rgba(124,58,237,0.14)','Mini Games','8 trò giải trí',"goView('games')") +
+    '</div>' +
     '<div class="menu-sec-lbl">Tài sản & Đời sống</div>' +
-    '<div class="menu-grid">' +
-      tile('💎','rgba(245,158,11,0.22)','Nạp SePay','10k→10Tỷ',"goView('topup')") +
-      tile('🛒','rgba(168,85,247,0.22)','Cửa Hàng','77 vật phẩm',"goView('shop')") +
-      tile('🍔','rgba(16,185,129,0.22)','Siêu Thị','108 món ăn',"goView('food')") +
-      tile('🏢','rgba(245,158,11,0.18)','Công Ty','195 nước',"goView('corp')") +
-      tile('🏙️','rgba(6,182,212,0.2)','Nhà & Đất','Chung cư/M&A',"goView('estate')") +
-      tile('⚖️','rgba(239,68,68,0.22)','Phá Sản','Nợ & Bảo hiểm',"riskSub='health';goView('risk')") +
-      tile('🎲','rgba(245,158,11,0.24)','Thương Vụ','Liều x2–x5',"riskSub='venture';goView('risk')") +
-      tile('👔','rgba(59,130,246,0.24)','Việc Làm','8 cấp chức vụ',"corpSub='career';goView('corp')") +
-      tile('🏛️','rgba(239,68,68,0.20)','Đóng Thuế','TNCN & TNDN',"goView('tax')") +
-      tile('🎮','rgba(168,85,247,0.28)','Mini Games','8 trò giải trí',"goView('games')") +
-      tile('🏙️','rgba(14,165,233,0.26)','Toàn Cảnh','Tỉnh & TP',"goView('city')") +
-      tile('⛓️','rgba(239,68,68,0.26)','Trại Giam','Đi tù & Án',"goView('jail')") +
+    '<div class="menu-grid mb-1">' +
+      tile('💎','rgba(217,119,6,0.16)','Nạp SePay','10k→10Tỷ',"goView('topup')") +
+      tile('🛒','rgba(124,58,237,0.14)','Cửa Hàng','77 vật phẩm',"goView('shop')") +
+      tile('🍔','rgba(5,150,105,0.14)','Siêu Thị','108 món ăn',"goView('food')") +
+      tile('🏙️','rgba(2,132,199,0.14)','Nhà & Đất','Chung cư/P2P',"goView('estate')") +
+      tile('🏛️','rgba(220,38,38,0.12)','Đóng Thuế','TNCN & TNDN',"goView('tax')") +
+      tile('⚖️','rgba(220,38,38,0.12)','Phá Sản','Nợ & Bảo hiểm',"riskSub='health';goView('risk')") +
+      tile('🎲','rgba(217,119,6,0.16)','Thương Vụ','Liều x2–x5',"riskSub='venture';goView('risk')") +
+      tile('🛰️','rgba(14,165,233,0.14)','Toàn Cảnh','Tỉnh & TP',"goView('city')") +
+      tile('⛓️','rgba(220,38,38,0.16)','Trại Giam','Án & Bảo lãnh',"goView('jail')") +
     '</div>' +
     '<div class="menu-sec-lbl">Cộng đồng Online</div>' +
-    '<div class="menu-grid">' +
-      tile('🤝','rgba(236,72,153,0.2)','Bạn Bè','Chat 1-1',"goView('friends')") +
-      tile('🏆','rgba(245,158,11,0.2)','BXH & Chat','Đấu giá',"goView('community')") +
-      tile('🛂','rgba(99,102,241,0.2)','Hộ Chiếu','Bay 195 nước',"goView('world')") +
+    '<div class="menu-grid mb-1">' +
+      tile('🤝','rgba(219,39,119,0.14)','Bạn Bè','Chat & BL tù',"goView('friends')") +
+      tile('🏆','rgba(217,119,6,0.14)','BXH & Chat','Đấu giá',"goView('community')") +
+      tile('🛂','rgba(79,70,229,0.14)','Hộ Chiếu','Bay 197 nước',"goView('world')") +
     '</div>' +
     '<div class="menu-sec-lbl">Hệ thống</div>' +
     '<div class="menu-grid">' +
-      tile('👤','rgba(148,163,184,0.2)','Hồ Sơ CEO','Đổi MK',"openProfileModal()") +
-      tile('🎧','rgba(6,182,212,0.22)','Hỗ Trợ','Zalo 24/7',"goView('support')") +
-      tile('🔄','rgba(16,185,129,0.2)','Đồng Bộ','Supabase',"manualSync()") +
-      tile('🚀','rgba(245,158,11,0.22)','Phiên Bản','v' + esc(ver),'openVersionModal()') +
-      (u.role === 'admin' ? tile('🛡️','rgba(239,68,68,0.25)','Admin','Toàn quyền',"goView('admin')") : '') +
+      tile('👤','rgba(100,116,139,0.14)','Hồ Sơ CEO','Đổi MK',"openProfileModal()") +
+      tile((_isLight?'🌙':'☀️'),'rgba(100,116,139,0.16)',(_isLight?'Nền Tối':'Nền Sáng'),(_isLight?'Đang: Sáng':'Đang: Tối'),"toggleAppTheme()") +
+      tile('🎧','rgba(2,132,199,0.14)','Hỗ Trợ','Zalo 24/7',"goView('support')") +
+      tile('🔄','rgba(5,150,105,0.14)','Đồng Bộ','Supabase',"manualSync()") +
+      tile('🚀','rgba(217,119,6,0.14)','Phiên Bản','v' + esc(ver),'openVersionModal()') +
+      (u.role === 'admin' ? tile('🛡️','rgba(220,38,38,0.16)','Admin','Toàn quyền',"goView('admin')") : '') +
     '</div>';
 }
 
@@ -2285,8 +2621,9 @@ function updateHeaderAndPill() {
   document.getElementById('hdrClock').textContent = clk.time + ' • 1:1';
   const hpBtn = document.getElementById('hdrHpBtn');
   hpBtn.textContent = (u.hp < 25 ? '🩸 ' : '❤️ ') + Math.round(u.hp) + '%';
-  hpBtn.style.borderColor = u.hp < 25 ? '#ef4444' : 'rgba(148,163,184,0.2)';
-  hpBtn.style.color = u.hp < 25 ? '#f87171' : '#f8fafc';
+  hpBtn.style.borderColor = '';
+  hpBtn.style.color = '';
+  hpBtn.classList.toggle('hp-danger', u.hp < 25);
   document.getElementById('hdrCashBtn').textContent = fmtVND(u.cash);
 
   const pill = document.getElementById('livePill');
@@ -2321,7 +2658,7 @@ function updateHeaderAndPill() {
     pill.dataset.act = 'world';
   } else if (u.activeEdu && u.activeEdu.type === 'k12' && u.activeEdu.end <= Date.now()) {
     pill.classList.remove('hidden');
-    pill.textContent = '📝 Học xong ' + u.activeEdu.label + ' • Bấm làm Bài Kiểm Tra Lên Lớp!';
+    pill.textContent = '📝 Học xong ' + u.activeEdu.label + ' • Bấm làm Bài Tập & Kiểm Tra!';
     pill.dataset.act = 'edu';
   } else if (u.activeEdu && u.activeEdu.end > Date.now()) {
     pill.classList.remove('hidden');
@@ -2370,19 +2707,27 @@ setInterval(function() {
     if (u.activeEdu.type === 'k12') {
       if (!u.activeEdu.notified) {
         u.activeEdu.notified = true;
+        if (!u.eduProgress) u.eduProgress = { lessonDoneFor: 0, practiceDoneFor: 0 };
+        u.eduProgress.lessonDoneFor = Math.max(Number(u.eduProgress.lessonDoneFor) || 0, Number(u.activeEdu.grade) || 0);
         saveDB();
-        toast('📝 Đã học xong ' + u.activeEdu.label + '! Vào Học Tập để làm Bài Kiểm Tra Lên Lớp!', 'ok');
+        toast('📝 Đã học xong ' + u.activeEdu.label + '! Vào Học Tập để làm bài tập & kiểm tra lên lớp!', 'ok');
         if (curView === 'edu' || curView === 'home') renderCurrentView();
       }
+    } else if (u.activeEdu.type === 'v520_uni' || u.activeEdu.type === 'v520_cert') {
+      if (typeof window.completeV520EduProgram === 'function') {
+        window.completeV520EduProgram(u);
+      }
     } else {
+      if (!Array.isArray(u.degrees)) u.degrees = [];
       if (u.degrees.indexOf(u.activeEdu.id) < 0) u.degrees.push(u.activeEdu.id);
+      if (typeof window.syncDegreeRecords === 'function') window.syncDegreeRecords(u);
       toast('🎓 Hoàn thành: ' + u.activeEdu.label + '!', 'ok');
       u.activeEdu = null; saveDB();
-      if (curView === 'edu' || curView === 'home') renderCurrentView();
+      if (curView === 'edu' || curView === 'degrees' || curView === 'home') renderCurrentView();
     }
   }
   if (tickCount % 45 === 0 && u.hp > 0) { u.hp = Math.max(0, u.hp - 1); checkAutoEat(u); saveDB(); }
-  // v5.1.3 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
+  // v5.2.0 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
   updateHeaderAndPill();
 }, 1000);
 
@@ -2397,7 +2742,7 @@ setInterval(function() {
 /* ==================== 8. VIEW RENDERERS ==================== */
 function renderCurrentView() {
   const map = {
-    home:renderHome, market:renderMarket, bank:renderBank, world:renderWorld, edu:renderEdu,
+    home:renderHome, market:renderMarket, bank:renderBank, world:renderWorld, edu:renderEdu, degrees:function(){ if (typeof window.renderDegrees === 'function') window.renderDegrees(); },
     topup:renderTopup, shop:renderShop, corp:renderCorp, food:renderFood, estate:renderEstate,
     friends:renderFriends, community:renderCommunity, support:renderSupport, risk:function(){ if (typeof window.renderRisk === 'function') window.renderRisk(); }, tax:function(){ if (typeof window.renderTax === 'function') window.renderTax(); }, games:function(){ if (typeof window.renderMiniGames === 'function') window.renderMiniGames(); }, jail:function(){ if (typeof window.renderJail === 'function') window.renderJail(); }, city:function(){ if (typeof window.renderCityAerial === 'function') window.renderCityAerial(); }, admin:renderAdmin
   };
@@ -2408,7 +2753,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v5.1.3 PRO DASHBOARD) ---
+// --- 8.1 HOME (v5.2.0 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -2858,7 +3203,8 @@ function drawMarketChart() {
   if (maxP === minP) { maxP += 100; minP -= 100; }
   const yOf = function(p){ return padT + (1 - (p - minP) / (maxP - minP)) * chartH; };
 
-  ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+  const _isLightChart = document.body.classList.contains('theme-light');
+  ctx.strokeStyle = _isLightChart ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.12)'; ctx.fillStyle = _isLightChart ? '#475569' : '#94a3b8'; ctx.font = '10px monospace';
   for (let i = 0; i <= 4; i++) {
     const y = padT + (chartH / 4) * i, p = maxP - (maxP - minP) * (i / 4);
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(chartW, y); ctx.stroke();
@@ -2893,16 +3239,16 @@ function drawMarketChart() {
     ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
     ctx.lineTo((data.length-1)*step+step/2, padT+chartH); ctx.lineTo(step/2, padT+chartH); ctx.closePath();
     const g = ctx.createLinearGradient(0, padT, 0, padT + chartH);
-    g.addColorStop(0, up ? 'rgba(16,185,129,0.32)' : 'rgba(239,68,68,0.32)'); g.addColorStop(1, 'rgba(7,11,20,0)');
+    g.addColorStop(0, up ? (_isLightChart ? 'rgba(5,150,105,0.22)' : 'rgba(16,185,129,0.32)') : (_isLightChart ? 'rgba(220,38,38,0.20)' : 'rgba(239,68,68,0.32)')); g.addColorStop(1, _isLightChart ? 'rgba(255,255,255,0)' : 'rgba(7,11,20,0)');
     ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 1;
   }
   const curY = yOf(m.price);
-  ctx.setLineDash([4,3]); ctx.strokeStyle = '#fbbf24';
+  ctx.setLineDash([4,3]); ctx.strokeStyle = _isLightChart ? '#d97706' : '#fbbf24';
   ctx.beginPath(); ctx.moveTo(0, curY); ctx.lineTo(chartW, curY); ctx.stroke(); ctx.setLineDash([]);
   const idx = crosshairIdx >= 0 ? crosshairIdx : data.length - 1, pt = data[idx];
   if (crosshairIdx >= 0) {
     const cx = idx * step + step / 2;
-    ctx.strokeStyle = 'rgba(248,250,252,0.45)'; ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + chartH); ctx.stroke();
+    ctx.strokeStyle = _isLightChart ? 'rgba(15,23,42,0.35)' : 'rgba(248,250,252,0.45)'; ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + chartH); ctx.stroke();
   }
   const ro = document.getElementById('ohlcReadout');
   const tsStr = (pt && pt.ts) ? new Date(pt.ts).toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }) : '';
@@ -3143,7 +3489,7 @@ const FAST_GRAD_COST = 100000000000; // 100 Tỷ VNĐ
 function hasUniversityDegree(u) {
   u = u || me();
   if (!u || !Array.isArray(u.degrees)) return false;
-  return u.degrees.length > 0;
+  return ['uni', 'cfa', 'mba', 'phd'].some(function(k) { return u.degrees.indexOf(k) >= 0; });
 }
 
 function getFastGradCost() {
@@ -3158,8 +3504,11 @@ window.fastTrackGraduateUni = function() {
   }
   u.cash -= cost;
   u.k12Done = 12;
+  if (!Array.isArray(u.degrees)) u.degrees = [];
   if (u.degrees.indexOf('uni') < 0) u.degrees.push('uni');
-  if (u.activeEdu && (u.activeEdu.type === 'k12' || u.activeEdu.id === 'uni')) u.activeEdu = null;
+  if (typeof window.awardFastTrackDegrees === 'function') window.awardFastTrackDegrees(u);
+  else if (typeof window.syncDegreeRecords === 'function') window.syncDegreeRecords(u);
+  if (u.activeEdu && (u.activeEdu.type === 'k12' || u.activeEdu.id === 'uni' || u.activeEdu.type === 'v520_uni')) u.activeEdu = null;
   u.prestige = (Number(u.prestige) || 0) + 150;
   saveDB();
   updateHeaderAndPill();
@@ -3224,7 +3573,7 @@ let corpFormInd = INDUSTRIES[0];
 const FINANCE_CORP_MIN_CAP = 1000000000; // 1 Tỷ VNĐ
 
 function checkEduReq(u, req) {
-  const degs = Array.isArray(u.degrees) ? u.degrees : [];
+  const degs = Array.isArray(u.degrees) ? u.degrees.filter(function(k){ return ['uni','cfa','mba','phd'].indexOf(k) >= 0; }) : [];
   if (req === 'none') return true;
   if (req === 'k12') return (Number(u.k12Done) || 0) >= 12 || degs.length > 0;
   if (req === 'deg1') return degs.length >= 1;
@@ -3351,7 +3700,7 @@ function renderCorp() {
       '<div class="card-inner mb-2" style="border-color:' + (chk.ok ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.45)') + ';">' +
         '<div class="bold tx-xs ' + (chk.ok ? 'c-green' : 'c-gold') + ' mb-1">📋 Chỉ Tiêu Bắt Buộc Để Mở (' + (corpFormType==='major'?'Công Ty Lớn':'Công Ty Con') + ')</div>' +
         chk.items.map(function(it){
-          return '<div class="tx-xs" style="margin-bottom:3px; color:' + (it.ok ? '#6ee7b7' : '#fca5a5') + ';">' + (it.ok ? '✅ ' : '❌ ') + esc(it.text) + '</div>';
+          return '<div class="tx-xs ' + (it.ok ? 'c-green bold' : 'c-red bold') + '" style="margin-bottom:3px;">' + (it.ok ? '✅ ' : '❌ ') + esc(it.text) + '</div>';
         }).join('') +
       '</div>' +
       '<div class="grid-2"><div class="field"><label>Tên Công Ty</label><input id="cName" class="input" placeholder="VD: DL Global..."></div><div class="field"><label>Mã Cổ Phiếu</label><input id="cTick" class="input" maxlength="5" placeholder="VD: DLG"></div></div>'+
@@ -3744,10 +4093,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '5.1.3');
+    const relVer = rel.version || (window.APP_VERSION || '5.2.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.1.3') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.2.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -3861,11 +4210,12 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.1.3 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.2.0 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
     '<div class="field"><label>Đổi mật khẩu mới</label><input id="newPw" type="password" class="input" placeholder="Tối thiểu 6 ký tự"></div>'+
+    '<button class="btn btn-gold btn-full mb-1" onclick="closeModal();goView(\'degrees\')">📜 Xem Hồ Sơ Bằng Cấp & Học Vị</button>'+
     '<button class="btn btn-cyan btn-full mb-1" onclick="changePw()">Cập Nhật Mật Khẩu</button>'+
     '<button class="btn btn-gold btn-full mb-1" onclick="closeModal();goView(\'support\')">🎧 Hỗ Trợ Zalo: 0358896930</button>'+
     '<button class="btn btn-red btn-full" onclick="doLogout()">🚪 Đăng Xuất</button>'
@@ -3917,7 +4267,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v5.1.3 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v5.2.0 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -3978,11 +4328,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.1.3 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.2.0 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v5.1.3' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v5.2.0' : '🟡 Local';
     }
   };
 
@@ -4724,7 +5074,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.1.3 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.2.0 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -4789,15 +5139,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.1.3 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.2.0 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v5.1.3' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v5.2.0' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v5.2.0 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.0005,    // ~0.05%/ngày (~18%/năm lợi nhuận ròng thực tế)
@@ -5130,7 +5480,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v5.2.0 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -5635,15 +5985,18 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v5.2.0 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '5.1.3';
-  var APP_BUILD   = 513;
+  var APP_VERSION = '5.2.0';
+  var APP_BUILD   = 520;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Thêm tính năng Xóa Sạch Án Tù & Hồ Sơ Tiền Án ngay lập tức bằng 1 Tỷ VNĐ trong Trại Giam.',
-    'Thêm tính năng Bạn Bè Bảo Lãnh ra tù (hỗ trợ đồng bộ trực tiếp qua Supabase + nút gọi bạn bè bảo lãnh).',
-    'Nâng cấp Hóa Đơn Tiền Điện đóng theo giờ: không đóng sẽ cộng dồn tối đa 500 Triệu ₫ — chạm 500tr sẽ tự động xiết nợ và cắt các dịch vụ (Thị trường, Công ty, Cửa hàng, Mini Games) cho đến khi thanh toán.'
+    'Chuyển toàn bộ giao diện (kể cả Admin Portal & biểu đồ) sang Nền Sáng (Clean Light FinTech) kèm nút đổi Sáng / Tối trong Menu.',
+    'Giải phóng hoàn toàn thanh Bottom Dock bên dưới — thay bằng duy nhất 1 nút Menu 3 gạch (≡) cố định ở góc trên trái.',
+    'Nâng cấp Học tập Lớp 1–12 dễ thở (10s/15s/20s): đầy đủ các môn học chính, quy trình Học bài → Làm bài tập → Kiểm tra lên lớp (giữ bộ K12_EXAMS).',
+    'Mở rộng chọn Trường Đại học & 12 Ngành học cho toàn bộ 197 quốc gia sau khi tốt nghiệp Lớp 12 + chứng chỉ Kỹ năng AI, Nghề, IELTS, Hành nghề, CFA, MBA, PhD.',
+    'Ra mắt mục Bằng Cấp & Học Vị (/degrees): tự động cấp văn bằng chính thức khi hết Lớp 5, Lớp 9, Lớp 12, Cử nhân Đại học & Sau Đại học.',
+    'Xin việc đối chiếu bằng cấp trực tiếp: hết Lớp 12 làm việc phổ thông (Cấp 1–4); việc chuyên môn từ Đại học trở lên (Cấp 6–12) kèm thưởng +20% lương đúng ngành.'
   ];
 
   window.APP_VERSION = APP_VERSION;
@@ -5956,22 +6309,22 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v5.2.0 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
-    { rank:1,  ico:'🍎', title:'Bán Hoa Quả / Hàng Rong', edu:'uni', minExp:0,    minRep:0,    salary:3500000,    expGain:12,  repGain:2  },
-    { rank:2,  ico:'👷', title:'Công Nhân Khu Công Nghiệp',edu:'uni',minExp:40,   minRep:10,   salary:6500000,    expGain:15,  repGain:3  },
-    { rank:3,  ico:'🛵', title:'Tài Xế Công Nghệ',        edu:'uni', minExp:100,  minRep:25,   salary:10500000,   expGain:18,  repGain:4  },
-    { rank:4,  ico:'🏪', title:'Nhân Viên Bán Hàng',      edu:'uni', minExp:180,  minRep:45,   salary:15000000,   expGain:22,  repGain:5  },
-    { rank:5,  ico:'🌱', title:'Nhân Viên Văn Phòng',     edu:'uni', minExp:280,  minRep:75,   salary:24000000,   expGain:26,  repGain:7  },
-    { rank:6,  ico:'📋', title:'Chuyên Viên',             edu:'uni', minExp:420,  minRep:120,  salary:38000000,   expGain:30,  repGain:10 },
-    { rank:7,  ico:'💼', title:'Chuyên Viên Cao Cấp',     edu:'uni', minExp:620,  minRep:200,  salary:65000000,   expGain:36,  repGain:14 },
-    { rank:8,  ico:'⭐', title:'Trưởng Nhóm (Team Lead)', edu:'uni', minExp:900,  minRep:350,  salary:110000000,  expGain:44,  repGain:20 },
-    { rank:9,  ico:'🏅', title:'Trưởng Phòng',            edu:'uni', minExp:1300, minRep:600,  salary:190000000,  expGain:55,  repGain:28 },
-    { rank:10, ico:'🎖️', title:'Phó Giám Đốc',            edu:'cfa', minExp:1850, minRep:1000, salary:340000000,  expGain:68,  repGain:40 },
-    { rank:11, ico:'💎', title:'Giám Đốc Điều Hành (COO)',edu:'mba', minExp:2600, minRep:1800, salary:650000000,  expGain:85,  repGain:60 },
-    { rank:12, ico:'👑', title:'Tổng Giám Đốc Tập Đoàn',  edu:'phd', minExp:3800, minRep:3500, salary:1400000000, expGain:110, repGain:90 }
+    { rank:1,  ico:'🍎', title:'Bán Hoa Quả / Hàng Rong',   edu:'hs12',  minExp:0,    minRep:0,    salary:3500000,    expGain:12,  repGain:2  },
+    { rank:2,  ico:'👷', title:'Công Nhân Khu Công Nghiệp', edu:'hs12',  minExp:40,   minRep:10,   salary:6500000,    expGain:15,  repGain:3  },
+    { rank:3,  ico:'🛵', title:'Tài Xế Công Nghệ',          edu:'hs12',  minExp:100,  minRep:25,   salary:10500000,   expGain:18,  repGain:4  },
+    { rank:4,  ico:'🏪', title:'Nhân Viên Bán Hàng',        edu:'hs12',  minExp:180,  minRep:45,   salary:15000000,   expGain:22,  repGain:5  },
+    { rank:5,  ico:'🌱', title:'Nhân Viên Văn Phòng',       edu:'skill', minExp:280,  minRep:75,   salary:24000000,   expGain:26,  repGain:7  },
+    { rank:6,  ico:'📋', title:'Chuyên Viên (Đúng Ngành)',  edu:'uni',   minExp:420,  minRep:120,  salary:38000000,   expGain:30,  repGain:10 },
+    { rank:7,  ico:'💼', title:'Chuyên Viên Cao Cấp',       edu:'uni',   minExp:620,  minRep:200,  salary:65000000,   expGain:36,  repGain:14 },
+    { rank:8,  ico:'⭐', title:'Trưởng Nhóm (Team Lead)',   edu:'uni',   minExp:900,  minRep:350,  salary:110000000,  expGain:44,  repGain:20 },
+    { rank:9,  ico:'🏅', title:'Trưởng Phòng',              edu:'uni',   minExp:1300, minRep:600,  salary:190000000,  expGain:55,  repGain:28 },
+    { rank:10, ico:'🎖️', title:'Phó Giám Đốc',              edu:'cfa',   minExp:1850, minRep:1000, salary:340000000,  expGain:68,  repGain:40 },
+    { rank:11, ico:'💎', title:'Giám Đốc Điều Hành (COO)',  edu:'mba',   minExp:2600, minRep:1800, salary:650000000,  expGain:85,  repGain:60 },
+    { rank:12, ico:'👑', title:'Tổng Giám Đốc Tập Đoàn',    edu:'phd',   minExp:3800, minRep:3500, salary:1400000000, expGain:110, repGain:90 }
   ];
 
   var DEFAULT_EMPLOYERS = [
@@ -5984,20 +6337,28 @@ window.onload = bootApp;
 
   function checkCareerEdu(u, req) {
     var degs = Array.isArray(u.degrees) ? u.degrees : [];
-    if ((Number(u.k12Done) || 0) < 12 || degs.length === 0) return false;
-    if (req === 'uni') return degs.length >= 1;
+    var certs = Array.isArray(u.certs) ? u.certs : [];
+    var hasK12 = (Number(u.k12Done) || 0) >= 12 || certs.indexOf('hs12') >= 0 || degs.length > 0;
+    var hasUni = ['uni','cfa','mba','phd'].some(function(k){ return degs.indexOf(k) >= 0; });
+    if (req === 'hs12') return hasK12;
+    if (req === 'skill') return hasUni || (hasK12 && (certs.indexOf('skill') >= 0 || certs.indexOf('vocational') >= 0 || certs.indexOf('ielts') >= 0));
+    if (req === 'uni') return hasUni;
     if (req === 'cfa') return degs.indexOf('cfa') >= 0 || degs.indexOf('mba') >= 0 || degs.indexOf('phd') >= 0;
     if (req === 'mba') return degs.indexOf('mba') >= 0 || degs.indexOf('phd') >= 0;
     if (req === 'phd') return degs.indexOf('phd') >= 0;
-    return degs.length >= 1;
+    return hasK12;
   }
 
   function careerEduLabel(req) {
+    if (req === 'hs12') return 'Bằng THPT (Hết Lớp 12)';
+    if (req === 'skill') return 'Bằng THPT + Chứng chỉ Kỹ năng / Nghề (hoặc ĐH+)';
     if (req === 'cfa') return 'Bằng CFA / MBA / PhD';
     if (req === 'mba') return 'Bằng MBA / PhD';
     if (req === 'phd') return 'Bằng Tiến sĩ (PhD)';
-    return 'Tốt nghiệp Đại học+';
+    return 'Bằng Cử nhân Đại học+';
   }
+  window.checkCareerEdu = checkCareerEdu;
+  window.careerEduLabel = careerEduLabel;
 
   window.getCareerRankInfo = function(r) {
     var idx = Math.max(1, Math.min(CAREER_RANKS.length, Number(r) || 1)) - 1;
@@ -6016,8 +6377,12 @@ window.onload = bootApp;
   window.applyForJob = function() {
     var u = me(); if (!u) return;
     ensureCareer(u);
-    if (!checkCareerEdu(u, 'uni')) {
-      return toast('🔒 Bắt buộc tốt nghiệp Đại học trở lên mới được đi xin việc! (Vào Học Tập hoặc Đặc cách 100 Tỷ ₫)', 'err');
+    var _rkReq = window.getCareerRankInfo(u.career.rank || 1);
+    if (!checkCareerEdu(u, 'hs12')) {
+      return toast('🔒 Cần tối thiểu Bằng Tốt nghiệp THPT (Hết Lớp 12) để đi xin việc phổ thông! (Vào Học Tập)', 'err');
+    }
+    if (!checkCareerEdu(u, _rkReq.edu)) {
+      return toast('🔒 Chưa đủ bằng cấp cho vị trí hiện tại — Cần bổ sung: ' + careerEduLabel(_rkReq.edu), 'err');
     }
     var sel = document.getElementById('jobEmployerSel');
     var emp = (sel && sel.value) ? sel.value : DEFAULT_EMPLOYERS[0];
@@ -6043,14 +6408,17 @@ window.onload = bootApp;
     var u = me(); if (!u) return;
     ensureCareer(u);
     if (!u.career.employed) return toast('Bạn chưa xin việc tại công ty nào!', 'err');
-    if (!checkCareerEdu(u, 'uni')) return toast('Cần tốt nghiệp Đại học trở lên!', 'err');
+    var _curRkChk = window.getCareerRankInfo(u.career.rank || 1);
+    if (!checkCareerEdu(u, _curRkChk.edu)) return toast('Cần bổ sung bằng cấp: ' + careerEduLabel(_curRkChk.edu) + '!', 'err');
     var _rCfg = (typeof window.getGameCfg === 'function') ? window.getGameCfg().rules : { maxShiftsPerDay:10, salaryMult:1, pitPct:10 };
     var _maxSh = Math.max(1, Number(_rCfg.maxShiftsPerDay) || 10);
     if (u.career.shiftsCount >= _maxSh) return toast('Hôm nay bạn đã làm đủ ' + _maxSh + ' ca tối đa! Nghỉ ngơi và quay lại ngày mai.', 'err');
     if (!requireHP(5)) return;
 
     var rk = window.getCareerRankInfo(u.career.rank);
-    var degMult = 1 + Math.max(0, ((u.degrees || []).length - 1)) * 0.12;
+    var _uniDegs = (u.degrees || []).filter(function(k){ return ['uni','cfa','mba','phd'].indexOf(k) >= 0; });
+    var _majorBonus = (u.career.majorMatch && rk.rank >= 6) ? 1.2 : 1.0;
+    var degMult = (1 + Math.max(0, _uniDegs.length - 1) * 0.12) * _majorBonus;
     var grossPay = Math.round(rk.salary * degMult * (Number(_rCfg.salaryMult) || 1));
     var pitTax = Math.round(grossPay * ((Number(_rCfg.pitPct) != null ? Number(_rCfg.pitPct) : 10) / 100));
 
@@ -6089,23 +6457,28 @@ window.onload = bootApp;
 
   window.renderCareerTabHtml = function(u) {
     ensureCareer(u);
+    if (typeof window.syncDegreeRecords === 'function') window.syncDegreeRecords(u);
+    var hasK12 = checkCareerEdu(u, 'hs12');
     var hasUni = checkCareerEdu(u, 'uni');
+    var degCountAll = Array.isArray(u.degreeRecords) ? u.degreeRecords.length : 0;
     var c = u.career;
     var cur = window.getCareerRankInfo(c.rank);
     var next = c.rank < CAREER_RANKS.length ? CAREER_RANKS[c.rank] : null;
+    var specBar = '<div class="card mb-2"><div class="row-between"><div><div class="bold tx-sm">📜 Đối Chiếu Hồ Sơ Bằng Cấp (' + degCountAll + ' văn bằng)</div><div class="tx-xs muted">Hết Lớp 12: làm việc phổ thông (Cấp 1–4) • Đại học+: việc chuyên môn (Cấp 6–12)</div></div><div class="row" style="gap:5px;"><button class="btn btn-xs btn-cyan" onclick="goView(\'degrees\')">Xem Bằng</button><button class="btn btn-xs btn-gold" onclick="goView(\'edu\')">Đi Học</button></div></div></div>';
 
-    if (!hasUni) {
-      return '<div class="card-gold" style="border-color:rgba(239,68,68,0.5);">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-red">🔒 Chưa Đủ Điều Kiện Xin Việc Làm</div><span class="badge b-red">Yêu cầu Đại học+</span></div>' +
-        '<div class="tx-xs muted mb-2">Tất cả 12 cấp nghề (từ Bán hoa quả, Công nhân → Tổng Giám đốc) đều bắt buộc <b>tốt nghiệp Đại học trở lên</b>. Bạn có thể học theo lộ trình 1:1 hoặc dùng gói <b>Đặc cách Tốt nghiệp nhanh (100 Tỷ ₫)</b>.</div>' +
+    if (!hasK12) {
+      return specBar + '<div class="card-gold" style="border-color:var(--red);">' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-red">🔒 Chưa Đủ Điều Kiện Xin Việc</div><span class="badge b-red">Thiếu Bằng Lớp 12</span></div>' +
+        '<div class="tx-xs muted mb-2">Bạn cần tốt nghiệp tối thiểu <b>Lớp 12 (Bằng THPT)</b> để xin việc phổ thông (Cấp 1–4). Muốn làm công việc chuyên môn lương cao (Cấp 6–12) cần <b>Bằng Cử nhân Đại học trở lên</b>.</div>' +
         '<div class="grid-2">' +
-          '<button class="btn btn-cyan btn-sm" onclick="goView(\'edu\')">🎓 Vào Học Tập</button>' +
-          '<button class="btn btn-gold btn-sm" onclick="fastTrackGraduateUni()">⚡ Tốt Nghiệp Luôn (100 Tỷ)</button>' +
+          '<button class="btn btn-cyan btn-sm" onclick="goView(\'edu\')">🎓 Học Lớp 1–12 Ngay</button>' +
+          '<button class="btn btn-gold btn-sm" onclick="fastTrackGraduateUni()">⚡ Đặc Cách ĐH (' + fmtVND(getFastGradCost(), true) + ')</button>' +
         '</div>' +
       '</div>' +
-      '<div class="card"><div class="bold tx-sm mb-2">📊 Lộ Trình 12 Nghề Nghiệp Từ Thấp Lên Cao (Tăng Cấp Từ Từ)</div>' +
+      '<div class="card"><div class="bold tx-sm mb-2">📊 Lộ Trình 12 Nghề Nghiệp & Đối Chiếu Bằng Cấp</div>' +
         CAREER_RANKS.map(function(r) {
-          return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-xs">' + r.ico + ' Cấp ' + r.rank + ': ' + r.title + '</div><div class="tx-xs muted">' + careerEduLabel(r.edu) + ' • ' + r.minExp + ' EXP • ' + r.minRep + ' Uy tín</div></div><b class="mono tx-xs c-gold">' + fmtVND(r.salary, true) + '/ca</b></div>';
+          var okR = checkCareerEdu(u, r.edu);
+          return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-xs">' + r.ico + ' Cấp ' + r.rank + ': ' + r.title + '</div><div class="tx-xs ' + (okR?'c-green':'c-red') + '">' + (okR?'✅ ':'🔒 ') + careerEduLabel(r.edu) + ' • ' + r.minExp + ' EXP</div></div><b class="mono tx-xs c-gold">' + fmtVND(r.salary, true) + '/ca</b></div>';
         }).join('') +
       '</div>';
     }
@@ -6116,8 +6489,10 @@ window.onload = bootApp;
     });
 
     if (!c.employed) {
-      return '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">👔 Nộp Hồ Sơ Xin Việc Làm</div><span class="badge b-green">✅ Đã TN Đại học</span></div>' +
+      var _badgeTxt = hasUni ? '✅ Đủ bằng Đại học+' : '✅ Bằng THPT (Việc phổ thông)';
+      return specBar + '<div class="card-gold">' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">👔 Nộp Hồ Sơ Xin Việc Làm</div><span class="badge b-green">' + _badgeTxt + '</span></div>' +
+        (typeof window.renderSpecializedJobsBox === 'function' ? window.renderSpecializedJobsBox(u) : '') +
         '<div class="tx-xs muted mb-2">Chọn doanh nghiệp để ứng tuyển. Bạn sẽ bắt đầu từ cấp chức vụ hiện có (<b>' + cur.ico + ' Cấp ' + cur.rank + ': ' + cur.title + '</b>) và tích lũy EXP tăng cấp từ từ.</div>' +
         '<div class="field"><label>Chọn Công Ty Ứng Tuyển</label><select id="jobEmployerSel" class="select">' +
           employers.map(function(e) { return '<option value="' + esc(e) + '">' + esc(e) + '</option>'; }).join('') +
@@ -6130,8 +6505,9 @@ window.onload = bootApp;
     var canPromote = next && checkCareerEdu(u, next.edu) && (c.exp || 0) >= next.minExp && (u.prestige || 0) >= next.minRep;
     var remShifts = Math.max(0, 10 - (c.shiftsCount || 0));
 
-    return '<div class="card-gold">' +
+    return specBar + '<div class="card-gold">' +
       '<div class="row-between mb-1"><div class="bold tx-md c-gold">' + cur.ico + ' ' + cur.title + '</div><span class="badge b-cyan">Cấp ' + cur.rank + '/12</span></div>' +
+      (typeof window.renderSpecializedJobsBox === 'function' ? window.renderSpecializedJobsBox(u) : '') +
       '<div class="tx-xs muted mb-2">Đơn vị công tác: <b class="c-gold">' + esc(c.employer) + '</b> • Lương cơ bản: <b class="c-green mono">' + fmtVND(cur.salary, true) + '/ca</b> • Hôm nay còn: <b>' + remShifts + '/10 ca</b></div>' +
       (next
         ? '<div class="card-inner mb-2">' +
@@ -6301,7 +6677,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v5.2.0 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -6486,7 +6862,7 @@ window.onload = bootApp;
         '<div class="field"><label>Đặt Uy Tín Mới</label><input id="euRep" type="number" class="input mono" value="' + (a.prestige || 0) + '"></div>' +
       '</div>' +
       '<div class="grid-2">' +
-        '<div class="field"><label>Đặt Cấp Chức Vụ (1–8)</label><input id="euRank" type="number" min="1" max="8" class="input mono" value="' + curRank + '"></div>' +
+        '<div class="field"><label>Đặt Cấp Chức Vụ (1–12)</label><input id="euRank" type="number" min="1" max="12" class="input mono" value="' + curRank + '"></div>' +
         '<div class="field"><label>Cộng EXP Nghề</label><input id="euExp" type="number" class="input mono" value="0"></div>' +
       '</div>' +
       '<div class="field"><label>Cấp Nhanh Học Vấn & Bằng Cấp</label><div class="row-wrap">' +
@@ -6533,7 +6909,7 @@ window.onload = bootApp;
     migrateAccount(a);
     var dCash = Number((document.getElementById('euCashDelta') || {}).value) || 0;
     var nRep  = Number((document.getElementById('euRep') || {}).value);
-    var nRank = Math.max(1, Math.min(8, Math.round(Number((document.getElementById('euRank') || {}).value) || 1)));
+    var nRank = Math.max(1, Math.min(12, Math.round(Number((document.getElementById('euRank') || {}).value) || 1)));
     var dExp  = Number((document.getElementById('euExp') || {}).value) || 0;
     if (dCash !== 0) a.cash = (Number(a.cash) || 0) + dCash;
     if (!isNaN(nRep)) a.prestige = Math.max(0, Math.round(nRep));
@@ -6640,7 +7016,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.1.3 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.2.0 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -6761,10 +7137,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '5.1.3');
+      var relVer = rel.version || (window.APP_VERSION || '5.2.0');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.1.3') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.2.0') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -6815,7 +7191,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v5.2.0 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -7495,7 +7871,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v5.2.0 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -8230,7 +8606,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
+/* ==================== v5.2.0 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
 (function() {
   var K12_EXAMS = {
     1: [
@@ -8340,7 +8716,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
+/* ==================== v5.2.0 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
 (function() {
   var MARKET_EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0);
   var TICK_MS = 1500;
@@ -8668,7 +9044,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
+/* ==================== v5.2.0 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
 (function() {
   var FIVE_HOURS_MS = 1 * 3600 * 1000;
 
@@ -8903,7 +9279,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
+/* ==================== v5.2.0 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
 (function() {
   window.donateCharityFund = function() {
     var u = me(); if (!u || !DB) return;
@@ -8937,7 +9313,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
+/* ==================== v5.2.0 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
 (function() {
   var wcOpen = false;
   var wcLastSeenCount = 0;
@@ -9035,7 +9411,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
+/* ==================== v5.2.0 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
 (function() {
   var VN_LAST = ['Nguyễn','Trần','Lê','Phạm','Hoàng','Huỳnh','Phan','Vũ','Võ','Đặng','Bùi','Đỗ','Hồ','Ngô','Dương','Lý'];
   var VN_MID  = ['Văn','Thị','Minh','Hoàng','Đức','Ngọc','Thanh','Quang','Anh','Gia','Bảo','Hữu'];
@@ -9288,7 +9664,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
+/* ==================== v5.2.0 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
 (function() {
   // Heartbeat: keep current player's lastSeen updated so friends see Online/Offline accurately
   function beatPresence() {
@@ -9312,7 +9688,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
+/* ==================== v5.2.0 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
 (function() {
   var REAL_MAX_WALLET_CASH = 10000000000; // 10 Tỷ VNĐ giới hạn cầm tiền mặt ngoài đời (phần dư nên gửi ngân hàng)
 
@@ -9380,7 +9756,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
+/* ==================== v5.2.0 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
 (function() {
   var LAW_ITEMS = [
     { key: 'law_ban_margin',   label: '🚫 Cấm đòn bẩy Margin cao (chỉ cho phép x1–x2)' },
@@ -9467,7 +9843,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
+/* ==================== v5.2.0 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
 (function() {
   // 1. Danh sách Ngân hàng Việt Nam & Quốc tế
   var GLOBAL_BANKS = {
@@ -9773,7 +10149,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
+/* ==================== v5.2.0 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
 (function() {
   // 1. Open standalone admin.html whenever Admin clicks Admin button or goView('admin')
   window.openAdminPortal = function() {
@@ -9802,7 +10178,7 @@ window.onload = bootApp;
     banner.className = 'card-inner mb-2 row-between';
     banner.style.cssText = 'border-color:rgba(244,63,94,0.48); background:linear-gradient(135deg, rgba(244,63,94,0.16), rgba(139,92,246,0.16)); padding:10px 12px;';
     banner.innerHTML =
-      '<div><div class="bold tx-xs" style="color:#fda4af;">🛡️ TRANG QUẢN TRỊ ADMIN RIÊNG</div><div class="tx-xs muted">Điều hành toàn bộ game, luật pháp & người chơi</div></div>' +
+      '<div><div class="bold tx-xs c-red">🛡️ TRANG QUẢN TRỊ ADMIN RIÊNG</div><div class="tx-xs muted">Điều hành toàn bộ game, luật pháp & người chơi</div></div>' +
       '<button class="btn btn-xs btn-red" style="flex-shrink:0;" onclick="openAdminPortal()">Mở Trang Admin ↗</button>';
     mc.insertBefore(banner, mc.firstChild);
   };
@@ -9890,7 +10266,7 @@ window.onload = bootApp;
     };
   }
 
-  // 4. Full Admin Deep-Sync & Cross-Tab Instant Reset Listener (v5.1.3 PRO)
+  // 4. Full Admin Deep-Sync & Cross-Tab Instant Reset Listener (v5.2.0 PRO)
   window.addEventListener('storage', function(ev) {
     if (!curUser || !DB) return;
     if (ev.key === STORE_KEY || ev.key === STORE_KEY + '_adm_ping') {
@@ -9918,7 +10294,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.1.3 PRO: REAL-WORLD LIVE ENGINE, PLAYER CONDO/VILLA P2P, REAL UTILITIES, ABROAD HOTELS & RESIDENCY ==================== */
+/* ==================== v5.2.0 PRO: REAL-WORLD LIVE ENGINE, PLAYER CONDO/VILLA P2P, REAL UTILITIES, ABROAD HOTELS & RESIDENCY ==================== */
 (function() {
   // 1. REAL-WORLD LIVE FX & MARKET STATE (Syncs live from open.er-api.com + CoinGecko / Binance)
   var LIVE_FX = {
@@ -11167,7 +11543,7 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.1.3 PRO: CLEAR JAIL (1B), FRIEND BAILOUT & HOURLY POWER BILL (MAX 500M SEIZURE + CUT SERVICES) ==================== */
+/* ==================== v5.2.0 PRO: CLEAR JAIL (1B), FRIEND BAILOUT & HOURLY POWER BILL (MAX 500M SEIZURE + CUT SERVICES) ==================== */
 (function() {
   var CLEAR_JAIL_COST = 1000000000;   // 1 Tỷ VNĐ
   var POWER_MAX_DEBT  = 500000000;    // 500 Triệu VNĐ -> Xiết nợ & Cắt dịch vụ
@@ -11483,6 +11859,765 @@ window.onload = bootApp;
     window.tickHourlyPowerBill();
   }, 15000);
   setTimeout(function() { if (curUser) window.tickHourlyPowerBill(); }, 2500);
+})();
+</script>
+
+  <script>
+/* ==================== v5.2.0 PRO: LIGHT MODE, FULL K-12 -> 197-COUNTRY UNIVERSITIES, DEGREES & JOB MATCHING ==================== */
+(function() {
+  var THEME_KEY = 'dctc_v520_theme';
+
+  /* --- 1. THEME SWITCHER (LIGHT MODE DEFAULT) --- */
+  function applyTheme(mode) {
+    var m = (mode === 'dark') ? 'dark' : 'light';
+    document.body.classList.toggle('theme-light', m === 'light');
+    document.body.classList.toggle('theme-dark', m === 'dark');
+    try { localStorage.setItem(THEME_KEY, m); } catch (e) {}
+    var mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute('content', m === 'light' ? '#FFFFFF' : '#04070e');
+    if (typeof drawMarketChart === 'function' && curView === 'market' && mktSubTab === 'chart') {
+      try { drawMarketChart(); } catch (e) {}
+    }
+  }
+  window.toggleAppTheme = function() {
+    var isLight = document.body.classList.contains('theme-light');
+    applyTheme(isLight ? 'dark' : 'light');
+    if (typeof renderMenu === 'function') renderMenu();
+    toast(isLight ? '🌙 Đã chuyển sang Nền Tối' : '☀️ Đã chuyển sang Nền Sáng', 'ok');
+  };
+  try {
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+  } catch (e) {
+    applyTheme('light');
+  }
+
+  /* --- 2. CURATED UNIVERSITIES + ALL 197 COUNTRIES COVERAGE --- */
+  var CURATED_UNIS = {
+    VN: ['ĐH Quốc gia Hà Nội (VNU-HN)', 'ĐH Quốc gia TP.HCM (VNU-HCM)', 'ĐH Ngoại thương (FTU)', 'ĐH Bách khoa Hà Nội (HUST)', 'ĐH Kinh tế Quốc dân (NEU)', 'ĐH Kinh tế TP.HCM (UEH)', 'ĐH Bách khoa TP.HCM (HCMUT)', 'ĐH Y Hà Nội', 'ĐH Y Dược TP.HCM', 'ĐH Luật Hà Nội', 'ĐH Luật TP.HCM', 'Học viện Ngân hàng', 'ĐH FPT', 'RMIT Việt Nam'],
+    US: ['Harvard University', 'MIT', 'Stanford University', 'Wharton (UPenn)', 'Yale University', 'Princeton University', 'Columbia University', 'UC Berkeley', 'University of Chicago', 'Caltech', 'UCLA', 'NYU Stern'],
+    GB: ['University of Oxford', 'University of Cambridge', 'LSE (London School of Economics)', 'Imperial College London', 'UCL', 'University of Edinburgh', "King's College London"],
+    JP: ['University of Tokyo', 'Kyoto University', 'Osaka University', 'Waseda University', 'Keio University', 'Institute of Science Tokyo', 'Tohoku University'],
+    KR: ['Seoul National University (SNU)', 'KAIST', 'Yonsei University', 'Korea University', 'POSTECH', 'Sungkyunkwan University', 'Hanyang University'],
+    SG: ['National University of Singapore (NUS)', 'Nanyang Technological University (NTU)', 'SMU', 'SUTD'],
+    CN: ['Tsinghua University', 'Peking University', 'Fudan University', 'Shanghai Jiao Tong University', 'Zhejiang University', 'USTC'],
+    FR: ['Sorbonne University', 'HEC Paris', 'INSEAD', 'Sciences Po', 'École Polytechnique', 'ESSEC Business School', 'Université PSL'],
+    DE: ['Technical University of Munich (TUM)', 'LMU Munich', 'Heidelberg University', 'Humboldt University of Berlin', 'RWTH Aachen', 'Frankfurt School'],
+    AU: ['University of Melbourne', 'University of Sydney', 'ANU', 'UNSW Sydney', 'University of Queensland', 'Monash University'],
+    CA: ['University of Toronto', 'McGill University', 'University of British Columbia (UBC)', 'University of Waterloo', "Queen's University"],
+    CH: ['ETH Zurich', 'EPFL', 'University of Zurich', 'University of St. Gallen', 'University of Geneva'],
+    AE: ['Khalifa University', 'UAE University', 'American University of Sharjah', 'Zayed University'],
+    TH: ['Chulalongkorn University', 'Mahidol University', 'Thammasat University', 'Kasetsart University'],
+    MY: ['Universiti Malaya (UM)', 'Universiti Sains Malaysia', 'UPM', 'Monash Malaysia'],
+    ID: ['University of Indonesia (UI)', 'ITB Bandung', 'Universitas Gadjah Mada'],
+    PH: ['University of the Philippines', 'Ateneo de Manila', 'De La Salle University'],
+    IN: ['IIT Bombay', 'IIT Delhi', 'IISc Bangalore', 'IIM Ahmedabad', 'University of Delhi'],
+    RU: ['Lomonosov Moscow State Univ', 'Saint Petersburg State Univ', 'HSE University', 'MIPT'],
+    IT: ['Bocconi University', 'Politecnico di Milano', 'University of Bologna', 'Sapienza Rome'],
+    ES: ['IE University', 'IESE Business School', 'University of Barcelona', 'Complutense Madrid'],
+    NL: ['TU Delft', 'University of Amsterdam', 'Erasmus University Rotterdam', 'Leiden University'],
+    SE: ['KTH Royal Institute', 'Stockholm School of Economics', 'Lund University', 'Uppsala University'],
+    NO: ['University of Oslo', 'NTNU', 'NHH Norwegian School of Economics'],
+    BR: ['University of São Paulo (USP)', 'UNICAMP', 'FGV', 'UFRJ'],
+    MX: ['UNAM', 'Tecnológico de Monterrey', 'ITAM'],
+    ZA: ['University of Cape Town', 'Wits University', 'Stellenbosch University'],
+    SA: ['King Saud University', 'KFUPM', 'KAUST'],
+    QA: ['Qatar University', 'HBKU'],
+    TR: ['Koç University', 'Boğaziçi University', 'METU', 'Sabancı University'],
+    NZ: ['University of Auckland', 'University of Otago', 'Victoria University of Wellington'],
+    LA: ['National University of Laos', 'Savannakhet University'],
+    KH: ['Royal University of Phnom Penh', 'Institute of Technology of Cambodia'],
+    TW: ['National Taiwan University (NTU)', 'National Tsing Hua University', 'NYCU'],
+    HK: ['HKU (Univ of Hong Kong)', 'HKUST', 'CUHK'],
+    FI: ['University of Helsinki', 'Aalto University'],
+    DK: ['University of Copenhagen', 'DTU', 'Copenhagen Business School'],
+    AT: ['University of Vienna', 'TU Wien', 'WU Vienna'],
+    BE: ['KU Leuven', 'Ghent University', 'Université catholique de Louvain'],
+    IE: ['Trinity College Dublin', 'University College Dublin'],
+    PL: ['University of Warsaw', 'Jagiellonian University', 'Warsaw Univ of Technology'],
+    CZ: ['Charles University', 'CTU Prague'],
+    HU: ['ELTE Budapest', 'Corvinus University'],
+    GR: ['National and Kapodistrian Univ of Athens', 'NTUA'],
+    PT: ['University of Lisbon', 'University of Porto', 'Nova SBE'],
+    AR: ['University of Buenos Aires (UBA)', 'Torcuato Di Tella'],
+    CL: ['Pontificia Universidad Católica de Chile', 'Universidad de Chile'],
+    CO: ['Universidad de los Andes', 'Universidad Nacional de Colombia'],
+    EG: ['Cairo University', 'American University in Cairo'],
+    IL: ['Hebrew University of Jerusalem', 'Tel Aviv University', 'Technion'],
+    PK: ['NUST', 'LUMS', 'Quaid-i-Azam University'],
+    BD: ['University of Dhaka', 'BUET']
+  };
+
+  function getUniversitiesForCountry(code) {
+    var c = getCountry(code || 'VN');
+    if (CURATED_UNIS[c.code]) return CURATED_UNIS[c.code];
+    return [
+      'Đại học Quốc gia ' + c.name,
+      'Viện Công nghệ & Kỹ thuật ' + c.name,
+      'Đại học Kinh tế & Tài chính ' + c.name,
+      'Đại học Quốc tế ' + c.name
+    ];
+  }
+
+  var MAJORS = [
+    { id: 'finance',    ico: '💳', name: 'Tài chính - Ngân hàng' },
+    { id: 'business',   ico: '💼', name: 'Quản trị Kinh doanh' },
+    { id: 'econ',       ico: '🌐', name: 'Kinh tế Quốc tế' },
+    { id: 'it',         ico: '💻', name: 'Công nghệ Thông tin' },
+    { id: 'ai',         ico: '🤖', name: 'AI & Khoa học Dữ liệu' },
+    { id: 'accounting', ico: '📊', name: 'Kế toán - Kiểm toán' },
+    { id: 'marketing',  ico: '📣', name: 'Marketing & Truyền thông' },
+    { id: 'law',        ico: '⚖️', name: 'Luật Kinh tế' },
+    { id: 'medicine',   ico: '🩺', name: 'Y khoa' },
+    { id: 'pharmacy',   ico: '💊', name: 'Dược học' },
+    { id: 'arch',       ico: '🏗️', name: 'Kiến trúc - Xây dựng' },
+    { id: 'logistics',  ico: '🚢', name: 'Logistics & Chuỗi cung ứng' }
+  ];
+
+  var SUBJECTS_BY_LEVEL = {
+    primary: [
+      { n: 'Toán học', d: 'Cộng, trừ, nhân, chia & tính toán tiền tệ đời sống.' },
+      { n: 'Tiếng Việt', d: 'Chính tả, đọc hiểu & diễn đạt rõ ràng.' },
+      { n: 'Tiếng Anh', d: 'Từ vựng giao tiếp cơ bản, số đếm.' },
+      { n: 'Tự nhiên & Xã hội', d: 'Sức khỏe, môi trường & nghề nghiệp quanh em.' },
+      { n: 'Đạo đức', d: 'Trung thực, tiết kiệm & giữ chữ tín.' }
+    ],
+    middle: [
+      { n: 'Toán học', d: 'Phương trình, phần trăm, tỷ lệ & lãi đơn.' },
+      { n: 'Ngữ văn', d: 'Nghị luận xã hội & viết báo cáo ngắn.' },
+      { n: 'Tiếng Anh', d: 'Ngữ pháp nền tảng & từ vựng học thuật.' },
+      { n: 'Khoa học Tự nhiên', d: 'Lý, Hóa, Sinh ứng dụng thực tế.' },
+      { n: 'Lịch sử & Địa lý', d: 'Địa lý thế giới & các nền kinh tế.' },
+      { n: 'Tin học', d: 'An toàn mạng, bảng tính & tư duy logic.' }
+    ],
+    high: [
+      { n: 'Toán học', d: 'Hàm số, xác suất thống kê & lãi kép.' },
+      { n: 'Ngữ văn', d: 'Tư duy phản biện & thuyết trình.' },
+      { n: 'Tiếng Anh', d: 'Tiếng Anh thương mại & đọc hiểu báo cáo.' },
+      { n: 'Vật lý / Hóa / Sinh', d: 'Năng lượng, vật liệu & công nghệ y sinh.' },
+      { n: 'Lịch sử / Địa lý', d: 'Toàn cầu hóa & thương mại quốc tế.' },
+      { n: 'GDCD & Kinh tế Pháp luật', d: 'Cung cầu, lạm phát, thuế TNCN & luật pháp.' }
+    ]
+  };
+
+  var PRACTICE_DRILLS = {
+    primary: [
+      { q: 'Bài tập Tiếng Anh: "Money" nghĩa là gì?', opts: ['Ngôi nhà', 'Tiền bạc', 'Sách vở'], ans: 1 },
+      { q: 'Bài tập Đạo đức: Có tiền tiêu vặt em nên?', opts: ['Tiêu hết ngay', 'Tiết kiệm một phần', 'Làm mất'], ans: 1 }
+    ],
+    middle: [
+      { q: 'Bài tập Tin học: Hàm tính tổng trong Excel là?', opts: ['=SUM()', '=MIN()', '=TEXT()'], ans: 0 },
+      { q: 'Bài tập Tiếng Anh: "Budget" nghĩa là?', opts: ['Ngân sách', 'Tiền phạt', 'Cổ phiếu'], ans: 0 }
+    ],
+    high: [
+      { q: 'Bài tập Kinh tế: "Revenue" trong BCTC nghĩa là?', opts: ['Doanh thu', 'Chi phí', 'Nợ vay'], ans: 0 },
+      { q: 'Bài tập Thuế: Thuế TNCN đánh vào đâu?', opts: ['Thu nhập cá nhân', 'Tiền học bổng', 'Quà từ thiện'], ans: 0 }
+    ]
+  };
+
+  var EXTRA_EXAM_QS = {
+    primary: [
+      { q: 'Mua 2 quyển vở giá 8.000₫/quyển, đưa 20.000₫ được thối lại?', opts: ['2.000₫', '4.000₫', '6.000₫', '8.000₫'], ans: 1 },
+      { q: 'Từ "School" trong tiếng Anh nghĩa là gì?', opts: ['Trường học', 'Bệnh viện', 'Chợ', 'Sân bay'], ans: 0 }
+    ],
+    middle: [
+      { q: 'Gửi 10.000.000₫ lãi đơn 6%/năm, sau 1 năm tiền lãi là?', opts: ['60.000₫', '600.000₫', '1.600.000₫', '6.000.000₫'], ans: 1 },
+      { q: 'Từ "Investment" nghĩa là gì?', opts: ['Vay nợ', 'Đầu tư', 'Phá sản', 'Thuế'], ans: 1 }
+    ],
+    high: [
+      { q: 'Lạm phát tăng cao kéo dài làm điều gì xảy ra với tiền mặt?', opts: ['Sức mua giảm', 'Sức mua tăng gấp đôi', 'Hàng hóa miễn phí', 'Không đổi'], ans: 0 },
+      { q: 'Chỉ số nào đo tổng giá trị hàng hóa & dịch vụ sản xuất trong nước?', opts: ['CPI', 'GDP', 'ROI', 'VAT'], ans: 1 },
+      { q: 'Đa dạng hóa danh mục đầu tư giúp?', opts: ['Tăng tối đa rủi ro', 'Giảm rủi ro tập trung', 'Trốn thuế', 'Khóa tài khoản'], ans: 1 }
+    ],
+    uni: [
+      { q: 'Chỉ số ROI đo lường điều gì?', opts: ['Tỷ suất sinh lời trên vốn đầu tư', 'Số nhân sự', 'Tiền điện hàng tháng', 'Giá thuê mặt bằng'], ans: 0 },
+      { q: 'Để doanh nghiệp tránh mất thanh khoản, ưu tiên hàng đầu là?', opts: ['Dòng tiền dương & quỹ dự phòng', 'Vay nóng liên tục', 'Bỏ qua công nợ', 'Chi vượt doanh thu'], ans: 0 },
+      { q: 'Tỷ lệ Nợ/Vốn chủ (D/E) quá cao cảnh báo điều gì?', opts: ['Rủi ro tài chính lớn', 'An toàn tuyệt đối', 'Lãi tự nhân đôi', 'Không ảnh hưởng'], ans: 0 },
+      { q: 'Thẩm định tín dụng ngân hàng cần xem xét yếu tố nào trước?', opts: ['Khả năng trả nợ & tài sản đảm bảo', 'Số bạn bè', 'Tên công ty đẹp', 'Thời tiết'], ans: 0 },
+      { q: 'Giá trị bền vững của doanh nghiệp đến từ?', opts: ['Uy tín, chất lượng & tuân thủ pháp luật', 'Quảng cáo sai sự thật', 'Cắt hết chăm sóc khách', 'Trốn thuế'], ans: 0 }
+    ]
+  };
+
+  /* Catalog Bằng Cấp & Chứng Chỉ (giữ nguyên uni/cfa/mba/phd trong u.degrees để tương thích v5.1.3 & admin.html) */
+  var CERT_META = {
+    hs5:        { code: 'hs5',        title: 'Bằng Tốt nghiệp Tiểu học (Lớp 5)',       short: 'Tiểu học',    kind: 'school', ico: '📘', isUni: false },
+    hs9:        { code: 'hs9',        title: 'Bằng Tốt nghiệp THCS (Lớp 9)',           short: 'THCS',        kind: 'school', ico: '📗', isUni: false },
+    hs12:       { code: 'hs12',       title: 'Bằng Tốt nghiệp THPT (Lớp 12)',          short: 'THPT (12)',   kind: 'school', ico: '🏫', isUni: false },
+    skill:      { code: 'skill',      title: 'Chứng chỉ Kỹ năng Văn phòng & AI',       short: 'Kỹ năng AI',  kind: 'skill',  ico: '⚡', isUni: false, fee: 15000000,   sec: 10, req: 'hs12', prestige: 10 },
+    vocational: { code: 'vocational', title: 'Chứng chỉ Nghề Chuyên Môn',              short: 'Chứng chỉ nghề', kind: 'skill', ico: '🛠️', isUni: false, fee: 20000000, sec: 12, req: 'hs12', prestige: 12 },
+    ielts:      { code: 'ielts',      title: 'Chứng chỉ Ngoại ngữ Quốc tế (IELTS)',    short: 'IELTS 7.0+',  kind: 'skill',  ico: '🗣️', isUni: false, fee: 25000000,   sec: 15, req: 'hs12', prestige: 15 },
+    uni:        { code: 'uni',        title: 'Bằng Cử nhân Đại học',                   short: 'Đại học',     kind: 'uni',    ico: '🎓', isUni: true,  sec: 30 },
+    license:    { code: 'license',    title: 'Chứng chỉ Hành nghề Chuyên môn',         short: 'Hành nghề',   kind: 'skill',  ico: '🪪', isUni: false, fee: 80000000,   sec: 20, req: 'uni',  prestige: 25 },
+    cfa:        { code: 'cfa',        title: 'Chứng chỉ Phân tích Tài chính (CFA)',    short: 'CFA',         kind: 'uni',    ico: '📊', isUni: true,  fee: 60000000,   sec: 25, req: 'uni',  prestige: 35 },
+    mba:        { code: 'mba',        title: 'Bằng Thạc sĩ Quản trị Kinh doanh (MBA)', short: 'MBA',         kind: 'uni',    ico: '🏛️', isUni: true,  fee: 120000000,  sec: 30, req: 'uni',  prestige: 50 },
+    phd:        { code: 'phd',        title: 'Bằng Tiến sĩ Kinh tế & Tài chính (PhD)', short: 'Tiến sĩ PhD', kind: 'uni',    ico: '👑', isUni: true,  fee: 250000000,  sec: 40, req: 'mba',  prestige: 80 }
+  };
+
+  /* Việc làm chuyên môn đối chiếu trực tiếp bằng cấp & ngành học */
+  var SPECIALIZED_JOBS = [
+    { id: 'sp_fin',  title: 'Chuyên viên Tài chính',       req: 'uni',     major: 'finance',    ico: '💳' },
+    { id: 'sp_it',   title: 'Kỹ sư Phần mềm / AI',         req: 'uni',     major: 'it',         ico: '💻' },
+    { id: 'sp_law',  title: 'Luật sư Doanh nghiệp',        req: 'uni',     major: 'law',        ico: '⚖️' },
+    { id: 'sp_med',  title: 'Bác sĩ Chuyên khoa',          req: 'uni',     major: 'medicine',   ico: '🩺' },
+    { id: 'sp_acc',  title: 'Kế toán trưởng / Kiểm toán',  req: 'uni',     major: 'accounting', ico: '📊' },
+    { id: 'sp_lic',  title: 'Chuyên gia Hành nghề',        req: 'license', major: '',           ico: '🪪' }
+  ];
+
+  /* --- 3. QUẢN LÝ BẰNG CẤP TƯƠNG THÍCH NGƯỢC v5.1.3 --- */
+  function syncDegreeRecords(u) {
+    if (!u) return [];
+    if (!Array.isArray(u.degrees)) u.degrees = [];
+    if (!Array.isArray(u.certs)) u.certs = [];
+    if (!Array.isArray(u.degreeRecords)) u.degreeRecords = [];
+    var k12 = Number(u.k12Done) || 0;
+    var c = getCountry(u.homeCountry || u.country || 'VN');
+    var cLabel = c.flag + ' ' + c.name;
+
+    function ensureRec(code, school, majorName, rank) {
+      var m = CERT_META[code];
+      if (!m) return;
+      if (m.isUni) {
+        if (u.degrees.indexOf(code) < 0) u.degrees.push(code);
+      } else {
+        if (u.certs.indexOf(code) < 0) u.certs.push(code);
+      }
+      if (!u.degreeRecords.some(function(r) { return r && r.code === code; })) {
+        u.degreeRecords.push({
+          code: code,
+          title: m.title,
+          kind: m.kind,
+          ico: m.ico,
+          school: school || ('Hệ thống Giáo dục ' + c.name),
+          country: cLabel,
+          majorName: majorName || '',
+          rank: rank || 'Giỏi',
+          issuedAt: new Date().toLocaleDateString('vi-VN')
+        });
+      }
+    }
+
+    if (k12 >= 5)  ensureRec('hs5',  'Hệ thống Giáo dục ' + c.name, 'Hoàn thành Tiểu học (Lớp 1–5)', 'Giỏi');
+    if (k12 >= 9)  ensureRec('hs9',  'Hệ thống Giáo dục ' + c.name, 'Hoàn thành THCS (Lớp 6–9)', 'Giỏi');
+    if (k12 >= 12) ensureRec('hs12', 'Hệ thống Giáo dục ' + c.name, 'Hoàn thành THPT (Lớp 10–12)', 'Giỏi');
+
+    // Sync any existing v5.1.3 degrees or certs
+    u.degrees.slice().forEach(function(code) {
+      if (CERT_META[code]) {
+        var sch = code === 'uni' ? (u.uniSchool || getUniversitiesForCountry(c.code)[0]) : (u.uniSchool || getUniversitiesForCountry(c.code)[0]);
+        var mj = code === 'uni' ? (u.uniMajor || 'Kinh tế - Tài chính') : 'Chương trình Sau Đại học';
+        ensureRec(code, sch, mj, 'Giỏi');
+      }
+    });
+    u.certs.slice().forEach(function(code) {
+      if (CERT_META[code]) ensureRec(code, 'Viện Đào tạo Quốc tế ' + c.name, 'Chứng chỉ chuyên môn', 'Giỏi');
+    });
+    return u.degreeRecords;
+  }
+  window.syncDegreeRecords = syncDegreeRecords;
+
+  function hasCredential(u, code) {
+    if (!u) return false;
+    syncDegreeRecords(u);
+    if (code === 'hs5') return (Number(u.k12Done) || 0) >= 5 || u.certs.indexOf('hs5') >= 0;
+    if (code === 'hs9') return (Number(u.k12Done) || 0) >= 9 || u.certs.indexOf('hs9') >= 0;
+    if (code === 'hs12') return (Number(u.k12Done) || 0) >= 12 || u.certs.indexOf('hs12') >= 0 || ['uni','cfa','mba','phd'].some(function(k){ return u.degrees.indexOf(k) >= 0; });
+    return u.degrees.indexOf(code) >= 0 || u.certs.indexOf(code) >= 0;
+  }
+
+  function awardCredential(u, code, school, countryCode, majorId, majorName, rank) {
+    var m = CERT_META[code];
+    if (!u || !m) return;
+    if (!Array.isArray(u.degrees)) u.degrees = [];
+    if (!Array.isArray(u.certs)) u.certs = [];
+    if (!Array.isArray(u.degreeRecords)) u.degreeRecords = [];
+    var c = getCountry(countryCode || u.country || 'VN');
+    if (m.isUni) {
+      if (u.degrees.indexOf(code) < 0) u.degrees.push(code);
+      if (code === 'uni') { u.uniSchool = school; u.uniMajor = majorName; u.uniMajorId = majorId; }
+    } else {
+      if (u.certs.indexOf(code) < 0) u.certs.push(code);
+    }
+    var ex = u.degreeRecords.find(function(r) { return r && r.code === code; });
+    if (!ex) {
+      u.degreeRecords.push({
+        code: code, title: m.title, kind: m.kind, ico: m.ico,
+        school: school || getUniversitiesForCountry(c.code)[0],
+        country: c.flag + ' ' + c.name,
+        majorId: majorId || '',
+        majorName: majorName || '',
+        rank: rank || 'Giỏi',
+        issuedAt: new Date().toLocaleDateString('vi-VN')
+      });
+    } else if (code === 'uni' && school) {
+      ex.school = school; ex.country = c.flag + ' ' + c.name; ex.majorName = majorName || ex.majorName; ex.rank = rank || ex.rank;
+    }
+  }
+
+  window.awardFastTrackDegrees = function(u) {
+    var c = getCountry(u.country || 'VN');
+    var uni0 = getUniversitiesForCountry(c.code)[0];
+    awardCredential(u, 'hs5',  'Hệ thống Giáo dục ' + c.name, c.code, '', 'Hoàn thành Tiểu học (Lớp 1–5)', 'Giỏi');
+    awardCredential(u, 'hs9',  'Hệ thống Giáo dục ' + c.name, c.code, '', 'Hoàn thành THCS (Lớp 6–9)', 'Giỏi');
+    awardCredential(u, 'hs12', 'Hệ thống Giáo dục ' + c.name, c.code, '', 'Hoàn thành THPT (Lớp 10–12)', 'Giỏi');
+    awardCredential(u, 'uni',  uni0, c.code, 'finance', 'Tài chính - Ngân hàng', 'Xuất sắc');
+  };
+
+  window.completeV520EduProgram = function(u) {
+    if (!u || !u.activeEdu) return;
+    var ae = u.activeEdu;
+    u.activeEdu = null;
+    if (ae.type === 'v520_uni') {
+      awardCredential(u, 'uni', ae.school, ae.countryCode, ae.majorId, ae.majorName, ae.rank || 'Giỏi');
+      u.prestige = (Number(u.prestige) || 0) + 60;
+      toast('🎓 Tốt nghiệp ' + ae.school + ' (Ngành ' + ae.majorName + ')! Đã cấp Bằng Cử nhân!', 'ok');
+    } else if (ae.type === 'v520_cert') {
+      var m = CERT_META[ae.id];
+      awardCredential(u, ae.id, ae.school, ae.countryCode || u.country, '', m && m.isUni ? 'Đào tạo Sau Đại học' : 'Chứng chỉ chuyên môn', 'Giỏi');
+      u.prestige = (Number(u.prestige) || 0) + ((m && m.prestige) || 20);
+      toast('📜 Đã hoàn thành & cấp ' + (m ? m.title : ae.label) + '!', 'ok');
+    }
+    saveDB();
+    updateHeaderAndPill();
+    if (curView === 'edu' || curView === 'degrees' || curView === 'home') renderCurrentView();
+  };
+
+  /* --- 4. UI STATE CHO HỌC TẬP --- */
+  var eduTab = 'k12'; // k12 | uni | adv | degrees
+  var uniCountryCode = '';
+  var uniCountrySearch = '';
+  var curQuiz = null;     // { type:'k12'|'uni'|'practice', grade?, school?, countryCode?, majorId?, majorName?, questions, answers, pass }
+
+  function lvKey(g) { return g <= 5 ? 'primary' : (g <= 9 ? 'middle' : 'high'); }
+  function lvLabel(g) { return g <= 5 ? 'Tiểu học' : (g <= 9 ? 'THCS' : 'THPT'); }
+  function gradeSec(g) { return g <= 5 ? 10 : (g <= 9 ? 15 : 20); } // Nhẹ nhàng, dễ thở!
+
+  function buildGradeExamQuestions(grade) {
+    var lv = lvKey(grade);
+    var targetCnt = lv === 'primary' ? 3 : (lv === 'middle' ? 4 : 5);
+    var base = [];
+    // Tận dụng câu hỏi kiến thức thực tế v5.1.3 nếu có trong scope thông qua fetch/hook? (K12_EXAMS nằm trong IIFE cũ nên kèm bộ câu hỏi chuẩn đồng nhất + extra)
+    var builtIn = {
+      1: [{ q:'Một tuần lễ có bao nhiêu ngày?', opts:['5 ngày','7 ngày','10 ngày','12 ngày'], ans:1 }, { q:'Phép tính: 15 + 8 = ?', opts:['21','22','23','24'], ans:2 }, { q:'Thấy đèn giao thông màu ĐỎ thì phải?', opts:['Đi nhanh hơn','Dừng lại','Rẽ trái','Bấm còi'], ans:1 }],
+      2: [{ q:'Một ngày có bao nhiêu giờ?', opts:['12 giờ','20 giờ','24 giờ','30 giờ'], ans:2 }, { q:'Phép nhân: 6 × 7 = ?', opts:['36','42','48','54'], ans:1 }, { q:'Thủ đô Việt Nam là?', opts:['TP.HCM','Đà Nẵng','Hà Nội','Hải Phòng'], ans:2 }],
+      3: [{ q:'1 km bằng bao nhiêu mét?', opts:['100 m','500 m','1.000 m','10.000 m'], ans:2 }, { q:'Chu vi hình vuông cạnh 9 cm là?', opts:['18 cm','27 cm','36 cm','81 cm'], ans:2 }, { q:'Cơ quan nào bơm máu đi nuôi cơ thể?', opts:['Phổi','Dạ dày','Tim','Gan'], ans:2 }],
+      4: [{ q:'Năm nhuận có bao nhiêu ngày?', opts:['364 ngày','365 ngày','366 ngày','367 ngày'], ans:2 }, { q:'Mua 4 quyển vở 12.000₫, đưa 100.000₫ được thối lại?', opts:['48.000₫','52.000₫','58.000₫','62.000₫'], ans:1 }, { q:'Hai con sông lớn nhất ở miền Bắc & Nam VN?', opts:['Sông Hồng & Mê Kông','Sông Đà & Lô','Sông Hương & Hàn','Sông Mã & Cả'], ans:0 }],
+      5: [{ q:'Diện tích tam giác đáy 10cm, cao 6cm là?', opts:['16 cm²','30 cm²','60 cm²','120 cm²'], ans:1 }, { q:'Chiến thắng Điện Biên Phủ diễn ra năm nào?', opts:['1945','1954','1968','1975'], ans:1 }, { q:'Cây xanh quang hợp hấp thụ khí nào?', opts:['Nitơ','CO₂','Hiđrô','Mêtan'], ans:1 }],
+      6: [{ q:'Trái Đất quay 1 vòng quanh trục mất?', opts:['12 giờ','24 giờ','30 ngày','365 ngày'], ans:1 }, { q:'Số nào là số nguyên tố?', opts:['9','15','17','21'], ans:2 }, { q:'Nước sôi ở bao nhiêu °C (áp suất chuẩn)?', opts:['50°C','80°C','100°C','120°C'], ans:2 }],
+      7: [{ q:'Tổng ba góc trong tam giác bằng?', opts:['90°','180°','270°','360°'], ans:1 }, { q:'Đơn vị đo cường độ dòng điện là?', opts:['Vôn (V)','Ampe (A)','Oát (W)','Ôm (Ω)'], ans:1 }, { q:'Châu lục lớn nhất Trái Đất là?', opts:['Châu Phi','Châu Mỹ','Châu Á','Châu Âu'], ans:2 }],
+      8: [{ q:'Công thức hóa học của nước là?', opts:['CO₂','H₂O','NaCl','O₂'], ans:1 }, { q:'Món hàng 500.000₫ giảm 20% còn bao nhiêu?', opts:['350.000₫','400.000₫','420.000₫','480.000₫'], ans:1 }, { q:'Vận tốc trung bình tính theo công thức?', opts:['v = s × t','v = s / t','v = t / s','v = s + t'], ans:1 }],
+      9: [{ q:'Tam giác vuông cạnh 3cm và 4cm, cạnh huyền là?', opts:['5 cm','6 cm','7 cm','8 cm'], ans:0 }, { q:'Công suất điện đo bằng đơn vị nào?', opts:['Ampe (A)','Oát (W) / kW','Vôn (V)','Jun (J)'], ans:1 }, { q:'Ngày Quốc khánh Việt Nam là?', opts:['30/4','19/5','2/9','22/12'], ans:2 }],
+      10:[{ q:'Định luật II Newton: lực F = ?', opts:['m / a','m × a','a / m','m + a'], ans:1 }, { q:'Ký hiệu hóa học của Vàng là?', opts:['Ag','Fe','Au','Cu'], ans:2 }, { q:'Lạm phát là hiện tượng?', opts:['Giá giảm mạnh','Giá tăng, sức mua tiền giảm','Lãi suất 0%','Tỷ giá cố định'], ans:1 }],
+      11:[{ q:'Gửi 100tr lãi đơn 6%/năm, 1 năm nhận lãi?', opts:['600.000₫','6.000.000₫','16.000.000₫','60.000.000₫'], ans:1 }, { q:'Nhóm máu chuyên cho hồng cầu là?', opts:['A','B','AB','O'], ans:3 }, { q:'Lãi kép nghĩa là gì?', opts:['Lãi nhập gốc sinh lãi tiếp','Vay 2 ngân hàng','Giảm lãi dần','Phạt chậm trả'], ans:0 }],
+      12:[{ q:'Chỉ số GDP đo lường điều gì?', opts:['Dân số','Tổng giá trị hàng hóa & dịch vụ 1 năm','Diện tích đất','Số ngân hàng'], ans:1 }, { q:'Cổ tức (Dividend) là gì?', opts:['Phạt bán sớm','Lợi nhuận sau thuế chia cổ đông','Phí mở TK','Khoản vay NH'], ans:1 }, { q:'Nguyên tắc giảm rủi ro đầu tư quan trọng nhất?', opts:['Dồn 1 mã','Vay tối đa','Đa dạng hóa danh mục','Mua đỉnh x10'], ans:2 }]
+    };
+    base = (builtIn[grade] || builtIn[1]).slice();
+    var ex = EXTRA_EXAM_QS[lv] || [];
+    var idx = 0;
+    while (base.length < targetCnt && idx < ex.length) base.push(ex[idx++]);
+    return base.slice(0, targetCnt);
+  }
+
+  /* --- 5. CÁC HÀM HÀNH ĐỘNG HỌC TẬP --- */
+  window.v520SetEduTab = function(t) { eduTab = t; curQuiz = null; renderEdu(); };
+  window.v520SetUniCountry = function(code) { uniCountryCode = code; renderEdu(); };
+  window.v520SetUniSearch = function(val) {
+    uniCountrySearch = val || '';
+    var sel = document.getElementById('v520UniCountrySel');
+    var lbl = document.getElementById('v520UniCountryLbl');
+    if (!sel) return;
+    var q = uniCountrySearch.toLowerCase().trim();
+    var list = COUNTRIES.filter(function(c) {
+      return !q || c.name.toLowerCase().indexOf(q) >= 0 || c.code.toLowerCase().indexOf(q) >= 0;
+    });
+    if (lbl) lbl.textContent = 'Chọn Quốc gia (' + list.length + '/197 nước)';
+    if (!list.length) {
+      sel.innerHTML = '<option value="">Không tìm thấy quốc gia phù hợp</option>';
+      return;
+    }
+    var curCode = uniCountryCode || (me() && me().country) || 'VN';
+    if (!list.some(function(c){ return c.code === curCode; })) curCode = list[0].code;
+    sel.innerHTML = list.map(function(c){
+      return '<option value="' + c.code + '" ' + (c.code===curCode?'selected':'') + '>' + c.flag + ' ' + c.name + '</option>';
+    }).join('');
+    // Also update school dropdown to match selected first match
+    var schSel = document.getElementById('v520UniSchoolSel');
+    var schLbl = document.getElementById('v520UniSchoolLbl');
+    if (schSel) {
+      var cs = getCountry(curCode);
+      if (schLbl) schLbl.textContent = 'Trường Đại học tại ' + cs.flag + ' ' + cs.name;
+      schSel.innerHTML = getUniversitiesForCountry(curCode).map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+    }
+    uniCountryCode = curCode;
+  };
+
+  window.v520StartLesson = function(g) {
+    var u = me(); if (!u) return;
+    if (u.activeEdu) return toast('⏳ Bạn đang có khóa học khác chưa hoàn thành!', 'err');
+    if (!requireHP(2)) return;
+    var sec = gradeSec(g);
+    u.activeEdu = { type: 'k12', grade: g, label: 'Lớp ' + g + ' (' + lvLabel(g) + ')', startAt: Date.now(), end: Date.now() + sec * 1000, totalSec: sec, notified: false };
+    saveDB(); updateHeaderAndPill(); renderEdu();
+    toast('📚 Bắt đầu học Lớp ' + g + ' (' + sec + 's)!', 'ok');
+  };
+
+  window.v520StartPractice = function(g) {
+    var lv = lvKey(g);
+    var qs = PRACTICE_DRILLS[lv] || PRACTICE_DRILLS.primary;
+    curQuiz = { type: 'practice', grade: g, questions: qs, answers: new Array(qs.length).fill(-1), pass: 1 };
+    renderEdu();
+  };
+
+  window.v520StartGradeExam = function(g) {
+    var qs = buildGradeExamQuestions(g);
+    var pass = g <= 5 ? 2 : 3;
+    curQuiz = { type: 'k12', grade: g, questions: qs, answers: new Array(qs.length).fill(-1), pass: pass };
+    renderEdu();
+  };
+
+  window.v520StartUniEntrance = function() {
+    var u = me(); if (!u) return;
+    if ((Number(u.k12Done) || 0) < 12) return toast('Cần tốt nghiệp Lớp 12 trước!', 'err');
+    if (u.activeEdu) return toast('⏳ Bạn đang theo học một khóa khác!', 'err');
+    var cCode = (document.getElementById('v520UniCountrySel') || {}).value || uniCountryCode || u.country || 'VN';
+    var school = (document.getElementById('v520UniSchoolSel') || {}).value || getUniversitiesForCountry(cCode)[0];
+    var majorId = (document.getElementById('v520UniMajorSel') || {}).value || MAJORS[0].id;
+    var majorObj = MAJORS.find(function(m) { return m.id === majorId; }) || MAJORS[0];
+    curQuiz = {
+      type: 'uni', countryCode: cCode, school: school,
+      majorId: majorId, majorName: majorObj.name,
+      questions: EXTRA_EXAM_QS.uni.slice(0, 5),
+      answers: [-1,-1,-1,-1,-1], pass: 3
+    };
+    renderEdu();
+  };
+
+  window.v520EnrollAdv = function(code) {
+    var u = me(); if (!u) return;
+    var m = CERT_META[code]; if (!m) return;
+    if (hasCredential(u, code)) return toast('Bạn đã sở hữu văn bằng/chứng chỉ này!', 'ok');
+    if (u.activeEdu) return toast('⏳ Bạn đang học một khóa khác!', 'err');
+    if (m.req && !hasCredential(u, m.req)) return toast('Cần có ' + CERT_META[m.req].title + ' trước!', 'err');
+    if (u.cash < (m.fee || 0)) return toast('Không đủ học phí ' + fmtVND(m.fee, true) + '!', 'err');
+    if (!requireHP(4)) return;
+    u.cash -= m.fee;
+    var c = getCountry(u.country || 'VN');
+    var sch = m.isUni ? (u.uniSchool || getUniversitiesForCountry(c.code)[0]) : ('Viện Đào tạo ' + c.name);
+    u.activeEdu = {
+      type: 'v520_cert', id: code, label: m.short, school: sch, countryCode: c.code,
+      startAt: Date.now(), end: Date.now() + (m.sec || 15) * 1000, totalSec: m.sec || 15
+    };
+    showCashFloat(-m.fee);
+    saveDB(); updateHeaderAndPill(); renderEdu();
+    toast('🏛️ Bắt đầu học ' + m.short + ' (' + (m.sec || 15) + 's)!', 'ok');
+  };
+
+  window.v520PickAnswer = function(qi, oi) {
+    if (!curQuiz) return;
+    curQuiz.answers[qi] = oi;
+    renderEdu();
+  };
+  window.v520CancelQuiz = function() { curQuiz = null; renderEdu(); };
+
+  window.v520SubmitQuiz = function() {
+    var u = me(); if (!u || !curQuiz) return;
+    var qs = curQuiz.questions, score = 0;
+    for (var i = 0; i < qs.length; i++) {
+      if (curQuiz.answers[i] < 0) return toast('Hãy chọn đáp án cho tất cả câu hỏi!', 'err');
+      if (curQuiz.answers[i] === qs[i].ans) score++;
+    }
+    if (score < curQuiz.pass) {
+      return toast('❌ Chưa đạt (' + score + '/' + qs.length + ', cần ≥ ' + curQuiz.pass + '). Bạn làm lại nhé!', 'err');
+    }
+    var rank = score === qs.length ? 'Xuất sắc' : (score >= qs.length - 1 ? 'Giỏi' : 'Khá');
+    if (!u.eduProgress) u.eduProgress = { lessonDoneFor: 0, practiceDoneFor: 0 };
+
+    if (curQuiz.type === 'practice') {
+      u.eduProgress.practiceDoneFor = Math.max(Number(u.eduProgress.practiceDoneFor) || 0, curQuiz.grade);
+      u.prestige = (Number(u.prestige) || 0) + 5;
+      toast('✅ Hoàn thành bài tập Lớp ' + curQuiz.grade + ' (+5 Uy tín)! Mở khóa bài kiểm tra!', 'ok');
+    } else if (curQuiz.type === 'k12') {
+      var g = curQuiz.grade;
+      u.k12Done = Math.max(Number(u.k12Done) || 0, g);
+      if (u.activeEdu && u.activeEdu.type === 'k12' && u.activeEdu.grade === g) u.activeEdu = null;
+      u.prestige = (Number(u.prestige) || 0) + 15;
+      var c = getCountry(u.country || 'VN');
+      if (g === 5)  awardCredential(u, 'hs5',  'Hệ thống Giáo dục ' + c.name, c.code, '', 'Hoàn thành Tiểu học (Lớp 1–5)', rank);
+      if (g === 9)  awardCredential(u, 'hs9',  'Hệ thống Giáo dục ' + c.name, c.code, '', 'Hoàn thành THCS (Lớp 6–9)', rank);
+      if (g === 12) awardCredential(u, 'hs12', 'Hệ thống Giáo dục ' + c.name, c.code, '', 'Hoàn thành THPT (Lớp 10–12)', rank);
+      toast('🎉 ĐẬU Lớp ' + g + ' (' + score + '/' + qs.length + ' • ' + rank + ')!' + (g===5||g===9||g===12 ? ' Đã cấp bằng tốt nghiệp!' : ''), 'ok');
+    } else if (curQuiz.type === 'uni') {
+      var uniSec = CERT_META.uni.sec || 30;
+      u.activeEdu = {
+        type: 'v520_uni', id: 'uni', label: 'ĐH ' + curQuiz.school,
+        school: curQuiz.school, countryCode: curQuiz.countryCode,
+        majorId: curQuiz.majorId, majorName: curQuiz.majorName, rank: rank,
+        startAt: Date.now(), end: Date.now() + uniSec * 1000, totalSec: uniSec
+      };
+      toast('🎉 Trúng tuyển ' + curQuiz.school + '! Đang học chương trình Cử nhân (' + uniSec + 's)...', 'ok');
+    }
+    curQuiz = null;
+    saveDB(); updateHeaderAndPill(); renderEdu();
+  };
+
+  /* --- 6. RENDER TRANG BẰNG CẤP (/degrees) --- */
+  function buildDegreesListHtml(u) {
+    var recs = syncDegreeRecords(u);
+    if (!recs.length) {
+      return '<div class="card" style="text-align:center; padding:26px 16px;">' +
+        '<div style="font-size:38px;">🎓</div>' +
+        '<div class="bold tx-md mt-1">Chưa Có Văn Bằng Nào</div>' +
+        '<div class="tx-xs muted mt-1 mb-2">Tốt nghiệp <b>Lớp 5, Lớp 9, Lớp 12, Đại học</b> và các chứng chỉ để được cấp bằng chính thức tại đây.</div>' +
+        '<button class="btn btn-cyan btn-sm" onclick="v520SetEduTab(\'k12\');goView(\'edu\')">📚 Vào Học Tập Ngay</button>' +
+      '</div>';
+    }
+    return recs.slice().reverse().map(function(d) {
+      var cls = d.kind === 'school' ? 'school' : (d.kind === 'skill' ? 'skill' : '');
+      var badgeCls = d.kind === 'school' ? 'b-cyan' : (d.kind === 'skill' ? 'b-green' : 'b-gold');
+      return '<div class="cert-card ' + cls + '">' +
+        '<div class="row" style="align-items:flex-start; gap:12px;">' +
+          '<div class="cert-seal">' + (d.ico || '🎓') + '</div>' +
+          '<div style="flex:1; min-width:0;">' +
+            '<div class="tx-xs bold muted" style="text-transform:uppercase; letter-spacing:0.4px;">Văn Bằng Chính Thức • ' + esc(d.country || '') + '</div>' +
+            '<div class="xbold tx-md" style="margin:2px 0;">' + esc(d.title) + '</div>' +
+            '<div class="tx-xs">Người được cấp: <b>' + esc(u.name || 'CEO') + '</b></div>' +
+            '<div class="tx-xs muted">Đơn vị cấp: <b>' + esc(d.school || '') + '</b></div>' +
+            (d.majorName ? '<div class="tx-xs muted">Chuyên ngành: <b>' + esc(d.majorName) + '</b></div>' : '') +
+            '<div class="row-wrap mt-1">' +
+              '<span class="badge ' + badgeCls + '">Xếp loại: ' + esc(d.rank || 'Giỏi') + '</span>' +
+              '<span class="badge b-green">Ngày cấp: ' + esc(d.issuedAt || '') + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  window.renderDegrees = function() {
+    var u = me(); if (!u) return;
+    var recs = syncDegreeRecords(u);
+    var sec = document.getElementById('view-degrees');
+    if (!sec) return;
+    sec.innerHTML =
+      '<div class="card-gold">' +
+        '<div class="row-between">' +
+          '<div><div class="xbold tx-lg">📜 Hồ Sơ Bằng Cấp & Học Vị</div><div class="tx-xs muted mt-1">Đang sở hữu: <b class="c-gold">' + recs.length + '</b> văn bằng chính thức (dùng để đối chiếu khi xin việc & mở công ty).</div></div>' +
+          '<button class="btn btn-cyan btn-sm" onclick="goView(\'edu\')">+ Học thêm</button>' +
+        '</div>' +
+      '</div>' +
+      buildDegreesListHtml(u) +
+      '<div class="card"><button class="btn btn-green btn-full" onclick="corpSub=\'career\';goView(\'corp\')">👔 Đi Xin Việc & Đối Chiếu Bằng Cấp →</button></div>';
+  };
+
+  /* --- 7. RENDER VIỆC CHUYÊN MÔN ĐỐI CHIẾU NGÀNH TRONG CAREER TAB --- */
+  window.selectSpecJob = function(jobId) {
+    var u = me(); if (!u) return;
+    var j = SPECIALIZED_JOBS.find(function(x) { return x.id === jobId; });
+    if (!j) return;
+    if (!hasCredential(u, j.req)) {
+      return toast('❌ Chưa đủ điều kiện — Cần bổ sung: ' + (CERT_META[j.req] ? CERT_META[j.req].title : j.req), 'err');
+    }
+    if (!u.career) u.career = { employed: false, employer: '', rank: 1, exp: 0, shiftsDay: '', shiftsCount: 0, totalEarned: 0 };
+    u.career.specJobTitle = j.title;
+    u.career.majorMatch = !!(j.major && u.uniMajorId === j.major);
+    saveDB();
+    toast('✅ Đã chọn chuyên môn: ' + j.title + (u.career.majorMatch ? ' (Đúng ngành +20% lương!)' : ''), 'ok');
+    if (typeof renderCorp === 'function') renderCorp();
+  };
+
+  window.renderSpecializedJobsBox = function(u) {
+    syncDegreeRecords(u);
+    var curSpec = (u.career && u.career.specJobTitle) || '';
+    return '<div class="card mb-2">' +
+      '<div class="bold tx-sm mb-1">🎯 Vị Trí Chuyên Môn (Đối Chiếu Bằng & Ngành Học)</div>' +
+      '<div class="tx-xs muted mb-2">Yêu cầu tối thiểu <b>Bằng Cử nhân Đại học</b> trở lên. Khớp ngành học được cộng thêm <b>+20% lương/ca</b>.</div>' +
+      '<div class="grid-2">' + SPECIALIZED_JOBS.map(function(j) {
+        var ok = hasCredential(u, j.req);
+        var match = ok && j.major && u.uniMajorId === j.major;
+        var sel = curSpec === j.title;
+        return '<div class="card-inner" style="' + (sel ? 'border-color:var(--green);' : '') + '">' +
+          '<div class="bold tx-xs">' + j.ico + ' ' + esc(j.title) + '</div>' +
+          '<div class="tx-xs ' + (ok ? 'c-green' : 'c-red') + '">' + (ok ? (match ? '✅ Đúng ngành (+20%)' : '✅ Đủ bằng') : '🔒 Cần ' + CERT_META[j.req].short) + '</div>' +
+          (ok
+            ? '<button class="btn btn-xs ' + (sel ? 'btn-green' : 'btn-cyan') + ' btn-full mt-1" onclick="selectSpecJob(\'' + j.id + '\')">' + (sel ? 'Đang chọn ✓' : 'Chọn vị trí') + '</button>'
+            : '<button class="btn btn-xs btn-full mt-1" onclick="v520SetEduTab(\'' + (j.req==='uni'?'uni':'adv') + '\');goView(\'edu\')">Đi học</button>') +
+        '</div>';
+      }).join('') + '</div></div>';
+  };
+
+  /* --- 8. OVERRIDE renderEdu (GIỮ FULL COMPATIBILITY VỚI v5.1.3) --- */
+  window.renderEdu = function() {
+    var u = me(); if (!u) return;
+    var sec = document.getElementById('view-edu'); if (!sec) return;
+    syncDegreeRecords(u);
+    if (!u.eduProgress) u.eduProgress = { lessonDoneFor: 0, practiceDoneFor: 0 };
+    var k12 = Number(u.k12Done) || 0;
+    var nextG = Math.min(12, k12 + 1);
+    var hasUni = hasCredential(u, 'uni');
+    var ae = u.activeEdu;
+
+    var html = '<div class="pills">' +
+      '<button class="pill ' + (eduTab==='k12'?'active':'') + '" onclick="v520SetEduTab(\'k12\')">🏫 Lớp 1–12 (' + k12 + '/12)</button>' +
+      '<button class="pill ' + (eduTab==='uni'?'active':'') + '" onclick="v520SetEduTab(\'uni\')">🎓 Đại Học (197 Nước)</button>' +
+      '<button class="pill ' + (eduTab==='adv'?'active':'') + '" onclick="v520SetEduTab(\'adv\')">🏛️ Sau ĐH & CC</button>' +
+      '<button class="pill ' + (eduTab==='degrees'?'active':'') + '" onclick="v520SetEduTab(\'degrees\')">📜 Bằng Cấp (' + u.degreeRecords.length + ')</button>' +
+    '</div>';
+
+    // Banner tiến trình học đang chạy (cập nhật mỗi giây)
+    if (ae) {
+      var rem = Math.max(0, ae.end - Date.now());
+      var totMs = Math.max(1000, (ae.totalSec || 15) * 1000);
+      var pct = Math.min(100, Math.round(((totMs - rem) / totMs) * 100));
+      html += '<div class="card-gold">' +
+        '<div class="row-between"><div class="bold tx-sm">' + (rem > 0 ? '⏳ Đang học: ' : '✅ Đã học xong: ') + esc(ae.label) + '</div><span id="v520EduClock" class="badge ' + (rem>0?'b-cyan':'b-green') + '">' + (rem > 0 ? Math.ceil(rem/1000) + 's' : 'Sẵn sàng!') + '</span></div>' +
+        '<div class="prog-track mt-1"><div id="v520EduBar" class="prog-bar" style="width:' + pct + '%;"></div></div>' +
+      '</div>';
+    }
+
+    // Đang làm bài tập / kiểm tra / thi Đại học
+    if (curQuiz) {
+      var qt = curQuiz.type === 'practice'
+        ? '✍️ Bài Tập Củng Cố Lớp ' + curQuiz.grade + ' (Đạt ≥ ' + curQuiz.pass + '/' + curQuiz.questions.length + ')'
+        : (curQuiz.type === 'k12'
+            ? '📝 Kiểm Tra Lên Lớp ' + curQuiz.grade + ' (Đạt ≥ ' + curQuiz.pass + '/' + curQuiz.questions.length + ')'
+            : '📝 Thi Tuyển Đại Học: ' + esc(curQuiz.school));
+      html += '<div class="card"><div class="xbold tx-md mb-2">' + qt + '</div>' +
+        curQuiz.questions.map(function(q, qi) {
+          return '<div class="card-inner mb-2"><div class="bold tx-sm mb-1">Câu ' + (qi+1) + ': ' + esc(q.q) + '</div>' +
+            q.opts.map(function(op, oi) {
+              return '<button type="button" class="edu-qopt ' + (curQuiz.answers[qi]===oi?'sel':'') + '" onclick="v520PickAnswer(' + qi + ',' + oi + ')">' + String.fromCharCode(65+oi) + '. ' + esc(op) + '</button>';
+            }).join('') + '</div>';
+        }).join('') +
+        '<div class="grid-2"><button class="btn" onclick="v520CancelQuiz()">Hủy</button><button class="btn btn-green" onclick="v520SubmitQuiz()">✅ Nộp Bài</button></div>' +
+      '</div>';
+      sec.innerHTML = html;
+      return;
+    }
+
+    if (eduTab === 'k12') {
+      if (k12 >= 12) {
+        html += '<div class="card-gold">' +
+          '<div class="xbold tx-md c-green">🎉 Đã Hoàn Thành Toàn Bộ Lớp 1 → Lớp 12!</div>' +
+          '<div class="tx-xs muted mt-1 mb-2">Bạn đã được cấp đầy đủ Bằng Tiểu học (Lớp 5), Bằng THCS (Lớp 9) và Bằng THPT (Lớp 12). Bây giờ bạn có thể xin việc phổ thông hoặc thi Đại học ở bất kỳ quốc gia nào.</div>' +
+          '<div class="grid-2">' +
+            '<button class="btn btn-cyan" onclick="v520SetEduTab(\'uni\')">🎓 Chọn Trường Đại Học</button>' +
+            '<button class="btn btn-green" onclick="corpSub=\'career\';goView(\'corp\')">👔 Đi Xin Việc Ngay</button>' +
+          '</div>' +
+        '</div>';
+      } else {
+        var lv = lvKey(nextG), lbl = lvLabel(nextG), dur = gradeSec(nextG);
+        var qCnt = lv === 'primary' ? 3 : (lv === 'middle' ? 4 : 5);
+        var qPass = lv === 'primary' ? 2 : 3;
+        var lessonDone = (Number(u.eduProgress.lessonDoneFor) || 0) >= nextG || (ae && ae.type==='k12' && ae.grade===nextG && ae.end <= Date.now());
+        var pracDone = (Number(u.eduProgress.practiceDoneFor) || 0) >= nextG;
+        var learningThis = ae && ae.type==='k12' && ae.grade===nextG && ae.end > Date.now();
+
+        html += '<div class="card">' +
+          '<div class="row-between mb-1"><div class="xbold tx-lg">🏫 Lớp ' + nextG + ' / 12 (' + lbl + ')</div><span class="badge b-gold">Tối ưu ' + dur + 's</span></div>' +
+          '<div class="prog-track mb-2"><div class="prog-bar" style="width:' + Math.round((k12/12)*100) + '%;"></div></div>' +
+          '<div class="tx-xs bold muted mb-1">Đầy đủ các môn học cấp ' + lbl + ':</div>' +
+          '<div class="edu-subj-grid">' + SUBJECTS_BY_LEVEL[lv].map(function(s) {
+            return '<div class="card-inner"><div class="bold tx-xs c-cyan">📘 ' + esc(s.n) + '</div><div class="tx-xs muted">' + esc(s.d) + '</div></div>';
+          }).join('') + '</div>' +
+
+          '<div class="edu-step ' + (lessonDone?'done':'') + '"><div class="row-between"><div><div class="bold tx-sm">Bước 1: Học bài trên lớp</div><div class="tx-xs muted">Thời gian nhẹ nhàng: ' + dur + ' giây (-2% HP)</div></div>' +
+            (lessonDone ? '<span class="badge b-green">✓ Xong</span>' : (learningThis ? '<span class="badge b-cyan">Đang học...</span>' : '<button class="btn btn-cyan btn-sm" onclick="v520StartLesson(' + nextG + ')">Học bài</button>')) + '</div></div>' +
+
+          '<div class="edu-step ' + (pracDone?'done':'') + '"><div class="row-between"><div><div class="bold tx-sm">Bước 2: Làm bài tập củng cố</div><div class="tx-xs muted">2 câu ôn nhanh (+5 Uy tín)</div></div>' +
+            (pracDone ? '<span class="badge b-green">✓ Xong</span>' : '<button class="btn btn-sm" ' + (lessonDone?'':'disabled') + ' onclick="v520StartPractice(' + nextG + ')">Làm bài tập</button>') + '</div></div>' +
+
+          '<div class="edu-step"><div class="row-between"><div><div class="bold tx-sm">Bước 3: Bài kiểm tra lên lớp</div><div class="tx-xs muted">' + qCnt + ' câu • Đúng ≥ ' + qPass + '/' + qCnt + ' để lên lớp</div></div>' +
+            '<button class="btn btn-green btn-sm" ' + (pracDone?'':'disabled') + ' onclick="v520StartGradeExam(' + nextG + ')">Kiểm tra</button></div></div>' +
+
+          ((nextG===5||nextG===9||nextG===12) ? '<div class="tx-xs bold c-gold mt-1">🏆 Vượt qua Lớp ' + nextG + ' bạn sẽ được cấp Bằng tốt nghiệp chính thức!</div>' : '') +
+        '</div>';
+      }
+
+      html += '<div class="card"><div class="bold tx-sm mb-2">Tiến độ Lớp 1 → Lớp 12</div><div class="grid-3">' +
+        Array.from({length:12}, function(_, idx){
+          var g = idx + 1, done = g <= k12, cur = g === k12 + 1;
+          var mark = (g===5||g===9||g===12) ? ' 🏆' : '';
+          return '<div class="card-inner" style="text-align:center; padding:7px 4px; ' + (done?'border-color:var(--green);':cur?'border-color:var(--gold);':'opacity:0.55;') + '"><div class="bold tx-xs ' + (done?'c-green':cur?'c-gold':'') + '">Lớp ' + g + mark + '</div><div class="tx-xs muted">' + (done?'✓ Đạt':cur?'Đang học':'Khóa') + '</div></div>';
+        }).join('') + '</div></div>';
+
+      if (!hasUni) {
+        html += '<div class="card-gold"><div class="row-between"><div><div class="bold tx-sm c-gold">⚡ Đặc Cách Tốt Nghiệp Đại Học Nhanh</div><div class="tx-xs muted">Cấp ngay Lớp 5, 9, 12 + Bằng Cử nhân ĐH để mở khóa mọi chức vụ.</div></div><button class="btn btn-gold btn-sm" onclick="fastTrackGraduateUni()">' + fmtVND(getFastGradCost(), true) + '</button></div></div>';
+      }
+    } else if (eduTab === 'uni') {
+      if (k12 < 12) {
+        html += '<div class="card"><div class="xbold tx-md">🔒 Chưa Mở Khóa Cổng Đại Học</div><div class="tx-xs muted mt-1 mb-2">Bạn cần tốt nghiệp <b>Lớp 12 (có Bằng THPT)</b> trước khi chọn trường và ngành thi Đại học.</div><button class="btn btn-cyan btn-sm" onclick="v520SetEduTab(\'k12\')">Quay lại học Lớp ' + nextG + '</button></div>';
+      } else {
+        var selCode = uniCountryCode || u.country || 'VN';
+        var q = (uniCountrySearch || '').toLowerCase().trim();
+        var filteredCountries = COUNTRIES.filter(function(c) {
+          return !q || c.name.toLowerCase().indexOf(q) >= 0 || c.code.toLowerCase().indexOf(q) >= 0;
+        });
+        if (!filteredCountries.some(function(c){ return c.code === selCode; }) && filteredCountries.length) {
+          selCode = filteredCountries[0].code;
+        }
+        var cSel = getCountry(selCode);
+        var schools = getUniversitiesForCountry(selCode);
+
+        if (hasUni) {
+          html += '<div class="card-gold"><div class="row-between mb-1"><span class="badge b-green">✅ Đã Tốt Nghiệp Đại Học</span><button class="btn btn-xs btn-cyan" onclick="goView(\'degrees\')">📜 Xem Bằng</button></div>' +
+            '<div class="xbold tx-md">' + esc(u.uniSchool || schools[0]) + '</div>' +
+            '<div class="tx-xs muted">Ngành: <b>' + esc(u.uniMajor || 'Đã tốt nghiệp') + '</b></div></div>';
+        }
+
+        html += '<div class="card">' +
+          '<div class="xbold tx-md mb-1">🎓 Thi Tuyển & Chọn Trường Đại Học (197 Quốc Gia)</div>' +
+          '<div class="tx-xs muted mb-2">Chọn quốc gia bạn muốn theo học, trường đại học hàng đầu và ngành học. Thi đạt ≥ 3/5 câu → Học nhanh 30 giây nhận bằng!</div>' +
+          '<div class="field"><label>Tìm nhanh quốc gia</label><input class="input" placeholder="Gõ tên nước (VD: Việt Nam, Hoa Kỳ, Nhật, Anh...)" value="' + esc(uniCountrySearch) + '" oninput="v520SetUniSearch(this.value)"></div>' +
+          '<div class="field"><label id="v520UniCountryLbl">Chọn Quốc gia (' + filteredCountries.length + '/197 nước)</label><select id="v520UniCountrySel" class="select" onchange="v520SetUniCountry(this.value)">' +
+            filteredCountries.map(function(c){ return '<option value="' + c.code + '" ' + (c.code===selCode?'selected':'') + '>' + c.flag + ' ' + c.name + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="field"><label id="v520UniSchoolLbl">Trường Đại học tại ' + cSel.flag + ' ' + esc(cSel.name) + '</label><select id="v520UniSchoolSel" class="select">' +
+            schools.map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="field"><label>Chọn Ngành học</label><select id="v520UniMajorSel" class="select">' +
+            MAJORS.map(function(m){ return '<option value="' + m.id + '">' + m.ico + ' ' + esc(m.name) + '</option>'; }).join('') +
+          '</select></div>' +
+          '<button class="btn btn-cyan btn-full" onclick="v520StartUniEntrance()" ' + (ae?'disabled':'') + '>📝 Vào Thi Tuyển Đại Học (5 câu • Đạt ≥ 3/5)</button>' +
+        '</div>';
+      }
+    } else if (eduTab === 'adv') {
+      var listIds = ['skill', 'vocational', 'ielts', 'license', 'cfa', 'mba', 'phd'];
+      html += '<div class="card"><div class="bold tx-sm">🏛️ Chứng Chỉ & Bậc Học Nâng Cao</div><div class="tx-xs muted">Thời gian học đã tối ưu ngắn gọn (10s–40s). Đủ điều kiện sẽ tự cấp văn bằng vào mục Bằng Cấp.</div></div>';
+      html += listIds.map(function(id) {
+        var m = CERT_META[id];
+        var owned = hasCredential(u, id);
+        var okReq = !m.req || hasCredential(u, m.req);
+        return '<div class="card"><div class="row-between" style="align-items:flex-start;">' +
+          '<div><div class="bold tx-sm">' + m.ico + ' ' + esc(m.title) + '</div>' +
+          '<div class="tx-xs muted mt-1">Học phí: <b>' + fmtVND(m.fee, true) + '</b> • Thời gian: <b>' + m.sec + 's</b> • +' + m.prestige + ' Uy tín</div>' +
+          '<div class="tx-xs ' + (okReq?'c-green':'c-red') + '">' + (okReq?'✓ Đủ điều kiện':'🔒 Cần có: ' + CERT_META[m.req].short) + '</div></div>' +
+          (owned ? '<span class="badge b-green">Đã cấp ✓</span>' : '<button class="btn btn-gold btn-sm" ' + (okReq && !ae ? '' : 'disabled') + ' onclick="v520EnrollAdv(\'' + id + '\')">Đăng ký</button>') +
+        '</div></div>';
+      }).join('');
+    } else if (eduTab === 'degrees') {
+      html += buildDegreesListHtml(u);
+    }
+
+    sec.innerHTML = html;
+  };
+
+  // Cập nhật thanh tiến độ học tập mỗi giây khi đang mở view edu
+  setInterval(function() {
+    var u = me(); if (!u || !u.activeEdu) return;
+    var bar = document.getElementById('v520EduBar');
+    var clk = document.getElementById('v520EduClock');
+    if (bar || clk) {
+      var rem = Math.max(0, u.activeEdu.end - Date.now());
+      var totMs = Math.max(1000, (u.activeEdu.totalSec || 15) * 1000);
+      var pct = Math.min(100, Math.round(((totMs - rem) / totMs) * 100));
+      if (bar) bar.style.width = pct + '%';
+      if (clk) {
+        clk.textContent = rem > 0 ? Math.ceil(rem / 1000) + 's' : 'Sẵn sàng!';
+        clk.className = 'badge ' + (rem > 0 ? 'b-cyan' : 'b-green');
+      }
+      if (rem <= 0 && curView === 'edu' && u.activeEdu.type === 'k12' && !curQuiz) {
+        renderEdu();
+      }
+    }
+  }, 500);
 })();
 </script>
 </body>

@@ -1,6 +1,11 @@
-# Đế Chế Tài Chính Online — v5.1.3 PRO
+# Đế Chế Tài Chính Online — v5.2.0 PRO (Light Edition)
 
-## Tính năng mới ở v5.1.3 PRO
-1. **Xóa án tù bằng 1 Tỷ VNĐ:** Chi 1.000.000.000 ₫ trong Trại Giam để ra tù ngay và xóa sạch 100% hồ sơ tiền án (+30 Uy tín).
-2. **Bạn bè bảo lãnh ra tù:** Bạn bè/người chơi online có thể bấm **🔓 Bảo lãnh** ngay trong mục **Bạn Bè** hoặc **Trại Giam** (đồng bộ trực tiếp qua Supabase). Người đang ở tù có nút **🆘 Gọi Bạn Bè Bảo Lãnh**.
-3. **Hóa đơn tiền điện theo giờ (Max 500tr → Xiết nợ & Cắt dịch vụ):** Tiền điện tính tự động mỗi 1 giờ thực; nếu không đóng sẽ cộng dồn tối đa 500.000.000 ₫. Chạm mốc 500tr sẽ tự động xiết nợ và cắt các dịch vụ (Thị trường, Công ty, Cửa hàng, BĐS, Mini Games) cho đến khi thanh toán.
+Nâng cấp trực tiếp trên mã nguồn **`v5.1.3 PRO`**, giữ nguyên 100% tính năng gốc (Supabase, SePay VietQR, Thị trường Live & cổ phiếu người chơi, Margin/Thanh lý, Thế chấp công ty & nhân sự có tên, Quỹ từ thiện, Chat Thế Giới, Ngân hàng hợp nhất & FX/vé máy bay, BĐS P2P & khách sạn, Hóa đơn điện theo giờ max 500tr, Trại Giam xóa án 1 tỷ & bạn bè bảo lãnh, 8 Mini Games, Toàn cảnh TP, Auto-Update và `admin.html`).
+
+## Điểm mới ở v5.2.0 PRO
+1. **Giao diện Nền Sáng (Clean Light FinTech):** Tông `#F1F5F9` / `#FFFFFF` / `#E2E8F0` / `#0F172A`, đồng bộ cả `index.html`, `admin.html`, `manifest.json` và biểu đồ Canvas (kèm công tắc đổi Sáng/Tối trong Menu).
+2. **Bỏ thanh Bottom Dock — Dùng 1 nút `≡` duy nhất:** Giải phóng hoàn toàn cạnh dưới màn hình iPhone; toàn bộ 26+ mục điều hướng gom gọn thành ngăn kéo trượt từ trái.
+3. **Hệ thống Học tập Lớp 1–12 dễ thở:** Quy trình 3 bước (**Học bài → Bài tập → Kiểm tra lên lớp**), đầy đủ môn học chính từng cấp, thời gian tối ưu **10s (Lớp 1–5) / 15s (Lớp 6–9) / 20s (Lớp 10–12)**.
+4. **Đại học & 12 Ngành cho toàn bộ 197 quốc gia:** Tốt nghiệp Lớp 12 mở cổng chọn quốc gia (có ô tìm nhanh), trường Đại học và 12 ngành học; thi tuyển 5 câu (đạt ≥ 3/5), học nhanh 30s.
+5. **Mục Bằng Cấp & Học Vị (`degrees`):** Tự động cấp văn bằng chính thức tại mốc **Lớp 5, Lớp 9, Lớp 12, Cử nhân Đại học (ghi rõ Trường/Quốc gia/Ngành), Kỹ năng AI, Nghề, IELTS, Hành nghề, CFA, MBA, PhD**.
+6. **Xin việc đối chiếu bằng cấp:** Hết Lớp 12 làm được việc phổ thông (Cấp 1–4); việc chuyên môn (Cấp 6–12) bắt buộc từ Đại học+ (thưởng **+20% lương/ca** khi đúng ngành).
