@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Admin Đế Chế">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.0.0 PRO</title>
+<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.1.0 PRO</title>
 <style>
   :root {
     --bg: #04070e;
@@ -241,7 +241,7 @@
     <div style="text-align:center; margin-bottom:16px;">
       <div style="font-size:42px;">🛡️</div>
       <div class="xbold tx-xl mt-1">ADMIN CONTROL CENTER</div>
-      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.0.0 PRO</div>
+      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.1.0 PRO</div>
       <div id="gateStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối Supabase...</span></div>
     </div>
     <div class="field">
@@ -292,7 +292,7 @@ const SUPABASE_URL = 'https://ilxzsfctdtikqwamfepx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_29XVWqRk_KfgFYi-Hkle-A_jKJ2prLn';
 const ADMIN_EMAIL  = 'linhdinh063@gmail.com';
 const STORE_KEY    = 'dctc_online_v5_clean';
-const APP_VERSION  = '5.0.0';
+const APP_VERSION  = '5.1.0';
 
 const DEFAULT_GAME_CFG = {
   features: {
@@ -856,6 +856,12 @@ function renderTabCorps() {
     }).join('') : '<div class="tx-xs muted">Chưa có công ty nào trên server.</div>') +
   '</div>' +
   '<div class="card">' +
+    '<div class="bold tx-md c-purple mb-2">🏢 Kiểm Duyệt Sàn Chung Cư & Biệt Thự P2P (' + (worldData.condoMarket||[]).length + ')</div>' +
+    ((worldData.condoMarket||[]).length ? worldData.condoMarket.map(function(cm, i) {
+      return '<div class="card-inner mb-1 row-between tx-xs"><div><b>' + esc(cm.name) + '</b> (' + esc(cm.country||'VN') + ') • ' + esc(cm.sellerName) + ' (<b class="c-gold">' + fmtVND(cm.price, true) + '</b>)</div><button class="btn btn-xs btn-red" onclick="removeCondoListing(' + i + ')">Gỡ</button></div>';
+    }).join('') : '<div class="tx-xs muted">Sàn BĐS người chơi đang trống.</div>') +
+  '</div>' +
+  '<div class="card">' +
     '<div class="bold tx-md c-cyan mb-2">♻️ Kiểm Duyệt Chợ Đồ Cũ P2P (' + used.length + ')</div>' +
     (used.length ? used.map(function(it, i) {
       return '<div class="card-inner mb-1 row-between"><div class="tx-xs"><b>' + (it.ico || '📦') + ' ' + esc(it.name) + '</b> • ' + esc(it.sellerName) + ' (<b class="c-gold">' + fmtVND(it.askPrice, true) + '</b>)</div><button class="btn btn-xs btn-red" onclick="removeUsedItem(' + i + ')">Gỡ</button></div>';
@@ -1248,6 +1254,12 @@ window.corpAction = async function(id, act) {
   addAudit('Quản trị Cty ' + c.name + ' (' + act + ')');
   await SB.saveWorld(); renderPortal();
   toast('🏢 Đã cập nhật công ty trên Supabase!', 'ok');
+};
+window.removeCondoListing = async function(i) {
+  (worldData.condoMarket || []).splice(i, 1);
+  addAudit('Gỡ tin Sàn Chung Cư/BĐS P2P');
+  await SB.saveWorld(); renderPortal();
+  toast('🗑️ Đã gỡ tin BĐS trên sàn P2P!', 'ok');
 };
 window.removeUsedItem = async function(i) {
   (worldData.usedMarket || []).splice(i, 1);
