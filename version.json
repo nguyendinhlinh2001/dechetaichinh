@@ -1,10 +1,11 @@
 {
-  "version": "4.7.2",
-  "build": 472,
-  "releaseDate": "2026-12-22",
+  "version": "4.7.3",
+  "build": 473,
+  "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Xóa cụm 4 nút menu ở giữa Trang Chủ cho gọn gàng",
-    "Đưa Công ty & Mini Games xuống thanh điều hướng dưới cùng (Trang chủ • Thị trường • Ngân hàng • Công ty • Games • Menu)"
+    "Cân bằng dòng tiền sát thực tế ngoài đời: lãi ví 0%/ngày, lãi công ty ~0.05%/ngày (~18%/năm), lãi vay ~0.03%/ngày (~11%/năm), thuế TNDN 20%",
+    "Tắt cơ chế tự cộng tiền thụ động mỗi 15 giây để chấm dứt lạm phát tài sản quá nhanh",
+    "Thêm nút Cộng Tiền, Trừ Tiền tùy chỉnh và Xóa Tiền (0₫) cho từng người chơi trong Admin → 2. Tài Khoản"
   ]
 }
