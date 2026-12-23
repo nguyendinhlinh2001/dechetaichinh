@@ -1,8 +1,24 @@
 {
-  "name": "Đế Chế Tài Chính Online v6.1 PRO",
-  "short_name": "Đế Chế Tài Chính",
-  "start_url": "/",
+  "name": "Đế Chế Tài Chính Online: Vốn Toàn Cầu",
+  "short_name": "Đế Chế VNĐ",
+  "description": "Web game mô phỏng tài chính thời gian thực 1:1 - Mở công ty từ 1 Tỷ, Học 15 phút + Kiểm tra, Thành phố 3D, 8 Mini Games & Admin Toàn Quyền",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#F1F5F9",
-  "theme_color": "#FFFFFF"
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

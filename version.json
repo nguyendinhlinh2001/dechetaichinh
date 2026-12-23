@@ -1,9 +1,11 @@
 {
-  "version": "6.2.0",
-  "build": 620,
+  "version": "5.1.3",
+  "build": 513,
   "releaseDate": "2026-12-23",
+  "force": false,
   "changelog": [
-    "Ghép Thị trường Live (có Margin & thanh lý), Ngân hàng & Hóa đơn điện (max 500 Tr ₫ cắt dịch vụ), BĐS P2P, Trại Giam & Admin Portal vào nền sáng v6.1",
-    "Giữ nguyên 1 nút Menu 3 gạch (≡) duy nhất, không Bottom Dock, đầy đủ Học tập 1–12, Đại học theo nước & Đối chiếu bằng cấp"
+    "Thêm tính năng Xóa Sạch Án Tù & Hồ Sơ Tiền Án bằng 1 Tỷ VNĐ trong Trại Giam",
+    "Thêm tính năng Bạn Bè Bảo Lãnh ra tù đồng bộ trực tiếp qua Supabase",
+    "Nâng cấp Hóa Đơn Tiền Điện đóng theo giờ: không đóng cộng dồn tối đa 500 Triệu ₫ — chạm mốc tự động xiết nợ và cắt các dịch vụ"
   ]
 }
