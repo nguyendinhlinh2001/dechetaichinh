@@ -1,11 +1,10 @@
 {
-  "version": "5.1.1",
-  "build": 511,
+  "version": "5.1.2",
+  "build": 512,
   "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Sửa triệt để lỗi Admin Reset tài khoản người chơi về ban đầu không xóa sạch tiền, đất đai, nhà cửa, ngân hàng, cổ phiếu & công ty",
-    "Chặn hoàn toàn lỗi máy người chơi đang online tự lưu đè ngược tài sản cũ lên Supabase sau khi Admin reset",
-    "Thay hộp thoại confirm() gốc (hay bị chặn trên iPhone PWA) bằng cửa sổ xác nhận trực tiếp ngay trong Trang Quản Trị Admin"
+    "Sửa triệt để lỗi thanh điều hướng dưới cùng (Trang chủ / Thị trường / Ngân hàng / Công ty / Games / Menu), nút Chat & chuông thông báo bị trôi lên giữa màn hình khi cuộn trên iPhone (iOS Safari / PWA)",
+    "Khóa cứng thanh Header trên cùng & Dock dưới cùng bám sát viền màn hình trên mọi dòng iPhone"
   ]
 }

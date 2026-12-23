@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Admin Đế Chế">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.1.1 PRO</title>
+<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.1.2 PRO</title>
 <style>
   :root {
     --bg: #04070e;
@@ -31,14 +31,14 @@
     margin: 0; padding: 0; width: 100%; min-height: 100%;
     background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-size: 14px; line-height: 1.45; overflow-x: hidden;
+    font-size: 14px; line-height: 1.45; overflow-x: clip;
   }
   body {
     background-image:
       radial-gradient(ellipse 75% 45% at 15% -5%, rgba(244, 63, 94, 0.14), transparent 58%),
       radial-gradient(ellipse 65% 45% at 90% 5%, rgba(16, 185, 129, 0.13), transparent 55%),
       radial-gradient(ellipse 60% 45% at 50% 105%, rgba(139, 92, 246, 0.12), transparent 60%);
-    background-attachment: fixed;
+    background-attachment: scroll;
   }
   .hidden { display: none !important; pointer-events: none !important; }
   button, a, input, select, textarea { font-family: inherit; touch-action: manipulation; }
@@ -241,7 +241,7 @@
     <div style="text-align:center; margin-bottom:16px;">
       <div style="font-size:42px;">🛡️</div>
       <div class="xbold tx-xl mt-1">ADMIN CONTROL CENTER</div>
-      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.1.1 PRO</div>
+      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.1.2 PRO</div>
       <div id="gateStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối Supabase...</span></div>
     </div>
     <div class="field">
@@ -292,7 +292,7 @@ const SUPABASE_URL = 'https://ilxzsfctdtikqwamfepx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_29XVWqRk_KfgFYi-Hkle-A_jKJ2prLn';
 const ADMIN_EMAIL  = 'linhdinh063@gmail.com';
 const STORE_KEY    = 'dctc_online_v5_clean';
-const APP_VERSION  = '5.1.1';
+const APP_VERSION  = '5.1.2';
 
 const DEFAULT_GAME_CFG = {
   features: {
