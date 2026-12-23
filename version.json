@@ -1,10 +1,11 @@
 {
-  "version": "4.7.4",
-  "build": 474,
+  "version": "4.8.0",
+  "build": 480,
   "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Kênh Chat Thế Giới không độ trễ: gửi tin hiện ngay lập tức (Optimistic UI) và tự động kéo tin nhắn mới mỗi 1.5 giây",
-    "Đồng bộ cảnh báo giới hạn tiền mặt trong ví (>10 Tỷ ₫) sát thực tế ngoài đời thực"
+    "Sửa dứt điểm lỗi Admin trừ/xóa tiền về 0 ₫ nhưng tài khoản người chơi vẫn giữ tiền cũ (ép đồng bộ theo dấu thời gian adminCashUpdatedAt)",
+    "Thêm Hệ Thống Luật Pháp do Admin quản lý bằng thanh gạt kiểu iPhone (Admin → 1. Bật/Tắt & Nhanh)",
+    "Hợp nhất Ngân Hàng & Chuyển Tiền P2P thành 1 giao diện duy nhất"
   ]
 }
