@@ -1,11 +1,13 @@
 {
-  "version": "5.1.3",
-  "build": 513,
+  "version": "6.1.0",
+  "build": 610,
   "releaseDate": "2026-12-23",
-  "force": false,
   "changelog": [
-    "Thêm tính năng Xóa Sạch Án Tù & Hồ Sơ Tiền Án bằng 1 Tỷ VNĐ trong Trại Giam",
-    "Thêm tính năng Bạn Bè Bảo Lãnh ra tù đồng bộ trực tiếp qua Supabase",
-    "Nâng cấp Hóa Đơn Tiền Điện đóng theo giờ: không đóng cộng dồn tối đa 500 Triệu ₫ — chạm mốc tự động xiết nợ và cắt các dịch vụ"
+    "Chuyển toàn bộ giao diện sang Nền Sáng (Clean Light FinTech)",
+    "Xóa thanh Bottom Dock cố định bên dưới, thay bằng 1 nút Menu 3 gạch (≡) duy nhất trên Header",
+    "Hệ thống Học tập (/edu) đầy đủ Lớp 1–12 (Học bài -> Bài tập -> Kiểm tra lên lớp) với thời gian tối ưu dễ thở",
+    "Mở cổng Thi & Chọn Trường Đại học theo từng quốc gia sau khi tốt nghiệp Lớp 12 + Các bậc MBA, CFA, PhD, Kỹ năng",
+    "Tự động cấp bằng và mục Bằng cấp & Học vị (/degrees) cho Lớp 5, Lớp 9, Lớp 12, Đại học và chứng chỉ",
+    "Hệ thống Xin việc (/corp) tự động đối chiếu với Hồ sơ Bằng cấp"
   ]
 }
