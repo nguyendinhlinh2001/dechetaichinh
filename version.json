@@ -1,10 +1,11 @@
 {
-  "version": "5.1.2",
-  "build": 512,
+  "version": "5.1.3",
+  "build": 513,
   "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Sửa triệt để lỗi thanh điều hướng dưới cùng (Trang chủ / Thị trường / Ngân hàng / Công ty / Games / Menu), nút Chat & chuông thông báo bị trôi lên giữa màn hình khi cuộn trên iPhone (iOS Safari / PWA)",
-    "Khóa cứng thanh Header trên cùng & Dock dưới cùng bám sát viền màn hình trên mọi dòng iPhone"
+    "Thêm tính năng Xóa Sạch Án Tù & Hồ Sơ Tiền Án bằng 1 Tỷ VNĐ trong Trại Giam",
+    "Thêm tính năng Bạn Bè Bảo Lãnh ra tù đồng bộ trực tiếp qua Supabase",
+    "Nâng cấp Hóa Đơn Tiền Điện đóng theo giờ: không đóng cộng dồn tối đa 500 Triệu ₫ — chạm mốc tự động xiết nợ và cắt các dịch vụ"
   ]
 }
