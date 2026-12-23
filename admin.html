@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#04070e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Admin Đế Chế">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.0.0 PRO</title>
+<style>
+  :root {
+    --bg: #04070e;
+    --panel: rgba(12, 18, 31, 0.88);
+    --inner: rgba(22, 31, 50, 0.65);
+    --border: rgba(255, 255, 255, 0.09);
+    --gold: #eab308;
+    --gold-hi: #fde047;
+    --green: #10b981;
+    --red: #f43f5e;
+    --cyan: #38bdf8;
+    --purple: #a78bfa;
+    --pink: #f472b6;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px; line-height: 1.45; overflow-x: hidden;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse 75% 45% at 15% -5%, rgba(244, 63, 94, 0.14), transparent 58%),
+      radial-gradient(ellipse 65% 45% at 90% 5%, rgba(16, 185, 129, 0.13), transparent 55%),
+      radial-gradient(ellipse 60% 45% at 50% 105%, rgba(139, 92, 246, 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+  .hidden { display: none !important; pointer-events: none !important; }
+  button, a, input, select, textarea { font-family: inherit; touch-action: manipulation; }
+  button { cursor: pointer; }
+  .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .bold { font-weight: 700; }
+  .xbold { font-weight: 800; }
+  .tx-xs { font-size: 11px; }
+  .tx-sm { font-size: 12.5px; }
+  .tx-md { font-size: 14px; }
+  .tx-lg { font-size: 16px; }
+  .tx-xl { font-size: 20px; }
+  .muted { color: var(--muted); }
+  .c-gold { color: var(--gold-hi); }
+  .c-green { color: var(--green); }
+  .c-red { color: var(--red); }
+  .c-cyan { color: var(--cyan); }
+  .c-purple { color: var(--purple); }
+  .c-pink { color: var(--pink); }
+  .mt-1 { margin-top: 6px; }
+  .mt-2 { margin-top: 12px; }
+  .mb-1 { margin-bottom: 6px; }
+  .mb-2 { margin-bottom: 12px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 760px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  /* Cards & Controls */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 15px; margin-bottom: 12px;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .card-hero {
+    background: linear-gradient(135deg, #120c1d 0%, #0e1c2e 55%, #0c1f1d 100%);
+    border: 1px solid rgba(244, 63, 94, 0.34);
+    border-radius: 22px; padding: 16px; margin-bottom: 12px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.10);
+  }
+  .card-inner {
+    background: var(--inner);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 10px 12px;
+  }
+  .kpi-card {
+    background: rgba(16, 23, 40, 0.78);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 12px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 9px 13px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.11);
+    background: rgba(26, 36, 58, 0.9); color: var(--text);
+    font-weight: 700; font-size: 12.5px; text-decoration: none;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold { background: linear-gradient(135deg, #fde047, #eab308); color: #090d16; border: none; }
+  .btn-green { background: linear-gradient(135deg, #34d399, #059669); color: #02140d; border: none; }
+  .btn-red { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; border: none; }
+  .btn-cyan { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #03131f; border: none; }
+  .btn-purple { background: linear-gradient(135deg, #c084fc, #7c3aed); color: #fff; border: none; }
+  .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 10px; }
+  .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 8px; }
+  .btn-full { width: 100%; }
+
+  .input, .select, .textarea {
+    width: 100%; padding: 10px 12px; border-radius: 12px;
+    background: rgba(5, 9, 18, 0.92); color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12); font-size: 13.5px; outline: none;
+  }
+  .textarea { resize: vertical; min-height: 76px; }
+  .input:focus, .select:focus, .textarea:focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.18); }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700;
+  }
+  .b-gold { background: rgba(234,179,8,0.16); color: #fde047; border: 1px solid rgba(234,179,8,0.34); }
+  .b-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.34); }
+  .b-red { background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.38); }
+  .b-cyan { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.34); }
+  .b-purple { background: rgba(167,139,250,0.18); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.35); }
+  .b-pink { background: rgba(244,114,182,0.18); color: #f9a8d4; border: 1px solid rgba(244,114,182,0.35); }
+
+  /* iPhone Toggle Switch */
+  .switch { position: relative; display: inline-block; width: 48px; height: 27px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; cursor: pointer; border-radius: 99px;
+    background: rgba(148,163,184,0.26); border: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.22s ease;
+  }
+  .slider::before {
+    content: ''; position: absolute; height: 21px; width: 21px; left: 2px; bottom: 2px;
+    background: #fff; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .switch input:checked + .slider { background: #34c759; border-color: transparent; }
+  .switch input:checked + .slider::before { transform: translateX(21px); }
+
+  /* Top Header & Responsive Admin Shell */
+  .adm-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    padding-top: env(safe-area-inset-top, 0px);
+    height: calc(58px + env(safe-area-inset-top, 0px));
+    padding-left: 12px; padding-right: 12px;
+    background: rgba(6, 10, 20, 0.88);
+    border-bottom: 1px solid rgba(244, 63, 94, 0.28);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .adm-layout {
+    padding-top: calc(66px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+    max-width: 1180px; margin: 0 auto; padding-left: 12px; padding-right: 12px;
+  }
+  .adm-nav {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
+  }
+  .nav-pill {
+    flex: 0 0 auto; padding: 8px 13px; border-radius: 13px; font-size: 12px; font-weight: 700;
+    background: rgba(18, 26, 43, 0.86); color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.09); cursor: pointer;
+  }
+  .nav-pill.active {
+    background: linear-gradient(135deg, #fb7185, #e11d48);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.34);
+  }
+  @media (min-width: 900px) {
+    .adm-body-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .adm-nav { flex-direction: column; overflow: visible; position: sticky; top: 72px; padding-bottom: 0; }
+    .nav-pill { text-align: left; padding: 10px 14px; }
+  }
+
+  /* Login Overlay */
+  #loginGate {
+    position: fixed; inset: 0; z-index: 9000;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: radial-gradient(circle at 20% 15%, rgba(244,63,94,0.18), transparent 45%), #04070e;
+  }
+  .gate-card {
+    width: 100%; max-width: 400px;
+    background: rgba(12, 18, 31, 0.94);
+    border: 1px solid rgba(244, 63, 94, 0.38);
+    border-radius: 24px; padding: 24px 20px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+  }
+
+  /* Modal */
+  #modalOverlay {
+    position: fixed; inset: 0; z-index: 800; background: rgba(0,0,0,0.76);
+    backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-box {
+    width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto;
+    background: #0b1120; border: 1px solid rgba(244, 63, 94, 0.42);
+    border-radius: 22px; padding: 18px; box-shadow: 0 24px 64px rgba(0,0,0,0.85);
+  }
+
+  /* Right-Corner Floating Toast */
+  #toastWrap {
+    position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); right: 10px;
+    z-index: 99999; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    width: min(260px, 70vw); pointer-events: none;
+  }
+  .toast {
+    padding: 8px 12px; border-radius: 13px; font-size: 11.5px; font-weight: 700;
+    background: rgba(10, 16, 29, 0.94); border: 1px solid rgba(255,255,255,0.14);
+    border-right: 3px solid var(--gold); color: #f8fafc;
+    backdrop-filter: blur(18px); box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    animation: slideInR 0.2s ease-out;
+  }
+  .toast.ok { border-right-color: #10b981; color: #a7f3d0; }
+  .toast.err { border-right-color: #f43f5e; color: #fecdd3; }
+  @keyframes slideInR {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastWrap"></div>
+
+<!-- ==================== ADMIN AUTH GATE ==================== -->
+<div id="loginGate">
+  <div class="gate-card">
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="font-size:42px;">🛡️</div>
+      <div class="xbold tx-xl mt-1">ADMIN CONTROL CENTER</div>
+      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.0.0 PRO</div>
+      <div id="gateStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối Supabase...</span></div>
+    </div>
+    <div class="field">
+      <label>Gmail Quản Trị Viên</label>
+      <input id="aEmail" type="email" class="input" placeholder="linhdinh063@gmail.com" autocomplete="email">
+    </div>
+    <div class="field">
+      <label>Mật khẩu Admin</label>
+      <input id="aPass" type="password" class="input" placeholder="Nhập mật khẩu..." autocomplete="current-password" onkeydown="if(event.key==='Enter')doAdminLogin()">
+    </div>
+    <button id="btnAdmLogin" class="btn btn-red btn-full mb-2" style="padding:12px; font-size:14px;" onclick="doAdminLogin()">🔐 ĐĂNG NHẬP QUẢN TRỊ</button>
+    <a href="index.html" class="btn btn-full btn-sm">🎮 Quay Lại Trang Game</a>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PORTAL SHELL ==================== -->
+<div id="adminShell" class="hidden">
+  <header class="adm-header">
+    <div style="min-width:0;">
+      <div class="row" style="gap:6px;">
+        <span class="xbold tx-sm" style="color:#fda4af;">🛡️ ADMIN PORTAL</span>
+        <span id="srvBadge" class="badge b-green">🟢 Supabase</span>
+      </div>
+      <div id="admWho" class="tx-xs muted" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Đang tải...</div>
+    </div>
+    <div class="row" style="gap:6px; flex-shrink:0;">
+      <button class="btn btn-xs btn-cyan" onclick="syncAll(false)">🔄 Đồng bộ</button>
+      <a href="index.html" class="btn btn-xs btn-green">🎮 Về Game</a>
+      <button class="btn btn-xs btn-red" onclick="adminLogout()">🚪</button>
+    </div>
+  </header>
+
+  <div class="adm-layout">
+    <div class="adm-body-grid">
+      <nav id="admNav" class="adm-nav"></nav>
+      <main id="admMain"></main>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modalOverlay" class="hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBody"></div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://ilxzsfctdtikqwamfepx.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_29XVWqRk_KfgFYi-Hkle-A_jKJ2prLn';
+const ADMIN_EMAIL  = 'linhdinh063@gmail.com';
+const STORE_KEY    = 'dctc_online_v5_clean';
+const APP_VERSION  = '5.0.0';
+
+const DEFAULT_GAME_CFG = {
+  features: {
+    maintenance: false, market: true, bank: true, p2p: true, corp: true,
+    career: true, edu: true, tax: true, venture: true, shop: true,
+    estate: true, topup: true, chat: true, games: true
+  },
+  laws: {
+    law_ban_margin: false,
+    law_tax_strict: true,
+    law_p2p_limit: false,
+    law_loan_cap: false,
+    law_anti_hoard: true
+  },
+  rules: {
+    corpDailyPct: 0.05, walletDailyPct: 0, loanDailyPct: 0.03,
+    pitPct: 10, citPct: 20, propTaxPct: 0.01, taxPenaltyPct: 5,
+    maxMajorPerCountry: 5, fastGradCost: 100000000000,
+    salaryMult: 1, maxShiftsPerDay: 10, topupMult: 1
+  },
+  macroId: ''
+};
+
+const MACRO_LIST = [
+  { id:'calm', ico:'🌐', title:'Thị trường toàn cầu ổn định' },
+  { id:'fed_cut', ico:'🏦', title:'FED cắt giảm lãi suất 0.5%' },
+  { id:'ai_boom', ico:'🤖', title:'Cơn sốt AI toàn cầu bùng nổ' },
+  { id:'oil_gold', ico:'🛢️', title:'Căng thẳng năng lượng Trung Đông' },
+  { id:'vn_stim', ico:'🇻🇳', title:'Gói kích thích tăng trưởng VN' },
+  { id:'bank_run', ico:'🚨', title:'Khủng hoảng thanh khoản ngân hàng' },
+  { id:'re_freeze', ico:'🏚️', title:'Bất động sản đóng băng cục bộ' },
+  { id:'cryp_dump', ico:'⚡', title:'Cú sập chớp nhoáng thị trường Crypto' }
+];
+
+const BASE_TICKERS = [
+  'VIC','VHM','FPT','VCB','HPG','MWG','AAPL','NVDA','TSLA','MSFT','AMZN',
+  'BTC','ETH','SOL','BNB','TON','SJC','XAU','OIL','SLV','USD'
+];
+
+const FEATURE_META = [
+  ['maintenance', '🛠️ Chế Độ Bảo Trì Toàn Server (Khóa người chơi thường)'],
+  ['market',      '📈 Thị Trường Chứng Khoán / Crypto / Vàng'],
+  ['bank',        '🏦 Ngân Hàng & Vay Vốn'],
+  ['p2p',         '💸 Chuyển Tiền P2P Online (Nội địa & Quốc tế)'],
+  ['corp',        '🏢 Thành Lập & Quản Lý Công Ty'],
+  ['career',      '👔 Xin Việc & Thăng Chức 12 Cấp'],
+  ['edu',         '🎓 Học Tập & Đặc Cách Tốt Nghiệp'],
+  ['tax',         '🏛️ Hệ Thống Đóng Thuế Nhà Nước'],
+  ['venture',     '🎲 Rủi Ro, Phá Sản & Thương Vụ Mạo Hiểm'],
+  ['shop',        '🛒 Cửa Hàng Siêu Cấp & Chợ Đồ Cũ P2P'],
+  ['estate',      '🏙️ Nhà Đất, Chung Cư & M&A'],
+  ['topup',       '💎 Nạp Tiền VietQR SePay'],
+  ['chat',        '💬 Cộng Đồng, Chat, Đấu Giá & Siêu Dự Án'],
+  ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
+];
+
+const LAW_META = [
+  ['law_ban_margin', '🚫 Cấm đòn bẩy Margin cao (chỉ cho phép x1–x2)'],
+  ['law_tax_strict', '🏛️ Nghiêm trị trốn thuế (phạt nặng quá hạn ≥2 ngày)'],
+  ['law_p2p_limit',  '💸 Giới hạn chuyển tiền P2P tối đa 500tr/lần'],
+  ['law_loan_cap',   '🏦 Siết chặt tín dụng (tạm cấm vay ngân hàng mới)'],
+  ['law_anti_hoard', '💼 Kiểm soát tiền mặt (>10 Tỷ trong ví bị nhắc nhở)']
+];
+
+let sbOnline = false;
+let curAdmin = null;
+let curTab = 'dashboard';
+let userSearch = '';
+let userFilter = 'all';
+let orderFilter = 'pending';
+let worldData = {
+  companies: [], usedMarket: [], condoMarket: [],
+  sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
+  chat: [], auctions: [], megaProjects: [],
+  banner: '', marketMult: 1, marketAdjust: {},
+  charityFund: { total: 0, logs: [] },
+  appRelease: null,
+  gameConfig: JSON.parse(JSON.stringify(DEFAULT_GAME_CFG)),
+  audit: []
+};
+let usersMap = {};
+let topupOrders = [];
+
+/* --- HELPERS --- */
+function sha256(str) {
+  function rr(n, x) { return (x >>> n) | (x << (32 - n)); }
+  var m = Math.pow, mx = m(2, 32), res = '', w = [], bl = str.length * 8;
+  var h = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [], pc = k.length, ic = {};
+  for (var c = 2; pc < 64; c++) {
+    if (!ic[c]) {
+      for (var i = 0; i < 313; i += c) ic[i] = c;
+      h[pc] = (m(c, .5) * mx) | 0; k[pc++] = (m(c, 1/3) * mx) | 0;
+    }
+  }
+  str += '\x80';
+  while (str.length % 64 - 56) str += '\x00';
+  for (var i = 0; i < str.length; i++) {
+    var j = str.charCodeAt(i); if (j >> 8) return '';
+    w[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  w[w.length] = ((bl / mx) | 0); w[w.length] = (bl);
+  for (var j = 0; j < w.length;) {
+    var ww = w.slice(j, j += 16), oh = h; h = h.slice(0, 8);
+    for (var i = 0; i < 64; i++) {
+      var w15 = ww[i - 15], w2 = ww[i - 2], a = h[0], e = h[4];
+      var t1 = h[7] + (rr(6, e) ^ rr(11, e) ^ rr(25, e)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i]
+        + (ww[i] = (i < 16) ? ww[i] : (ww[i - 16] + (rr(7, w15) ^ rr(18, w15) ^ (w15 >>> 3)) + ww[i - 7] + (rr(17, w2) ^ rr(19, w2) ^ (w2 >>> 10))) | 0);
+      var t2 = (rr(2, a) ^ rr(13, a) ^ rr(22, a)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h = [(t1 + t2) | 0].concat(h); h[4] = (h[4] + t1) | 0;
+    }
+    for (var i = 0; i < 8; i++) h[i] = (h[i] + oh[i]) | 0;
+  }
+  for (var i = 0; i < 8; i++) {
+    for (var j = 3; j + 1; j--) {
+      var b = (h[i] >> (j * 8)) & 255;
+      res += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return res;
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+    return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[m];
+  });
+}
+function fmtVND(n, compact) {
+  n = Number(n) || 0;
+  var sign = n < 0 ? '-' : '', a = Math.abs(n);
+  if (compact !== false) {
+    if (a >= 1e12) return sign + (a / 1e12).toFixed(2) + ' nghìn tỷ ₫';
+    if (a >= 1e9) return sign + (a / 1e9).toFixed(2) + ' tỷ ₫';
+    if (a >= 1e6) return sign + (a / 1e6).toFixed(1) + ' tr ₫';
+    if (a >= 1e3) return sign + Math.round(a / 1e3) + 'k ₫';
+  }
+  return sign + Math.round(a).toLocaleString('vi-VN') + ' ₫';
+}
+function toast(msg, type) {
+  var w = document.getElementById('toastWrap');
+  var d = document.createElement('div');
+  d.className = 'toast ' + (type || '');
+  d.textContent = msg;
+  w.appendChild(d);
+  setTimeout(function() { d.remove(); }, 2800);
+}
+function openModal(h) {
+  document.getElementById('modalBody').innerHTML = h;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+function addAudit(txt) {
+  if (!Array.isArray(worldData.audit)) worldData.audit = [];
+  worldData.audit.unshift(new Date().toLocaleTimeString('vi-VN') + ' • ' + txt);
+  if (worldData.audit.length > 40) worldData.audit.length = 40;
+}
+function getCfg() {
+  if (!worldData.gameConfig || typeof worldData.gameConfig !== 'object') {
+    worldData.gameConfig = JSON.parse(JSON.stringify(DEFAULT_GAME_CFG));
+  }
+  worldData.gameConfig.features = Object.assign({}, DEFAULT_GAME_CFG.features, worldData.gameConfig.features || {});
+  worldData.gameConfig.laws = Object.assign({}, DEFAULT_GAME_CFG.laws, worldData.gameConfig.laws || {});
+  worldData.gameConfig.rules = Object.assign({}, DEFAULT_GAME_CFG.rules, worldData.gameConfig.rules || {});
+  return worldData.gameConfig;
+}
+
+/* --- SUPABASE REST --- */
+const SB = {
+  req: async function(path, method, body, extra) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function() { ctrl.abort(); }, 6000);
+    try {
+      var headers = Object.assign({ 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' }, extra || {});
+      var opts = { method: method || 'GET', headers: headers, signal: ctrl.signal };
+      if (body !== undefined) opts.body = JSON.stringify(body);
+      var res = await fetch(SUPABASE_URL + '/rest/v1/' + path, opts);
+      clearTimeout(timer);
+      var txt = await res.text();
+      if (!res.ok) throw new Error('HTTP ' + res.status + (txt ? ' • ' + txt.slice(0, 120) : ''));
+      return txt ? JSON.parse(txt) : null;
+    } catch (e) {
+      clearTimeout(timer);
+      throw e;
+    }
+  },
+  upsertUser: async function(u) {
+    var nowTs = Date.now();
+    u.adminUpdatedAt = nowTs;
+    u.adminCashUpdatedAt = nowTs;
+    var payload = {
+      email: u.email,
+      pass_hash: u.passHash,
+      display_name: u.name,
+      role: u.email === ADMIN_EMAIL ? 'admin' : (u.role || 'user'),
+      balance_vnd: Math.round(Number(u.cash) || 0),
+      data: u,
+      updated_at: new Date().toISOString()
+    };
+    await this.req('game_users?on_conflict=email', 'POST', payload, { 'Prefer': 'resolution=merge-duplicates,return=minimal' });
+    // Also update local game cache if present
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var ldb = JSON.parse(raw);
+        if (ldb && ldb.accounts) {
+          ldb.accounts[u.email] = u;
+          localStorage.setItem(STORE_KEY, JSON.stringify(ldb));
+        }
+      }
+    } catch (e) {}
+    return true;
+  },
+  deleteUser: async function(email) {
+    await this.req('game_users?email=eq.' + encodeURIComponent(email), 'DELETE', undefined, { 'Prefer': 'return=minimal' });
+    delete usersMap[email];
+  },
+  saveWorld: async function() {
+    var payload = { data: worldData, updated_at: new Date().toISOString() };
+    var rows = await this.req('game_world?id=eq.main', 'PATCH', payload, { 'Prefer': 'return=representation' });
+    if (!Array.isArray(rows) || !rows.length) {
+      await this.req('game_world?on_conflict=id', 'POST', { id:'main', data: worldData, updated_at: payload.updated_at }, { 'Prefer': 'resolution=merge-duplicates,return=minimal' });
+    }
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var ldb = JSON.parse(raw);
+        Object.assign(ldb, worldData);
+        localStorage.setItem(STORE_KEY, JSON.stringify(ldb));
+      }
+    } catch (e) {}
+    return true;
+  },
+  updateOrder: async function(code, patch) {
+    await this.req('topup_orders?order_code=eq.' + encodeURIComponent(code), 'PATCH', patch, { 'Prefer': 'return=minimal' });
+  }
+};
+
+async function syncAll(silent) {
+  try {
+    var results = await Promise.all([
+      SB.req('game_world?id=eq.main&select=data', 'GET'),
+      SB.req('game_users?select=*', 'GET'),
+      SB.req('topup_orders?order=created_at.desc&limit=80', 'GET')
+    ]);
+    sbOnline = true;
+    var wRows = results[0], uRows = results[1], oRows = results[2];
+    if (Array.isArray(wRows) && wRows[0] && wRows[0].data) {
+      worldData = Object.assign({}, worldData, wRows[0].data);
+      getCfg();
+    }
+    if (Array.isArray(uRows)) {
+      usersMap = {};
+      uRows.forEach(function(r) {
+        if (!r || !r.email) return;
+        var u = Object.assign({}, r.data || {}, {
+          email: r.email,
+          passHash: r.pass_hash,
+          name: r.display_name || (r.data && r.data.name) || r.email,
+          role: r.email === ADMIN_EMAIL ? 'admin' : (r.role || 'user'),
+          cash: Number(r.balance_vnd) || 0
+        });
+        if (!u.banks) u.banks = {};
+        if (!u.degrees) u.degrees = [];
+        if (!u.career) u.career = { employed:false, employer:'', rank:1, exp:0, shiftsCount:0 };
+        if (!u.tax) u.tax = { due:0, pitDue:0, citDue:0, propDue:0, penalty:0, overdueDays:0, totalPaid:0, history:[] };
+        if (!u.jail) u.jail = { until:0, reason:'', bail:0, count:0, history:[] };
+        usersMap[r.email] = u;
+      });
+    }
+    if (Array.isArray(oRows)) {
+      topupOrders = oRows.map(function(r) {
+        return {
+          code: r.order_code,
+          email: r.player_email,
+          realPrice: Number(r.pack_vnd_real) || 0,
+          gameVnd: Number(r.reward_game_vnd) || 0,
+          status: r.status,
+          createdAt: new Date(r.created_at).getTime()
+        };
+      });
+    }
+    updateOnlineUI();
+    if (curAdmin) renderPortal();
+    if (!silent) toast('🟢 Đã đồng bộ dữ liệu thời gian thực từ Supabase!', 'ok');
+    return true;
+  } catch (e) {
+    sbOnline = false;
+    updateOnlineUI();
+    if (!silent) toast('❌ Lỗi kết nối Supabase: ' + (e.message || e), 'err');
+    return false;
+  }
+}
+
+function updateOnlineUI() {
+  var g = document.getElementById('gateStatus');
+  if (g) g.innerHTML = sbOnline ? '<span class="badge b-green">🟢 Supabase Online • Sẵn sàng</span>' : '<span class="badge b-red">🔴 Mất kết nối Supabase</span>';
+  var s = document.getElementById('srvBadge');
+  if (s) {
+    s.className = 'badge ' + (sbOnline ? 'b-green' : 'b-red');
+    s.textContent = sbOnline ? '🟢 Online' : '🔴 Offline';
+  }
+}
+
+/* --- AUTH --- */
+window.doAdminLogin = async function() {
+  var em = (document.getElementById('aEmail').value || '').trim().toLowerCase();
+  var pw = document.getElementById('aPass').value || '';
+  if (!em || pw.length < 6) return toast('Nhập đủ Gmail và mật khẩu (≥6 ký tự)!', 'err');
+  var btn = document.getElementById('btnAdmLogin');
+  btn.disabled = true; btn.textContent = '⏳ ĐANG XÁC THỰC...';
+  try {
+    await syncAll(true);
+    var acc = usersMap[em];
+    if (!acc) return toast('Không tìm thấy tài khoản trên Supabase!', 'err');
+    if (acc.passHash !== sha256(pw)) return toast('Mật khẩu không chính xác!', 'err');
+    if (acc.role !== 'admin' && em !== ADMIN_EMAIL) return toast('🚫 Tài khoản này không có quyền Admin!', 'err');
+    curAdmin = em;
+    try { localStorage.setItem(STORE_KEY + '_sess', em); } catch (e) {}
+    enterPortal();
+    toast('🛡️ Chào mừng Admin ' + acc.name + '!', 'ok');
+  } finally {
+    btn.disabled = false; btn.textContent = '🔐 ĐĂNG NHẬP QUẢN TRỊ';
+  }
+};
+
+window.adminLogout = function() {
+  curAdmin = null;
+  document.getElementById('adminShell').classList.add('hidden');
+  document.getElementById('loginGate').classList.remove('hidden');
+};
+
+function enterPortal() {
+  document.getElementById('loginGate').classList.add('hidden');
+  document.getElementById('adminShell').classList.remove('hidden');
+  var a = usersMap[curAdmin];
+  document.getElementById('admWho').textContent = (a ? a.name + ' • ' : '') + curAdmin;
+  renderPortal();
+}
+
+/* --- PORTAL RENDERER --- */
+function getRealUsers() {
+  return Object.values(usersMap).filter(function(u) { return u && u.role !== 'bot'; });
+}
+
+function renderPortal() {
+  var users = getRealUsers();
+  var pendCnt = topupOrders.filter(function(o) { return o.status === 'pending'; }).length;
+  var tabs = [
+    ['dashboard', '📊 Tổng Quan'],
+    ['users',     '👥 Người Chơi (' + users.length + ')'],
+    ['switches',  '🎛️ Tính Năng & Luật'],
+    ['economy',   '📈 Kinh Tế & Thị Trường'],
+    ['corps',     '🏢 Công Ty & P2P (' + (worldData.companies||[]).length + ')'],
+    ['comms',     '📢 Thông Báo & Update'],
+    ['events',    '🔨 Đấu Giá / Dự Án'],
+    ['sepay',     '💳 SePay (' + pendCnt + ') & Log']
+  ];
+  document.getElementById('admNav').innerHTML = tabs.map(function(t) {
+    return '<button class="nav-pill ' + (curTab === t[0] ? 'active' : '') + '" onclick="curTab=\'' + t[0] + '\';renderPortal()">' + t[1] + '</button>';
+  }).join('');
+
+  var main = document.getElementById('admMain');
+  if (curTab === 'dashboard') main.innerHTML = renderTabDashboard(users, pendCnt);
+  else if (curTab === 'users') main.innerHTML = renderTabUsers(users);
+  else if (curTab === 'switches') main.innerHTML = renderTabSwitches();
+  else if (curTab === 'economy') main.innerHTML = renderTabEconomy();
+  else if (curTab === 'corps') main.innerHTML = renderTabCorps();
+  else if (curTab === 'comms') main.innerHTML = renderTabComms();
+  else if (curTab === 'events') main.innerHTML = renderTabEvents();
+  else main.innerHTML = renderTabSepay();
+}
+
+function renderTabDashboard(users, pendCnt) {
+  var cfg = getCfg();
+  var now = Date.now();
+  var onlineCnt = users.filter(function(u) { return Number(u.lastSeen || 0) > 0 && (now - Number(u.lastSeen) < 120000); }).length;
+  var totalCash = users.reduce(function(s, u) { return s + (Number(u.cash) || 0); }, 0);
+  var totalTax = users.reduce(function(s, u) { return s + (Number((u.tax && u.tax.due) || 0)); }, 0);
+  var charityTotal = Number((worldData.charityFund && worldData.charityFund.total) || 0);
+  var jailedCnt = users.filter(function(u) { return u.jail && Number(u.jail.until) > now; }).length;
+  var bannedCnt = users.filter(function(u) { return !!u.banned; }).length;
+
+  return '<div class="card-hero">' +
+    '<div class="row-between mb-1"><div class="xbold tx-lg">🛡️ Bảng Điều Hành Toàn Hệ Thống</div>' +
+      (cfg.features.maintenance ? '<span class="badge b-red">🛠️ ĐANG BẢO TRÌ</span>' : '<span class="badge b-green">✅ Đang Hoạt Động</span>') + '</div>' +
+    '<div class="tx-xs muted">Mọi chỉnh sửa tại trang này ghi thẳng lên <b>Supabase</b> và có hiệu lực ngay lập tức sang máy người chơi (kể cả khi đang online).</div>' +
+    '<div class="grid-4 mt-2">' +
+      '<div class="kpi-card"><div class="tx-xs muted">Tổng Người Chơi</div><div class="mono xbold tx-lg c-cyan">' + users.length + ' <span class="tx-xs c-green">(' + onlineCnt + ' onl)</span></div></div>' +
+      '<div class="kpi-card"><div class="tx-xs muted">Tổng Tiền Mặt Server</div><div class="mono xbold tx-lg c-gold">' + fmtVND(totalCash, true) + '</div></div>' +
+      '<div class="kpi-card"><div class="tx-xs muted">Công Ty / Đơn SePay</div><div class="mono xbold tx-lg c-purple">' + (worldData.companies||[]).length + ' / <span class="c-red">' + pendCnt + '</span></div></div>' +
+      '<div class="kpi-card"><div class="tx-xs muted">Quỹ Từ Thiện / Thuế Nợ</div><div class="mono xbold tx-sm c-pink">' + fmtVND(charityTotal, true) + '<div class="c-red">' + fmtVND(totalTax, true) + '</div></div></div>' +
+    '</div>' +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="bold tx-sm c-gold mb-2">⚡ Thao Tác Nhanh Cho Tài Khoản Admin & Server</div>' +
+    '<div class="tx-xs muted mb-2">Bị khóa: <b class="c-red">' + bannedCnt + '</b> • Đang ở tù: <b class="c-gold">' + jailedCnt + '</b> • Phiên bản phát hành: <b class="c-cyan">v' + esc((worldData.appRelease && worldData.appRelease.version) || APP_VERSION) + '</b></div>' +
+    '<div class="grid-2">' +
+      '<button class="btn btn-sm ' + (cfg.features.maintenance ? 'btn-green' : 'btn-red') + '" onclick="toggleFeat(\'maintenance\',' + (!cfg.features.maintenance) + ')">' + (cfg.features.maintenance ? '✅ Tắt Bảo Trì (Mở Server)' : '🛠️ Bật Bảo Trì Toàn Server') + '</button>' +
+      '<button class="btn btn-sm btn-cyan" onclick="syncAll(false)">🔄 Tải Lại Toàn Bộ Supabase</button>' +
+      '<button class="btn btn-sm btn-green" onclick="quickSelfAdmin(\'cash1b\')">+1 Tỷ Cho Admin</button>' +
+      '<button class="btn btn-sm btn-gold" onclick="quickSelfAdmin(\'cash100b\')">+100 Tỷ Cho Admin</button>' +
+      '<button class="btn btn-sm btn-purple" onclick="quickSelfAdmin(\'clearTax\')">🏛️ Xóa Thuế Của Admin</button>' +
+      '<button class="btn btn-sm" onclick="curTab=\'users\';renderPortal()">👥 Quản Lý Người Chơi →</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderTabUsers(users) {
+  var now = Date.now();
+  var q = userSearch.toLowerCase();
+  var list = users.filter(function(u) {
+    if (q && (u.name||'').toLowerCase().indexOf(q) < 0 && (u.email||'').toLowerCase().indexOf(q) < 0) return false;
+    if (userFilter === 'online') return Number(u.lastSeen || 0) > 0 && (now - Number(u.lastSeen) < 120000);
+    if (userFilter === 'admin') return u.role === 'admin';
+    if (userFilter === 'banned') return !!u.banned;
+    if (userFilter === 'jailed') return u.jail && Number(u.jail.until) > now;
+    return true;
+  }).sort(function(a, b) { return (Number(b.cash) || 0) - (Number(a.cash) || 0); });
+
+  return '<div class="card-hero">' +
+    '<div class="bold tx-sm c-gold mb-2">🎁 Phát Quà Toàn Server (Airdrop — Hiệu lực tức thì)</div>' +
+    '<div class="grid-2">' +
+      '<div class="field"><label>Tiền VNĐ mỗi người</label><input id="airCash" type="number" class="input mono" value="100000000"></div>' +
+      '<div class="field"><label>Uy tín mỗi người</label><input id="airRep" type="number" class="input mono" value="50"></div>' +
+    '</div>' +
+    '<button class="btn btn-gold btn-full btn-sm" onclick="doAirdropAll()">🚀 Phát Cho Tất Cả (' + users.length + ' Người)</button>' +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="row-wrap mb-2">' +
+      [['all','Tất cả'],['online','🟢 Online'],['admin','🛡️ Admin'],['jailed','⛓️ Ở tù'],['banned','🔒 Bị khóa']].map(function(f) {
+        return '<button class="btn btn-xs ' + (userFilter === f[0] ? 'btn-red' : '') + '" onclick="userFilter=\'' + f[0] + '\';renderPortal()">' + f[1] + '</button>';
+      }).join('') +
+    '</div>' +
+    '<input class="input mb-2" placeholder="🔍 Tìm tên hoặc Gmail người chơi..." value="' + esc(userSearch) + '" oninput="userSearch=this.value;renderPortal()">' +
+    (list.length ? list.map(function(u) {
+      var ls = Number(u.lastSeen || 0);
+      var isOn = ls > 0 && (now - ls < 120000);
+      var inJail = u.jail && Number(u.jail.until) > now;
+      var bankBal = Object.values(u.banks || {}).reduce(function(s, b){ return s + (Number(b.bal)||0) + (Number(b.sav)||0); }, 0);
+      var bankLoan = Object.values(u.banks || {}).reduce(function(s, b){ return s + (Number(b.loan)||0); }, 0);
+      return '<div class="card-inner mb-2">' +
+        '<div class="row-between">' +
+          '<div class="bold tx-sm">' + esc(u.name) +
+            (isOn ? ' <span class="badge b-green">🟢 Onl</span>' : ' <span class="badge b-gold">⚫ Off</span>') +
+            (u.role === 'admin' ? ' <span class="badge b-pink">ADMIN</span>' : '') +
+            (u.banned ? ' <span class="badge b-red">KHÓA</span>' : '') +
+            (inJail ? ' <span class="badge b-red">⛓️ TÙ</span>' : '') +
+          '</div>' +
+          '<span class="mono xbold c-gold">' + fmtVND(u.cash, true) + '</span>' +
+        '</div>' +
+        '<div class="tx-xs muted mt-1 mb-2">' + esc(u.email) + ' • NH: <b class="c-cyan">' + fmtVND(bankBal, true) + '</b> • Nợ: <b class="c-red">' + fmtVND(bankLoan, true) + '</b> • Thuế: <b class="c-red">' + fmtVND((u.tax&&u.tax.due)||0, true) + '</b> • Uy tín: <b>' + (u.prestige||0) + '</b></div>' +
+        '<div class="row-wrap">' +
+          '<button class="btn btn-xs btn-green" onclick="openCashModal(\'' + esc(u.email) + '\',\'add\')">➕ Cộng Tiền</button>' +
+          '<button class="btn btn-xs btn-red" onclick="openCashModal(\'' + esc(u.email) + '\',\'sub\')">➖ Trừ Tiền</button>' +
+          '<button class="btn btn-xs btn-red" style="background:#7f1d1d;" onclick="zeroUserCash(\'' + esc(u.email) + '\')">🗑️ Xóa Tiền (0₫)</button>' +
+          '<button class="btn btn-xs btn-gold" onclick="openDeepEditor(\'' + esc(u.email) + '\')">⚙️ Quản Trị Sâu</button>' +
+          '<button class="btn btn-xs btn-purple" onclick="toggleUserRole(\'' + esc(u.email) + '\')">Đổi Quyền</button>' +
+          '<button class="btn btn-xs btn-red" onclick="toggleUserBan(\'' + esc(u.email) + '\')">' + (u.banned ? 'Mở Khóa' : 'Khóa TK') + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<div class="tx-xs muted">Không tìm thấy tài khoản nào phù hợp.</div>') +
+  '</div>';
+}
+
+function renderTabSwitches() {
+  var cfg = getCfg();
+  return '<div class="card" style="border-color:rgba(234,179,8,0.38);">' +
+    '<div class="bold tx-md c-gold mb-1">⚖️ Hệ Thống Luật Pháp Trong Game (Thanh Gạt iPhone)</div>' +
+    '<div class="tx-xs muted mb-2">Gạt bật/tắt để áp dụng luật pháp ngay lập tức cho toàn bộ người chơi trên server:</div>' +
+    LAW_META.map(function(it) {
+      return '<div class="card-inner mb-1 row-between">' +
+        '<span class="tx-xs bold">' + it[1] + '</span>' +
+        '<label class="switch"><input type="checkbox" ' + (cfg.laws[it[0]] ? 'checked' : '') + ' onchange="toggleLaw(\'' + it[0] + '\',this.checked)"><span class="slider"></span></label>' +
+      '</div>';
+    }).join('') +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="bold tx-md c-cyan mb-1">🎛️ Công Tắc Bật / Tắt Mọi Tính Năng Toàn Server</div>' +
+    '<div class="tx-xs muted mb-2">Tắt tính năng nào sẽ khóa ngay tính năng đó ở máy người chơi (Admin vẫn dùng bình thường):</div>' +
+    FEATURE_META.map(function(it) {
+      var isM = it[0] === 'maintenance';
+      return '<div class="card-inner mb-1 row-between" style="' + (isM && cfg.features[it[0]] ? 'border-color:#f43f5e; background:rgba(244,63,94,0.16);' : '') + '">' +
+        '<span class="tx-xs bold">' + it[1] + '</span>' +
+        '<label class="switch"><input type="checkbox" ' + (cfg.features[it[0]] ? 'checked' : '') + ' onchange="toggleFeat(\'' + it[0] + '\',this.checked)"><span class="slider"></span></label>' +
+      '</div>';
+    }).join('') +
+  '</div>';
+}
+
+function renderTabEconomy() {
+  var cfg = getCfg(), r = cfg.rules;
+  var tickers = BASE_TICKERS.slice();
+  (worldData.companies || []).forEach(function(c) {
+    if (c && c.ticker && tickers.indexOf(c.ticker) < 0) tickers.push(c.ticker);
+  });
+  var adjMap = worldData.marketAdjust || {};
+
+  return '<div class="card-hero">' +
+    '<div class="bold tx-md c-gold mb-2">🌐 Điều Khiển Thị Trường & Tin Vĩ Mô Toàn Server</div>' +
+    '<div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x' + (worldData.marketMult || 1) + '</b></div>' +
+    '<div class="grid-3 mb-2">' +
+      '<button class="btn btn-sm btn-green" onclick="setMarketMult(0.5)">Êm (x0.5)</button>' +
+      '<button class="btn btn-sm btn-gold" onclick="setMarketMult(1)">Chuẩn (x1)</button>' +
+      '<button class="btn btn-sm btn-red" onclick="setMarketMult(2.5)">Bão giá (x2.5)</button>' +
+    '</div>' +
+    '<div class="field"><label>Ghim Tin Vĩ Mô Toàn Server</label><select class="select" onchange="setGlobalMacro(this.value)">' +
+      '<option value="">-- Tự động luân chuyển --</option>' +
+      MACRO_LIST.map(function(m) { return '<option value="' + m.id + '" ' + (cfg.macroId === m.id ? 'selected' : '') + '>' + m.ico + ' ' + m.title + '</option>'; }).join('') +
+    '</select></div>' +
+    '<div class="field"><label>Bơm / Xả Giá Bất Kỳ Mã Chứng Khoán / Crypto / Vàng</label>' +
+      '<div class="row" style="gap:6px;">' +
+        '<select id="pumpCode" class="select">' + tickers.map(function(tk) {
+          var mult = adjMap[tk] ? (' (x' + adjMap[tk] + ')') : '';
+          return '<option value="' + esc(tk) + '">' + esc(tk) + mult + '</option>';
+        }).join('') + '</select>' +
+        '<button class="btn btn-xs btn-green" style="flex-shrink:0;" onclick="pumpTicker(0.2)">+20%</button>' +
+        '<button class="btn btn-xs btn-red" style="flex-shrink:0;" onclick="pumpTicker(-0.2)">-20%</button>' +
+        '<button class="btn btn-xs" style="flex-shrink:0;" onclick="pumpTicker(0)">Gốc</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="bold tx-md c-cyan mb-2">⚖️ Chỉnh 12 Thông Số Kinh Tế, Lãi Suất, Thuế & Lương</div>' +
+    '<div class="grid-2">' +
+      '<div class="field"><label>Lãi ngày Công ty cơ bản (%)</label><input id="rCorpPct" type="number" step="0.01" class="input mono" value="' + r.corpDailyPct + '"></div>' +
+      '<div class="field"><label>Lãi ngày Ví tiền mặt (%)</label><input id="rWalPct" type="number" step="0.01" class="input mono" value="' + r.walletDailyPct + '"></div>' +
+      '<div class="field"><label>Lãi vay Ngân hàng / ngày (%)</label><input id="rLoanPct" type="number" step="0.01" class="input mono" value="' + r.loanDailyPct + '"></div>' +
+      '<div class="field"><label>Thuế TNCN lương (%)</label><input id="rPitPct" type="number" step="1" class="input mono" value="' + r.pitPct + '"></div>' +
+      '<div class="field"><label>Thuế TNDN Công ty (%)</label><input id="rCitPct" type="number" step="1" class="input mono" value="' + r.citPct + '"></div>' +
+      '<div class="field"><label>Thuế Tài Sản / ngày (%)</label><input id="rPropPct" type="number" step="0.01" class="input mono" value="' + r.propTaxPct + '"></div>' +
+      '<div class="field"><label>Phạt chậm thuế / ngày (%)</label><input id="rPenPct" type="number" step="1" class="input mono" value="' + r.taxPenaltyPct + '"></div>' +
+      '<div class="field"><label>Tối đa Cty Lớn / quốc gia</label><input id="rMaxMajor" type="number" min="1" max="50" class="input mono" value="' + r.maxMajorPerCountry + '"></div>' +
+      '<div class="field"><label>Đặc cách TN Đại học (Tỷ ₫)</label><input id="rFastGrad" type="number" step="1" class="input mono" value="' + Math.round(r.fastGradCost / 1e9) + '"></div>' +
+      '<div class="field"><label>Hệ số lương đi làm (x)</label><input id="rSalMult" type="number" step="0.25" class="input mono" value="' + r.salaryMult + '"></div>' +
+      '<div class="field"><label>Số ca làm tối đa / ngày</label><input id="rMaxShifts" type="number" min="1" max="50" class="input mono" value="' + r.maxShiftsPerDay + '"></div>' +
+      '<div class="field"><label>Hệ số KM nạp SePay (x)</label><input id="rTopupMult" type="number" step="0.1" class="input mono" value="' + r.topupMult + '"></div>' +
+    '</div>' +
+    '<div class="grid-2">' +
+      '<button class="btn btn-gold btn-full" onclick="saveRules()">💾 Lưu Toàn Bộ Luật Lên Supabase</button>' +
+      '<button class="btn btn-full" onclick="resetRules()">↩️ Khôi Phục Mặc Định Đời Thực</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderTabCorps() {
+  var corps = worldData.companies || [];
+  var used = worldData.usedMarket || [];
+  return '<div class="card">' +
+    '<div class="bold tx-md c-gold mb-2">🏢 Quản Trị Toàn Bộ Công Ty (' + corps.length + ')</div>' +
+    (corps.length ? corps.map(function(c) {
+      var debt = (c.mortgage && c.mortgage.debt) ? Number(c.mortgage.debt) : 0;
+      return '<div class="card-inner mb-2">' +
+        '<div class="row-between"><div class="bold tx-sm">' + (c.type === 'sub' ? '🌿 ' : '🏢 ') + esc(c.name) + ' <span class="badge b-cyan">' + esc(c.ticker || 'CORP') + '</span> <span class="badge b-gold">Cấp ' + (c.tier || 1) + '</span></div><b class="mono c-gold">' + fmtVND(c.capital, true) + '</b></div>' +
+        '<div class="tx-xs muted mt-1 mb-2">CEO: <b>' + esc(c.ownerName || c.owner) + '</b> • Nước: ' + esc(c.country || 'VN') + ' • R&D Lv.' + (c.rdLvl || 1) + ' • NV: ' + ((c.staff || []).length) + (debt > 0 ? ' • <b class="c-red">Thế chấp: ' + fmtVND(debt, true) + '</b>' : '') + '</div>' +
+        '<div class="row-wrap">' +
+          '<button class="btn btn-xs btn-gold" onclick="corpAction(\'' + c.id + '\',\'tier\')">⬆️ +1 Cấp</button>' +
+          '<button class="btn btn-xs btn-purple" onclick="corpAction(\'' + c.id + '\',\'rd\')">🔬 +1 R&D</button>' +
+          '<button class="btn btn-xs btn-green" onclick="corpAction(\'' + c.id + '\',\'cap\')">+1 Tỷ Vốn</button>' +
+          (debt > 0 ? '<button class="btn btn-xs btn-cyan" onclick="corpAction(\'' + c.id + '\',\'clearMort\')">Xóa Thế Chấp</button>' : '') +
+          '<button class="btn btn-xs btn-red" onclick="corpAction(\'' + c.id + '\',\'del\')">🗑️ Giải Thể</button>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<div class="tx-xs muted">Chưa có công ty nào trên server.</div>') +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="bold tx-md c-cyan mb-2">♻️ Kiểm Duyệt Chợ Đồ Cũ P2P (' + used.length + ')</div>' +
+    (used.length ? used.map(function(it, i) {
+      return '<div class="card-inner mb-1 row-between"><div class="tx-xs"><b>' + (it.ico || '📦') + ' ' + esc(it.name) + '</b> • ' + esc(it.sellerName) + ' (<b class="c-gold">' + fmtVND(it.askPrice, true) + '</b>)</div><button class="btn btn-xs btn-red" onclick="removeUsedItem(' + i + ')">Gỡ</button></div>';
+    }).join('') : '<div class="tx-xs muted">Chợ đồ cũ đang trống.</div>') +
+  '</div>';
+}
+
+function renderTabComms() {
+  var rel = worldData.appRelease || {};
+  var relVer = rel.version || APP_VERSION;
+  var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
+  var msgs = worldData.chat || [];
+  return '<div class="card-hero">' +
+    '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Ép Cập Nhật Phiên Bản Mới</div><span class="badge b-green">Bản hiện tại: v' + APP_VERSION + '</span></div>' +
+    (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
+    '<div class="field"><label>Số phiên bản mới (VD: 5.0.0 hoặc 5.1.0)</label><input id="relVer" class="input mono" value="' + esc(relVer) + '"></div>' +
+    '<div class="field"><label>Nội dung cập nhật (mỗi dòng 1 mục)</label><textarea id="relNotes" class="textarea">' + esc(relNotes) + '</textarea></div>' +
+    '<div class="row-between mb-2"><span class="tx-xs bold">Bắt buộc tải lại ngay (Force Update)</span><label class="switch"><input id="relForce" type="checkbox" ' + (rel.force ? 'checked' : '') + '><span class="slider"></span></label></div>' +
+    '<div class="grid-2">' +
+      '<button class="btn btn-gold btn-full" onclick="publishRelease()">🚀 Phát Thông Báo Update</button>' +
+      '<button class="btn btn-red btn-full" onclick="clearRelease()">🗑️ Tắt Thông Báo</button>' +
+    '</div>' +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="bold tx-md c-cyan mb-2">📢 Banner Sự Kiện & Quản Lý Kênh Chat Thế Giới</div>' +
+    '<div class="field"><label>Banner Thông Báo Toàn Server (Hiện góc phải & ghim Chat)</label><div class="row"><input id="banInput" class="input" value="' + esc(worldData.banner || '') + '" placeholder="Nhập thông báo sự kiện..."><button class="btn btn-gold" style="flex-shrink:0;" onclick="publishBanner()">Phát</button></div></div>' +
+    '<div class="field"><label>Gửi Tin Nhắn Với Tư Cách 🛡️ ADMIN</label><div class="row"><input id="admChatIn" class="input" placeholder="Nhập tin nhắn gửi kênh thế giới..."><button class="btn btn-cyan" style="flex-shrink:0;" onclick="sendAdminChat()">Gửi</button></div></div>' +
+    '<div class="row-between mb-1"><span class="tx-xs muted">Tin nhắn gần nhất (' + msgs.length + ')</span><button class="btn btn-xs btn-red" onclick="clearAllChat()">🗑️ Xóa Sạch Chat</button></div>' +
+    '<div style="max-height:240px; overflow-y:auto;">' +
+      (msgs.length ? msgs.slice().reverse().map(function(m, ri) {
+        var idx = msgs.length - 1 - ri;
+        return '<div class="card-inner mb-1 row-between tx-xs"><div style="min-width:0;"><b class="' + (m.isEvent ? 'c-pink' : 'c-gold') + '">' + esc(m.from) + ':</b> ' + esc(m.text) + '</div><button class="btn btn-xs btn-red" onclick="deleteChatMsg(' + idx + ')">✕</button></div>';
+      }).join('') : '<div class="tx-xs muted">Phòng chat đang trống.</div>') +
+    '</div>' +
+  '</div>';
+}
+
+function renderTabEvents() {
+  var aucs = worldData.auctions || [];
+  var megas = worldData.megaProjects || [];
+  var cf = worldData.charityFund || { total: 0, logs: [] };
+  return '<div class="card">' +
+    '<div class="bold tx-md c-gold mb-2">🔨 Đấu Giá VIP (' + aucs.length + ')</div>' +
+    '<div class="grid-2">' +
+      '<div class="field"><label>Tên vật phẩm đấu giá</label><input id="nAucName" class="input" placeholder="VD: Đảo Tư Nhân Phú Quốc"></div>' +
+      '<div class="field"><label>Giá khởi điểm (VNĐ)</label><input id="nAucBid" type="number" class="input mono" value="50000000000"></div>' +
+    '</div>' +
+    '<button class="btn btn-gold btn-full btn-sm mb-2" onclick="addAuction()">➕ Mở Phiên Đấu Giá</button>' +
+    (aucs.length ? aucs.map(function(a, i) {
+      return '<div class="card-inner mb-1 row-between tx-xs"><div><b>🔨 ' + esc(a.name) + '</b> • <span class="mono c-gold">' + fmtVND(a.bid, true) + '</span> (' + esc(a.bidder) + ')</div><button class="btn btn-xs btn-red" onclick="delAuction(' + i + ')">Đóng</button></div>';
+    }).join('') : '<div class="tx-xs muted">Chưa có phiên đấu giá nào.</div>') +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="bold tx-md c-cyan mb-2">🚀 Siêu Dự Án Toàn Server (' + megas.length + ')</div>' +
+    '<div class="grid-2">' +
+      '<div class="field"><label>Tên Siêu Dự Án</label><input id="nMegaName" class="input" placeholder="VD: Cao Tốc Bắc Nam"></div>' +
+      '<div class="field"><label>Mục tiêu gọi vốn (VNĐ)</label><input id="nMegaGoal" type="number" class="input mono" value="500000000000"></div>' +
+    '</div>' +
+    '<button class="btn btn-cyan btn-full btn-sm mb-2" onclick="addMega()">➕ Tạo Siêu Dự Án</button>' +
+    (megas.length ? megas.map(function(m, i) {
+      return '<div class="card-inner mb-1 row-between tx-xs"><div><b>🚀 ' + esc(m.name) + '</b> • ' + fmtVND(m.raised, true) + ' / ' + fmtVND(m.goal, true) + '</div><button class="btn btn-xs btn-red" onclick="delMega(' + i + ')">Xóa</button></div>';
+    }).join('') : '<div class="tx-xs muted">Chưa có siêu dự án nào.</div>') +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="row-between mb-2"><div class="bold tx-md c-pink">❤️ Quỹ Từ Thiện Server</div><span class="mono xbold c-gold">' + fmtVND(cf.total || 0, false) + '</span></div>' +
+    '<button class="btn btn-red btn-sm btn-full" onclick="resetCharity()">🗑️ Đặt Quỹ Từ Thiện Về 0 ₫ (Sau khi trao thưởng Event)</button>' +
+  '</div>';
+}
+
+function renderTabSepay() {
+  var sp = worldData.sepay || { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' };
+  var orders = topupOrders.filter(function(o) { return orderFilter === 'all' || o.status === orderFilter; });
+  var audit = worldData.audit || [];
+
+  return '<div class="card-hero">' +
+    '<div class="bold tx-md c-gold mb-2">💳 Cấu Hình VietQR SePay Nhận Tiền (Toàn Server)</div>' +
+    '<div class="grid-2">' +
+      '<div class="field"><label>Mã Ngân Hàng (MB, VCB, ACB...)</label><input id="spBank" class="input" value="' + esc(sp.bank) + '"></div>' +
+      '<div class="field"><label>Số Tài Khoản</label><input id="spAcc" class="input mono" value="' + esc(sp.acc) + '"></div>' +
+    '</div>' +
+    '<div class="field"><label>Tên Chủ Tài Khoản</label><input id="spName" class="input" value="' + esc(sp.name) + '"></div>' +
+    '<button class="btn btn-gold btn-full" onclick="saveSepay()">💾 Lưu Cấu Hình SePay Lên Supabase</button>' +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="row-between mb-2"><div class="bold tx-md c-green">🧾 Quản Lý Đơn Nạp Tiền (' + orders.length + ')</div>' +
+      '<div class="row" style="gap:4px;">' +
+        [['pending','Chờ'],['paid','Xong'],['cancelled','Hủy'],['all','Tất cả']].map(function(f) {
+          return '<button class="btn btn-xs ' + (orderFilter === f[0] ? 'btn-green' : '') + '" onclick="orderFilter=\'' + f[0] + '\';renderPortal()">' + f[1] + '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+    (orders.length ? orders.map(function(o) {
+      var st = o.status === 'paid' ? '<span class="badge b-green">Thành công</span>' : o.status === 'pending' ? '<span class="badge b-gold">Đang chờ</span>' : '<span class="badge b-red">Đã hủy</span>';
+      return '<div class="card-inner mb-2">' +
+        '<div class="row-between"><div class="mono bold c-gold">' + esc(o.code) + ' ' + st + '</div><div class="mono bold c-green">' + o.realPrice.toLocaleString('vi-VN') + 'đ → ' + fmtVND(o.gameVnd, true) + '</div></div>' +
+        '<div class="tx-xs muted mt-1 mb-1">Khách: <b>' + esc(o.email) + '</b> • ' + new Date(o.createdAt).toLocaleString('vi-VN') + '</div>' +
+        (o.status === 'pending'
+          ? '<div class="grid-2"><button class="btn btn-xs btn-green" onclick="approveOrder(\'' + esc(o.code) + '\')">⚡ Duyệt & Cộng Tiền Ngay</button><button class="btn btn-xs btn-red" onclick="cancelOrder(\'' + esc(o.code) + '\')">❌ Hủy Đơn</button></div>'
+          : '') +
+      '</div>';
+    }).join('') : '<div class="tx-xs muted">Không có đơn nạp tiền nào.</div>') +
+  '</div>' +
+  '<div class="card">' +
+    '<div class="row-between mb-2"><div class="bold tx-sm c-cyan">📜 Nhật Ký Quản Trị (' + audit.length + ')</div><button class="btn btn-xs btn-red" onclick="clearAudit()">Xóa log</button></div>' +
+    '<div style="max-height:220px; overflow-y:auto;">' +
+      (audit.length ? audit.map(function(l) { return '<div class="tx-xs muted" style="padding:3px 0; border-top:1px solid rgba(255,255,255,0.06);">• ' + esc(l) + '</div>'; }).join('') : '<div class="tx-xs muted">Chưa có nhật ký.</div>') +
+    '</div>' +
+  '</div>';
+}
+
+/* --- ACTIONS --- */
+window.quickSelfAdmin = async function(act) {
+  var u = usersMap[curAdmin]; if (!u) return;
+  if (act === 'cash1b') u.cash = (Number(u.cash) || 0) + 1e9;
+  else if (act === 'cash100b') u.cash = (Number(u.cash) || 0) + 1e11;
+  else if (act === 'clearTax') { u.tax = { due:0, pitDue:0, citDue:0, propDue:0, penalty:0, overdueDays:0, lastDay:'', totalPaid:(u.tax&&u.tax.totalPaid)||0, history:[] }; }
+  await SB.upsertUser(u);
+  addAudit('Admin tự thao tác: ' + act);
+  await SB.saveWorld();
+  renderPortal();
+  toast('✅ Đã áp dụng & đồng bộ lên Supabase!', 'ok');
+};
+
+window.toggleFeat = async function(k, v) {
+  getCfg().features[k] = !!v;
+  addAudit((v ? 'BẬT' : 'TẮT') + ' tính năng: ' + k);
+  await SB.saveWorld();
+  renderPortal();
+  toast((v ? '✅ Đã BẬT ' : '🔒 Đã TẮT ') + k + ' toàn server!', 'ok');
+};
+
+window.toggleLaw = async function(k, v) {
+  getCfg().laws[k] = !!v;
+  addAudit((v ? 'BAN HÀNH' : 'GỠ BỎ') + ' luật: ' + k);
+  await SB.saveWorld();
+  renderPortal();
+  toast((v ? '⚖️ Đã BẬT luật: ' : '🕊️ Đã TẮT luật: ') + k, 'ok');
+};
+
+window.openCashModal = function(email, mode) {
+  var u = usersMap[email]; if (!u) return;
+  var isAdd = mode === 'add';
+  openModal(
+    '<div class="row-between mb-2"><div class="bold tx-md ' + (isAdd ? 'c-green' : 'c-red') + '">' + (isAdd ? '➕ Cộng Tiền: ' : '➖ Trừ Tiền: ') + esc(u.name) + '</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
+    '<div class="tx-xs muted mb-2">' + esc(u.email) + ' • Số dư hiện tại: <b class="c-gold mono">' + fmtVND(u.cash, false) + '</b></div>' +
+    '<div class="field"><label>Số tiền VNĐ</label><input id="mCashAmt" type="number" min="1000" step="1000000" class="input mono" value="100000000"></div>' +
+    '<div class="row-wrap mb-2">' +
+      '<button class="btn btn-xs" onclick="document.getElementById(\'mCashAmt\').value=10000000">10tr</button>' +
+      '<button class="btn btn-xs" onclick="document.getElementById(\'mCashAmt\').value=100000000">100tr</button>' +
+      '<button class="btn btn-xs" onclick="document.getElementById(\'mCashAmt\').value=500000000">500tr</button>' +
+      '<button class="btn btn-xs" onclick="document.getElementById(\'mCashAmt\').value=1000000000">1 Tỷ</button>' +
+      '<button class="btn btn-xs btn-gold" onclick="document.getElementById(\'mCashAmt\').value=10000000000">10 Tỷ</button>' +
+      '<button class="btn btn-xs btn-purple" onclick="document.getElementById(\'mCashAmt\').value=100000000000">100 Tỷ</button>' +
+    '</div>' +
+    '<button class="btn ' + (isAdd ? 'btn-green' : 'btn-red') + ' btn-full" onclick="execCashModal(\'' + esc(email) + '\',\'' + mode + '\')">✅ Xác Nhận & Ép Đồng Bộ Ngay</button>'
+  );
+};
+
+window.execCashModal = async function(email, mode) {
+  var u = usersMap[email]; if (!u) return;
+  var amt = Math.round(Number((document.getElementById('mCashAmt') || {}).value) || 0);
+  if (amt <= 0) return toast('Nhập số tiền > 0!', 'err');
+  u.cash = mode === 'add' ? ((Number(u.cash) || 0) + amt) : Math.max(0, (Number(u.cash) || 0) - amt);
+  await SB.upsertUser(u);
+  addAudit((mode === 'add' ? 'Cộng +' : 'Trừ -') + fmtVND(amt, true) + ' cho ' + u.name);
+  await SB.saveWorld();
+  closeModal(); renderPortal();
+  toast((mode === 'add' ? '➕ Đã cộng +' : '➖ Đã trừ -') + fmtVND(amt, true) + ' cho ' + u.name + ' (hiệu lực ngay)!', 'ok');
+};
+
+window.zeroUserCash = async function(email) {
+  var u = usersMap[email]; if (!u) return;
+  u.cash = 0;
+  await SB.upsertUser(u);
+  addAudit('Xóa tiền mặt về 0 ₫: ' + u.name);
+  await SB.saveWorld();
+  renderPortal();
+  toast('🗑️ Đã xóa sạch tiền mặt của ' + u.name + ' về 0 ₫ (ép đồng bộ ngay)!', 'ok');
+};
+
+window.openDeepEditor = function(email) {
+  var u = usersMap[email]; if (!u) return;
+  var degs = Array.isArray(u.degrees) ? u.degrees : [];
+  var inJail = u.jail && Number(u.jail.until) > Date.now();
+  openModal(
+    '<div class="row-between mb-2"><div class="bold tx-md c-gold">⚙️ Quản Trị Sâu: ' + esc(u.name) + '</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
+    '<div class="tx-xs muted mb-2">' + esc(u.email) + '</div>' +
+    '<div class="grid-2">' +
+      '<div class="field"><label>Tên hiển thị</label><input id="deName" class="input" value="' + esc(u.name) + '"></div>' +
+      '<div class="field"><label>Đặt Tiền Mặt Chính Xác (VNĐ)</label><input id="deCash" type="number" class="input mono" value="' + Math.round(Number(u.cash) || 0) + '"></div>' +
+      '<div class="field"><label>Uy tín (Prestige)</label><input id="deRep" type="number" class="input mono" value="' + (Number(u.prestige) || 0) + '"></div>' +
+      '<div class="field"><label>Sức khỏe HP (0–100)</label><input id="deHp" type="number" min="0" max="100" class="input mono" value="' + Math.round(Number(u.hp) || 100) + '"></div>' +
+      '<div class="field"><label>Cấp chức vụ (1–12)</label><input id="deRank" type="number" min="1" max="12" class="input mono" value="' + ((u.career && u.career.rank) || 1) + '"></div>' +
+      '<div class="field"><label>EXP nghề nghiệp</label><input id="deExp" type="number" class="input mono" value="' + ((u.career && u.career.exp) || 0) + '"></div>' +
+    '</div>' +
+    '<div class="field"><label>Bằng Cấp & Học Vấn (Bấm bật/tắt)</label><div class="row-wrap">' +
+      '<button class="btn btn-xs ' + ((u.k12Done||0)>=12?'btn-green':'') + '" onclick="deepToggle(\'' + esc(email) + '\',\'k12\')">Lớp 12</button>' +
+      '<button class="btn btn-xs ' + (degs.indexOf('uni')>=0?'btn-green':'') + '" onclick="deepToggle(\'' + esc(email) + '\',\'uni\')">Đại học</button>' +
+      '<button class="btn btn-xs ' + (degs.indexOf('cfa')>=0?'btn-green':'') + '" onclick="deepToggle(\'' + esc(email) + '\',\'cfa\')">CFA</button>' +
+      '<button class="btn btn-xs ' + (degs.indexOf('mba')>=0?'btn-green':'') + '" onclick="deepToggle(\'' + esc(email) + '\',\'mba\')">MBA</button>' +
+      '<button class="btn btn-xs ' + (degs.indexOf('phd')>=0?'btn-green':'') + '" onclick="deepToggle(\'' + esc(email) + '\',\'phd\')">PhD</button>' +
+      '<button class="btn btn-xs ' + (u.passport?'btn-cyan':'') + '" onclick="deepToggle(\'' + esc(email) + '\',\'passport\')">🛂 Hộ Chiếu</button>' +
+    '</div></div>' +
+    '<div class="grid-2 mb-2">' +
+      '<button class="btn btn-xs btn-cyan" onclick="deepToggle(\'' + esc(email) + '\',\'clearLoan\')">🏦 Xóa Nợ NH</button>' +
+      '<button class="btn btn-xs btn-red" onclick="deepToggle(\'' + esc(email) + '\',\'zeroBank\')">🏦 Xóa Tiền NH (0₫)</button>' +
+      '<button class="btn btn-xs btn-green" onclick="deepToggle(\'' + esc(email) + '\',\'clearTax\')">🏛️ Xóa Hết Thuế</button>' +
+      (inJail
+        ? '<button class="btn btn-xs btn-green" onclick="deepToggle(\'' + esc(email) + '\',\'unjail\')">🕊️ Thả Khỏi Tù</button>'
+        : '<button class="btn btn-xs btn-red" onclick="deepToggle(\'' + esc(email) + '\',\'jail15\')">⛓️ Bỏ Tù 15 Phút</button>') +
+    '</div>' +
+    '<button class="btn btn-gold btn-full mb-2" onclick="saveDeepEditor(\'' + esc(email) + '\')">💾 Lưu Toàn Bộ & Ép Đồng Bộ Ngay</button>' +
+    '<div class="grid-2">' +
+      '<button class="btn btn-xs btn-purple" onclick="resetFullAccount(\'' + esc(email) + '\')">🔄 Reset Trắng (500tr)</button>' +
+      (email !== ADMIN_EMAIL ? '<button class="btn btn-xs btn-red" onclick="deleteAccountForever(\'' + esc(email) + '\')">❌ Xóa TK Vĩnh Viễn</button>' : '<button class="btn btn-xs" disabled>Admin Gốc</button>') +
+    '</div>'
+  );
+};
+
+window.deepToggle = async function(email, act) {
+  var u = usersMap[email]; if (!u) return;
+  if (act === 'k12') u.k12Done = (u.k12Done || 0) >= 12 ? 0 : 12;
+  else if (['uni','cfa','mba','phd'].indexOf(act) >= 0) {
+    u.k12Done = 12;
+    if (!Array.isArray(u.degrees)) u.degrees = [];
+    var idx = u.degrees.indexOf(act);
+    if (idx >= 0) u.degrees.splice(idx, 1); else u.degrees.push(act);
+  } else if (act === 'passport') {
+    u.passport = u.passport ? null : { no:'VN' + Math.floor(1000000 + Math.random()*8999999), stamps:['VN'], history:[] };
+  } else if (act === 'clearLoan') {
+    Object.keys(u.banks || {}).forEach(function(k) { u.banks[k].loan = 0; });
+  } else if (act === 'zeroBank') {
+    Object.keys(u.banks || {}).forEach(function(k) { u.banks[k].bal = 0; u.banks[k].sav = 0; });
+  } else if (act === 'clearTax') {
+    u.tax = { due:0, pitDue:0, citDue:0, propDue:0, penalty:0, overdueDays:0, lastDay:'', totalPaid:(u.tax&&u.tax.totalPaid)||0, history:[] };
+  } else if (act === 'jail15') {
+    u.jail = { until: Date.now() + 15*60000, reason: 'Lệnh tạm giam của Admin', bail: 50000000, count: ((u.jail&&u.jail.count)||0)+1, history: (u.jail&&u.jail.history)||[] };
+  } else if (act === 'unjail') {
+    if (u.jail) u.jail.until = 0;
+  }
+  await SB.upsertUser(u);
+  openDeepEditor(email);
+  renderPortal();
+  toast('✅ Đã cập nhật & đồng bộ Supabase!', 'ok');
+};
+
+window.saveDeepEditor = async function(email) {
+  var u = usersMap[email]; if (!u) return;
+  u.name = ((document.getElementById('deName') || {}).value || u.name).trim();
+  u.cash = Math.round(Number((document.getElementById('deCash') || {}).value) || 0);
+  u.prestige = Math.max(0, Math.round(Number((document.getElementById('deRep') || {}).value) || 0));
+  u.hp = Math.max(0, Math.min(100, Number((document.getElementById('deHp') || {}).value) || 100));
+  if (!u.career) u.career = { employed:false, employer:'', rank:1, exp:0, shiftsCount:0 };
+  u.career.rank = Math.max(1, Math.min(12, Math.round(Number((document.getElementById('deRank') || {}).value) || 1)));
+  u.career.exp = Math.max(0, Math.round(Number((document.getElementById('deExp') || {}).value) || 0));
+  await SB.upsertUser(u);
+  addAudit('Chỉnh sâu TK: ' + u.name + ' (Tiền: ' + fmtVND(u.cash, true) + ')');
+  await SB.saveWorld();
+  closeModal(); renderPortal();
+  toast('💾 Đã lưu hồ sơ ' + u.name + ' & ép đồng bộ ngay!', 'ok');
+};
+
+window.resetFullAccount = async function(email) {
+  var u = usersMap[email]; if (!u) return;
+  if (!confirm('Reset toàn bộ tài sản, ngân hàng, cổ phiếu & công ty của ' + u.name + ' về 500 Triệu ₫?')) return;
+  u.cash = 500000000; u.hp = 100; u.prestige = 0; u.banks = {}; u.portfolio = {};
+  u.garage = []; u.equipped = { vehicle:null, phone:null, jewelry:null, watch:null };
+  u.houses = []; u.lands = []; u.condos = []; u.maOwned = [];
+  u.tax = { due:0, pitDue:0, citDue:0, propDue:0, penalty:0, overdueDays:0, lastDay:'', totalPaid:0, history:[] };
+  u.jail = { until:0, reason:'', bail:0, count:0, history:[] };
+  worldData.companies = (worldData.companies || []).filter(function(c) { return c && c.owner !== email; });
+  await SB.upsertUser(u);
+  addAudit('Reset trắng TK: ' + u.name);
+  await SB.saveWorld();
+  closeModal(); renderPortal();
+  toast('🔄 Đã reset trắng tài khoản ' + u.name + '!', 'ok');
+};
+
+window.deleteAccountForever = async function(email) {
+  if (email === ADMIN_EMAIL) return toast('Không thể xóa Admin gốc!', 'err');
+  if (!confirm('XÓA VĨNH VIỄN tài khoản ' + email + ' khỏi Supabase?')) return;
+  await SB.deleteUser(email);
+  worldData.companies = (worldData.companies || []).filter(function(c) { return c && c.owner !== email; });
+  addAudit('Xóa vĩnh viễn TK: ' + email);
+  await SB.saveWorld();
+  closeModal(); renderPortal();
+  toast('❌ Đã xóa vĩnh viễn ' + email + ' khỏi Supabase!', 'ok');
+};
+
+window.toggleUserRole = async function(email) {
+  if (email === ADMIN_EMAIL) return toast('Không thể hạ quyền Admin gốc!', 'err');
+  var u = usersMap[email]; if (!u) return;
+  u.role = u.role === 'admin' ? 'user' : 'admin';
+  await SB.upsertUser(u);
+  addAudit('Đổi quyền ' + u.name + ' -> ' + u.role);
+  await SB.saveWorld();
+  renderPortal();
+  toast('✅ Đã đổi quyền ' + u.name + ' thành ' + u.role.toUpperCase() + '!', 'ok');
+};
+
+window.toggleUserBan = async function(email) {
+  if (email === ADMIN_EMAIL) return toast('Không thể khóa Admin gốc!', 'err');
+  var u = usersMap[email]; if (!u) return;
+  u.banned = !u.banned;
+  await SB.upsertUser(u);
+  addAudit((u.banned ? 'Khóa TK: ' : 'Mở khóa TK: ') + u.name);
+  await SB.saveWorld();
+  renderPortal();
+  toast(u.banned ? '🔒 Đã khóa tài khoản ' + u.name : '✅ Đã mở khóa ' + u.name, 'ok');
+};
+
+window.doAirdropAll = async function() {
+  var cAdd = Math.round(Number((document.getElementById('airCash') || {}).value) || 0);
+  var rAdd = Math.round(Number((document.getElementById('airRep') || {}).value) || 0);
+  if (cAdd === 0 && rAdd === 0) return toast('Nhập số tiền hoặc Uy tín!', 'err');
+  var list = getRealUsers();
+  for (var i = 0; i < list.length; i++) {
+    list[i].cash = Math.max(0, (Number(list[i].cash) || 0) + cAdd);
+    list[i].prestige = Math.max(0, (Number(list[i].prestige) || 0) + rAdd);
+    await SB.upsertUser(list[i]);
+  }
+  addAudit('Airdrop (' + list.length + ' người): ' + fmtVND(cAdd, true) + ', +' + rAdd + ' Uy tín');
+  await SB.saveWorld();
+  renderPortal();
+  toast('🎁 Đã phát quà cho ' + list.length + ' người chơi!', 'ok');
+};
+
+/* --- ECONOMY ACTIONS --- */
+window.setMarketMult = async function(m) {
+  worldData.marketMult = m;
+  addAudit('Chỉnh biến động thị trường: x' + m);
+  await SB.saveWorld(); renderPortal(); toast('📊 Biến động thị trường: x' + m, 'ok');
+};
+window.setGlobalMacro = async function(id) {
+  getCfg().macroId = id || '';
+  addAudit('Đổi Tin Vĩ Mô: ' + (id || 'Tự động'));
+  await SB.saveWorld(); renderPortal(); toast('🌐 Đã cập nhật Tin Vĩ Mô toàn server!', 'ok');
+};
+window.pumpTicker = async function(pct) {
+  var code = (document.getElementById('pumpCode') || {}).value;
+  if (!code) return;
+  if (!worldData.marketAdjust) worldData.marketAdjust = {};
+  if (pct === 0) delete worldData.marketAdjust[code];
+  else {
+    var cur = Number(worldData.marketAdjust[code]) || 1;
+    worldData.marketAdjust[code] = Math.round(Math.max(0.1, Math.min(10, cur * (1 + pct))) * 1000) / 1000;
+  }
+  addAudit((pct === 0 ? 'Reset giá gốc ' : ('Bơm/xả ' + (pct > 0 ? '+' : '') + Math.round(pct*100) + '% ')) + code);
+  await SB.saveWorld(); renderPortal();
+  toast('📈 Đã cập nhật giá ' + code + ' trên toàn server!', 'ok');
+};
+window.saveRules = async function() {
+  var r = getCfg().rules;
+  function n(id, def) { var v = Number((document.getElementById(id) || {}).value); return isNaN(v) ? def : v; }
+  r.corpDailyPct = Math.max(0, n('rCorpPct', 0.05));
+  r.walletDailyPct = Math.max(0, n('rWalPct', 0));
+  r.loanDailyPct = Math.max(0, n('rLoanPct', 0.03));
+  r.pitPct = Math.max(0, n('rPitPct', 10));
+  r.citPct = Math.max(0, n('rCitPct', 20));
+  r.propTaxPct = Math.max(0, n('rPropPct', 0.01));
+  r.taxPenaltyPct = Math.max(0, n('rPenPct', 5));
+  r.maxMajorPerCountry = Math.max(1, Math.round(n('rMaxMajor', 5)));
+  r.fastGradCost = Math.max(0, Math.round(n('rFastGrad', 100) * 1e9));
+  r.salaryMult = Math.max(0.1, n('rSalMult', 1));
+  r.maxShiftsPerDay = Math.max(1, Math.round(n('rMaxShifts', 10)));
+  r.topupMult = Math.max(0.5, n('rTopupMult', 1));
+  addAudit('Cập nhật 12 thông số Luật Kinh Tế & Thuế');
+  await SB.saveWorld(); renderPortal();
+  toast('💾 Đã lưu toàn bộ thông số kinh tế lên Supabase!', 'ok');
+};
+window.resetRules = async function() {
+  getCfg().rules = Object.assign({}, DEFAULT_GAME_CFG.rules);
+  addAudit('Khôi phục thông số kinh tế về mặc định đời thực');
+  await SB.saveWorld(); renderPortal();
+  toast('↩️ Đã khôi phục mặc định đời thực!', 'ok');
+};
+
+/* --- CORPS & P2P ACTIONS --- */
+window.corpAction = async function(id, act) {
+  var idx = (worldData.companies || []).findIndex(function(c) { return c && c.id === id; });
+  if (idx < 0) return;
+  var c = worldData.companies[idx];
+  if (act === 'tier') c.tier = Math.min(5, (Number(c.tier) || 1) + 1);
+  else if (act === 'rd') c.rdLvl = (Number(c.rdLvl) || 1) + 1;
+  else if (act === 'cap') {
+    c.capital = (Number(c.capital) || 0) + 1e9;
+    if (Array.isArray(c.holders) && c.holders[0]) c.holders[0].amount += 1e9;
+  } else if (act === 'clearMort') { c.mortgage = null; }
+  else if (act === 'del') { worldData.companies.splice(idx, 1); }
+  addAudit('Quản trị Cty ' + c.name + ' (' + act + ')');
+  await SB.saveWorld(); renderPortal();
+  toast('🏢 Đã cập nhật công ty trên Supabase!', 'ok');
+};
+window.removeUsedItem = async function(i) {
+  (worldData.usedMarket || []).splice(i, 1);
+  addAudit('Gỡ tin Chợ Đồ Cũ P2P');
+  await SB.saveWorld(); renderPortal();
+  toast('🗑️ Đã gỡ tin đăng P2P!', 'ok');
+};
+
+/* --- COMMS & RELEASE ACTIONS --- */
+window.publishRelease = async function() {
+  var ver = ((document.getElementById('relVer') || {}).value || '').trim().replace(/^v/i, '');
+  if (!/^\d+(\.\d+){1,2}$/.test(ver)) return toast('Số phiên bản phải có dạng VD: 5.0.0!', 'err');
+  var notes = ((document.getElementById('relNotes') || {}).value || '').split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+  if (!notes.length) notes = ['Cập nhật phiên bản mới v' + ver];
+  var force = !!(document.getElementById('relForce') && document.getElementById('relForce').checked);
+  worldData.appRelease = { version: ver, notes: notes, force: force, publishedAt: Date.now() };
+  addAudit('Phát hành thông báo cập nhật v' + ver);
+  await SB.saveWorld(); renderPortal();
+  toast('🚀 Đã phát thông báo cập nhật v' + ver + ' toàn server!', 'ok');
+};
+window.clearRelease = async function() {
+  worldData.appRelease = null;
+  await SB.saveWorld(); renderPortal();
+  toast('🗑️ Đã tắt thông báo cập nhật!', 'ok');
+};
+window.publishBanner = async function() {
+  var msg = ((document.getElementById('banInput') || {}).value || '').trim();
+  worldData.banner = msg;
+  if (msg) {
+    if (!Array.isArray(worldData.chat)) worldData.chat = [];
+    worldData.chat.push({ from: '📢 SỰ KIỆN ADMIN', text: msg, isEvent: true, ts: Date.now() });
+    if (worldData.chat.length > 80) worldData.chat = worldData.chat.slice(-80);
+  }
+  addAudit(msg ? ('Phát Banner: ' + msg) : 'Xóa Banner');
+  await SB.saveWorld(); renderPortal();
+  toast(msg ? '📢 Đã phát Banner & ghim lên Kênh Chat Thế Giới!' : 'Đã xóa Banner!', 'ok');
+};
+window.sendAdminChat = async function() {
+  var inp = document.getElementById('admChatIn');
+  var txt = ((inp && inp.value) || '').trim();
+  if (!txt) return;
+  if (!Array.isArray(worldData.chat)) worldData.chat = [];
+  worldData.chat.push({ from: '🛡️ ADMIN', text: txt, isEvent: true, ts: Date.now() });
+  if (worldData.chat.length > 80) worldData.chat = worldData.chat.slice(-80);
+  await SB.saveWorld(); renderPortal();
+  toast('💬 Đã gửi tin nhắn Admin lên Kênh Chat Thế Giới!', 'ok');
+};
+window.deleteChatMsg = async function(i) {
+  (worldData.chat || []).splice(i, 1);
+  await SB.saveWorld(); renderPortal();
+};
+window.clearAllChat = async function() {
+  if (!confirm('Xóa sạch toàn bộ tin nhắn Kênh Chat Thế Giới?')) return;
+  worldData.chat = [];
+  addAudit('Xóa sạch Kênh Chat Thế Giới');
+  await SB.saveWorld(); renderPortal();
+  toast('🗑️ Đã xóa sạch phòng chat!', 'ok');
+};
+
+/* --- EVENTS & SEPAY ACTIONS --- */
+window.addAuction = async function() {
+  var n = ((document.getElementById('nAucName') || {}).value || '').trim();
+  var b = Number((document.getElementById('nAucBid') || {}).value) || 0;
+  if (!n || b < 1e6) return toast('Nhập tên & giá ≥ 1tr!', 'err');
+  if (!Array.isArray(worldData.auctions)) worldData.auctions = [];
+  worldData.auctions.unshift({ id:'auc_'+Date.now(), name:n, bid:b, bidder:'Chưa có' });
+  addAudit('Mở đấu giá: ' + n);
+  await SB.saveWorld(); renderPortal(); toast('🔨 Đã mở phiên đấu giá mới!', 'ok');
+};
+window.delAuction = async function(i) {
+  (worldData.auctions || []).splice(i, 1);
+  await SB.saveWorld(); renderPortal(); toast('🗑️ Đã đóng đấu giá!', 'ok');
+};
+window.addMega = async function() {
+  var n = ((document.getElementById('nMegaName') || {}).value || '').trim();
+  var g = Number((document.getElementById('nMegaGoal') || {}).value) || 0;
+  if (!n || g < 1e9) return toast('Nhập tên & mục tiêu ≥ 1 Tỷ!', 'err');
+  if (!Array.isArray(worldData.megaProjects)) worldData.megaProjects = [];
+  worldData.megaProjects.unshift({ id:'mp_'+Date.now(), name:n, goal:g, raised:0 });
+  addAudit('Tạo Siêu Dự Án: ' + n);
+  await SB.saveWorld(); renderPortal(); toast('🚀 Đã tạo Siêu Dự Án!', 'ok');
+};
+window.delMega = async function(i) {
+  (worldData.megaProjects || []).splice(i, 1);
+  await SB.saveWorld(); renderPortal(); toast('🗑️ Đã xóa Siêu Dự Án!', 'ok');
+};
+window.resetCharity = async function() {
+  if (!confirm('Đặt Quỹ Từ Thiện về 0 ₫?')) return;
+  worldData.charityFund = { total: 0, logs: [] };
+  addAudit('Reset Quỹ Từ Thiện về 0 ₫');
+  await SB.saveWorld(); renderPortal(); toast('❤️ Đã đặt Quỹ Từ Thiện về 0 ₫!', 'ok');
+};
+window.saveSepay = async function() {
+  var b = ((document.getElementById('spBank') || {}).value || '').trim().toUpperCase();
+  var a = ((document.getElementById('spAcc') || {}).value || '').replace(/\s+/g, '');
+  var n = ((document.getElementById('spName') || {}).value || '').trim().toUpperCase();
+  if (!b || !a || !n) return toast('Nhập đủ Ngân hàng, STK và Tên chủ TK!', 'err');
+  worldData.sepay = { bank: b, acc: a, name: n };
+  addAudit('Cập nhật SePay: ' + b + ' ' + a);
+  await SB.saveWorld(); renderPortal();
+  toast('💾 Đã lưu cấu hình SePay lên Supabase!', 'ok');
+};
+window.approveOrder = async function(code) {
+  var o = topupOrders.find(function(x) { return x.code === code; });
+  if (!o || o.status !== 'pending') return;
+  o.status = 'paid';
+  await SB.updateOrder(code, { status: 'paid', paid_at: new Date().toISOString(), sepay_tx_id: 'ADM_' + Date.now() });
+  var u = usersMap[o.email];
+  if (u) {
+    u.cash = (Number(u.cash) || 0) + o.gameVnd;
+    await SB.upsertUser(u);
+  }
+  addAudit('Duyệt nạp ' + code + ' (+' + fmtVND(o.gameVnd, true) + ') cho ' + o.email);
+  await SB.saveWorld(); renderPortal();
+  toast('🎉 Đã duyệt đơn ' + code + ' & cộng +' + fmtVND(o.gameVnd, true) + ' ngay lập tức!', 'ok');
+};
+window.cancelOrder = async function(code) {
+  var o = topupOrders.find(function(x) { return x.code === code; });
+  if (!o || o.status !== 'pending') return;
+  o.status = 'cancelled';
+  await SB.updateOrder(code, { status: 'cancelled' });
+  addAudit('Hủy đơn nạp ' + code);
+  await SB.saveWorld(); renderPortal();
+  toast('❌ Đã hủy đơn nạp ' + code, 'ok');
+};
+window.clearAudit = async function() {
+  worldData.audit = [];
+  await SB.saveWorld(); renderPortal(); toast('🗑️ Đã xóa nhật ký!', 'ok');
+};
+
+/* --- BOOTSTRAP --- */
+(async function bootAdmin() {
+  await syncAll(true);
+  try {
+    var sess = localStorage.getItem(STORE_KEY + '_sess');
+    if (sess && usersMap[sess] && (usersMap[sess].role === 'admin' || sess === ADMIN_EMAIL)) {
+      curAdmin = sess;
+      enterPortal();
+      return;
+    }
+  } catch (e) {}
+  document.getElementById('loginGate').classList.remove('hidden');
+})();
+</script>
+</body>
+</html>

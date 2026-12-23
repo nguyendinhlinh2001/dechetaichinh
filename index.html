@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="4.9.0">
+<meta name="app-version" content="5.0.0">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.9.0 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.0.0 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -353,7 +353,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v4.9.0 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v5.0.0 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -422,7 +422,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v4.9.0 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v5.0.0 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -453,7 +453,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v4.9.0 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v5.0.0 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -479,7 +479,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v4.9.0 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v5.0.0 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -561,7 +561,7 @@
   }
   .mg-card-bj.red { color: #dc2626; }
 
-  /* ==================== 10. v4.9.0 PRO: FLOATING WORLD CHAT ==================== */
+  /* ==================== 10. v5.0.0 PRO: FLOATING WORLD CHAT ==================== */
   #wcFab {
     position: fixed; right: 14px; bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     z-index: 560; width: 50px; height: 50px; border-radius: 50%;
@@ -620,6 +620,357 @@
     padding: 10px 12px; background: rgba(7,11,20,0.94);
     border-top: 1px solid var(--border); display: flex; gap: 6px; align-items: center;
   }
+
+  /* ==================== 11. v5.0.0 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
+  :root {
+    --bg: #04070e;
+    --bg-2: #0a101d;
+    --card: rgba(12, 18, 31, 0.84);
+    --card-inner: rgba(22, 31, 50, 0.62);
+    --border: rgba(255, 255, 255, 0.085);
+    --gold: #eab308;
+    --gold-hi: #fde047;
+    --gold-lo: #ca8a04;
+    --gold-border: rgba(234, 179, 8, 0.30);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #10b981;
+    --red: #f43f5e;
+    --cyan: #38bdf8;
+    --purple: #a78bfa;
+    --pink: #f472b6;
+    --radius: 20px;
+  }
+  body {
+    background-color: #04070e;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 90% 10%, rgba(56, 189, 248, 0.12), transparent 55%),
+      radial-gradient(ellipse 65% 45% at 50% 105%, rgba(139, 92, 246, 0.12), transparent 60%);
+    background-attachment: fixed;
+    letter-spacing: -0.01em;
+  }
+
+  /* Auth Screen Overhaul */
+  #authScreen {
+    background:
+      radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.20), transparent 45%),
+      radial-gradient(circle at 80% 85%, rgba(99, 102, 241, 0.18), transparent 45%),
+      #04070e;
+  }
+  .auth-card {
+    background: rgba(11, 17, 30, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 26px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+  }
+  .crown-box {
+    width: 68px; height: 68px; border-radius: 20px;
+    border: 1.5px solid rgba(52, 211, 153, 0.45);
+    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.28);
+  }
+  .auth-switch {
+    background: rgba(4, 7, 14, 0.75);
+    border-radius: 16px; padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .auth-tab { border-radius: 12px; transition: all 0.2s ease; }
+  .auth-tab.active {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #02140d; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+  }
+
+  /* Cards: Private Banking Glass */
+  .card {
+    background: linear-gradient(180deg, rgba(16, 23, 40, 0.88) 0%, rgba(10, 15, 27, 0.90) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .card-gold {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0b1626 0%, #0e242a 52%, #131c2e 100%);
+    border: 1px solid rgba(52, 211, 153, 0.32);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 28px rgba(16, 185, 129, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .card-gold::before {
+    content: '';
+    position: absolute; top: -40%; right: -20%; width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.12), transparent 68%);
+    pointer-events: none;
+  }
+  .card-inner {
+    background: rgba(20, 29, 48, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 11px 12px;
+  }
+
+  /* Buttons & Inputs Overhaul */
+  .btn {
+    border-radius: 13px;
+    background: rgba(26, 36, 58, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    font-weight: 700;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #fde047 0%, #eab308 55%, #ca8a04 100%);
+    color: #090d16; border: none;
+    box-shadow: 0 6px 18px rgba(234, 179, 8, 0.28);
+  }
+  .btn-green {
+    background: linear-gradient(135deg, #34d399, #059669);
+    color: #02140d; border: none;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+  }
+  .btn-cyan {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #03131f; border: none;
+    box-shadow: 0 6px 16px rgba(56, 189, 248, 0.22);
+  }
+  .btn-purple {
+    background: linear-gradient(135deg, #c084fc, #7c3aed);
+    color: #ffffff; border: none;
+  }
+  .btn-red {
+    background: linear-gradient(135deg, #fb7185, #e11d48);
+    color: #ffffff; border: none;
+  }
+  .input, .select, .textarea {
+    background: rgba(6, 10, 20, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  }
+  .pill {
+    background: rgba(18, 26, 43, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 99px;
+    padding: 7px 13px;
+  }
+  .pill.active {
+    background: linear-gradient(135deg, #34d399, #059669);
+    color: #02140d;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+  }
+
+  /* iPhone-Style Toggle Switch */
+  .switch { width: 48px; height: 27px; flex-shrink: 0; }
+  .slider {
+    background: rgba(148, 163, 184, 0.26);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.22s ease;
+  }
+  .slider::before {
+    height: 21px; width: 21px; left: 2px; bottom: 2px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .switch input:checked + .slider { background: #34c759; border-color: transparent; }
+  .switch input:checked + .slider::before { transform: translateX(21px); }
+
+  /* Frosted Floating Top Header */
+  .top-header {
+    background: rgba(6, 10, 20, 0.82);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    padding-left: 12px; padding-right: 12px;
+  }
+  .hp-pill {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.30);
+    color: #a7f3d0;
+    padding: 5px 9px;
+  }
+  .cash-pill {
+    background: rgba(234, 179, 8, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.32);
+    color: #fef08a;
+    border-radius: 99px;
+    padding: 5px 10px;
+  }
+  .nap-pill {
+    background: linear-gradient(135deg, #fde047, #eab308);
+    color: #090d16;
+    border-radius: 99px;
+    padding: 5px 11px;
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.30);
+  }
+  .adm-quick-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 5px 8px; border-radius: 99px;
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(168, 85, 247, 0.26));
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fda4af; font-size: 11px; font-weight: 800; cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* Floating iOS Capsule Bottom Dock */
+  #appShell {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  }
+  .fb-dock {
+    left: 10px; right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    height: 62px; padding-bottom: 0;
+    max-width: 680px; margin: 0 auto;
+    border-radius: 24px;
+    background: rgba(10, 16, 29, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    padding: 4px 6px;
+  }
+  .dock-btn {
+    border-radius: 17px;
+    color: #8899b4;
+    transition: all 0.18s ease;
+    gap: 1px;
+  }
+  .dock-btn .ico { font-size: 18px; }
+  .dock-btn.active {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.25);
+  }
+  .dock-btn.active::before { display: none; }
+
+  /* Menu Drawer Overhaul */
+  #menuDrawer {
+    background: rgba(9, 14, 26, 0.96);
+    border-top: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 26px 26px 0 0;
+    backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+  }
+  .menu-tile {
+    background: rgba(20, 29, 48, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 16px;
+  }
+  .menu-ico { border-radius: 12px; }
+
+  /* ==================== RIGHT-CORNER COMPACT FLOATING NOTIFICATIONS (NON-BLOCKING) ==================== */
+  #toastWrap {
+    position: fixed;
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    right: 10px;
+    left: auto;
+    transform: none;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    width: min(246px, 66vw);
+    pointer-events: none;
+  }
+  .toast {
+    width: auto;
+    max-width: 100%;
+    padding: 7px 11px;
+    border-radius: 13px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+    background: rgba(10, 16, 29, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-right: 3px solid var(--gold);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    animation: toastSlideRight 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .toast.ok { border-color: rgba(16, 185, 129, 0.35); border-right-color: #10b981; color: #a7f3d0; }
+  .toast.err { border-color: rgba(244, 63, 94, 0.38); border-right-color: #f43f5e; color: #fecdd3; }
+  @keyframes toastSlideRight {
+    from { opacity: 0; transform: translateX(20px) scale(0.96); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  /* Live Notification Pill tucked neatly into RIGHT corner with collapse support */
+  #livePill {
+    position: fixed;
+    right: 10px;
+    left: auto;
+    transform: none;
+    bottom: calc(134px + env(safe-area-inset-bottom, 0px));
+    z-index: 540;
+    max-width: min(228px, 60vw);
+    padding: 6px 10px;
+    border-radius: 16px;
+    background: rgba(10, 16, 29, 0.92);
+    border: 1px solid rgba(52, 211, 153, 0.32);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58);
+    font-size: 11px;
+    font-weight: 700;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+  #livePill.collapsed {
+    max-width: 42px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+  }
+  .lp-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+  }
+  .lp-fold {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: none; background: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0; font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; cursor: pointer; padding: 0;
+  }
+
+  /* Update Bar also tucked cleanly in top-right corner */
+  #updateBar {
+    left: auto;
+    right: 10px;
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    width: min(275px, 76vw);
+    max-width: 275px;
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: rgba(11, 18, 32, 0.95);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* Floating World Chat FAB aligned cleanly in bottom-right corner above floating dock */
+  #wcFab {
+    right: 10px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 44px; height: 44px;
+    font-size: 19px;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.40);
+  }
+  .cash-float {
+    right: 10px;
+    top: calc(62px + env(safe-area-inset-top, 0px));
+    font-size: 12px;
+    backdrop-filter: blur(12px);
+  }
 </style>
 </head>
 <body>
@@ -635,7 +986,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.9.0 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.0.0 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -687,11 +1038,12 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.9.0</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.0.0</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
     <div class="row" style="gap:5px; flex-shrink:0;">
+      <a id="hdrAdminLink" href="admin.html" class="adm-quick-pill hidden" title="Mở Trang Quản Trị Admin">🛡️</a>
       <button id="hdrHpBtn" class="hp-pill" onclick="goView('food')">❤️ 100%</button>
       <button id="hdrCashBtn" class="cash-pill mono" onclick="toggleCompact()">500.0 tr ₫</button>
       <button class="nap-pill" onclick="goView('topup')">💎 Nạp</button>
@@ -738,7 +1090,7 @@
 <div id="menuDrawer" class="hidden">
   <div class="menu-handle"></div>
   <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.9.0</span></div>
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v5.0.0</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1407,7 +1759,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v4.9.0 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v5.0.0 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1543,7 +1895,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.9.0 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.0.0 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1783,7 +2135,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '4.9.0';
+  const ver = window.APP_VERSION || '5.0.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -1971,7 +2323,7 @@ setInterval(function() {
     }
   }
   if (tickCount % 45 === 0 && u.hp > 0) { u.hp = Math.max(0, u.hp - 1); checkAutoEat(u); saveDB(); }
-  // v4.9.0 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
+  // v5.0.0 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
   updateHeaderAndPill();
 }, 1000);
 
@@ -1997,7 +2349,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v4.9.0 PRO DASHBOARD) ---
+// --- 8.1 HOME (v5.0.0 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -3333,10 +3685,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '4.9.0');
+    const relVer = rel.version || (window.APP_VERSION || '5.0.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.9.0') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.0.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -3450,7 +3802,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.9.0 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.0.0 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -3506,7 +3858,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v4.9.0 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v5.0.0 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -3567,11 +3919,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.9.0 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.0.0 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v4.9.0' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v5.0.0' : '🟡 Local';
     }
   };
 
@@ -4295,7 +4647,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.9.0 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.0.0 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -4360,15 +4712,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.9.0 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.0.0 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v4.9.0' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v5.0.0' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v5.0.0 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.0005,    // ~0.05%/ngày (~18%/năm lợi nhuận ròng thực tế)
@@ -4701,7 +5053,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v5.0.0 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -5206,17 +5558,15 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v5.0.0 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '4.9.0';
-  var APP_BUILD   = 490;
+  var APP_VERSION = '5.0.0';
+  var APP_BUILD   = 500;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Ngân Hàng & Chuyển Tiền hợp nhất thành 1 app duy nhất giống ngoài đời: bỏ tab Chuyển P2P riêng, tích hợp chuyển tiền trong nước (miễn phí) & quốc tế (phí SWIFT/FX 0.5% + 150.000 ₫).',
-    'Mở rộng hệ thống Ngân hàng đầy đủ tại Việt Nam (VCB, BIDV, CTG, TCB, MB, ACB, VPB, TPB, STB, VIB, SHB, HDB...) và ngân hàng nội địa cho từng quốc gia (Mỹ, Nhật, Hàn, Singapore, Anh, Pháp, Đức, Úc...).',
-    'Thêm Dòng Tiền Ngoại Tệ thực tế khi ở nước ngoài (tự động quy đổi tỷ giá USD, JPY, KRW, EUR, GBP, SGD, AUD...).',
-    'Nâng cấp Xuất Cảnh & Hộ Chiếu: bắt buộc làm Hộ chiếu (có lưu lịch sử xuất nhập cảnh), mua vé máy bay, chọn hãng bay & giờ bay, bay đúng 15 giây.',
-    'Giao diện gọn gàng hơn: thu ngắn các đoạn mô tả dài dòng, tập trung nút thao tác nhanh.'
+    'Thay đổi giao diện hoàn toàn sang phong cách Obsidian Emerald & Platinum Glass (v5.0.0 PRO): thanh điều hướng nổi bo tròn kiểu iOS, thẻ tài sản Private Banking ánh kim, nút bấm & công tắc iPhone sắc nét.',
+    'Tách riêng Trang Quản Trị Admin độc lập (admin.html): bấm Admin sẽ chuyển thẳng sang trang điều hành riêng để quản lý 100% tính năng, luật pháp, thị trường, SePay và chỉnh sửa sâu tài khoản người chơi — đồng bộ hiệu lực ngay lập tức.',
+    'Thu gọn toàn bộ Thanh thông báo nổi & Toast về góc màn hình bên phải (có nút thu nhỏ 🔔), hoàn toàn không che nút thao tác trong game.'
   ];
 
   window.APP_VERSION = APP_VERSION;
@@ -5529,7 +5879,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v5.0.0 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -5874,7 +6224,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v5.0.0 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -6213,7 +6563,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.9.0 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.0.0 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -6334,10 +6684,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '4.9.0');
+      var relVer = rel.version || (window.APP_VERSION || '5.0.0');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.9.0') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.0.0') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -6388,7 +6738,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v5.0.0 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -7068,7 +7418,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v5.0.0 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -7803,7 +8153,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
+/* ==================== v5.0.0 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
 (function() {
   var K12_EXAMS = {
     1: [
@@ -7913,7 +8263,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
+/* ==================== v5.0.0 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
 (function() {
   var MARKET_EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0);
   var TICK_MS = 1500;
@@ -8241,7 +8591,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
+/* ==================== v5.0.0 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
 (function() {
   var FIVE_HOURS_MS = 1 * 3600 * 1000;
 
@@ -8476,7 +8826,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
+/* ==================== v5.0.0 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
 (function() {
   window.donateCharityFund = function() {
     var u = me(); if (!u || !DB) return;
@@ -8510,7 +8860,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
+/* ==================== v5.0.0 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
 (function() {
   var wcOpen = false;
   var wcLastSeenCount = 0;
@@ -8608,7 +8958,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
+/* ==================== v5.0.0 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
 (function() {
   var VN_LAST = ['Nguyễn','Trần','Lê','Phạm','Hoàng','Huỳnh','Phan','Vũ','Võ','Đặng','Bùi','Đỗ','Hồ','Ngô','Dương','Lý'];
   var VN_MID  = ['Văn','Thị','Minh','Hoàng','Đức','Ngọc','Thanh','Quang','Anh','Gia','Bảo','Hữu'];
@@ -8861,7 +9211,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
+/* ==================== v5.0.0 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
 (function() {
   // Heartbeat: keep current player's lastSeen updated so friends see Online/Offline accurately
   function beatPresence() {
@@ -8885,7 +9235,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
+/* ==================== v5.0.0 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
 (function() {
   var REAL_MAX_WALLET_CASH = 10000000000; // 10 Tỷ VNĐ giới hạn cầm tiền mặt ngoài đời (phần dư nên gửi ngân hàng)
 
@@ -8953,7 +9303,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
+/* ==================== v5.0.0 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
 (function() {
   var LAW_ITEMS = [
     { key: 'law_ban_margin',   label: '🚫 Cấm đòn bẩy Margin cao (chỉ cho phép x1–x2)' },
@@ -9040,7 +9390,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.9.0 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
+/* ==================== v5.0.0 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
 (function() {
   // 1. Danh sách Ngân hàng Việt Nam & Quốc tế
   var GLOBAL_BANKS = {
@@ -9342,6 +9692,164 @@ window.onload = bootApp;
     u.flight = { to: code, end: Date.now() + 15000, airline: air.name, time: fTime };
     saveDB(); closeModal(); updateHeaderAndPill(); renderWorld();
     toast('🛫 ' + air.name + ' (' + fTime + ') cất cánh tới ' + dest.name + ' • Còn 15s!', 'ok');
+  };
+})();
+</script>
+  <script>
+/* ==================== v5.0.0 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
+(function() {
+  // 1. Open standalone admin.html whenever Admin clicks Admin button or goView('admin')
+  window.openAdminPortal = function() {
+    var u = me();
+    if (!u || u.role !== 'admin') return toast('Chỉ tài khoản Admin mới có quyền truy cập!', 'err');
+    try { saveLocal(); } catch (e) {}
+    window.location.href = 'admin.html';
+  };
+
+  var _origGoView50 = window.goView;
+  window.goView = function(v) {
+    if (v === 'admin') {
+      return window.openAdminPortal();
+    }
+    return _origGoView50(v);
+  };
+
+  // Override renderMenu so Admin gets a prominent standalone Admin Portal banner + direct admin.html button
+  var _origRenderMenu50 = renderMenu;
+  renderMenu = function() {
+    _origRenderMenu50();
+    var u = me(); if (!u || u.role !== 'admin') return;
+    var mc = document.getElementById('menuContent');
+    if (!mc) return;
+    var banner = document.createElement('div');
+    banner.className = 'card-inner mb-2 row-between';
+    banner.style.cssText = 'border-color:rgba(244,63,94,0.48); background:linear-gradient(135deg, rgba(244,63,94,0.16), rgba(139,92,246,0.16)); padding:10px 12px;';
+    banner.innerHTML =
+      '<div><div class="bold tx-xs" style="color:#fda4af;">🛡️ TRANG QUẢN TRỊ ADMIN RIÊNG</div><div class="tx-xs muted">Điều hành toàn bộ game, luật pháp & người chơi</div></div>' +
+      '<button class="btn btn-xs btn-red" style="flex-shrink:0;" onclick="openAdminPortal()">Mở Trang Admin ↗</button>';
+    mc.insertBefore(banner, mc.firstChild);
+  };
+
+  // 2. Right-corner collapsible Live Pill + Admin quick pill visibility in Header
+  var livePillCollapsed = false;
+  window.toggleLivePillFold = function(e) {
+    if (e) e.stopPropagation();
+    livePillCollapsed = !livePillCollapsed;
+    updateHeaderAndPill();
+  };
+
+  var _origUpdateHdr50 = updateHeaderAndPill;
+  updateHeaderAndPill = function() {
+    _origUpdateHdr50();
+    var u = me();
+    var admBtn = document.getElementById('hdrAdminLink');
+    if (admBtn) admBtn.classList.toggle('hidden', !(u && u.role === 'admin'));
+
+    var pill = document.getElementById('livePill');
+    if (pill && !pill.classList.contains('hidden')) {
+      var rawMsg = pill.dataset.rawMsg || '';
+      if (!pill.querySelector('.lp-txt')) {
+        rawMsg = pill.textContent || '';
+        pill.dataset.rawMsg = rawMsg;
+      }
+      if (livePillCollapsed) {
+        pill.classList.add('collapsed');
+        pill.innerHTML = '<span style="font-size:17px;">🔔</span>';
+        pill.onclick = function(e) { window.toggleLivePillFold(e); };
+      } else {
+        pill.classList.remove('collapsed');
+        pill.innerHTML =
+          '<span class="lp-txt">' + esc(rawMsg) + '</span>' +
+          '<button class="lp-fold" title="Thu gọn góc phải" onclick="toggleLivePillFold(event)">›</button>';
+        pill.onclick = function() { window.onLivePillClick(); };
+      }
+    }
+  };
+
+  // 3. Enforce Admin Laws in gameplay (law_ban_margin, law_p2p_limit, law_loan_cap)
+  function getActiveLaws() {
+    var cfg = (typeof window.getGameCfg === 'function') ? window.getGameCfg() : {};
+    return (cfg && cfg.laws) ? cfg.laws : {};
+  }
+
+  var _origPlaceOrder50 = window.placeOrder;
+  window.placeOrder = function(side) {
+    var u = me();
+    if (side === 'buy' && u && u.role !== 'admin') {
+      var laws = getActiveLaws();
+      var levEl = document.getElementById('ordLev');
+      var lev = levEl ? Number(levEl.value) : 1;
+      if (laws.law_ban_margin && lev > 2) {
+        return toast('⚖️ Luật Pháp hiện hành cấm đòn bẩy Margin trên x2!', 'err');
+      }
+    }
+    return _origPlaceOrder50(side);
+  };
+
+  var _origBankAct50 = window.bankAct;
+  window.bankAct = function(id, act, customAmt) {
+    var u = me();
+    if (act === 'loan' && u && u.role !== 'admin') {
+      var laws = getActiveLaws();
+      if (laws.law_loan_cap) {
+        return toast('⚖️ Luật Pháp đang siết chặt tín dụng — tạm cấm vay ngân hàng mới!', 'err');
+      }
+    }
+    return _origBankAct50(id, act, customAmt);
+  };
+
+  if (typeof window.doTransferReal === 'function') {
+    var _origTfReal50 = window.doTransferReal;
+    window.doTransferReal = async function() {
+      var u = me();
+      if (u && u.role !== 'admin') {
+        var laws = getActiveLaws();
+        var amt = Math.round(Number((document.getElementById('tfAmt') || {}).value) || 0);
+        if (laws.law_p2p_limit && amt > 500000000) {
+          return toast('⚖️ Luật Pháp giới hạn chuyển tiền tối đa 500 Triệu ₫/lần!', 'err');
+        }
+      }
+      return await _origTfReal50();
+    };
+  }
+
+  // 4. Full Admin Deep-Sync Override (ensures ANY edit made in admin.html applies immediately to online players!)
+  var _origSync50 = syncFromSupabase;
+  syncFromSupabase = async function(silent) {
+    var prevAdmAt = (curUser && DB && DB.accounts && DB.accounts[curUser]) ? (Number(DB.accounts[curUser].adminUpdatedAt) || 0) : 0;
+    await _origSync50(silent);
+    if (!sbOnline || !curUser || !DB || !DB.accounts[curUser]) return;
+    try {
+      var rows = await SB.req('game_users?email=eq.' + encodeURIComponent(curUser) + '&select=*', 'GET');
+      if (Array.isArray(rows) && rows[0]) {
+        var r = rows[0];
+        var srvData = r.data || {};
+        var srvAdmAt = Math.max(Number(srvData.adminUpdatedAt) || 0, Number(srvData.adminCashUpdatedAt) || 0);
+        var locAcc = DB.accounts[curUser];
+        var locAdmAt = Math.max(Number(locAcc.adminUpdatedAt) || 0, Number(locAcc.adminCashUpdatedAt) || 0);
+        if (srvAdmAt > Math.max(prevAdmAt, locAdmAt)) {
+          var merged = migrateAccount(Object.assign({}, srvData, {
+            email: r.email,
+            passHash: r.pass_hash || locAcc.passHash,
+            name: r.display_name || srvData.name || locAcc.name,
+            role: r.email === ADMIN_EMAIL ? 'admin' : (r.role || srvData.role || 'user'),
+            cash: Number(r.balance_vnd) || 0,
+            adminUpdatedAt: srvAdmAt,
+            adminCashUpdatedAt: srvAdmAt
+          }));
+          DB.accounts[curUser] = merged;
+          saveLocal();
+          if (merged.banned) {
+            toast('🚫 Tài khoản của bạn đã bị Admin khóa!', 'err');
+            doLogout();
+            return;
+          }
+          updateHeaderAndPill();
+          renderCurrentView();
+          toast('🔔 Hồ sơ & số dư vừa được Admin cập nhật từ Trang Quản Trị!', 'ok');
+        }
+      }
+    } catch (e) {}
   };
 })();
 </script>

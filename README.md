@@ -1,7 +1,15 @@
-# Đế Chế Tài Chính Online — v4.9.0 PRO
+# Đế Chế Tài Chính Online — v5.0.0 PRO
 
-## Cập nhật v4.9.0 PRO
-- **Ngân Hàng & Chuyển Tiền hợp nhất thành 1:** Bỏ tab chuyển tiền riêng, tích hợp khung chuyển khoản nội địa (miễn phí) và quốc tế (tính phí SWIFT/FX `0.5% + 150.000 ₫`) ngay trong màn hình Ngân Hàng.
-- **Đa dạng Ngân Hàng Việt Nam & Quốc Tế:** Hỗ trợ 16 ngân hàng lớn tại Việt Nam (VCB, BIDV, CTG, VBA, TCB, MB, ACB, VPB, TPB, STB, VIB, SHB, HDB, MSB, OCB, SCB) và ngân hàng nội địa tại Mỹ, Nhật, Hàn, Singapore, Anh, Pháp, Đức, Úc...
-- **Dòng tiền ngoại tệ thực tế:** Khi sang nước ngoài, ví tiền tự động hiển thị giá trị quy đổi sang USD, EUR, GBP, JPY, KRW, SGD, AUD...
-- **Hộ Chiếu & Vé Máy Bay:** Bắt buộc làm Hộ chiếu (có lưu lịch sử xuất nhập cảnh), chọn hãng hàng không (Vietnam Airlines, Vietjet, Bamboo, Emirates, Singapore Airlines), chọn giờ bay và thời gian bay `15 giây`.
+## Thay đổi lớn ở v5.0.0 PRO
+1. **Giao diện mới hoàn toàn (Obsidian Emerald & Platinum Glass):**
+   - Nền Obsidian ánh cực quang xanh ngọc lục bảo + chàm hiện đại.
+   - Thẻ tài sản phong cách Private Banking ánh kim, nút bấm bo tròn mềm mại, công tắc gạt chuẩn iPhone.
+   - Thanh điều hướng phía dưới dạng **viên thuốc kính nổi (Floating Capsule Dock)** hiện đại.
+2. **Trang Quản Trị Admin Độc Lập (`admin.html`):**
+   - Bấm nút **🛡️ Admin** trên thanh tiêu đề hoặc trong **Menu** để chuyển thẳng sang **`admin.html`**.
+   - Quản lý 100% hệ thống: Tổng quan KPI, Tài khoản người chơi (Cộng/Trừ/Xóa 0₫/Chỉnh sâu/Bỏ tù/Reset/Xóa TK — hiệu lực tức thì nhờ `adminUpdatedAt`), Công tắc bật/tắt 14 tính năng & 5 Luật Pháp kiểu iPhone, Kinh tế & 12 Luật chơi, Công ty & P2P, Banner & Chat, Đấu giá / Siêu Dự Án / Quỹ Từ Thiện, SePay & Nhật ký.
+3. **Thanh thông báo nổi gọn góc phải:**
+   - Toast thông báo, thanh cập nhật và thanh thông báo nổi (`#livePill`) đều được thu gọn sang **góc bên phải màn hình** (có nút **`›`** thu nhỏ thành biểu tượng **`🔔`**), hoàn toàn không che nút thao tác trong game.
+
+## Hướng dẫn đưa lên GitHub Pages (iPhone)
+- Tải đè **`index.html`**, **`admin.html`** và **`version.json`** lên kho GitHub `dechetaichinh` rồi Commit changes.

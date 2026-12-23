@@ -1,12 +1,11 @@
 {
-  "version": "4.9.0",
-  "build": 490,
+  "version": "5.0.0",
+  "build": 500,
   "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Hợp nhất Ngân Hàng & Chuyển Tiền thành 1 giao diện giống app ngân hàng đời thực, hỗ trợ chuyển tiền nội địa (miễn phí) & quốc tế (phí SWIFT/FX 0.5% + 150.000 ₫)",
-    "Thêm hệ thống ngân hàng đầy đủ tại Việt Nam và các quốc gia lớn (Mỹ, Nhật, Hàn, Singapore, Anh, Pháp, Đức, Úc...)",
-    "Thêm quy đổi dòng tiền ngoại tệ thực tế khi ở nước ngoài",
-    "Nâng cấp Hộ chiếu (có lịch sử xuất nhập cảnh) & Đặt vé máy bay (chọn hãng bay, chọn giờ bay, bay 15 giây)"
+    "Thay đổi giao diện hoàn toàn sang phong cách Obsidian Emerald & Platinum Glass (v5.0.0 PRO): thanh điều hướng nổi bo tròn kiểu iOS, thẻ tài sản Private Banking ánh kim, nút bấm & công tắc iPhone sắc nét",
+    "Tách riêng Trang Quản Trị Admin độc lập (admin.html): bấm Admin sẽ chuyển sang trang điều hành riêng để quản lý 100% tính năng, luật pháp, thị trường, SePay và chỉnh sửa sâu tài khoản người chơi — hiệu lực ngay lập tức",
+    "Thu gọn toàn bộ Thanh thông báo nổi & Toast về góc màn hình bên phải (có nút thu nhỏ 🔔), không ảnh hưởng thao tác trong game"
   ]
 }
