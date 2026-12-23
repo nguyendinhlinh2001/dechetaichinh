@@ -1,11 +1,10 @@
 {
-  "version": "4.7.3",
-  "build": 473,
+  "version": "4.7.4",
+  "build": 474,
   "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Cân bằng dòng tiền sát thực tế ngoài đời: lãi ví 0%/ngày, lãi công ty ~0.05%/ngày (~18%/năm), lãi vay ~0.03%/ngày (~11%/năm), thuế TNDN 20%",
-    "Tắt cơ chế tự cộng tiền thụ động mỗi 15 giây để chấm dứt lạm phát tài sản quá nhanh",
-    "Thêm nút Cộng Tiền, Trừ Tiền tùy chỉnh và Xóa Tiền (0₫) cho từng người chơi trong Admin → 2. Tài Khoản"
+    "Kênh Chat Thế Giới không độ trễ: gửi tin hiện ngay lập tức (Optimistic UI) và tự động kéo tin nhắn mới mỗi 1.5 giây",
+    "Đồng bộ cảnh báo giới hạn tiền mặt trong ví (>10 Tỷ ₫) sát thực tế ngoài đời thực"
   ]
 }
