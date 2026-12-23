@@ -1,11 +1,12 @@
 {
-  "version": "4.8.0",
-  "build": 480,
+  "version": "4.9.0",
+  "build": 490,
   "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Sửa dứt điểm lỗi Admin trừ/xóa tiền về 0 ₫ nhưng tài khoản người chơi vẫn giữ tiền cũ (ép đồng bộ theo dấu thời gian adminCashUpdatedAt)",
-    "Thêm Hệ Thống Luật Pháp do Admin quản lý bằng thanh gạt kiểu iPhone (Admin → 1. Bật/Tắt & Nhanh)",
-    "Hợp nhất Ngân Hàng & Chuyển Tiền P2P thành 1 giao diện duy nhất"
+    "Hợp nhất Ngân Hàng & Chuyển Tiền thành 1 giao diện giống app ngân hàng đời thực, hỗ trợ chuyển tiền nội địa (miễn phí) & quốc tế (phí SWIFT/FX 0.5% + 150.000 ₫)",
+    "Thêm hệ thống ngân hàng đầy đủ tại Việt Nam và các quốc gia lớn (Mỹ, Nhật, Hàn, Singapore, Anh, Pháp, Đức, Úc...)",
+    "Thêm quy đổi dòng tiền ngoại tệ thực tế khi ở nước ngoài",
+    "Nâng cấp Hộ chiếu (có lịch sử xuất nhập cảnh) & Đặt vé máy bay (chọn hãng bay, chọn giờ bay, bay 15 giây)"
   ]
 }

@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="4.8.0">
+<meta name="app-version" content="4.9.0">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.8.0 PRO</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v4.9.0 PRO</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -353,7 +353,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v4.8.0 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v4.9.0 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -422,7 +422,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v4.8.0 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v4.9.0 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -453,7 +453,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v4.8.0 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v4.9.0 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -479,7 +479,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v4.8.0 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v4.9.0 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -561,7 +561,7 @@
   }
   .mg-card-bj.red { color: #dc2626; }
 
-  /* ==================== 10. v4.8.0 PRO: FLOATING WORLD CHAT ==================== */
+  /* ==================== 10. v4.9.0 PRO: FLOATING WORLD CHAT ==================== */
   #wcFab {
     position: fixed; right: 14px; bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     z-index: 560; width: 50px; height: 50px; border-radius: 50%;
@@ -635,7 +635,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.8.0 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v4.9.0 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -687,7 +687,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.8.0</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v4.9.0</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -738,7 +738,7 @@
 <div id="menuDrawer" class="hidden">
   <div class="menu-handle"></div>
   <div class="row-between mb-1">
-    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.8.0</span></div>
+    <div class="xbold tx-md c-gold">📂 Thư Mục Ứng Dụng <span class="badge b-green">v4.9.0</span></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕ Đóng</button>
   </div>
   <div id="menuContent"></div>
@@ -1407,7 +1407,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v4.8.0 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v4.9.0 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -1543,7 +1543,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.8.0 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v4.9.0 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -1783,7 +1783,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '4.8.0';
+  const ver = window.APP_VERSION || '4.9.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -1971,7 +1971,7 @@ setInterval(function() {
     }
   }
   if (tickCount % 45 === 0 && u.hp > 0) { u.hp = Math.max(0, u.hp - 1); checkAutoEat(u); saveDB(); }
-  // v4.8.0 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
+  // v4.9.0 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
   updateHeaderAndPill();
 }, 1000);
 
@@ -1997,7 +1997,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v4.8.0 PRO DASHBOARD) ---
+// --- 8.1 HOME (v4.9.0 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -3333,10 +3333,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '4.8.0');
+    const relVer = rel.version || (window.APP_VERSION || '4.9.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.8.0') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.9.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -3450,7 +3450,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.8.0 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v4.9.0 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -3506,7 +3506,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v4.8.0 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v4.9.0 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -3567,11 +3567,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.8.0 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.9.0 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v4.8.0' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v4.9.0' : '🟡 Local';
     }
   };
 
@@ -4295,7 +4295,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.8.0 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v4.9.0 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -4360,15 +4360,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.8.0 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v4.9.0 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v4.8.0' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v4.9.0' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v4.9.0 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.0005,    // ~0.05%/ngày (~18%/năm lợi nhuận ròng thực tế)
@@ -4701,7 +4701,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v4.9.0 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -5206,15 +5206,17 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v4.9.0 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '4.8.0';
-  var APP_BUILD   = 480;
+  var APP_VERSION = '4.9.0';
+  var APP_BUILD   = 490;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Sửa dứt điểm lỗi Admin trừ/xóa tiền về 0 ₫ nhưng máy người chơi vẫn giữ tiền cũ: gắn dấu thời gian adminCashUpdatedAt để ép đồng bộ số dư mới từ Supabase ngay lập tức (kể cả khi người chơi đang online).',
-    'Thêm Hệ Thống Luật Pháp do Admin quản lý bằng thanh gạt kiểu iPhone (Admin → 1. Bật/Tắt & Nhanh): cấm rửa tiền, giới hạn vay nợ, kiểm soát giao dịch P2P, khóa đòn bẩy Margin cao, v.v.',
-    'Hợp nhất Ngân Hàng & Chuyển Tiền P2P thành 1 giao diện duy nhất (giúp nạp/rút, vay vốn và chuyển tiền cho bạn bè ngay trên cùng một màn hình).'
+    'Ngân Hàng & Chuyển Tiền hợp nhất thành 1 app duy nhất giống ngoài đời: bỏ tab Chuyển P2P riêng, tích hợp chuyển tiền trong nước (miễn phí) & quốc tế (phí SWIFT/FX 0.5% + 150.000 ₫).',
+    'Mở rộng hệ thống Ngân hàng đầy đủ tại Việt Nam (VCB, BIDV, CTG, TCB, MB, ACB, VPB, TPB, STB, VIB, SHB, HDB...) và ngân hàng nội địa cho từng quốc gia (Mỹ, Nhật, Hàn, Singapore, Anh, Pháp, Đức, Úc...).',
+    'Thêm Dòng Tiền Ngoại Tệ thực tế khi ở nước ngoài (tự động quy đổi tỷ giá USD, JPY, KRW, EUR, GBP, SGD, AUD...).',
+    'Nâng cấp Xuất Cảnh & Hộ Chiếu: bắt buộc làm Hộ chiếu (có lưu lịch sử xuất nhập cảnh), mua vé máy bay, chọn hãng bay & giờ bay, bay đúng 15 giây.',
+    'Giao diện gọn gàng hơn: thu ngắn các đoạn mô tả dài dòng, tập trung nút thao tác nhanh.'
   ];
 
   window.APP_VERSION = APP_VERSION;
@@ -5527,7 +5529,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v4.9.0 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -5872,7 +5874,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v4.9.0 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -6211,7 +6213,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.8.0 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v4.9.0 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -6332,10 +6334,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '4.8.0');
+      var relVer = rel.version || (window.APP_VERSION || '4.9.0');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.8.0') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '4.9.0') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -6386,7 +6388,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v4.9.0 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -7066,7 +7068,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v4.9.0 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -7801,7 +7803,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
+/* ==================== v4.9.0 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
 (function() {
   var K12_EXAMS = {
     1: [
@@ -7911,7 +7913,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
+/* ==================== v4.9.0 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
 (function() {
   var MARKET_EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0);
   var TICK_MS = 1500;
@@ -8239,7 +8241,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
+/* ==================== v4.9.0 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
 (function() {
   var FIVE_HOURS_MS = 1 * 3600 * 1000;
 
@@ -8474,7 +8476,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
+/* ==================== v4.9.0 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
 (function() {
   window.donateCharityFund = function() {
     var u = me(); if (!u || !DB) return;
@@ -8508,7 +8510,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
+/* ==================== v4.9.0 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
 (function() {
   var wcOpen = false;
   var wcLastSeenCount = 0;
@@ -8606,7 +8608,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
+/* ==================== v4.9.0 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
 (function() {
   var VN_LAST = ['Nguyễn','Trần','Lê','Phạm','Hoàng','Huỳnh','Phan','Vũ','Võ','Đặng','Bùi','Đỗ','Hồ','Ngô','Dương','Lý'];
   var VN_MID  = ['Văn','Thị','Minh','Hoàng','Đức','Ngọc','Thanh','Quang','Anh','Gia','Bảo','Hữu'];
@@ -8859,7 +8861,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
+/* ==================== v4.9.0 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
 (function() {
   // Heartbeat: keep current player's lastSeen updated so friends see Online/Offline accurately
   function beatPresence() {
@@ -8883,7 +8885,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
+/* ==================== v4.9.0 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
 (function() {
   var REAL_MAX_WALLET_CASH = 10000000000; // 10 Tỷ VNĐ giới hạn cầm tiền mặt ngoài đời (phần dư nên gửi ngân hàng)
 
@@ -8951,7 +8953,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v4.8.0 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
+/* ==================== v4.9.0 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
 (function() {
   var LAW_ITEMS = [
     { key: 'law_ban_margin',   label: '🚫 Cấm đòn bẩy Margin cao (chỉ cho phép x1–x2)' },
@@ -9034,6 +9036,312 @@ window.onload = bootApp;
       var target = document.getElementById('view-bank');
       if (target) target.appendChild(wrap);
     }
+  };
+})();
+</script>
+  <script>
+/* ==================== v4.9.0 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
+(function() {
+  // 1. Danh sách Ngân hàng Việt Nam & Quốc tế
+  var GLOBAL_BANKS = {
+    VN: [
+      { id:'VCB',  name:'Vietcombank',     col:'#10b981', desc:'Ngoại thương VN • Lãi TK 4.7%/năm' },
+      { id:'BIDV', name:'BIDV',            col:'#06b6d4', desc:'Đầu tư & PT VN • Lãi TK 4.8%/năm' },
+      { id:'CTG',  name:'VietinBank',      col:'#3b82f6', desc:'Công thương VN • Lãi TK 4.8%/năm' },
+      { id:'VBA',  name:'Agribank',        col:'#15803d', desc:'Nông nghiệp & PTNT • Lãi TK 4.9%/năm' },
+      { id:'TCB',  name:'Techcombank',     col:'#ef4444', desc:'Kỹ thương VN • Miễn phí CK' },
+      { id:'MB',   name:'MB Bank',         col:'#6366f1', desc:'Quân đội • Lãi TK 5.0%/năm' },
+      { id:'ACB',  name:'ACB',             col:'#0ea5e9', desc:'Á Châu • Giao dịch nhanh' },
+      { id:'VPB',  name:'VPBank',          col:'#22c55e', desc:'Việt Nam Thịnh Vượng' },
+      { id:'TPB',  name:'TPBank',          col:'#a855f7', desc:'Tiên Phong • LiveBank 24/7' },
+      { id:'STB',  name:'Sacombank',       col:'#2563eb', desc:'Sài Gòn Thương Tín' },
+      { id:'VIB',  name:'VIB',             col:'#f59e0b', desc:'Quốc tế Việt Nam' },
+      { id:'SHB',  name:'SHB',             col:'#f97316', desc:'Sài Gòn - Hà Nội' },
+      { id:'HDB',  name:'HDBank',          col:'#dc2626', desc:'Phát triển TP.HCM' },
+      { id:'MSB',  name:'MSB',             col:'#e11d48', desc:'Hàng Hải Việt Nam' },
+      { id:'OCB',  name:'OCB',             col:'#16a34a', desc:'Phương Đông' },
+      { id:'SCB',  name:'SCB',             col:'#0284c7', desc:'Sài Gòn' }
+    ],
+    US: [
+      { id:'JPM',  name:'JPMorgan Chase',  col:'#3b82f6', desc:'Hoa Kỳ (USD) • Phí QT' },
+      { id:'BOA',  name:'Bank of America', col:'#ef4444', desc:'Hoa Kỳ (USD)' },
+      { id:'CITI', name:'Citibank US',     col:'#06b6d4', desc:'Hoa Kỳ (USD)' }
+    ],
+    JP: [
+      { id:'MUFG', name:'MUFG Bank',       col:'#ef4444', desc:'Nhật Bản (JPY)' },
+      { id:'SMBC', name:'SMBC Bank',       col:'#10b981', desc:'Nhật Bản (JPY)' }
+    ],
+    KR: [
+      { id:'KB',   name:'KB Kookmin Bank', col:'#f59e0b', desc:'Hàn Quốc (KRW)' },
+      { id:'SHN',  name:'Shinhan Bank KR', col:'#3b82f6', desc:'Hàn Quốc (KRW)' }
+    ],
+    SG: [
+      { id:'DBS',  name:'DBS Bank',        col:'#ef4444', desc:'Singapore (SGD)' },
+      { id:'OCBC', name:'OCBC Bank',       col:'#dc2626', desc:'Singapore (SGD)' }
+    ],
+    GB: [
+      { id:'HSBC', name:'HSBC UK',         col:'#ef4444', desc:'Anh (GBP)' },
+      { id:'BARC', name:'Barclays',        col:'#06b6d4', desc:'Anh (GBP)' }
+    ],
+    FR: [{ id:'BNP', name:'BNP Paribas', col:'#10b981', desc:'Pháp (EUR)' }],
+    DE: [{ id:'DB',  name:'Deutsche Bank', col:'#3b82f6', desc:'Đức (EUR)' }],
+    AU: [{ id:'CBA', name:'Commonwealth Bank', col:'#f59e0b', desc:'Úc (AUD)' }]
+  };
+
+  // Tỷ giá ngoại tệ tham chiếu (quy đổi sang VNĐ)
+  var FX_RATES = {
+    VN: { cur:'VNĐ', rate:1,     sym:'₫' },
+    US: { cur:'USD', rate:25450, sym:'$' },
+    GB: { cur:'GBP', rate:32200, sym:'£' },
+    JP: { cur:'JPY', rate:168,   sym:'¥' },
+    KR: { cur:'KRW', rate:18.5,  sym:'₩' },
+    SG: { cur:'SGD', rate:18950, sym:'S$' },
+    AU: { cur:'AUD', rate:16400, sym:'A$' },
+    FR: { cur:'EUR', rate:27400, sym:'€' },
+    DE: { cur:'EUR', rate:27400, sym:'€' },
+    IT: { cur:'EUR', rate:27400, sym:'€' },
+    ES: { cur:'EUR', rate:27400, sym:'€' },
+    NL: { cur:'EUR', rate:27400, sym:'€' },
+    CH: { cur:'CHF', rate:28900, sym:'Fr' },
+    CN: { cur:'CNY', rate:3510,  sym:'¥' },
+    TH: { cur:'THB', rate:745,   sym:'฿' },
+    AE: { cur:'AED', rate:6930,  sym:'د.إ' }
+  };
+
+  function getCountryBanks(code) {
+    if (GLOBAL_BANKS[code]) return GLOBAL_BANKS[code];
+    var ct = getCountry(code);
+    return [{ id: code + 'NB', name: ct.name + ' Central Bank', col: '#06b6d4', desc: ct.name + ' • Ngân hàng Quốc gia' }];
+  }
+
+  function getFx(code) {
+    return FX_RATES[code] || { cur: 'USD', rate: 25450, sym: '$' };
+  }
+
+  // 2. Hãng hàng không & Giờ bay
+  var AIRLINES = [
+    { id:'VN', name:'Vietnam Airlines', ico:'✈️', mult:1.15 },
+    { id:'VJ', name:'Vietjet Air',      ico:'🔴', mult:0.85 },
+    { id:'QH', name:'Bamboo Airways',   ico:'🎋', mult:1.05 },
+    { id:'EK', name:'Emirates',         ico:'👑', mult:1.65 },
+    { id:'SQ', name:'Singapore Airlines',ico:'🌟',mult:1.45 }
+  ];
+  var FLIGHT_TIMES = ['06:00', '09:30', '13:15', '17:45', '22:00'];
+
+  // 3. Ghi đè renderBank: Hợp nhất Ngân hàng + Chuyển tiền (giống app ngân hàng đời thực) + ngoại tệ
+  renderBank = function() {
+    var u = me(); if (!u) return;
+    if (!u.banks) u.banks = {};
+    var fx = getFx(u.country || 'VN');
+    var ct = getCountry(u.country || 'VN');
+    var bankList = getCountryBanks(u.country || 'VN');
+    var myBankIds = Object.keys(u.banks);
+    var rInfo = (typeof window.getFinancialRisk === 'function') ? window.getFinancialRisk(u) : { creditScore:680, creditLimit:3e8, bankLoan:0 };
+    var remLimit = Math.max(0, rInfo.creditLimit - rInfo.bankLoan);
+
+    var html =
+      '<div class="pills">' +
+        '<button class="pill ' + (bankSub !== 'bills' ? 'active' : '') + '" onclick="bankSub=\'banks\';renderBank()">🏦 Ngân Hàng & Chuyển Tiền</button>' +
+        '<button class="pill ' + (bankSub === 'bills' ? 'active' : '') + '" onclick="bankSub=\'bills\';renderBank()">⚡ Hóa Đơn</button>' +
+        '<button class="pill" onclick="goView(\'tax\')">🏛️ Thuế</button>' +
+        '<button class="pill" onclick="goView(\'topup\')">💎 Nạp QR</button>' +
+      '</div>';
+
+    if (bankSub === 'bills') {
+      var area = (u.houses||[]).reduce(function(s,h){return s+h.area;},0)+(u.lands||[]).reduce(function(s,l){return s+l.area;},0);
+      var eCost = calcEvnBill(u.bills.kwh), wCost = u.bills.water*12500, lTax = Math.round(area*18000), total = eCost+wCost+lTax;
+      html += '<div class="card"><div class="row-between mb-2"><div class="bold">⚡ Hóa Đơn EVN / Nước / Đất</div><label class="switch"><input type="checkbox" '+(u.bills.autoPay?'checked':'')+' onchange="me().bills.autoPay=this.checked;saveDB()"><span class="slider"></span></label></div>' +
+        '<div class="card-inner mb-1 row-between"><span>⚡ Điện ('+u.bills.kwh+' kWh)</span><b class="mono c-gold">'+fmtVND(eCost,false)+'</b></div>' +
+        '<div class="card-inner mb-1 row-between"><span>💧 Nước ('+u.bills.water+' m³)</span><b class="mono c-cyan">'+fmtVND(wCost,false)+'</b></div>' +
+        '<div class="card-inner mb-2 row-between"><span>🏡 Thuế đất ('+area+' m²)</span><b class="mono c-purple">'+fmtVND(lTax,false)+'</b></div>' +
+        '<button class="btn btn-gold btn-full" onclick="payBills('+total+')">Thanh Toán '+fmtVND(total,false)+'</button></div>';
+      document.getElementById('view-bank').innerHTML = html;
+      return;
+    }
+
+    // Dòng tiền ngoại tệ khi đang ở nước ngoài
+    var fxVal = u.country === 'VN' ? '' : (' • Quy đổi: <b class="c-cyan mono">' + (u.cash / fx.rate).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + fx.cur + '</b>');
+    html += '<div class="card-gold">' +
+      '<div class="row-between mb-1"><div class="bold tx-sm">' + ct.flag + ' ' + ct.name + ' • ' + fx.cur + '</div><span class="badge b-green">Tín dụng: ' + rInfo.creditScore + '</span></div>' +
+      '<div class="tx-xs muted">Ví tiền mặt: <b class="c-gold mono">' + fmtVND(u.cash, true) + '</b>' + fxVal + '</div>' +
+      '<div class="tx-xs muted mt-1">Hạn mức vay còn lại: <b class="c-green mono">' + fmtVND(remLimit, true) + '</b> • Lãi vay ~11%/năm</div>' +
+    '</div>';
+
+    // Khung Chuyển Tiền tích hợp ngay bên trong Ngân Hàng (giống app ngân hàng đời thực)
+    html += '<div class="card" style="border-color:rgba(6,182,212,0.45);">' +
+      '<div class="bold tx-md c-cyan mb-2">💸 Chuyển Tiền Nhanh (Nội địa & Quốc tế)</div>' +
+      (!myBankIds.length
+        ? '<div class="tx-xs muted">Mở ít nhất 1 ngân hàng bên dưới để chuyển tiền.</div>'
+        : '<div class="grid-2">' +
+            '<div class="field"><label>Tài khoản nguồn</label><select id="tfBank" class="select">' + myBankIds.map(function(k){ return '<option value="' + k + '">' + k + ' (' + fmtVND(u.banks[k].bal, true) + ')</option>'; }).join('') + '</select></div>' +
+            '<div class="field"><label>Kênh chuyển</label><select id="tfScope" class="select" onchange="updateTransferFeeHint()"><option value="dom">🇻🇳 Trong nước (Miễn phí)</option><option value="intl">🌍 Quốc tế (Phí 0.5% + 150k)</option></select></div>' +
+          '</div>' +
+          '<div class="field"><label>Gmail người nhận</label><input id="tfTo" type="email" class="input" placeholder="tenban@gmail.com..." oninput="previewTransferPeer()"><div id="tfPeerPreview" class="tx-xs muted mt-1">Nhập chính xác Gmail người nhận.</div></div>' +
+          '<div class="grid-2">' +
+            '<div class="field"><label>Số tiền (VNĐ)</label><input id="tfAmt" type="number" class="input mono" value="10000000" oninput="updateTransferFeeHint()"></div>' +
+            '<div class="field"><label>Mã PIN 6 số</label><input id="tfPin" type="password" maxlength="6" class="input mono" placeholder="6 số PIN"></div>' +
+          '</div>' +
+          '<div id="tfFeeHint" class="tx-xs c-gold mb-2">Phí chuyển khoản: Miễn phí (0 ₫)</div>' +
+          '<button class="btn btn-gold btn-full" onclick="doTransferReal()">💸 Chuyển Tiền Ngay</button>'
+      ) +
+    '</div>';
+
+    // Danh sách Ngân hàng tại quốc gia hiện tại (+ các NH đã mở ở nước khác)
+    var showIds = {};
+    var combined = [];
+    bankList.forEach(function(b) { showIds[b.id] = true; combined.push(b); });
+    myBankIds.forEach(function(k) {
+      if (!showIds[k]) combined.push({ id:k, name:k, col:'#94a3b8', desc:'Tài khoản đã mở' });
+    });
+
+    html += '<div class="bold tx-sm mb-2">🏦 Ngân Hàng Tại ' + ct.flag + ' ' + ct.name + ' (' + combined.length + ')</div>' +
+      combined.map(function(b) {
+        var acc = u.banks[b.id];
+        return '<div class="card" style="border-color:' + b.col + '55; padding:12px;">' +
+          '<div class="row-between mb-1"><div class="bold tx-sm" style="color:' + b.col + ';">🏦 ' + esc(b.name) + ' (' + b.id + ')</div>' + (acc ? '<span class="badge b-green">' + acc.stk + '</span>' : '<button class="btn btn-xs btn-gold" onclick="openBankModal(\'' + b.id + '\')">Mở TK</button>') + '</div>' +
+          '<div class="tx-xs muted mb-1">' + esc(b.desc) + '</div>' +
+          (acc
+            ? '<div class="grid-3 mb-2">' +
+                '<div class="card-inner"><div class="tx-xs muted">Số dư</div><div class="mono bold tx-xs c-gold">' + fmtVND(acc.bal, true) + '</div></div>' +
+                '<div class="card-inner"><div class="tx-xs muted">Tiết kiệm</div><div class="mono bold tx-xs c-green">' + fmtVND(acc.sav, true) + '</div></div>' +
+                '<div class="card-inner"><div class="tx-xs muted">Dư nợ</div><div class="mono bold tx-xs c-red">' + fmtVND(acc.loan, true) + '</div></div>' +
+              '</div>' +
+              '<div class="row-wrap">' +
+                '<button class="btn btn-xs btn-green" onclick="openBankAmtModal(\'' + b.id + '\',\'dep\')">+ Nạp</button>' +
+                '<button class="btn btn-xs" onclick="openBankAmtModal(\'' + b.id + '\',\'wd\')">- Rút</button>' +
+                '<button class="btn btn-xs btn-cyan" onclick="openBankAmtModal(\'' + b.id + '\',\'sav\')">Gửi TK</button>' +
+                (acc.sav > 0 ? '<button class="btn btn-xs" onclick="openBankAmtModal(\'' + b.id + '\',\'wdsav\')">Rút TK</button>' : '') +
+                '<button class="btn btn-xs btn-gold" onclick="openBankAmtModal(\'' + b.id + '\',\'loan\')">Vay</button>' +
+                (acc.loan > 0 ? '<button class="btn btn-xs btn-purple" onclick="openBankAmtModal(\'' + b.id + '\',\'repay\')">Trả nợ</button>' : '') +
+              '</div>'
+            : '') +
+        '</div>';
+      }).join('');
+
+    document.getElementById('view-bank').innerHTML = html;
+  };
+
+  window.updateTransferFeeHint = function() {
+    var sc = (document.getElementById('tfScope') || {}).value || 'dom';
+    var amt = Number((document.getElementById('tfAmt') || {}).value) || 0;
+    var el = document.getElementById('tfFeeHint');
+    if (!el) return;
+    if (sc === 'intl') {
+      var fee = Math.round(amt * 0.005) + 150000;
+      el.textContent = 'Phí chuyển quốc tế (SWIFT/FX): ' + fmtVND(fee, false) + ' (0.5% + 150.000 ₫)';
+    } else {
+      el.textContent = 'Phí chuyển khoản nội địa: Miễn phí (0 ₫)';
+    }
+  };
+
+  window.doTransferReal = async function() {
+    var u = me(); if (!u) return;
+    if (u.role !== 'admin' && typeof window.getGameCfg === 'function' && !window.getGameCfg().features.p2p) {
+      return toast('🔒 Chuyển tiền P2P đang tạm khóa bởi Admin!', 'err');
+    }
+    var bk = (document.getElementById('tfBank') || {}).value;
+    var sc = (document.getElementById('tfScope') || {}).value || 'dom';
+    var to = ((document.getElementById('tfTo') || {}).value || '').trim().toLowerCase();
+    var amt = Math.round(Number((document.getElementById('tfAmt') || {}).value) || 0);
+    var pin = ((document.getElementById('tfPin') || {}).value || '').trim();
+    var fee = sc === 'intl' ? (Math.round(amt * 0.005) + 150000) : 0;
+    var total = amt + fee;
+
+    if (!validGmail(to)) return toast('Nhập đúng Gmail người nhận!', 'err');
+    if (to === u.email) return toast('Không thể tự chuyển cho chính mình!', 'err');
+    if (!u.banks[bk] || u.banks[bk].pin !== pin) return toast('Sai mã PIN 6 số!', 'err');
+    if (amt < 100000 || u.banks[bk].bal < total) return toast('Số dư không đủ (cần ' + fmtVND(total, false) + ')!', 'err');
+    if (!DB.accounts[to] && sbOnline) await syncFromSupabase(true);
+    var peer = DB.accounts[to];
+    if (!peer || isFakeBotAccount(peer, to)) return toast('Không tìm thấy Gmail "' + to + '"!', 'err');
+
+    u.banks[bk].bal -= total;
+    peer.cash = (Number(peer.cash) || 0) + amt;
+    saveDB(); if (sbOnline) await SB.upsertUser(peer);
+    renderBank(); updateHeaderAndPill();
+    toast('💸 Đã chuyển ' + fmtVND(amt, true) + (fee > 0 ? (' (Phí QT ' + fmtVND(fee, true) + ')') : '') + ' tới ' + peer.name + '!', 'ok');
+  };
+
+  // 4. Ghi đè renderWorld & đặt vé máy bay (Hộ chiếu có lịch sử + Hãng bay + Giờ bay + bay 15s)
+  renderWorld = function() {
+    var u = me(); if (!u) return;
+    if (u.passport && !Array.isArray(u.passport.history)) u.passport.history = [];
+    var fx = getFx(u.country || 'VN');
+    var q = worldQuery.toLowerCase();
+    var list = COUNTRIES.filter(function(c){ return !q || c.name.toLowerCase().indexOf(q)>=0 || c.code.toLowerCase().indexOf(q)>=0; });
+
+    var histHtml = '';
+    if (u.passport && u.passport.history.length) {
+      histHtml = '<div class="mt-2 tx-xs"><div class="bold c-cyan mb-1">📜 Lịch Sử Xuất Nhập Cảnh (' + u.passport.history.length + ')</div>' +
+        u.passport.history.slice(0, 8).map(function(h) {
+          return '<div class="row-between muted" style="padding:2px 0; border-top:1px solid rgba(148,163,184,0.1);">' +
+            '<span>' + esc(h.from) + ' → ' + esc(h.to) + ' (' + esc(h.airline) + ')</span>' +
+            '<span class="mono">' + esc(h.time) + '</span>' +
+          '</div>';
+        }).join('') + '</div>';
+    }
+
+    document.getElementById('view-world').innerHTML =
+      '<div class="card-gold">' +
+        '<div class="row-between mb-1"><div class="bold tx-md">🛂 Hộ Chiếu Điện Tử</div>' + (u.passport ? '<span class="badge b-green">' + u.passport.no + '</span>' : '<span class="badge b-red">Chưa làm</span>') + '</div>' +
+        (u.passport
+          ? '<div class="tx-xs muted">Dấu mộc (' + u.passport.stamps.length + ' nước): ' + u.passport.stamps.map(function(s){ return getCountry(s).flag; }).join(' ') + ' • Tiền tệ hiện tại: <b class="c-cyan">' + fx.cur + '</b></div>' + histHtml
+          : '<button class="btn btn-gold btn-full mt-1" onclick="registerPassport()">Làm Hộ Chiếu (2.000.000 ₫)</button>') +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="bold mb-1">🌍 195 Quốc Gia • Mua Vé Máy Bay</div>' +
+        '<input class="input mb-2" placeholder="🔍 Tìm quốc gia..." value="' + esc(worldQuery) + '" oninput="worldQuery=this.value;renderWorld()">' +
+        '<div style="max-height:54vh; overflow-y:auto;">' +
+          list.slice(0, 60).map(function(c) {
+            var clk = getCountryClock(c.tz), here = u.country === c.code;
+            var cFx = getFx(c.code);
+            return '<div class="card-inner mb-1 row-between">' +
+              '<div><div class="bold tx-sm">' + c.flag + ' ' + c.name + (here ? ' <span class="badge b-green">Đang ở</span>' : '') + '</div>' +
+              '<div class="mono tx-xs muted">' + clk.time + ' • ' + cFx.cur + ' • Vé từ ' + fmtVND(c.fare, true) + '</div></div>' +
+              (here ? '<button class="btn btn-xs btn-gold" onclick="corpSub=\'new\';goView(\'corp\')">Lập Cty</button>' : '<button class="btn btn-xs btn-cyan" onclick="openFlightModal(\'' + c.code + '\')">✈️ Đặt Vé</button>') +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+  };
+
+  window.openFlightModal = function(code) {
+    var u = me(); if (!u) return;
+    if (!u.passport) return toast('Bắt buộc làm Hộ Chiếu trước khi mua vé máy bay!', 'err');
+    var dest = getCountry(code);
+    openModal(
+      '<div class="row-between mb-2"><div class="bold tx-md c-cyan">✈️ Mua Vé Bay Đến ' + dest.flag + ' ' + dest.name + '</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
+      '<div class="field"><label>Chọn Hãng Hàng Không</label><select id="flAirline" class="select">' +
+        AIRLINES.map(function(a){ return '<option value="' + a.id + '">' + a.ico + ' ' + a.name + ' — ' + fmtVND(Math.round(dest.fare * a.mult), true) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field"><label>Chọn Giờ Bay (Thời gian bay thực: 15 giây)</label><select id="flTime" class="select">' +
+        FLIGHT_TIMES.map(function(t){ return '<option value="' + t + '">Khởi hành lúc ' + t + ' (Bay 15s)</option>'; }).join('') +
+      '</select></div>' +
+      '<button class="btn btn-gold btn-full" onclick="confirmBookFlight(\'' + code + '\')">🎫 Thanh Toán & Lên Máy Bay (15s)</button>'
+    );
+  };
+
+  window.confirmBookFlight = function(code) {
+    var u = me(); if (!u) return;
+    var dest = getCountry(code);
+    var airId = (document.getElementById('flAirline') || {}).value || 'VN';
+    var fTime = (document.getElementById('flTime') || {}).value || '09:30';
+    var air = AIRLINES.find(function(a){ return a.id === airId; }) || AIRLINES[0];
+    var fare = Math.round(dest.fare * air.mult);
+    if (u.cash < fare) return toast('Không đủ ' + fmtVND(fare, true) + ' tiền vé!', 'err');
+    if (!requireHP(5)) return;
+
+    u.cash -= fare;
+    if (!Array.isArray(u.passport.history)) u.passport.history = [];
+    u.passport.history.unshift({
+      from: getCountry(u.country).name,
+      to: dest.name,
+      airline: air.name,
+      time: fTime + ' • ' + new Date().toLocaleDateString('vi-VN')
+    });
+    u.flight = { to: code, end: Date.now() + 15000, airline: air.name, time: fTime };
+    saveDB(); closeModal(); updateHeaderAndPill(); renderWorld();
+    toast('🛫 ' + air.name + ' (' + fTime + ') cất cánh tới ' + dest.name + ' • Còn 15s!', 'ok');
   };
 })();
 </script>
