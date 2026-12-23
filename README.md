@@ -1,15 +1,9 @@
-# Đế Chế Tài Chính Online — v5.0.0 PRO
+# Đế Chế Tài Chính Online — v4.6.3 PRO
 
-## Thay đổi lớn ở v5.0.0 PRO
-1. **Giao diện mới hoàn toàn (Obsidian Emerald & Platinum Glass):**
-   - Nền Obsidian ánh cực quang xanh ngọc lục bảo + chàm hiện đại.
-   - Thẻ tài sản phong cách Private Banking ánh kim, nút bấm bo tròn mềm mại, công tắc gạt chuẩn iPhone.
-   - Thanh điều hướng phía dưới dạng **viên thuốc kính nổi (Floating Capsule Dock)** hiện đại.
-2. **Trang Quản Trị Admin Độc Lập (`admin.html`):**
-   - Bấm nút **🛡️ Admin** trên thanh tiêu đề hoặc trong **Menu** để chuyển thẳng sang **`admin.html`**.
-   - Quản lý 100% hệ thống: Tổng quan KPI, Tài khoản người chơi (Cộng/Trừ/Xóa 0₫/Chỉnh sâu/Bỏ tù/Reset/Xóa TK — hiệu lực tức thì nhờ `adminUpdatedAt`), Công tắc bật/tắt 14 tính năng & 5 Luật Pháp kiểu iPhone, Kinh tế & 12 Luật chơi, Công ty & P2P, Banner & Chat, Đấu giá / Siêu Dự Án / Quỹ Từ Thiện, SePay & Nhật ký.
-3. **Thanh thông báo nổi gọn góc phải:**
-   - Toast thông báo, thanh cập nhật và thanh thông báo nổi (`#livePill`) đều được thu gọn sang **góc bên phải màn hình** (có nút **`›`** thu nhỏ thành biểu tượng **`🔔`**), hoàn toàn không che nút thao tác trong game.
+## Cập nhật v4.6.3 PRO (Logo chính thức cho iPhone & Android)
+- Bổ sung bộ 3 tệp logo chuẩn độ phân giải cao: `apple-touch-icon.png` (180×180 cho màn hình chính iPhone), `icon-192.png` và `icon-512.png` (cho PWA & trình duyệt).
+- Gắn tự động vào `<head>` của `index.html`, `manifest.json` và màn hình đăng nhập.
 
-## Hướng dẫn đưa lên GitHub Pages (iPhone)
-- Tải đè **`index.html`**, **`admin.html`** và **`version.json`** lên kho GitHub `dechetaichinh` rồi Commit changes.
+## Cách hiện logo mới trên màn hình chính iPhone
+1. Giải nén `dechetaichinh-v4.6.3.zip` và tải lên GitHub Pages **toàn bộ 6 tệp**: `index.html`, `version.json`, `manifest.json`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`.
+2. Chờ 1–2 phút, xóa biểu tượng cũ trên màn hình chính iPhone → mở lại web trên Safari → bấm **Chia sẻ (Share)** → **Thêm vào MH chính (Add to Home Screen)** để hiện logo mới.

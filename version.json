@@ -1,11 +1,9 @@
 {
-  "version": "5.0.0",
-  "build": 500,
-  "releaseDate": "2026-12-23",
+  "version": "4.6.3",
+  "build": 463,
+  "releaseDate": "2026-12-22",
   "force": false,
   "changelog": [
-    "Thay đổi giao diện hoàn toàn sang phong cách Obsidian Emerald & Platinum Glass (v5.0.0 PRO): thanh điều hướng nổi bo tròn kiểu iOS, thẻ tài sản Private Banking ánh kim, nút bấm & công tắc iPhone sắc nét",
-    "Tách riêng Trang Quản Trị Admin độc lập (admin.html): bấm Admin sẽ chuyển sang trang điều hành riêng để quản lý 100% tính năng, luật pháp, thị trường, SePay và chỉnh sửa sâu tài khoản người chơi — hiệu lực ngay lập tức",
-    "Thu gọn toàn bộ Thanh thông báo nổi & Toast về góc màn hình bên phải (có nút thu nhỏ 🔔), không ảnh hưởng thao tác trong game"
+    "Bổ sung bộ Logo chính thức (Đế Chế VNĐ — Vương Miện Vàng) cho màn hình chính iPhone (apple-touch-icon), Android PWA (icon-192, icon-512) và màn hình đăng nhập"
   ]
 }
