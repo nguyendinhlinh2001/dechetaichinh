@@ -1,3 +1,12 @@
+# Đế Chế Tài Chính Online — v5.2.1 PRO
+
+## Bản vá v5.2.1 PRO
+- Sửa lỗi cắt chữ (`...`) trong Menu Điều Hướng (`≡`) bằng cách gom tiêu đề + mô tả vào khối xếp dọc `.menu-txt` bên cạnh biểu tượng.
+- Tăng cỡ chữ và độ tương phản màu chữ cho cả nền sáng và nền tối trên màn hình iPhone.
+- Giữ nguyên 100% dữ liệu người chơi (`dctc_online_v5_clean` & Supabase) và trang quản trị `admin.html`.
+
+---
+
 # Đế Chế Tài Chính Online — v5.2.0 PRO (Light Edition)
 
 Nâng cấp trực tiếp trên mã nguồn **`v5.1.3 PRO`**, giữ nguyên 100% tính năng gốc (Supabase, SePay VietQR, Thị trường Live & cổ phiếu người chơi, Margin/Thanh lý, Thế chấp công ty & nhân sự có tên, Quỹ từ thiện, Chat Thế Giới, Ngân hàng hợp nhất & FX/vé máy bay, BĐS P2P & khách sạn, Hóa đơn điện theo giờ max 500tr, Trại Giam xóa án 1 tỷ & bạn bè bảo lãnh, 8 Mini Games, Toàn cảnh TP, Auto-Update và `admin.html`).

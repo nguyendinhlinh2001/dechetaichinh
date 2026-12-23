@@ -1,14 +1,11 @@
 {
-  "version": "5.2.0",
-  "build": 520,
+  "version": "5.2.1",
+  "build": 521,
   "releaseDate": "2026-12-23",
   "force": false,
   "changelog": [
-    "Chuyển toàn bộ giao diện (index.html, admin.html & biểu đồ) sang Nền Sáng (Clean Light FinTech) kèm nút đổi Sáng / Tối",
-    "Xóa thanh Bottom Dock dưới đáy, thay bằng duy nhất 1 nút Menu 3 gạch (≡) góc trên trái mở ngăn kéo điều hướng trượt",
-    "Nâng cấp Học tập Lớp 1–12 dễ thở (10s/15s/20s): đầy đủ các môn học chính, Học bài → Bài tập → Kiểm tra lên lớp",
-    "Mở rộng chọn Trường Đại học & 12 ngành học cho toàn bộ 197 quốc gia + các chứng chỉ Kỹ năng AI, Nghề, IELTS, Hành nghề, CFA, MBA, PhD",
-    "Thêm mục Bằng Cấp & Học Vị (/degrees): cấp bằng chính thức mốc Lớp 5, Lớp 9, Lớp 12, Cử nhân Đại học & Sau Đại học",
-    "Cập nhật Xin việc đối chiếu bằng cấp: hết Lớp 12 làm việc phổ thông (Cấp 1–4); việc chuyên môn từ Đại học trở lên (+20% lương đúng ngành)"
+    "Sửa dứt điểm lỗi cắt chữ (...) trong Menu Điều Hướng (≡): xếp tiêu đề và mô tả thành 2 dòng rõ ràng bên cạnh biểu tượng",
+    "Tăng kích thước chữ và độ tương phản trong Menu Điều Hướng cho cả nền sáng và nền tối trên iPhone",
+    "Giữ nguyên 100% dữ liệu người chơi, tài khoản Admin và toàn bộ tính năng v5.2.0 PRO"
   ]
 }
