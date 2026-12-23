@@ -1,13 +1,9 @@
 {
-  "version": "6.1.0",
-  "build": 610,
+  "version": "6.2.0",
+  "build": 620,
   "releaseDate": "2026-12-23",
   "changelog": [
-    "Chuyển toàn bộ giao diện sang Nền Sáng (Clean Light FinTech)",
-    "Xóa thanh Bottom Dock cố định bên dưới, thay bằng 1 nút Menu 3 gạch (≡) duy nhất trên Header",
-    "Hệ thống Học tập (/edu) đầy đủ Lớp 1–12 (Học bài -> Bài tập -> Kiểm tra lên lớp) với thời gian tối ưu dễ thở",
-    "Mở cổng Thi & Chọn Trường Đại học theo từng quốc gia sau khi tốt nghiệp Lớp 12 + Các bậc MBA, CFA, PhD, Kỹ năng",
-    "Tự động cấp bằng và mục Bằng cấp & Học vị (/degrees) cho Lớp 5, Lớp 9, Lớp 12, Đại học và chứng chỉ",
-    "Hệ thống Xin việc (/corp) tự động đối chiếu với Hồ sơ Bằng cấp"
+    "Ghép Thị trường Live (có Margin & thanh lý), Ngân hàng & Hóa đơn điện (max 500 Tr ₫ cắt dịch vụ), BĐS P2P, Trại Giam & Admin Portal vào nền sáng v6.1",
+    "Giữ nguyên 1 nút Menu 3 gạch (≡) duy nhất, không Bottom Dock, đầy đủ Học tập 1–12, Đại học theo nước & Đối chiếu bằng cấp"
   ]
 }

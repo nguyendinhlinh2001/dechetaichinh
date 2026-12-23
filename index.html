@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="app-version" content="6.1.0">
+<meta name="app-version" content="6.2.0">
 <meta name="theme-color" content="#FFFFFF">
-<title>Đế Chế Tài Chính Online v6.1 PRO — Light Edition</title>
+<title>Đế Chế Tài Chính Online v6.2 PRO — Light Edition Full</title>
 <style>
   :root {
     --bg: #F1F5F9;
@@ -74,6 +74,13 @@
     cursor: pointer;
   }
 
+  /* BANNER THÔNG BÁO TOÀN SERVER */
+  .server-banner {
+    background: #FEF3C7; border-bottom: 1px solid #F59E0B;
+    color: #92400E; font-size: 12px; font-weight: 700;
+    padding: 7px 14px; text-align: center;
+  }
+
   /* SLIDE-OVER DRAWER MENU */
   .drawer-backdrop {
     position: fixed; inset: 0; z-index: 90;
@@ -84,7 +91,7 @@
   .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
   .drawer {
     position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
-    width: min(82vw, 310px);
+    width: min(82vw, 315px);
     background: var(--card);
     border-right: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
@@ -120,9 +127,9 @@
   }
   .nav-item.active .nav-badge { background: #DBEAFE; color: var(--primary); }
 
-  /* MAIN CONTENT — Rộng rãi 100% không bị che bởi Bottom Dock */
+  /* MAIN CONTENT */
   main.container {
-    max-width: 760px; margin: 0 auto;
+    max-width: 780px; margin: 0 auto;
     padding: 14px 14px calc(var(--safe-bottom) + 32px);
   }
   .card {
@@ -134,12 +141,16 @@
     background: var(--bg-soft); border: 1px solid var(--border);
     border-radius: 14px; padding: 12px; margin-bottom: 10px;
   }
+  .alert-danger {
+    background: var(--danger-soft); border: 1px solid #FECACA;
+    color: #991B1B; border-radius: 14px; padding: 12px; margin-bottom: 12px;
+  }
   .row { display: flex; align-items: center; gap: 8px; }
   .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  @media (max-width: 420px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
   h1, h2, h3 { margin: 0; }
   .h-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
@@ -149,6 +160,7 @@
   .stat-val.green { color: var(--emerald); }
   .stat-val.blue { color: var(--primary); }
   .stat-val.amber { color: var(--amber); }
+  .stat-val.red { color: var(--danger); }
 
   .badge {
     display: inline-flex; align-items: center; gap: 4px;
@@ -185,7 +197,6 @@
   label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
   .field { margin-bottom: 12px; }
 
-  /* PROGRESS BAR */
   .progress-wrap {
     width: 100%; height: 10px; border-radius: 999px;
     background: var(--bg); overflow: hidden; border: 1px solid var(--border);
@@ -195,12 +206,10 @@
     transition: width 0.25s ease;
   }
 
-  /* DEGREE CERTIFICATE CARD */
   .cert-card {
     background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 55%, #EFF6FF 100%);
     border: 2px solid #F59E0B; border-radius: 18px;
-    padding: 16px; position: relative; overflow: hidden;
-    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
+    padding: 16px; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
     margin-bottom: 12px;
   }
   .cert-card.school {
@@ -215,7 +224,6 @@
   }
   .cert-card.school .cert-seal { background: #DBEAFE; border-color: #2563EB; }
 
-  /* QUIZ OPTIONS */
   .quiz-opt {
     width: 100%; text-align: left; padding: 11px 12px;
     border-radius: 12px; border: 1px solid var(--border);
@@ -224,7 +232,6 @@
   }
   .quiz-opt.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
-  /* TABS */
   .tabs {
     display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
     -webkit-overflow-scrolling: touch;
@@ -236,12 +243,13 @@
   }
   .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-  /* AUTH SCREEN */
-  .auth-wrap {
-    max-width: 430px; margin: 32px auto; padding: 0 16px;
+  canvas.chart {
+    width: 100%; height: 210px; display: block;
+    border-radius: 12px; border: 1px solid var(--border); background: #FFFFFF;
   }
 
-  /* TOAST */
+  .auth-wrap { max-width: 430px; margin: 32px auto; padding: 0 16px; }
+
   .toast {
     position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 20px);
     transform: translateX(-50%) translateY(20px);
@@ -263,26 +271,30 @@
     <div style="text-align:center; margin-bottom:18px;">
       <div style="font-size:38px; margin-bottom:6px;">🏛️</div>
       <h1 style="font-size:21px; font-weight:900;">Đế Chế Tài Chính</h1>
-      <div style="font-size:12px; color:var(--muted); margin-top:4px;">Phiên bản v6.1 PRO • Giao diện Sáng • Hệ thống Giáo dục & Bằng cấp</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;">v6.2 PRO • Nền Sáng Toàn Diện • Live Market • Bank • P2P • Jail • Admin</div>
     </div>
     <div class="field">
       <label>Tên nhân vật / CEO</label>
       <input id="regName" class="input" placeholder="Ví dụ: Nguyễn Minh Quân" value="">
     </div>
     <div class="field">
-      <label>Đất nước sinh sống (ảnh hưởng trường Đại học & Thuế)</label>
+      <label>Đất nước sinh sống</label>
       <select id="regCountry" class="select"></select>
     </div>
-    <button class="btn btn-primary btn-full" onclick="registerUser()">🚀 Bắt đầu khởi nghiệp (Nhận 500.000.000 ₫)</button>
-    <div style="font-size:11px; color:var(--muted); text-align:center; margin-top:12px;">
-      Dữ liệu lưu tự động trên thiết bị • Tặng 500 triệu ₫, HP 100%, Uy tín 0
+    <div class="field">
+      <label>Vai trò khởi tạo (demo/kiểm thử)</label>
+      <select id="regRole" class="select">
+        <option value="user">Người chơi (CEO)</option>
+        <option value="admin">Quản trị viên (Admin Portal)</option>
+      </select>
     </div>
+    <button class="btn btn-primary btn-full" onclick="registerUser()">🚀 Bắt đầu khởi nghiệp (500.000.000 ₫)</button>
   </div>
 </div>
 
 <!-- APP SHELL -->
 <div id="appShell" class="hidden">
-  <!-- HEADER với duy nhất 1 nút 3 gạch (≡) -->
+  <div id="serverBanner" class="server-banner hidden"></div>
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Mở menu">≡</button>
@@ -292,12 +304,11 @@
       </div>
     </div>
     <div class="topbar-right">
-      <div id="hdrCash" class="cash-pill" onclick="toggleCashShort()" title="Chạm để đổi rút gọn/đầy đủ">500 Tr ₫</div>
+      <div id="hdrCash" class="cash-pill" onclick="toggleCashShort()">500 Tr ₫</div>
       <button class="topup-btn" onclick="goView('topup')">+ Nạp</button>
     </div>
   </header>
 
-  <!-- SLIDE-OVER MENU DRAWER -->
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <aside id="drawer" class="drawer">
     <div class="drawer-head">
@@ -310,7 +321,6 @@
     <div class="drawer-body" id="drawerNav"></div>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main id="mainView" class="container"></main>
 </div>
 
@@ -318,50 +328,27 @@
 
 <script>
 /* =========================================================
-   DỮ LIỆU QUỐC GIA & TRƯỜNG ĐẠI HỌC TỪNG NƯỚC
+   DỮ LIỆU QUỐC GIA, ĐẠI HỌC, THỊ TRƯỜNG, BĐS P2P
 ========================================================= */
 const COUNTRIES = [
-  { code:'VN', name:'Việt Nam', flag:'🇻🇳', tax:10, universities:[
+  { code:'VN', name:'Việt Nam', flag:'🇻🇳', tax:10, propTax:2, universities:[
     'ĐH Quốc gia Hà Nội (VNU-HN)', 'ĐH Quốc gia TP.HCM (VNU-HCM)', 'ĐH Ngoại thương (FTU)',
-    'ĐH Bách khoa Hà Nội (HUST)', 'ĐH Kinh tế Quốc dân (NEU)', 'ĐH Kinh tế TP.HCM (UEH)',
-    'ĐH Bách khoa TP.HCM', 'ĐH Y Hà Nội', 'ĐH Luật TP.HCM', 'ĐH FPT'
+    'ĐH Bách khoa Hà Nội (HUST)', 'ĐH Kinh tế Quốc dân (NEU)', 'ĐH Kinh tế TP.HCM (UEH)'
   ]},
-  { code:'US', name:'Hoa Kỳ', flag:'🇺🇸', tax:22, universities:[
-    'Harvard University', 'MIT', 'Stanford University', 'Wharton (UPenn)',
-    'Yale University', 'Columbia University', 'UC Berkeley', 'UCLA'
+  { code:'US', name:'Hoa Kỳ', flag:'🇺🇸', tax:22, propTax:5, universities:[
+    'Harvard University', 'MIT', 'Stanford University', 'Wharton (UPenn)'
   ]},
-  { code:'JP', name:'Nhật Bản', flag:'🇯🇵', tax:20, universities:[
-    'University of Tokyo', 'Kyoto University', 'Waseda University', 'Keio University', 'Osaka University'
+  { code:'JP', name:'Nhật Bản', flag:'🇯🇵', tax:20, propTax:4, universities:[
+    'University of Tokyo', 'Kyoto University', 'Waseda University'
   ]},
-  { code:'KR', name:'Hàn Quốc', flag:'🇰🇷', tax:19, universities:[
-    'Seoul National University (SNU)', 'KAIST', 'Yonsei University', 'Korea University', 'Sungkyunkwan University'
+  { code:'KR', name:'Hàn Quốc', flag:'🇰🇷', tax:19, propTax:4, universities:[
+    'Seoul National University (SNU)', 'KAIST', 'Yonsei University'
   ]},
-  { code:'SG', name:'Singapore', flag:'🇸🇬', tax:9, universities:[
-    'National University of Singapore (NUS)', 'Nanyang Technological University (NTU)', 'SMU'
+  { code:'SG', name:'Singapore', flag:'🇸🇬', tax:9, propTax:3, universities:[
+    'National University of Singapore (NUS)', 'Nanyang Technological University (NTU)'
   ]},
-  { code:'GB', name:'Vương quốc Anh', flag:'🇬🇧', tax:20, universities:[
-    'University of Oxford', 'University of Cambridge', 'London School of Economics (LSE)', 'Imperial College London', 'UCL'
-  ]},
-  { code:'DE', name:'Đức', flag:'🇩🇪', tax:25, universities:[
-    'Technical University of Munich (TUM)', 'LMU Munich', 'Heidelberg University', 'Humboldt University'
-  ]},
-  { code:'FR', name:'Pháp', flag:'🇫🇷', tax:24, universities:[
-    'Sorbonne University', 'HEC Paris', 'Sciences Po', 'École Polytechnique'
-  ]},
-  { code:'AU', name:'Úc', flag:'🇦🇺', tax:21, universities:[
-    'University of Melbourne', 'University of Sydney', 'ANU', 'UNSW Sydney'
-  ]},
-  { code:'CH', name:'Thụy Sĩ', flag:'🇨🇭', tax:14, universities:[
-    'ETH Zurich', 'EPFL', 'University of Zurich', 'University of St. Gallen'
-  ]},
-  { code:'CA', name:'Canada', flag:'🇨🇦', tax:20, universities:[
-    'University of Toronto', 'McGill University', 'University of British Columbia (UBC)', 'Waterloo'
-  ]},
-  { code:'CN', name:'Trung Quốc', flag:'🇨🇳', tax:18, universities:[
-    'Tsinghua University', 'Peking University', 'Fudan University', 'Shanghai Jiao Tong'
-  ]},
-  { code:'TH', name:'Thái Lan', flag:'🇹🇭', tax:15, universities:[
-    'Chulalongkorn University', 'Mahidol University', 'Thammasat University'
+  { code:'GB', name:'Vương quốc Anh', flag:'🇬🇧', tax:20, propTax:5, universities:[
+    'University of Oxford', 'University of Cambridge', 'LSE'
   ]}
 ];
 
@@ -370,9 +357,7 @@ const MAJORS = [
   { id:'business', name:'Quản trị Kinh doanh', icon:'💼' },
   { id:'it', name:'Công nghệ Thông tin', icon:'💻' },
   { id:'law', name:'Luật Kinh tế', icon:'⚖️' },
-  { id:'medicine', name:'Y khoa', icon:'🩺' },
-  { id:'econ', name:'Kinh tế Quốc tế', icon:'🌐' },
-  { id:'arch', name:'Kiến trúc - Xây dựng', icon:'🏗️' }
+  { id:'medicine', name:'Y khoa', icon:'🩺' }
 ];
 
 const SUBJECTS_BY_LEVEL = {
@@ -381,86 +366,115 @@ const SUBJECTS_BY_LEVEL = {
   high: ['Toán học', 'Ngữ văn', 'Tiếng Anh', 'Vật lý / Hóa học', 'Lịch sử / Địa lý', 'GDCD & Kinh tế']
 };
 
-/* Ngân hàng câu hỏi theo cấp lớp */
 const QUESTION_BANK = {
   primary: [
     { q:'25 + 37 bằng bao nhiêu?', opts:['52','62','64','58'], ans:1 },
     { q:'Một tuần lễ có bao nhiêu ngày?', opts:['5 ngày','6 ngày','7 ngày','8 ngày'], ans:2 },
     { q:'Từ nào viết đúng chính tả?', opts:['Chăm chỉ','Chăm chĩ','Trăm chỉ','Trăm chĩ'], ans:0 },
-    { q:'Tiếng Anh: "Money" nghĩa là gì?', opts:['Nhà cửa','Tiền bạc','Trường học','Bạn bè'], ans:1 },
-    { q:'Khi tiết kiệm tiền em nên làm gì?', opts:['Tiêu hết ngay','Cất giữ cẩn thận','Vứt đi','Quên mất'], ans:1 }
+    { q:'Tiếng Anh: "Money" nghĩa là gì?', opts:['Nhà cửa','Tiền bạc','Trường học','Bạn bè'], ans:1 }
   ],
   middle: [
     { q:'Giải phương trình: 2x + 6 = 14 → x = ?', opts:['x = 3','x = 4','x = 5','x = 6'], ans:1 },
-    { q:'Lãi suất đơn được tính dựa trên yếu tố nào?', opts:['Vốn gốc','Chi phí ăn uống','Số bạn bè','Thời tiết'], ans:0 },
-    { q:'Tiếng Anh: "Investment" nghĩa là gì?', opts:['Vay nợ','Đầu tư','Phá sản','Bán hàng'], ans:1 },
-    { q:'Đâu là nguồn lực giúp xã hội phát triển?', opts:['Lãng phí','Tri thức & Lao động','Nợ xấu','Ô nhiễm'], ans:1 },
-    { q:'Đơn vị tiền tệ chính thức của Việt Nam là gì?', opts:['USD','JPY','VND','EUR'], ans:2 }
+    { q:'Lãi suất đơn tính dựa trên yếu tố nào?', opts:['Vốn gốc','Chi phí','Số bạn bè','Thời tiết'], ans:0 },
+    { q:'Tiếng Anh: "Investment" là gì?', opts:['Vay nợ','Đầu tư','Phá sản','Bán hàng'], ans:1 },
+    { q:'Đơn vị tiền tệ chính thức của VN?', opts:['USD','JPY','VND','EUR'], ans:2 }
   ],
   high: [
-    { q:'Lạm phát tăng cao thường làm điều gì xảy ra?', opts:['Sức mua tiền tệ giảm','Tiền có giá hơn','Mọi hàng hóa miễn phí','Không đổi'], ans:0 },
-    { q:'Đa dạng hóa danh mục đầu tư nhằm mục đích gì?', opts:['Tăng tối đa rủi ro','Giảm thiểu rủi ro','Trốn thuế','Khóa tài khoản'], ans:1 },
-    { q:'Tiếng Anh: "Revenue" là khái niệm nào?', opts:['Lợi nhuận ròng','Doanh thu','Chi phí','Thuế'], ans:1 },
-    { q:'Thuế TNCN là loại thuế đánh vào đối tượng nào?', opts:['Thu nhập cá nhân','Tiền gửi miễn thuế','Học bổng','Không ai'], ans:0 },
-    { q:'Chỉ số GDP phản ánh điều gì của một quốc gia?', opts:['Dân số','Tổng sản phẩm quốc nội','Số trường học','Diện tích rừng'], ans:1 }
+    { q:'Lạm phát tăng cao làm gì?', opts:['Sức mua giảm','Tiền có giá hơn','Miễn phí','Không đổi'], ans:0 },
+    { q:'Đa dạng hóa danh mục nhằm gì?', opts:['Giảm rủi ro','Trốn thuế','Khóa tài khoản','Tăng nợ'], ans:0 },
+    { q:'Revenue là gì?', opts:['Lợi nhuận','Doanh thu','Chi phí','Thuế'], ans:1 },
+    { q:'Thuế TNCN đánh vào đâu?', opts:['Thu nhập cá nhân','Tiền gửi','Học bổng','Không ai'], ans:0 },
+    { q:'GDP phản ánh gì?', opts:['Dân số','Tổng sản phẩm quốc nội','Trường học','Rừng'], ans:1 }
   ],
   uni: [
-    { q:'Nguyên tắc vàng trong quản trị dòng tiền doanh nghiệp là gì?', opts:['Chi vượt thu liên tục','Đảm bảo thanh khoản dương','Không cần dự phòng','Vay nóng mọi lúc'], ans:1 },
-    { q:'Trong phân tích tài chính, ROI đo lường điều gì?', opts:['Tỷ suất hoàn vốn đầu tư','Số nhân viên','Giá thuê nhà','Tiền điện'], ans:0 },
-    { q:'Khi doanh nghiệp muốn mở rộng bền vững cần ưu tiên?', opts:['Quản trị rủi ro & R&D','Cắt hết nhân sự','Bỏ qua khách hàng','Tăng nợ xấu'], ans:0 },
-    { q:'Tỷ lệ nợ trên vốn chủ sở hữu quá cao cảnh báo điều gì?', opts:['Rủi ro tài chính lớn','An toàn tuyệt đối','Lãi tự động tăng','Không bị ảnh hưởng'], ans:0 },
-    { q:'Đạo đức nghề nghiệp giúp CEO/Nhân viên đạt được gì?', opts:['Uy tín và niềm tin dài hạn','Bị phạt','Mất khách hàng','Giảm lương'], ans:0 }
+    { q:'Nguyên tắc quản trị dòng tiền?', opts:['Chi vượt thu','Thanh khoản dương','Không dự phòng','Vay nóng'], ans:1 },
+    { q:'ROI đo lường điều gì?', opts:['Tỷ suất hoàn vốn','Nhân sự','Giá nhà','Tiền điện'], ans:0 },
+    { q:'Mở rộng bền vững cần ưu tiên?', opts:['Rủi ro & R&D','Cắt nhân sự','Bỏ khách','Nợ xấu'], ans:0 },
+    { q:'Nợ/Vốn chủ quá cao cảnh báo gì?', opts:['Rủi ro tài chính','An toàn','Tăng lãi','Không đổi'], ans:0 },
+    { q:'Đạo đức nghề nghiệp giúp gì?', opts:['Uy tín dài hạn','Bị phạt','Mất khách','Giảm lương'], ans:0 }
   ]
 };
 
 const ADVANCED_PROGRAMS = [
-  { id:'mba', name:'Thạc sĩ Quản trị Kinh doanh (MBA)', fee:500000000, durationSec:20, req:'UNI', icon:'🎓', prestige:25 },
-  { id:'cfa', name:'Chứng chỉ Phân tích Tài chính (CFA)', fee:300000000, durationSec:18, req:'UNI', icon:'📊', prestige:20 },
-  { id:'phd', name:'Tiến sĩ Kinh tế & Tài chính (PhD)', fee:1200000000, durationSec:25, req:'MBA', icon:'🏛️', prestige:40 },
-  { id:'skill', name:'Chứng chỉ Kỹ năng Văn phòng & AI', fee:15000000, durationSec:10, req:'HS12', icon:'⚡', prestige:5 }
+  { id:'mba', name:'Thạc sĩ MBA', fee:500000000, req:'UNI', icon:'🎓', prestige:25 },
+  { id:'cfa', name:'Chứng chỉ CFA', fee:300000000, req:'UNI', icon:'📊', prestige:20 },
+  { id:'phd', name:'Tiến sĩ (PhD)', fee:1200000000, req:'MBA', icon:'🏛️', prestige:40 },
+  { id:'skill', name:'Chứng chỉ Kỹ năng & AI', fee:15000000, req:'HS12', icon:'⚡', prestige:5 }
 ];
 
-/* DANH SÁCH VIỆC LÀM — ĐỐI CHIẾU BẰNG CẤP RÕ RÀNG */
 const JOBS = [
-  { id:'j1', title:'Nhân viên Bán hàng / Thu ngân', pay:4500000, exp:10, reqDegree:'HS12', reqLabel:'Bằng THPT (Hết Lớp 12)', group:'Phổ thông (Không cần ĐH)' },
-  { id:'j2', title:'Nhân viên Giao hàng / Logistics', pay:5500000, exp:12, reqDegree:'HS12', reqLabel:'Bằng THPT (Hết Lớp 12)', group:'Phổ thông (Không cần ĐH)' },
-  { id:'j3', title:'Lễ tân / Chăm sóc Khách hàng', pay:6500000, exp:14, reqDegree:'HS12', reqLabel:'Bằng THPT (Hết Lớp 12)', group:'Phổ thông (Không cần ĐH)' },
-  { id:'j4', title:'Chuyên viên Văn phòng (Cần Kỹ năng)', pay:9000000, exp:18, reqDegree:'skill', reqLabel:'Chứng chỉ Kỹ năng Văn phòng & AI', group:'Chứng chỉ nghề' },
-  { id:'j5', title:'Chuyên viên Tài chính - Ngân hàng', pay:22000000, exp:30, reqDegree:'UNI', reqMajor:'finance', reqLabel:'Bằng Cử nhân Đại học (Ưu tiên Tài chính)', group:'Từ Đại học trở lên' },
-  { id:'j6', title:'Kỹ sư Phần mềm / Lập trình viên', pay:28000000, exp:35, reqDegree:'UNI', reqMajor:'it', reqLabel:'Bằng Cử nhân Đại học (Ưu tiên CNTT)', group:'Từ Đại học trở lên' },
-  { id:'j7', title:'Luật sư Doanh nghiệp', pay:32000000, exp:40, reqDegree:'UNI', reqMajor:'law', reqLabel:'Bằng Cử nhân Đại học (Ưu tiên Luật)', group:'Từ Đại học trở lên' },
-  { id:'j8', title:'Bác sĩ Chuyên khoa', pay:38000000, exp:45, reqDegree:'UNI', reqMajor:'medicine', reqLabel:'Bằng Cử nhân Đại học (Ưu tiên Y khoa)', group:'Từ Đại học trở lên' },
-  { id:'j9', title:'Chuyên gia Phân tích Quỹ (CFA)', pay:65000000, exp:60, reqDegree:'cfa', reqLabel:'Chứng chỉ CFA', group:'Sau Đại học' },
-  { id:'j10', title:'Giám đốc Điều hành (COO)', pay:110000000, exp:90, reqDegree:'MBA', reqLabel:'Bằng Thạc sĩ MBA', group:'Sau Đại học' },
-  { id:'j11', title:'Cố vấn Kinh tế Cấp cao', pay:180000000, exp:120, reqDegree:'PhD', reqLabel:'Bằng Tiến sĩ (PhD)', group:'Sau Đại học' }
+  { id:'j1', title:'Nhân viên Bán hàng / Thu ngân', pay:4500000, exp:10, reqDegree:'HS12', reqLabel:'Bằng THPT (Lớp 12)', group:'Phổ thông' },
+  { id:'j2', title:'Nhân viên Giao hàng', pay:5500000, exp:12, reqDegree:'HS12', reqLabel:'Bằng THPT (Lớp 12)', group:'Phổ thông' },
+  { id:'j3', title:'Chuyên viên Văn phòng', pay:9000000, exp:18, reqDegree:'skill', reqLabel:'Chứng chỉ Kỹ năng & AI', group:'Chứng chỉ' },
+  { id:'j4', title:'Chuyên viên Tài chính', pay:22000000, exp:30, reqDegree:'UNI', reqMajor:'finance', reqLabel:'Bằng Cử nhân ĐH', group:'Đại học+' },
+  { id:'j5', title:'Kỹ sư Phần mềm', pay:28000000, exp:35, reqDegree:'UNI', reqMajor:'it', reqLabel:'Bằng Cử nhân ĐH', group:'Đại học+' },
+  { id:'j6', title:'Giám đốc Điều hành (COO)', pay:110000000, exp:90, reqDegree:'MBA', reqLabel:'Bằng Thạc sĩ MBA', group:'Sau ĐH' },
+  { id:'j7', title:'Cố vấn Kinh tế (PhD)', pay:180000000, exp:120, reqDegree:'PhD', reqLabel:'Bằng Tiến sĩ PhD', group:'Sau ĐH' }
+];
+
+const INIT_MARKET = [
+  { code:'VNINDEX', name:'Chỉ số VN-Index', cat:'stock', price:1280000, base:1280000, mult:1, history:[] },
+  { code:'FPT', name:'FPT Corp', cat:'stock', price:135000, base:135000, mult:1, history:[] },
+  { code:'VIC', name:'Vingroup', cat:'stock', price:48000, base:48000, mult:1, history:[] },
+  { code:'BTC', name:'Bitcoin (USD→₫)', cat:'crypto', price:2350000000, base:2350000000, mult:1, history:[] },
+  { code:'ETH', name:'Ethereum (USD→₫)', cat:'crypto', price:88000000, base:88000000, mult:1, history:[] },
+  { code:'GOLD', name:'Vàng SJC / Lượng', cat:'gold', price:86000000, base:86000000, mult:1, history:[] }
+];
+
+const INIT_P2P_LISTINGS = [
+  { id:'p2p_1', seller:'Sàn BĐS Quốc Gia', title:'Căn hộ Vinhomes Smart 2PN', city:'Hà Nội', country:'VN', type:'Căn hộ', price:3400000000, area:68 },
+  { id:'p2p_2', seller:'Sàn BĐS Quốc Gia', title:'Biệt thự Thảo Điền Ven Sông', city:'TP.HCM', country:'VN', type:'Biệt thự', price:28500000000, area:320 },
+  { id:'p2p_3', seller:'Global Estates', title:'Penthouse Manhattan View', city:'New York', country:'US', type:'Căn hộ', price:62000000000, area:240 }
 ];
 
 /* =========================================================
-   STATE & STORAGE
+   STATE & STORAGE (Tách biệt khóa v6.2, giữ nguyên dữ liệu cũ)
 ========================================================= */
-const STORAGE_KEY = 'dctc_v61_light_state';
+const STORAGE_KEY = 'dctc_v62_light_full_state';
 let state = {
   user: null,
   view: 'home',
   shortCash: true,
-  eduTab: 'k12', // k12 | uni | adv
-  studyTimer: null, // { type:'k12'|'uni'|'adv', label, endAt, totalSec, meta }
+  eduTab: 'k12',
+  mktSel: 'BTC',
+  mktTab: 'trade',
+  bankTab: 'account',
+  estateTab: 'p2p',
+  adminTab: 'overview',
+  studyTimer: null,
   lessonDone: false,
   practiceDone: false,
-  quizState: null
+  quizState: null,
+  world: {
+    banner: '',
+    usdVnd: 25400,
+    liveApiStatus: 'Tham chiếu',
+    market: JSON.parse(JSON.stringify(INIT_MARKET)),
+    positions: [], // { id, code, side, qty, entryPrice, margin, vnd }
+    p2p: JSON.parse(JSON.stringify(INIT_P2P_LISTINGS)),
+    worldChat: [
+      { sender:'Hệ thống', text:'Chào mừng đến Đế Chế Tài Chính v6.2 PRO (Nền sáng).' }
+    ]
+  }
 };
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw);
-      state.user = parsed.user || null;
-      state.shortCash = parsed.shortCash !== false;
-      state.lessonDone = !!parsed.lessonDone;
-      state.practiceDone = !!parsed.practiceDone;
+      const p = JSON.parse(raw);
+      if (p.user) state.user = p.user;
+      if (typeof p.shortCash === 'boolean') state.shortCash = p.shortCash;
+      state.lessonDone = !!p.lessonDone;
+      state.practiceDone = !!p.practiceDone;
+      if (p.world) state.world = { ...state.world, ...p.world };
     }
   } catch(e) {}
+  state.world.market.forEach(m => {
+    if (!Array.isArray(m.history) || m.history.length < 10) {
+      m.history = Array.from({length: 30}, (_, i) => m.base * (1 + Math.sin(i * 0.35) * 0.015));
+    }
+  });
 }
 
 function saveState() {
@@ -469,15 +483,13 @@ function saveState() {
       user: state.user,
       shortCash: state.shortCash,
       lessonDone: state.lessonDone,
-      practiceDone: state.practiceDone
+      practiceDone: state.practiceDone,
+      world: state.world
     }));
   } catch(e) {}
 }
 
-function getCountry(code) {
-  return COUNTRIES.find(c => c.code === code) || COUNTRIES[0];
-}
-
+function getCountry(code) { return COUNTRIES.find(c => c.code === code) || COUNTRIES[0]; }
 function fmtMoney(n, short = state.shortCash) {
   n = Math.round(Number(n) || 0);
   if (!short) return n.toLocaleString('vi-VN') + ' ₫';
@@ -486,7 +498,6 @@ function fmtMoney(n, short = state.shortCash) {
   if (Math.abs(n) >= 1e3) return Math.round(n / 1e3) + 'K ₫';
   return n + ' ₫';
 }
-
 function toast(msg, type = '') {
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -494,29 +505,12 @@ function toast(msg, type = '') {
   clearTimeout(window.__t);
   window.__t = setTimeout(() => el.classList.remove('show'), 2600);
 }
-
-function toggleCashShort() {
-  state.shortCash = !state.shortCash;
-  saveState();
-  updateHeader();
-  renderView();
-}
-
-function hasDegree(code) {
-  if (!state.user) return false;
-  return state.user.degrees.some(d => d.code === code);
-}
-
+function hasDegree(code) { return !!(state.user && state.user.degrees.some(d => d.code === code)); }
 function awardDegree(code, title, school, majorName, rank, isSchool) {
   if (hasDegree(code)) return;
-  const d = {
-    code, title, school, majorName: majorName || '',
-    rank: rank || 'Khá', isSchool: !!isSchool,
-    issuedAt: new Date().toLocaleDateString('vi-VN')
-  };
-  state.user.degrees.push(d);
+  state.user.degrees.push({ code, title, school, majorName: majorName || '', rank: rank || 'Khá', isSchool: !!isSchool, issuedAt: new Date().toLocaleDateString('vi-VN') });
   saveState();
-  toast('🎉 Chúc mừng! Đã cấp ' + title, 'ok');
+  toast('🎉 Đã cấp ' + title, 'ok');
 }
 
 /* =========================================================
@@ -525,34 +519,34 @@ function awardDegree(code, title, school, majorName, rank, isSchool) {
 function populateCountries() {
   const sel = document.getElementById('regCountry');
   if (!sel) return;
-  sel.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c.flag} ${c.name} (Thuế TNCN ${c.tax}%)</option>`).join('');
+  sel.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c.flag} ${c.name} (Thuế ${c.tax}%)</option>`).join('');
 }
 
 function registerUser() {
   const name = (document.getElementById('regName').value || '').trim() || 'CEO Khởi Nghiệp';
   const country = document.getElementById('regCountry').value || 'VN';
+  const role = document.getElementById('regRole').value || 'user';
   state.user = {
-    name, country,
+    name, country, role,
     cash: 500000000,
-    hp: 100,
-    prestige: 0,
-    exp: 0,
-    grade: 1,        // 1..12, 13 = đã tốt nghiệp THPT
-    k12Done: false,
-    uniDone: false,
-    uniSchool: '',
-    uniMajor: '',
-    uniMajorId: '',
-    degrees: [],
-    currentJob: null,
-    role: 'user',
-    history: []
+    bankBalance: 0,
+    bankLoan: 0,
+    electricBill: 0, // tối đa 500.000.000 ₫ -> xiết nợ & cắt dịch vụ
+    serviceCut: false,
+    hp: 100, prestige: 0, exp: 0,
+    grade: 1, k12Done: false, uniDone: false,
+    uniSchool: '', uniMajor: '', uniMajorId: '',
+    degrees: [], currentJob: null,
+    jail: { imprisoned: false, releaseAt: 0, reason: '', bailFee: 50000000, recordCount: 0 },
+    properties: [
+      { id:'land_1', title:'Đất nền ven đô (120m²)', city:'Hà Nội', country:'VN', type:'Đất nền', value:1800000000, area:120, builtApt: false }
+    ]
   };
   state.lessonDone = false;
   state.practiceDone = false;
   saveState();
   bootApp();
-  toast('Chào mừng ' + name + '! Đã tặng 500.000.000 ₫ khởi nghiệp', 'ok');
+  toast('Chào mừng ' + name + '! Nhận 500.000.000 ₫', 'ok');
 }
 
 function bootApp() {
@@ -564,32 +558,44 @@ function bootApp() {
   }
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appShell').classList.remove('hidden');
+  syncBanner();
   updateHeader();
   renderDrawer();
   renderView();
 }
 
-function updateHeader() {
-  if (!state.user) return;
-  const c = getCountry(state.user.country);
-  const titles = {
-    home:'Trang chủ', edu:'Học tập & Đào tạo', degrees:'Bằng cấp & Học vị',
-    corp:'Việc làm & Công ty', bank:'Ngân hàng', market:'Thị trường',
-    estate:'Nhà đất & BĐS', world:'Quốc gia & Trường học', topup:'Nạp tiền', profile:'Hồ sơ CEO'
-  };
-  document.getElementById('hdrTitle').textContent = titles[state.view] || 'Đế Chế Tài Chính';
-  const now = new Date();
-  const timeStr = now.toTimeString().slice(0, 5);
-  document.getElementById('hdrSub').textContent = `${c.flag} ${c.name} • ${timeStr} • HP ${state.user.hp}%`;
-  document.getElementById('hdrCash').textContent = fmtMoney(state.user.cash);
-  document.getElementById('drawerUser').textContent = `${state.user.name} • ${state.user.degrees.length} bằng cấp`;
+function syncBanner() {
+  const b = document.getElementById('serverBanner');
+  if (state.world.banner) {
+    b.textContent = '📢 ' + state.world.banner;
+    b.classList.remove('hidden');
+  } else {
+    b.classList.add('hidden');
+  }
 }
 
+function updateHeader() {
+  if (!state.user) return;
+  const u = state.user;
+  const c = getCountry(u.country);
+  const titles = {
+    home:'Trang chủ', edu:'Học tập', degrees:'Bằng cấp', corp:'Việc làm & Công ty',
+    market:'Thị trường Live', bank:'Ngân hàng & Hóa đơn', estate:'Nhà đất & BĐS P2P',
+    jail:'Trại Giam', world:'Quốc gia', topup:'Nạp SePay', profile:'Hồ sơ CEO', admin:'Admin Portal'
+  };
+  document.getElementById('hdrTitle').textContent = titles[state.view] || 'Đế Chế Tài Chính';
+  const nowStr = new Date().toTimeString().slice(0, 5);
+  const jailTag = isJailed() ? ' • ⛓️ ĐANG THỤ ÁN' : '';
+  document.getElementById('hdrSub').textContent = `${c.flag} ${c.name} • ${nowStr} • HP ${u.hp}%${jailTag}`;
+  document.getElementById('hdrCash').textContent = fmtMoney(u.cash);
+  document.getElementById('drawerUser').textContent = `${u.name} (${u.role === 'admin' ? 'Admin' : 'CEO'})`;
+}
+
+function toggleCashShort() { state.shortCash = !state.shortCash; saveState(); updateHeader(); renderView(); }
 function toggleDrawer(open) {
   document.getElementById('drawer').classList.toggle('open', open);
   document.getElementById('drawerBackdrop').classList.toggle('open', open);
 }
-
 function goView(v) {
   state.view = v;
   toggleDrawer(false);
@@ -600,39 +606,162 @@ function goView(v) {
 }
 
 function renderDrawer() {
-  if (!state.user) return;
+  const u = state.user;
   const groups = [
     { label:'Tài sản & Đời sống', items:[
       { id:'home', icon:'🏠', label:'Trang chủ' },
-      { id:'edu', icon:'🎓', label:'Học tập & Thi cử', badge: state.user.k12Done ? (state.user.uniDone ? 'Cử nhân+' : 'Mở ĐH') : `Lớp ${state.user.grade}` },
-      { id:'degrees', icon:'📜', label:'Bằng cấp & Học vị', badge: state.user.degrees.length },
+      { id:'edu', icon:'🎓', label:'Học tập & Thi cử', badge: u.k12Done ? (u.uniDone ? 'ĐH+' : 'Mở ĐH') : `Lớp ${u.grade}` },
+      { id:'degrees', icon:'📜', label:'Bằng cấp & Học vị', badge: u.degrees.length },
       { id:'corp', icon:'💼', label:'Việc làm & Công ty' },
-      { id:'bank', icon:'🏦', label:'Ngân hàng & Hóa đơn' },
-      { id:'market', icon:'📈', label:'Thị trường' },
-      { id:'estate', icon:'🏙️', label:'Nhà đất & BĐS' },
+      { id:'market', icon:'📈', label:'Thị trường Live', badge: state.world.positions.length || 'LIVE' },
+      { id:'bank', icon:'🏦', label:'Ngân hàng & Hóa đơn', badge: u.electricBill > 0 ? fmtMoney(u.electricBill) : '' },
+      { id:'estate', icon:'🏙️', label:'Nhà đất & BĐS P2P', badge: state.world.p2p.length },
+      { id:'jail', icon:'⛓️', label:'Trại Giam', badge: isJailed() ? 'Án' : 'Sạch' },
       { id:'topup', icon:'💳', label:'Nạp SePay' }
     ]},
-    { label:'Cộng đồng & Thế giới', items:[
-      { id:'world', icon:'🌍', label:'Đổi quốc gia & Du lịch' }
-    ]},
-    { label:'Hệ thống', items:[
-      { id:'profile', icon:'👤', label:'Hồ sơ CEO' }
+    { label:'Thế giới & Hệ thống', items:[
+      { id:'world', icon:'🌍', label:'Đổi quốc gia' },
+      { id:'profile', icon:'👤', label:'Hồ sơ CEO' },
+      ...(u.role === 'admin' ? [{ id:'admin', icon:'🛡️', label:'Admin Portal', badge:'ADMIN' }] : [])
     ]}
   ];
   document.getElementById('drawerNav').innerHTML = groups.map(g => `
     <div class="nav-group-label">${g.label}</div>
     ${g.items.map(it => `
       <button class="nav-item ${state.view === it.id ? 'active' : ''}" onclick="goView('${it.id}')">
-        <span>${it.icon}</span>
-        <span>${it.label}</span>
-        ${it.badge !== undefined ? `<span class="nav-badge">${it.badge}</span>` : ''}
+        <span>${it.icon}</span><span>${it.label}</span>
+        ${it.badge ? `<span class="nav-badge">${it.badge}</span>` : ''}
       </button>
     `).join('')}
   `).join('');
 }
 
 /* =========================================================
-   RENDER VIEWS
+   LIVE MARKET ENGINE & MARGIN LIQUIDATION
+========================================================= */
+async function fetchLivePrices() {
+  try {
+    const fxRes = await fetch('https://open.er-api.com/v6/latest/USD', { signal: AbortSignal.timeout(4000) });
+    if (fxRes.ok) {
+      const fx = await fxRes.json();
+      if (fx && fx.rates && fx.rates.VND) state.world.usdVnd = Number(fx.rates.VND) || state.world.usdVnd;
+    }
+    const cgRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd', { signal: AbortSignal.timeout(4000) });
+    if (cgRes.ok) {
+      const cg = await cgRes.json();
+      const btc = state.world.market.find(m => m.code === 'BTC');
+      const eth = state.world.market.find(m => m.code === 'ETH');
+      if (btc && cg.bitcoin?.usd) btc.base = Math.round(cg.bitcoin.usd * state.world.usdVnd);
+      if (eth && cg.ethereum?.usd) eth.base = Math.round(cg.ethereum.usd * state.world.usdVnd);
+      state.world.liveApiStatus = 'Live API';
+    }
+  } catch (e) {
+    state.world.liveApiStatus = 'Fallback';
+  }
+}
+
+function tickMarket() {
+  const t = Date.now() / 1000;
+  state.world.market.forEach((m, idx) => {
+    const wave = Math.sin(t * 0.25 + idx * 1.4) * 0.012 + Math.cos(t * 0.08 + idx) * 0.008;
+    const target = m.base * (m.mult || 1) * (1 + wave);
+    m.price = Math.max(100, Math.round(m.price * 0.65 + target * 0.35));
+    m.history.push(m.price);
+    if (m.history.length > 40) m.history.shift();
+  });
+  checkMarginLiquidations();
+  if (state.view === 'market' && state.mktTab === 'trade') drawMarketChart();
+}
+
+function checkMarginLiquidations() {
+  if (!state.user || !state.world.positions.length) return;
+  const remaining = [];
+  let liquidated = 0;
+  state.world.positions.forEach(p => {
+    const m = state.world.market.find(x => x.code === p.code);
+    if (!m) return;
+    const ratio = (m.price - p.entryPrice) / p.entryPrice;
+    const pnl = p.vnd * ratio * (p.margin || 1);
+    if (pnl <= -p.vnd * 0.85) {
+      liquidated++;
+    } else {
+      remaining.push(p);
+    }
+  });
+  if (liquidated > 0) {
+    state.world.positions = remaining;
+    saveState();
+    toast(`⚠️ ${liquidated} lệnh Margin bị thanh lý do cháy ký quỹ!`, 'err');
+  }
+}
+
+function drawMarketChart() {
+  const canvas = document.getElementById('mktCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const m = state.world.market.find(x => x.code === state.mktSel) || state.world.market[0];
+  const hist = m.history || [m.price];
+  const min = Math.min(...hist) * 0.995;
+  const max = Math.max(...hist) * 1.005;
+  const span = Math.max(1, max - min);
+  const w = rect.width, h = rect.height;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 3; i++) {
+    const y = 16 + (h - 32) * (i / 3);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+
+  const isUp = hist[hist.length - 1] >= hist[0];
+  ctx.strokeStyle = isUp ? '#059669' : '#DC2626';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  hist.forEach((val, i) => {
+    const x = (i / Math.max(1, hist.length - 1)) * (w - 20) + 10;
+    const y = h - 18 - ((val - min) / span) * (h - 36);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+
+function isJailed() {
+  const j = state.user?.jail;
+  if (!j || !j.imprisoned) return false;
+  if (Date.now() >= j.releaseAt) {
+    j.imprisoned = false; j.reason = ''; saveState();
+    return false;
+  }
+  return true;
+}
+
+function sendToJail(reason, minutes = 10) {
+  const u = state.user;
+  u.jail.imprisoned = true;
+  u.jail.reason = reason;
+  u.jail.releaseAt = Date.now() + minutes * 60000;
+  u.jail.recordCount = (u.jail.recordCount || 0) + 1;
+  saveState();
+  updateHeader();
+  toast(`⛓️ Bị đưa vào Trại Giam: ${reason}`, 'err');
+}
+
+function guardServiceCut() {
+  if (state.user.serviceCut) {
+    toast('⚡ Dịch vụ đang bị cắt do hóa đơn điện chạm mốc 500 Tr ₫. Hãy thanh toán tại Ngân hàng!', 'err');
+    return true;
+  }
+  return false;
+}
+
+/* =========================================================
+   VIEWS
 ========================================================= */
 function renderView() {
   const el = document.getElementById('mainView');
@@ -642,12 +771,14 @@ function renderView() {
     case 'edu': return renderEdu(el);
     case 'degrees': return renderDegrees(el);
     case 'corp': return renderCorp(el);
-    case 'bank': return renderPlaceholder(el, '🏦 Ngân hàng & Hóa đơn', 'Quản lý tiết kiệm, hạn mức vay và theo dõi chi phí sinh hoạt theo quốc gia.');
-    case 'market': return renderPlaceholder(el, '📈 Thị trường Tài chính', 'Theo dõi tỷ giá ngoại tệ, chứng khoán và tiền mã hóa theo thời gian thực.');
-    case 'estate': return renderPlaceholder(el, '🏙️ Nhà đất & BĐS P2P', 'Mua bán quỹ đất nền, xây chung cư và giao dịch căn hộ theo quốc gia.');
+    case 'market': return renderMarket(el);
+    case 'bank': return renderBank(el);
+    case 'estate': return renderEstate(el);
+    case 'jail': return renderJail(el);
     case 'world': return renderWorld(el);
-    case 'topup': return renderPlaceholder(el, '💳 Nạp tiền SePay', 'Cổng nạp tiền tự động VietQR / SePay (kết nối khóa SePay của bạn để bật tự động).');
+    case 'topup': return renderTopup(el);
     case 'profile': return renderProfile(el);
+    case 'admin': return state.user.role === 'admin' ? renderAdmin(el) : renderHome(el);
     default: return renderHome(el);
   }
 }
@@ -655,254 +786,291 @@ function renderView() {
 function renderHome(el) {
   const u = state.user;
   const c = getCountry(u.country);
-  const statusEdu = u.uniDone
-    ? `Đã tốt nghiệp Đại học (${u.uniSchool})`
-    : (u.k12Done ? 'Đã tốt nghiệp THPT — Đủ điều kiện thi Đại học' : `Đang học Lớp ${u.grade}/12`);
-
   el.innerHTML = `
+    ${u.serviceCut ? `<div class="alert-danger"><b>⚡ CẢNH BÁO CẮT DỊCH VỤ:</b> Hóa đơn tiền điện đã chạm mốc 500 Tr ₫. <button class="btn btn-danger btn-sm" onclick="goView('bank')">Thanh toán ngay</button></div>` : ''}
+    ${isJailed() ? `<div class="alert-danger"><b>⛓️ ĐANG THỤ ÁN:</b> ${u.jail.reason}. <button class="btn btn-danger btn-sm" onclick="goView('jail')">Vào Trại Giam</button></div>` : ''}
     <div class="card">
       <div class="row-between" style="margin-bottom:10px;">
-        <div>
-          <div style="font-size:12px; color:var(--muted);">Xin chào, CEO</div>
-          <h2 style="font-size:20px; font-weight:900;">${u.name}</h2>
-        </div>
+        <div><div style="font-size:12px; color:var(--muted);">Xin chào, CEO</div><h2 style="font-size:20px; font-weight:900;">${u.name}</h2></div>
         <span class="badge b-blue">${c.flag} ${c.name}</span>
       </div>
       <div class="grid-3">
-        <div class="card-soft" style="margin:0;">
-          <div class="stat-label">Tiền mặt</div>
-          <div class="stat-val green" style="font-size:16px;">${fmtMoney(u.cash)}</div>
-        </div>
-        <div class="card-soft" style="margin:0;">
-          <div class="stat-label">Bằng cấp</div>
-          <div class="stat-val amber" style="font-size:16px;">${u.degrees.length} bằng</div>
-        </div>
-        <div class="card-soft" style="margin:0;">
-          <div class="stat-label">Uy tín / EXP</div>
-          <div class="stat-val blue" style="font-size:16px;">${u.prestige} / ${u.exp}</div>
-        </div>
+        <div class="card-soft" style="margin:0;"><div class="stat-label">Tiền mặt</div><div class="stat-val green" style="font-size:16px;">${fmtMoney(u.cash)}</div></div>
+        <div class="card-soft" style="margin:0;"><div class="stat-label">Ngân hàng</div><div class="stat-val blue" style="font-size:16px;">${fmtMoney(u.bankBalance)}</div></div>
+        <div class="card-soft" style="margin:0;"><div class="stat-label">Bằng cấp</div><div class="stat-val amber" style="font-size:16px;">${u.degrees.length} bằng</div></div>
       </div>
     </div>
-
     <div class="card">
-      <div class="row-between" style="margin-bottom:8px;">
-        <h3 style="font-size:15px; font-weight:800;">🎓 Lộ trình Học tập</h3>
-        <span class="badge ${u.k12Done ? 'b-green' : 'b-blue'}">${u.k12Done ? 'Hoàn thành K-12' : 'Lớp ' + u.grade + '/12'}</span>
-      </div>
-      <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">${statusEdu}</div>
-      <div class="progress-wrap" style="margin-bottom:12px;">
-        <div class="progress-bar" style="width:${Math.min(100, Math.round(((u.grade - 1) / 12) * 100))}%"></div>
-      </div>
+      <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">⚡ Truy cập nhanh</h3>
       <div class="grid-2">
-        <button class="btn btn-primary" onclick="goView('edu')">📚 Vào Học tập</button>
-        <button class="btn" onclick="goView('degrees')">📜 Xem Bằng cấp</button>
+        <button class="btn btn-primary" onclick="goView('edu')">🎓 Học tập (Lớp ${u.grade}/12)</button>
+        <button class="btn btn-emerald" onclick="goView('market')">📈 Thị trường Live</button>
+        <button class="btn" onclick="goView('bank')">🏦 Ngân hàng & Điện</button>
+        <button class="btn" onclick="goView('estate')">🏙️ BĐS P2P</button>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="row-between" style="margin-bottom:8px;">
-        <h3 style="font-size:15px; font-weight:800;">💼 Nghề nghiệp hiện tại</h3>
-      </div>
-      ${u.currentJob
-        ? `<div class="card-soft" style="margin-bottom:10px;">
-             <div style="font-weight:800;">${u.currentJob.title}</div>
-             <div style="font-size:12px; color:var(--emerald); font-weight:700;">Lương: ${fmtMoney(u.currentJob.pay)} / ca • Thuế TNCN ${c.tax}%</div>
-           </div>
-           <button class="btn btn-emerald btn-full" onclick="workShift()">⏱️ Làm 1 ca việc ngay</button>`
-        : `<div style="font-size:13px; color:var(--muted); margin-bottom:10px;">Bạn chưa nhận việc. Hãy hoàn thành Lớp 12 để xin việc phổ thông hoặc học Đại học+ để làm việc lương cao.</div>
-           <button class="btn btn-full" onclick="goView('corp')">🔍 Tìm & Ứng tuyển việc làm</button>`
-      }
     </div>
   `;
 }
 
-/* =========================================================
-   HỆ THỐNG HỌC TẬP (/edu) — LỚP 1→12, ĐẠI HỌC, SAU ĐẠI HỌC
-========================================================= */
-function getLevelKey(grade) {
-  if (grade <= 5) return 'primary';
-  if (grade <= 9) return 'middle';
-  return 'high';
+/* --- THỊ TRƯỜNG LIVE --- */
+function renderMarket(el) {
+  const m = state.world.market.find(x => x.code === state.mktSel) || state.world.market[0];
+  el.innerHTML = `
+    <div class="card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div><h3 class="h-title">📈 Thị trường Live & Margin</h3><div class="h-sub" style="margin:0;">Nguồn: <b>${state.world.liveApiStatus}</b> • USD/VND: ${state.world.usdVnd.toLocaleString('vi-VN')}</div></div>
+        <button class="btn btn-sm" onclick="fetchLivePrices().then(()=>{tickMarket();renderView();toast('Đã làm mới giá Live','ok');})">↻ Cập nhật</button>
+      </div>
+      <div class="tabs">
+        ${state.world.market.map(x => `<button class="tab ${x.code === m.code ? 'active' : ''}" onclick="state.mktSel='${x.code}';renderView()">${x.code} (${fmtMoney(x.price)})</button>`).join('')}
+      </div>
+      <canvas id="mktCanvas" class="chart"></canvas>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="field" style="margin:0;"><label>Số tiền (VNĐ)</label><input id="ordVnd" class="input" type="number" value="50000000" min="1000000" step="1000000"></div>
+        <div class="field" style="margin:0;"><label>Đòn bẩy Margin</label><select id="ordLev" class="select"><option value="1">x1 (Thường)</option><option value="2">x2 Margin</option><option value="5">x5 Margin (Rủi ro cao)</option></select></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <button class="btn btn-emerald" onclick="placeOrder('buy')">Mua / Long</button>
+        <button class="btn btn-danger" onclick="closeAllPositions()">Đóng lệnh & Chốt lời</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">Vị thế đang mở (${state.world.positions.length})</h3>
+      ${state.world.positions.length === 0
+        ? '<div class="h-sub" style="margin:0;">Chưa có lệnh mở.</div>'
+        : state.world.positions.map(p => {
+            const cur = state.world.market.find(x => x.code === p.code)?.price || p.entryPrice;
+            const pnl = Math.round(p.vnd * ((cur - p.entryPrice) / p.entryPrice) * (p.margin || 1));
+            return `<div class="card-soft row-between"><div><b>${p.code}</b> (x${p.margin}) • Vốn ${fmtMoney(p.vnd)}</div><span class="badge ${pnl >= 0 ? 'b-green' : 'b-red'}">${pnl >= 0 ? '+' : ''}${fmtMoney(pnl)}</span></div>`;
+          }).join('')
+      }
+    </div>
+  `;
+  drawMarketChart();
 }
 
-function getStudyDuration(grade) {
-  if (grade <= 5) return 10;  // 10 giây dễ thở
-  if (grade <= 9) return 14;  // 14 giây
-  return 18;                  // 18 giây
+function placeOrder() {
+  if (guardServiceCut() || isJailed()) return;
+  const vnd = Number(document.getElementById('ordVnd').value) || 0;
+  const lev = Number(document.getElementById('ordLev').value) || 1;
+  const m = state.world.market.find(x => x.code === state.mktSel) || state.world.market[0];
+  if (vnd < 1000000 || state.user.cash < vnd) return toast('Số dư tiền mặt không đủ!', 'err');
+  state.user.cash -= vnd;
+  state.world.positions.push({ id: 'pos_' + Date.now(), code: m.code, entryPrice: m.price, margin: lev, vnd });
+  saveState(); updateHeader(); toast(`Đã mở lệnh ${m.code} x${lev}`, 'ok'); renderView();
 }
+
+function closeAllPositions() {
+  if (!state.world.positions.length) return toast('Không có lệnh để đóng', 'err');
+  let totalReturn = 0;
+  state.world.positions.forEach(p => {
+    const cur = state.world.market.find(x => x.code === p.code)?.price || p.entryPrice;
+    const pnl = p.vnd * ((cur - p.entryPrice) / p.entryPrice) * (p.margin || 1);
+    totalReturn += Math.max(0, p.vnd + pnl);
+  });
+  state.user.cash += Math.round(totalReturn);
+  state.world.positions = [];
+  saveState(); updateHeader(); toast('Đã đóng toàn bộ lệnh: ' + fmtMoney(totalReturn), 'ok'); renderView();
+}
+
+/* --- NGÂN HÀNG & HÓA ĐƠN ĐIỆN THEO GIỜ --- */
+function renderBank(el) {
+  const u = state.user;
+  el.innerHTML = `
+    <div class="card">
+      <h3 class="h-title">🏦 Ngân hàng & Hóa đơn Điện theo giờ</h3>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="card-soft"><div class="stat-label">Số dư tiết kiệm</div><div class="stat-val blue">${fmtMoney(u.bankBalance)}</div></div>
+        <div class="card-soft"><div class="stat-label">Hóa đơn điện (Max 500 Tr)</div><div class="stat-val red">${fmtMoney(u.electricBill)}</div></div>
+      </div>
+      <div class="field"><label>Số tiền (VNĐ)</label><input id="bankAmt" class="input" type="number" value="100000000" step="10000000"></div>
+      <div class="grid-2">
+        <button class="btn btn-primary" onclick="bankMove('deposit')">Gửi vào Ngân hàng</button>
+        <button class="btn" onclick="bankMove('withdraw')">Rút về Tiền mặt</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-emerald btn-full" onclick="payElectricBill()">⚡ Thanh toán Hóa đơn điện (${fmtMoney(u.electricBill)})</button>
+      </div>
+    </div>
+  `;
+}
+
+function bankMove(dir) {
+  const amt = Number(document.getElementById('bankAmt').value) || 0;
+  const u = state.user;
+  if (amt <= 0) return toast('Số tiền không hợp lệ', 'err');
+  if (dir === 'deposit') {
+    if (u.cash < amt) return toast('Không đủ tiền mặt', 'err');
+    u.cash -= amt; u.bankBalance += amt;
+  } else {
+    if (u.bankBalance < amt) return toast('Không đủ số dư ngân hàng', 'err');
+    u.bankBalance -= amt; u.cash += amt;
+  }
+  saveState(); updateHeader(); toast('Giao dịch ngân hàng thành công', 'ok'); renderView();
+}
+
+function payElectricBill() {
+  const u = state.user;
+  if (u.electricBill <= 0) return toast('Không có hóa đơn điện nợ', 'ok');
+  if (u.cash < u.electricBill) return toast('Không đủ tiền mặt thanh toán', 'err');
+  u.cash -= u.electricBill;
+  u.electricBill = 0;
+  u.serviceCut = false;
+  saveState(); updateHeader(); toast('⚡ Đã thanh toán & mở lại toàn bộ dịch vụ!', 'ok'); renderView();
+}
+
+/* --- BĐS P2P --- */
+function renderEstate(el) {
+  const u = state.user;
+  el.innerHTML = `
+    <div class="card">
+      <h3 class="h-title">🏙️ Sàn Bất động sản P2P</h3>
+      <div class="h-sub" style="margin:0;">Mua bán căn hộ/biệt thự và quản lý quỹ đất của bạn.</div>
+    </div>
+    ${state.world.p2p.map(item => `
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <div style="font-weight:800;">${item.title}</div>
+            <div style="font-size:12px; color:var(--muted);">${item.city} (${item.country}) • ${item.area}m² • Giá: <b>${fmtMoney(item.price)}</b></div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="buyP2P('${item.id}')">Mua</button>
+        </div>
+      </div>
+    `).join('')}
+    <div class="card">
+      <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">Tài sản BĐS đang sở hữu (${u.properties.length})</h3>
+      ${u.properties.map(p => `<div class="card-soft row-between"><div><b>${p.title}</b> • ${fmtMoney(p.value)}</div><button class="btn btn-sm" onclick="listP2P('${p.id}')">Đăng bán P2P</button></div>`).join('')}
+    </div>
+  `;
+}
+
+function buyP2P(id) {
+  if (guardServiceCut() || isJailed()) return;
+  const idx = state.world.p2p.findIndex(x => x.id === id);
+  if (idx < 0) return;
+  const item = state.world.p2p[idx];
+  const tax = Math.round(item.price * (getCountry(item.country).propTax / 100));
+  const total = item.price + tax;
+  if (state.user.cash < total) return toast(`Cần ${fmtMoney(total)} (gồm thuế BĐS)`, 'err');
+  state.user.cash -= total;
+  state.user.properties.push({ id: 'prop_' + Date.now(), title: item.title, city: item.city, country: item.country, type: item.type, value: item.price, area: item.area });
+  state.world.p2p.splice(idx, 1);
+  saveState(); updateHeader(); toast('🏠 Đã mua BĐS thành công!', 'ok'); renderView();
+}
+
+function listP2P(propId) {
+  const idx = state.user.properties.findIndex(x => x.id === propId);
+  if (idx < 0) return;
+  const p = state.user.properties[idx];
+  state.world.p2p.unshift({ id: 'p2p_' + Date.now(), seller: state.user.name, title: p.title, city: p.city, country: p.country, type: p.type, price: p.value, area: p.area });
+  state.user.properties.splice(idx, 1);
+  saveState(); toast('Đã đăng bán lên Sàn P2P', 'ok'); renderView();
+}
+
+/* --- TRẠI GIAM --- */
+function renderJail(el) {
+  const u = state.user;
+  const jailed = isJailed();
+  const remMin = jailed ? Math.max(1, Math.ceil((u.jail.releaseAt - Date.now()) / 60000)) : 0;
+  el.innerHTML = `
+    <div class="card">
+      <h3 class="h-title">⛓️ Trại Giam Quốc Gia</h3>
+      <div class="h-sub">${jailed ? `Đang thụ án: <b>${u.jail.reason}</b> (còn ~${remMin} phút)` : 'Hồ sơ sạch — Bạn đang tự do.'}</div>
+      <div class="grid-2">
+        <button class="btn btn-amber" ${jailed ? '' : 'disabled'} onclick="bailOut()">🔓 Nộp bảo lãnh (${fmtMoney(u.jail.bailFee)})</button>
+        <button class="btn btn-danger" onclick="wipeRecord()">🧹 Xóa án & tiền án (1 Tỷ ₫, +30 Uy tín)</button>
+      </div>
+    </div>
+  `;
+}
+
+function bailOut() {
+  const u = state.user;
+  if (u.cash < u.jail.bailFee) return toast('Không đủ tiền bảo lãnh', 'err');
+  u.cash -= u.jail.bailFee;
+  u.jail.imprisoned = false; u.jail.reason = '';
+  saveState(); updateHeader(); toast('🔓 Đã bảo lãnh ra tù!', 'ok'); renderView();
+}
+
+function wipeRecord() {
+  const u = state.user;
+  const cost = 1000000000;
+  if (u.cash < cost) return toast('Cần 1 Tỷ ₫ để xóa án & tiền án', 'err');
+  u.cash -= cost;
+  u.jail.imprisoned = false; u.jail.reason = ''; u.jail.recordCount = 0;
+  u.prestige += 30;
+  saveState(); updateHeader(); toast('🧹 Đã xóa sạch án tù & tiền án (+30 Uy tín)', 'ok'); renderView();
+}
+
+/* --- ADMIN PORTAL --- */
+function renderAdmin(el) {
+  el.innerHTML = `
+    <div class="card">
+      <h3 class="h-title">🛡️ Admin Portal</h3>
+      <div class="field"><label>Banner thông báo toàn server</label><input id="admBannerIn" class="input" value="${state.world.banner || ''}"></div>
+      <button class="btn btn-primary" onclick="admSaveBanner()">Phát Banner</button>
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="btn btn-emerald" onclick="admGrantCash(1000000000)">+1 Tỷ ₫ cho CEO</button>
+        <button class="btn btn-danger" onclick="sendToJail('Admin kiểm tra', 5)">Đưa CEO vào Trại Giam</button>
+      </div>
+    </div>
+  `;
+}
+
+function admSaveBanner() { state.world.banner = document.getElementById('admBannerIn').value.trim(); saveState(); syncBanner(); toast('Đã cập nhật Banner', 'ok'); }
+function admGrantCash(amt) { state.user.cash += amt; saveState(); updateHeader(); toast('Đã cộng ' + fmtMoney(amt), 'ok'); renderView(); }
+
+/* --- HỌC TẬP, BẰNG CẤP, VIỆC LÀM, QUỐC GIA, NẠP, HỒ SƠ --- */
+function getLevelKey(g) { return g <= 5 ? 'primary' : (g <= 9 ? 'middle' : 'high'); }
+function getStudyDuration(g) { return g <= 5 ? 10 : (g <= 9 ? 14 : 18); }
 
 function renderEdu(el) {
-  const u = state.user;
-  const c = getCountry(u.country);
+  const u = state.user, c = getCountry(u.country);
   el.innerHTML = `
     <div class="tabs">
-      <button class="tab ${state.eduTab === 'k12' ? 'active' : ''}" onclick="state.eduTab='k12';renderView()">🏫 Phổ thông (Lớp 1–12)</button>
-      <button class="tab ${state.eduTab === 'uni' ? 'active' : ''}" onclick="state.eduTab='uni';renderView()">🎓 Thi & Chọn Đại học</button>
-      <button class="tab ${state.eduTab === 'adv' ? 'active' : ''}" onclick="state.eduTab='adv';renderView()">🏛️ Sau Đại học & Chứng chỉ</button>
+      <button class="tab ${state.eduTab === 'k12' ? 'active' : ''}" onclick="state.eduTab='k12';renderView()">🏫 Lớp 1–12</button>
+      <button class="tab ${state.eduTab === 'uni' ? 'active' : ''}" onclick="state.eduTab='uni';renderView()">🎓 Đại học</button>
+      <button class="tab ${state.eduTab === 'adv' ? 'active' : ''}" onclick="state.eduTab='adv';renderView()">🏛️ Sau ĐH</button>
     </div>
     <div id="eduBody"></div>
   `;
   const body = document.getElementById('eduBody');
-
   if (state.eduTab === 'k12') {
     if (u.k12Done) {
-      body.innerHTML = `
-        <div class="card">
-          <div style="font-size:32px; margin-bottom:6px;">🎉</div>
-          <h3 class="h-title">Bạn đã hoàn thành toàn bộ Lớp 1 → Lớp 12!</h3>
-          <p class="h-sub">Bạn đã được cấp đủ Bằng Tiểu học (Lớp 5), Bằng THCS (Lớp 9) và Bằng THPT (Lớp 12). Bây giờ bạn có thể đi làm việc phổ thông hoặc chọn trường Đại học.</p>
-          <div class="grid-2">
-            <button class="btn btn-primary" onclick="state.eduTab='uni';renderView()">🎓 Chọn Trường Đại học</button>
-            <button class="btn btn-emerald" onclick="goView('corp')">💼 Đi xin việc ngay</button>
-          </div>
-        </div>
-      `;
+      body.innerHTML = `<div class="card"><h3 class="h-title">🎉 Hoàn thành Lớp 1–12</h3><button class="btn btn-primary" onclick="state.eduTab='uni';renderView()">Chọn Trường Đại học</button></div>`;
       return;
     }
-
-    const lvKey = getLevelKey(u.grade);
-    const subjects = SUBJECTS_BY_LEVEL[lvKey];
-    const dur = getStudyDuration(u.grade);
-    const lvLabel = lvKey === 'primary' ? 'Tiểu học' : (lvKey === 'middle' ? 'THCS' : 'THPT');
-    const qCount = lvKey === 'primary' ? 3 : (lvKey === 'middle' ? 4 : 5);
-    const qPass = lvKey === 'primary' ? 2 : 3;
-
+    if (state.quizState && state.quizState.type === 'k12') return renderQuizCard(body, `Kiểm tra lên lớp ${u.grade + 1}`, 2);
+    const lv = getLevelKey(u.grade), dur = getStudyDuration(u.grade);
     const studying = state.studyTimer && state.studyTimer.type === 'k12';
-    const quizActive = state.quizState && state.quizState.type === 'k12';
-
-    if (quizActive) {
-      renderQuizCard(body, `Bài kiểm tra lên lớp ${u.grade + 1} (${lvLabel})`, qPass);
-      return;
-    }
-
     body.innerHTML = `
       <div class="card">
-        <div class="row-between" style="margin-bottom:6px;">
-          <h3 style="font-size:17px; font-weight:800;">Lớp ${u.grade} / 12 (${lvLabel})</h3>
-          <span class="badge b-amber">Thời gian tối ưu: ${dur}s</span>
-        </div>
-        <div class="h-sub">Đầy đủ các môn học chính của cấp ${lvLabel}:</div>
-        <div class="row-wrap" style="margin-bottom:14px;">
-          ${subjects.map(s => `<span class="badge b-blue">📘 ${s}</span>`).join('')}
-        </div>
-
-        <div class="card-soft">
-          <div class="row-between">
-            <div>
-              <div style="font-weight:800;">Bước 1: Học bài trên lớp</div>
-              <div style="font-size:12px; color:var(--muted);">Tóm tắt kiến thức (${dur} giây)</div>
-            </div>
-            ${state.lessonDone
-              ? '<span class="badge b-green">✓ Đã học xong</span>'
-              : (studying
-                  ? `<span class="badge b-blue" id="timerBadge">Đang học...</span>`
-                  : `<button class="btn btn-primary btn-sm" onclick="startK12Lesson()">Bắt đầu học</button>`)
-            }
-          </div>
-          ${studying ? `<div class="progress-wrap" style="margin-top:10px;"><div id="timerBar" class="progress-bar" style="width:0%"></div></div>` : ''}
-        </div>
-
-        <div class="card-soft">
-          <div class="row-between">
-            <div>
-              <div style="font-weight:800;">Bước 2: Làm bài tập củng cố</div>
-              <div style="font-size:12px; color:var(--muted);">Hoàn thành nhanh để mở khóa kiểm tra</div>
-            </div>
-            ${state.practiceDone
-              ? '<span class="badge b-green">✓ Hoàn thành</span>'
-              : `<button class="btn btn-sm" ${state.lessonDone ? '' : 'disabled'} onclick="completePractice()">Làm bài tập</button>`
-            }
-          </div>
-        </div>
-
-        <div class="card-soft">
-          <div class="row-between">
-            <div>
-              <div style="font-weight:800;">Bước 3: Kiểm tra lên lớp</div>
-              <div style="font-size:12px; color:var(--muted);">${qCount} câu hỏi • Đúng ≥ ${qPass}/${qCount} là lên lớp</div>
-            </div>
-            <button class="btn btn-emerald btn-sm" ${state.practiceDone ? '' : 'disabled'} onclick="startQuiz('k12', '${lvKey}', ${qCount}, ${qPass})">Làm bài kiểm tra</button>
-          </div>
-        </div>
-
-        ${[5, 9, 12].includes(u.grade) ? `<div style="font-size:12px; color:var(--amber); font-weight:700; margin-top:6px;">🏆 Hoàn thành Lớp ${u.grade} bạn sẽ được cấp bằng tốt nghiệp chính thức!</div>` : ''}
+        <div class="row-between"><h3 style="font-weight:800;">Lớp ${u.grade}/12</h3><span class="badge b-amber">${dur}s</span></div>
+        <div class="row-wrap" style="margin:8px 0 12px;">${SUBJECTS_BY_LEVEL[lv].map(s => `<span class="badge b-blue">${s}</span>`).join('')}</div>
+        <div class="card-soft row-between"><div><b>1. Học bài</b></div>${state.lessonDone ? '<span class="badge b-green">Xong</span>' : (studying ? '<span id="timerBadge" class="badge b-blue">...</span>' : '<button class="btn btn-primary btn-sm" onclick="startK12Lesson()">Học</button>')}</div>
+        ${studying ? `<div class="progress-wrap" style="margin-bottom:10px;"><div id="timerBar" class="progress-bar" style="width:0%"></div></div>` : ''}
+        <div class="card-soft row-between"><div><b>2. Bài tập</b></div>${state.practiceDone ? '<span class="badge b-green">Xong</span>' : `<button class="btn btn-sm" ${state.lessonDone ? '' : 'disabled'} onclick="completePractice()">Làm</button>`}</div>
+        <div class="card-soft row-between"><div><b>3. Kiểm tra</b></div><button class="btn btn-emerald btn-sm" ${state.practiceDone ? '' : 'disabled'} onclick="startQuiz('k12','${lv}',3,2)">Thi</button></div>
       </div>
     `;
   } else if (state.eduTab === 'uni') {
-    if (!u.k12Done) {
-      body.innerHTML = `
-        <div class="card">
-          <h3 class="h-title">🔒 Chưa mở khóa Cổng Đại học</h3>
-          <p class="h-sub">Bạn cần tốt nghiệp Lớp 12 (có Bằng THPT) trước khi chọn trường thi Đại học.</p>
-          <button class="btn btn-primary" onclick="state.eduTab='k12';renderView()">Quay lại học Lớp ${u.grade}</button>
-        </div>
-      `;
-      return;
-    }
-
-    const quizActive = state.quizState && state.quizState.type === 'uni';
-    if (quizActive) {
-      renderQuizCard(body, `Bài thi Tuyển sinh Đại học (${state.quizState.meta.school})`, 3);
-      return;
-    }
-
-    if (u.uniDone) {
-      body.innerHTML = `
-        <div class="card">
-          <span class="badge b-green" style="margin-bottom:8px;">✓ Đã tốt nghiệp Đại học</span>
-          <h3 class="h-title">${u.uniSchool}</h3>
-          <p class="h-sub">Ngành: <b>${u.uniMajor}</b> • Bạn đã đủ điều kiện ứng tuyển các vị trí chuyên môn từ Đại học trở lên và học bậc Cao học.</p>
-          <div class="grid-2">
-            <button class="btn btn-primary" onclick="state.eduTab='adv';renderView()">Học MBA / CFA / PhD</button>
-            <button class="btn btn-emerald" onclick="goView('corp')">Ứng tuyển việc làm</button>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
+    if (!u.k12Done) { body.innerHTML = '<div class="card"><h3 class="h-title">🔒 Cần tốt nghiệp Lớp 12</h3></div>'; return; }
+    if (state.quizState && state.quizState.type === 'uni') return renderQuizCard(body, `Thi Đại học (${state.quizState.meta.school})`, 3);
+    if (u.uniDone) { body.innerHTML = `<div class="card"><h3 class="h-title">✓ Đã tốt nghiệp ${u.uniSchool}</h3><div class="h-sub">Ngành: ${u.uniMajor}</div></div>`; return; }
     body.innerHTML = `
       <div class="card">
-        <div class="row-between" style="margin-bottom:4px;">
-          <h3 class="h-title">Thi & Chọn Trường Đại học</h3>
-          <span class="badge b-blue">${c.flag} ${c.name}</span>
-        </div>
-        <p class="h-sub">Danh sách trường hiển thị theo quốc gia sinh sống hiện tại. Đổi quốc gia trong Menu để chọn trường nước khác.</p>
-        <div class="field">
-          <label>Chọn trường Đại học tại ${c.name}</label>
-          <select id="uniSchoolSel" class="select">
-            ${c.universities.map(uni => `<option value="${uni}">${uni}</option>`).join('')}
-          </select>
-        </div>
-        <div class="field">
-          <label>Chọn ngành học</label>
-          <select id="uniMajorSel" class="select">
-            ${MAJORS.map(m => `<option value="${m.id}">${m.icon} ${m.name}</option>`).join('')}
-          </select>
-        </div>
-        <button class="btn btn-primary btn-full" onclick="startUniExam()">📝 Vào thi tuyển & Học Đại học (Đúng ≥ 3/5 câu)</button>
+        <h3 class="h-title">Thi & Chọn Đại học (${c.name})</h3>
+        <div class="field"><label>Trường</label><select id="uniSchoolSel" class="select">${c.universities.map(x => `<option>${x}</option>`).join('')}</select></div>
+        <div class="field"><label>Ngành</label><select id="uniMajorSel" class="select">${MAJORS.map(m => `<option value="${m.id}">${m.name}</option>`).join('')}</select></div>
+        <button class="btn btn-primary btn-full" onclick="startUniExam()">Vào thi (Đạt ≥ 3/5)</button>
       </div>
     `;
   } else {
     body.innerHTML = ADVANCED_PROGRAMS.map(p => {
       const owned = hasDegree(p.id);
-      const canEnroll = (p.req === 'HS12' && u.k12Done) || (p.req === 'UNI' && u.uniDone) || hasDegree(p.req);
-      return `
-        <div class="card">
-          <div class="row-between">
-            <div>
-              <div style="font-weight:800; font-size:15px;">${p.icon} ${p.name}</div>
-              <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-                Học phí: <b>${fmtMoney(p.fee)}</b> • Uy tín +${p.prestige} • Yêu cầu: ${p.req}
-              </div>
-            </div>
-            ${owned
-              ? '<span class="badge b-green">Đã sở hữu</span>'
-              : `<button class="btn btn-primary btn-sm" ${canEnroll ? '' : 'disabled'} onclick="enrollAdvanced('${p.id}')">Học ngay</button>`
-            }
-          </div>
-        </div>
-      `;
+      const ok = (p.req === 'HS12' && u.k12Done) || (p.req === 'UNI' && u.uniDone) || hasDegree(p.req);
+      return `<div class="card row-between"><div><b>${p.icon} ${p.name}</b><div style="font-size:12px;color:var(--muted);">${fmtMoney(p.fee)} • Yêu cầu ${p.req}</div></div>${owned ? '<span class="badge b-green">Đã có</span>' : `<button class="btn btn-primary btn-sm" ${ok ? '' : 'disabled'} onclick="enrollAdvanced('${p.id}')">Học</button>`}</div>`;
     }).join('');
   }
 }
@@ -914,332 +1082,93 @@ function startK12Lesson() {
   const iv = setInterval(() => {
     if (!state.studyTimer) { clearInterval(iv); return; }
     const left = Math.max(0, (state.studyTimer.endAt - Date.now()) / 1000);
-    const pct = Math.min(100, ((state.studyTimer.totalSec - left) / state.studyTimer.totalSec) * 100);
     const bar = document.getElementById('timerBar');
     const badge = document.getElementById('timerBadge');
-    if (bar) bar.style.width = pct + '%';
-    if (badge) badge.textContent = `Còn ${Math.ceil(left)}s...`;
-    if (left <= 0) {
-      clearInterval(iv);
-      state.studyTimer = null;
-      state.lessonDone = true;
-      saveState();
-      toast('✅ Đã hoàn thành bài học!', 'ok');
-      renderView();
-    }
+    if (bar) bar.style.width = Math.min(100, ((state.studyTimer.totalSec - left) / state.studyTimer.totalSec) * 100) + '%';
+    if (badge) badge.textContent = Math.ceil(left) + 's';
+    if (left <= 0) { clearInterval(iv); state.studyTimer = null; state.lessonDone = true; saveState(); toast('✅ Xong bài học!', 'ok'); renderView(); }
   }, 250);
 }
-
-function completePractice() {
-  state.practiceDone = true;
-  state.user.exp += 5;
-  saveState();
-  toast('✅ Đã làm xong bài tập (+5 EXP)', 'ok');
-  renderView();
-}
-
-function startQuiz(type, bankKey, count, pass, meta = {}) {
-  const pool = [...QUESTION_BANK[bankKey]];
-  const questions = pool.slice(0, count);
-  state.quizState = { type, questions, answers: new Array(count).fill(-1), pass, meta };
-  renderView();
-}
-
+function completePractice() { state.practiceDone = true; state.user.exp += 5; saveState(); toast('+5 EXP', 'ok'); renderView(); }
+function startQuiz(type, key, count, pass, meta = {}) { state.quizState = { type, questions: QUESTION_BANK[key].slice(0, count), answers: new Array(count).fill(-1), pass, meta }; renderView(); }
 function startUniExam() {
   const school = document.getElementById('uniSchoolSel').value;
   const majorId = document.getElementById('uniMajorSel').value;
-  const majorObj = MAJORS.find(m => m.id === majorId) || MAJORS[0];
-  startQuiz('uni', 'uni', 5, 3, { school, majorId, majorName: majorObj.name });
+  const majorName = (MAJORS.find(m => m.id === majorId) || MAJORS[0]).name;
+  startQuiz('uni', 'uni', 5, 3, { school, majorId, majorName });
 }
-
-function selectQuizOpt(qIdx, oIdx) {
-  if (!state.quizState) return;
-  state.quizState.answers[qIdx] = oIdx;
-  renderView();
-}
-
+function selectQuizOpt(q, o) { state.quizState.answers[q] = o; renderView(); }
 function renderQuizCard(container, title, pass) {
   const qs = state.quizState;
-  container.innerHTML = `
-    <div class="card">
-      <div class="row-between" style="margin-bottom:6px;">
-        <h3 style="font-size:16px; font-weight:800;">${title}</h3>
-        <span class="badge b-amber">Đạt ≥ ${pass}/${qs.questions.length}</span>
-      </div>
-      ${qs.questions.map((q, qi) => `
-        <div class="card-soft" style="margin-top:10px;">
-          <div style="font-weight:700; margin-bottom:8px;">Câu ${qi + 1}: ${q.q}</div>
-          ${q.opts.map((opt, oi) => `
-            <button class="quiz-opt ${qs.answers[qi] === oi ? 'selected' : ''}" onclick="selectQuizOpt(${qi}, ${oi})">
-              ${String.fromCharCode(65 + oi)}. ${opt}
-            </button>
-          `).join('')}
-        </div>
-      `).join('')}
-      <div class="grid-2" style="margin-top:12px;">
-        <button class="btn" onclick="state.quizState=null;renderView()">Hủy</button>
-        <button class="btn btn-emerald" onclick="submitQuiz()">Nộp bài kiểm tra</button>
-      </div>
-    </div>
-  `;
+  container.innerHTML = `<div class="card"><h3 class="h-title">${title}</h3>${qs.questions.map((q, qi) => `<div class="card-soft"><b>Câu ${qi + 1}: ${q.q}</b>${q.opts.map((o, oi) => `<button class="quiz-opt ${qs.answers[qi] === oi ? 'selected' : ''}" onclick="selectQuizOpt(${qi},${oi})">${o}</button>`).join('')}</div>`).join('')}<div class="grid-2"><button class="btn" onclick="state.quizState=null;renderView()">Hủy</button><button class="btn btn-emerald" onclick="submitQuiz()">Nộp bài</button></div></div>`;
 }
-
 function submitQuiz() {
-  const qs = state.quizState;
-  if (!qs) return;
-  let score = 0;
+  const qs = state.quizState; let score = 0;
   qs.questions.forEach((q, i) => { if (qs.answers[i] === q.ans) score++; });
-  if (score < qs.pass) {
-    toast(`Chưa đạt (${score}/${qs.questions.length}). Bạn thử làm lại nhé!`, 'err');
-    return;
-  }
-
-  const u = state.user;
-  const c = getCountry(u.country);
-  const rank = score === qs.questions.length ? 'Xuất sắc' : (score >= qs.questions.length - 1 ? 'Giỏi' : 'Khá');
-
+  if (score < qs.pass) return toast(`Chưa đạt (${score}/${qs.questions.length})`, 'err');
+  const u = state.user, c = getCountry(u.country);
   if (qs.type === 'k12') {
-    if (u.grade === 5) awardDegree('HS5', 'Bằng Tốt nghiệp Tiểu học', `Hệ thống Giáo dục ${c.name}`, 'Hoàn thành Lớp 5', rank, true);
-    if (u.grade === 9) awardDegree('HS9', 'Bằng Tốt nghiệp THCS', `Hệ thống Giáo dục ${c.name}`, 'Hoàn thành Lớp 9', rank, true);
-    if (u.grade === 12) {
-      awardDegree('HS12', 'Bằng Tốt nghiệp THPT', `Hệ thống Giáo dục ${c.name}`, 'Hoàn thành Lớp 12', rank, true);
-      u.k12Done = true;
-    }
-    u.grade = Math.min(13, u.grade + 1);
-    u.prestige += 5;
-    u.exp += 15;
-    state.lessonDone = false;
-    state.practiceDone = false;
-    toast(`🎉 Đạt ${score}/${qs.questions.length}! Đã hoàn thành lớp!`, 'ok');
-  } else if (qs.type === 'uni') {
-    u.uniDone = true;
-    u.uniSchool = qs.meta.school;
-    u.uniMajor = qs.meta.majorName;
-    u.uniMajorId = qs.meta.majorId;
-    awardDegree('UNI', 'Bằng Cử nhân Đại học', qs.meta.school, qs.meta.majorName, rank, false);
-    u.prestige += 20;
-    u.exp += 40;
+    if (u.grade === 5) awardDegree('HS5', 'Bằng Tiểu học', c.name, '', 'Giỏi', true);
+    if (u.grade === 9) awardDegree('HS9', 'Bằng THCS', c.name, '', 'Giỏi', true);
+    if (u.grade === 12) { awardDegree('HS12', 'Bằng THPT', c.name, '', 'Giỏi', true); u.k12Done = true; }
+    u.grade = Math.min(13, u.grade + 1); state.lessonDone = false; state.practiceDone = false;
+  } else {
+    u.uniDone = true; u.uniSchool = qs.meta.school; u.uniMajor = qs.meta.majorName; u.uniMajorId = qs.meta.majorId;
+    awardDegree('UNI', 'Bằng Cử nhân ĐH', qs.meta.school, qs.meta.majorName, 'Giỏi', false);
   }
-  state.quizState = null;
-  saveState();
-  updateHeader();
-  renderDrawer();
-  renderView();
+  state.quizState = null; saveState(); updateHeader(); renderDrawer(); renderView();
 }
-
 function enrollAdvanced(id) {
-  const prog = ADVANCED_PROGRAMS.find(p => p.id === id);
-  if (!prog) return;
-  if (state.user.cash < prog.fee) {
-    toast('Chưa đủ tiền mặt đóng học phí!', 'err');
-    return;
-  }
-  state.user.cash -= prog.fee;
-  state.user.prestige += prog.prestige;
-  const c = getCountry(state.user.country);
-  awardDegree(prog.id, prog.name, c.universities[0] || c.name, 'Chương trình Chuyên sâu', 'Giỏi', false);
-  saveState();
-  updateHeader();
-  renderDrawer();
-  renderView();
+  const p = ADVANCED_PROGRAMS.find(x => x.id === id);
+  if (!p || state.user.cash < p.fee) return toast('Không đủ tiền', 'err');
+  state.user.cash -= p.fee; state.user.prestige += p.prestige;
+  awardDegree(p.id, p.name, getCountry(state.user.country).name, 'Nâng cao', 'Giỏi', false);
+  saveState(); updateHeader(); renderDrawer(); renderView();
 }
 
-/* =========================================================
-   MỤC BẰNG CẤP (/degrees)
-========================================================= */
 function renderDegrees(el) {
   const degs = state.user.degrees;
-  el.innerHTML = `
-    <div class="card">
-      <div class="row-between">
-        <div>
-          <h3 class="h-title">📜 Hồ sơ Bằng cấp & Học vị</h3>
-          <div class="h-sub" style="margin:0;">Tổng cộng: <b>${degs.length}</b> văn bằng chính thức đã được cấp</div>
-        </div>
-        <button class="btn btn-primary btn-sm" onclick="goView('edu')">+ Học thêm</button>
-      </div>
-    </div>
-    ${degs.length === 0
-      ? `<div class="card" style="text-align:center; padding:28px 16px;">
-           <div style="font-size:34px; margin-bottom:6px;">🎓</div>
-           <div style="font-weight:800; margin-bottom:4px;">Bạn chưa có bằng cấp nào</div>
-           <div style="font-size:12px; color:var(--muted); margin-bottom:14px;">Hoàn thành các mốc Lớp 5, Lớp 9, Lớp 12 và Đại học để nhận bằng chính thức.</div>
-           <button class="btn btn-primary" onclick="goView('edu')">Vào Học tập ngay</button>
-         </div>`
-      : degs.slice().reverse().map(d => `
-          <div class="cert-card ${d.isSchool ? 'school' : ''}">
-            <div class="row" style="align-items:flex-start; gap:12px;">
-              <div class="cert-seal">${d.isSchool ? '🏫' : '🎓'}</div>
-              <div style="flex:1; min-width:0;">
-                <div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;">Văn bằng Chính thức</div>
-                <div style="font-size:16px; font-weight:900; color:var(--text); margin:2px 0;">${d.title}</div>
-                <div style="font-size:13px;">Người được cấp: <b>${state.user.name}</b></div>
-                <div style="font-size:12px; color:var(--muted);">Đơn vị cấp: ${d.school}</div>
-                ${d.majorName ? `<div style="font-size:12px; color:var(--muted);">Chuyên ngành: ${d.majorName}</div>` : ''}
-                <div class="row-wrap" style="margin-top:8px;">
-                  <span class="badge ${d.isSchool ? 'b-blue' : 'b-amber'}">Xếp loại: ${d.rank}</span>
-                  <span class="badge b-gray">Ngày cấp: ${d.issuedAt}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `).join('')
-    }
-  `;
+  el.innerHTML = `<div class="card"><h3 class="h-title">📜 Bằng cấp (${degs.length})</h3></div>` + (degs.length ? degs.slice().reverse().map(d => `<div class="cert-card ${d.isSchool ? 'school' : ''}"><div class="row" style="gap:12px;"><div class="cert-seal">${d.isSchool ? '🏫' : '🎓'}</div><div><b>${d.title}</b><div style="font-size:12px;">${state.user.name} • ${d.school}</div><div style="font-size:11px;color:var(--muted);">${d.majorName || ''} • ${d.issuedAt}</div></div></div></div>`).join('') : '<div class="card">Chưa có bằng cấp nào.</div>');
 }
 
-/* =========================================================
-   XIN VIỆC ĐỐI CHIẾU BẰNG CẤP (/corp)
-========================================================= */
 function renderCorp(el) {
   const u = state.user;
-  const c = getCountry(u.country);
-  el.innerHTML = `
-    <div class="card">
-      <h3 class="h-title">💼 Thị trường Việc làm & Tuyển dụng</h3>
-      <div class="h-sub" style="margin:0;">Hệ thống tự động đối chiếu với <b>Hồ sơ Bằng cấp (${u.degrees.length})</b> của bạn khi ứng tuyển.</div>
-    </div>
-    ${JOBS.map(j => {
-      const okDeg = hasDegree(j.reqDegree);
-      const isCur = u.currentJob && u.currentJob.id === j.id;
-      const majorBonus = (j.reqMajor && u.uniMajorId === j.reqMajor);
-      return `
-        <div class="card">
-          <div class="row-between" style="align-items:flex-start;">
-            <div style="flex:1;">
-              <div class="row-wrap" style="margin-bottom:4px;">
-                <span class="badge ${j.reqDegree === 'HS12' ? 'b-gray' : 'b-blue'}">${j.group}</span>
-                ${majorBonus ? '<span class="badge b-green">Đúng ngành (+20% lương)</span>' : ''}
-              </div>
-              <div style="font-weight:800; font-size:15px;">${j.title}</div>
-              <div style="font-size:12px; color:var(--emerald); font-weight:700; margin-top:2px;">
-                Lương: ${fmtMoney(majorBonus ? j.pay * 1.2 : j.pay)} / ca • Thuế ${c.tax}%
-              </div>
-              <div style="font-size:12px; margin-top:4px; color:${okDeg ? 'var(--emerald)' : 'var(--danger)'}; font-weight:600;">
-                ${okDeg ? '✓ Đủ điều kiện: ' : '✕ Yêu cầu: '}${j.reqLabel}
-              </div>
-            </div>
-            <div style="flex-shrink:0;">
-              ${isCur
-                ? `<button class="btn btn-emerald btn-sm" onclick="workShift()">Làm ca</button>`
-                : (okDeg
-                    ? `<button class="btn btn-primary btn-sm" onclick="applyJob('${j.id}')">Ứng tuyển</button>`
-                    : `<button class="btn btn-sm" onclick="goView('edu')">Đi học</button>`)
-              }
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('')}
-  `;
+  el.innerHTML = `<div class="card"><h3 class="h-title">💼 Việc làm (Đối chiếu bằng cấp)</h3></div>` + JOBS.map(j => {
+    const ok = hasDegree(j.reqDegree);
+    const active = u.currentJob?.id === j.id;
+    return `<div class="card row-between"><div><b>${j.title}</b><div style="font-size:12px;color:var(--muted);">${fmtMoney(j.pay)}/ca • ${ok ? '✓ Đủ bằng' : '✕ Cần ' + j.reqLabel}</div></div>${active ? '<button class="btn btn-emerald btn-sm" onclick="workShift()">Làm ca</button>' : (ok ? `<button class="btn btn-primary btn-sm" onclick="applyJob('${j.id}')">Ứng tuyển</button>` : '<button class="btn btn-sm" onclick="goView(\'edu\')">Đi học</button>')}</div>`;
+  }).join('');
 }
-
-function applyJob(id) {
-  const j = JOBS.find(x => x.id === id);
-  if (!j) return;
-  if (!hasDegree(j.reqDegree)) {
-    toast('Chưa đủ điều kiện — Cần bổ sung: ' + j.reqLabel, 'err');
-    return;
-  }
-  const majorBonus = (j.reqMajor && state.user.uniMajorId === j.reqMajor);
-  state.user.currentJob = { ...j, pay: Math.round(majorBonus ? j.pay * 1.2 : j.pay) };
-  saveState();
-  toast('🎉 Trúng tuyển: ' + j.title, 'ok');
-  renderView();
-}
-
+function applyJob(id) { const j = JOBS.find(x => x.id === id); state.user.currentJob = j; saveState(); toast('Trúng tuyển ' + j.title, 'ok'); renderView(); }
 function workShift() {
-  const u = state.user;
-  if (!u.currentJob) return;
-  const c = getCountry(u.country);
-  const gross = u.currentJob.pay;
-  const tax = Math.round(gross * (c.tax / 100));
-  const net = gross - tax;
-  u.cash += net;
-  u.exp += u.currentJob.exp;
-  u.hp = Math.max(10, u.hp - 2);
-  saveState();
-  updateHeader();
-  toast(`💵 Nhận lương thực: +${fmtMoney(net)} (Đã trừ thuế ${fmtMoney(tax)})`, 'ok');
-  renderView();
+  if (guardServiceCut() || isJailed()) return;
+  const u = state.user, tax = Math.round(u.currentJob.pay * (getCountry(u.country).tax / 100));
+  u.cash += u.currentJob.pay - tax; u.exp += u.currentJob.exp; saveState(); updateHeader(); toast('Nhận lương +' + fmtMoney(u.currentJob.pay - tax), 'ok'); renderView();
 }
 
-/* =========================================================
-   QUỐC GIA & HỒ SƠ
-========================================================= */
 function renderWorld(el) {
-  const u = state.user;
-  el.innerHTML = `
-    <div class="card">
-      <h3 class="h-title">🌍 Đổi quốc gia & Trường Đại học</h3>
-      <div class="h-sub" style="margin:0;">Chuyển quốc gia để thay đổi danh sách trường Đại học và mức thuế thu nhập cá nhân.</div>
-    </div>
-    ${COUNTRIES.map(c => `
-      <div class="card">
-        <div class="row-between">
-          <div>
-            <div style="font-weight:800; font-size:15px;">${c.flag} ${c.name}</div>
-            <div style="font-size:12px; color:var(--muted);">Thuế TNCN: ${c.tax}% • ${c.universities.length} trường Đại học hàng đầu</div>
-          </div>
-          ${u.country === c.code
-            ? '<span class="badge b-green">Đang ở đây</span>'
-            : `<button class="btn btn-primary btn-sm" onclick="switchCountry('${c.code}')">Chuyển tới</button>`
-          }
-        </div>
-      </div>
-    `).join('')}
-  `;
+  el.innerHTML = `<div class="card"><h3 class="h-title">🌍 Đổi quốc gia</h3></div>` + COUNTRIES.map(c => `<div class="card row-between"><div><b>${c.flag} ${c.name}</b><div style="font-size:12px;color:var(--muted);">Thuế ${c.tax}% • BĐS ${c.propTax}%</div></div>${state.user.country === c.code ? '<span class="badge b-green">Đang ở đây</span>' : `<button class="btn btn-primary btn-sm" onclick="state.user.country='${c.code}';saveState();updateHeader();renderView();">Chuyển</button>`}</div>`).join('');
 }
-
-function switchCountry(code) {
-  state.user.country = code;
-  saveState();
-  updateHeader();
-  toast('Đã chuyển quốc gia sang ' + getCountry(code).name, 'ok');
-  renderView();
-}
-
+function renderTopup(el) { el.innerHTML = `<div class="card"><h3 class="h-title">💳 Nạp SePay</h3><div class="h-sub">Kết nối khóa SePay để bật tự động cộng tiền VietQR.</div><button class="btn btn-emerald" onclick="state.user.cash+=500000000;saveState();updateHeader();toast('+500 Tr ₫ test','ok');renderView();">Nạp test +500 Tr ₫</button></div>`; }
 function renderProfile(el) {
   const u = state.user;
-  const c = getCountry(u.country);
-  el.innerHTML = `
-    <div class="card">
-      <h3 class="h-title">👤 Hồ sơ CEO</h3>
-      <div class="card-soft">
-        <div style="font-weight:800; font-size:16px;">${u.name}</div>
-        <div style="font-size:12px; color:var(--muted);">Quốc gia: ${c.flag} ${c.name} • Bằng cấp: ${u.degrees.length}</div>
-      </div>
-      <div class="grid-2">
-        <button class="btn btn-primary" onclick="goView('degrees')">📜 Xem Bằng cấp</button>
-        <button class="btn btn-danger" onclick="resetGame()">🔄 Tạo nhân vật mới</button>
-      </div>
-    </div>
-  `;
-}
-
-function renderPlaceholder(el, title, desc) {
-  el.innerHTML = `
-    <div class="card">
-      <h3 class="h-title">${title}</h3>
-      <p class="h-sub">${desc}</p>
-      <div class="card-soft" style="font-size:12px; color:var(--muted);">
-        Module này đang ở trạng thái khung sạch để bạn dễ dàng nối thêm API/dữ liệu trực tiếp. Các hệ thống lõi (Giao diện sáng, Menu 3 gạch, Học tập 1–12, Đại học theo quốc gia, Bằng cấp & Đối chiếu xin việc) đã hoạt động đầy đủ.
-      </div>
-      <button class="btn btn-primary" onclick="goView('home')">Quay về Trang chủ</button>
-    </div>
-  `;
-}
-
-function resetGame() {
-  if (!confirm('Bạn có chắc muốn xóa dữ liệu hiện tại để tạo nhân vật mới?')) return;
-  localStorage.removeItem(STORAGE_KEY);
-  state.user = null;
-  bootApp();
+  el.innerHTML = `<div class="card"><h3 class="h-title">👤 ${u.name}</h3><div class="h-sub">Vai trò: ${u.role} • Bằng cấp: ${u.degrees.length}</div><div class="grid-2"><button class="btn btn-primary" onclick="goView('degrees')">Xem Bằng cấp</button><button class="btn btn-danger" onclick="if(confirm('Xóa nhân vật v6.2?')){localStorage.removeItem(STORAGE_KEY);state.user=null;bootApp();}">Tạo lại nhân vật</button></div></div>`;
 }
 
 loadState();
 bootApp();
-setInterval(() => { if (state.user) updateHeader(); }, 30000);
+fetchLivePrices().then(() => tickMarket());
+setInterval(() => {
+  if (!state.user) return;
+  tickMarket();
+  // Cộng hóa đơn điện mỗi chu kỳ 60s (demo mượt, max 500 Tr ₫)
+  if (!state.user.serviceCut) {
+    state.user.electricBill = Math.min(500000000, (state.user.electricBill || 0) + 15000000);
+    if (state.user.electricBill >= 500000000) state.user.serviceCut = true;
+    saveState();
+  }
+  updateHeader();
+}, 3000);
 </script>
 </body>
 </html>
