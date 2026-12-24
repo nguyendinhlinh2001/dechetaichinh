@@ -1,3 +1,13 @@
+# Đế Chế Tài Chính Online — v5.2.2 PRO
+
+## Cập nhật v5.2.2 PRO
+- **Quy định bay đúng quốc gia:** Bắt buộc có mặt trực tiếp tại quốc gia tương ứng mới được mở công ty (Lớn/Con), góp cổ phần, tăng vốn, mua cổ phiếu quốc gia/doanh nghiệp hoặc mua BĐS P2P (kèm nút bay nhanh 1 chạm).
+- **Dòng tiền lãi mỗi 15 phút (tăng mạnh 3 nguồn):** Đổi chu kỳ từ 1 tiếng xuống **15 phút/lần** và gộp đầy đủ lãi tăng cường từ **Công ty & Cổ phần (4.8%/ngày+)**, **Sổ Tiết Kiệm (2.4%–2.8%/ngày)** và **Vật Phẩm / BĐS / M&A (1.92%/ngày, Trưng bày x1.5)**.
+- **Đồng bộ đa thiết bị 100%:** Gắn phiên bản dữ liệu `stateRev` + `deviceId`, kéo dữ liệu mới nhất từ Supabase trước khi cho ghi ngược và tự đẩy dữ liệu `keepalive` khi chuyển/thoát ứng dụng để đổi máy mọi thứ giữ nguyên 100%.
+- **Giữ nguyên 100% dữ liệu cũ:** Dùng chung khóa `dctc_online_v5_clean`, Supabase và `admin.html`.
+
+---
+
 # Đế Chế Tài Chính Online — v5.2.1 PRO
 
 ## Bản vá v5.2.1 PRO

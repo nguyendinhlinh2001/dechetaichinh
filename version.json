@@ -1,11 +1,12 @@
 {
-  "version": "5.2.1",
-  "build": 521,
-  "releaseDate": "2026-12-23",
+  "version": "5.2.2",
+  "build": 522,
+  "releaseDate": "2026-12-24",
   "force": false,
   "changelog": [
-    "Sửa dứt điểm lỗi cắt chữ (...) trong Menu Điều Hướng (≡): xếp tiêu đề và mô tả thành 2 dòng rõ ràng bên cạnh biểu tượng",
-    "Tăng kích thước chữ và độ tương phản trong Menu Điều Hướng cho cả nền sáng và nền tối trên iPhone",
-    "Giữ nguyên 100% dữ liệu người chơi, tài khoản Admin và toàn bộ tính năng v5.2.0 PRO"
+    "Bắt buộc bay sang đúng quốc gia mới được Mở công ty, Góp cổ phần, Tăng vốn, Mua cổ phiếu quốc gia/doanh nghiệp hoặc BĐS P2P (kèm nút bay 1 chạm)",
+    "Đổi chu kỳ dòng tiền lãi từ 1 tiếng thành 15 phút/lần và tăng mạnh lãi từ Công ty (4.8%/ngày+), Sổ Tiết Kiệm (2.4%–2.8%/ngày) và Vật Phẩm / BĐS / M&A (1.92%/ngày, Trưng bày x1.5)",
+    "Đồng bộ đa thiết bị toàn diện: đổi thiết bị chơi mọi tài sản, bằng cấp, vị trí & cài đặt giữ nguyên 100%, chống ghi đè từ máy cũ",
+    "Giữ nguyên 100% dữ liệu người chơi, Supabase và trang Admin"
   ]
 }

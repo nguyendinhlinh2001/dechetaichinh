@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="5.2.1">
+<meta name="app-version" content="5.2.2">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.2.1 PRO (Light Edition)</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.2.2 PRO (Light Edition)</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -353,7 +353,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v5.2.1 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v5.2.2 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -422,7 +422,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v5.2.1 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v5.2.2 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -453,7 +453,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v5.2.1 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v5.2.2 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -479,7 +479,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v5.2.1 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v5.2.2 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -561,7 +561,7 @@
   }
   .mg-card-bj.red { color: #dc2626; }
 
-  /* ==================== 10. v5.2.1 PRO: FLOATING WORLD CHAT ==================== */
+  /* ==================== 10. v5.2.2 PRO: FLOATING WORLD CHAT ==================== */
   #wcFab {
     position: fixed; right: 14px; bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     z-index: 560; width: 50px; height: 50px; border-radius: 50%;
@@ -621,7 +621,7 @@
     border-top: 1px solid var(--border); display: flex; gap: 6px; align-items: center;
   }
 
-  /* ==================== 11. v5.2.1 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
+  /* ==================== 11. v5.2.2 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
   :root {
     --bg: #04070e;
     --bg-2: #0a101d;
@@ -972,7 +972,7 @@
     backdrop-filter: blur(12px);
   }
 
-  /* ==================== 12. v5.2.1 PRO: iOS SAFARI / PWA FIXED-BAR VIEWPORT LOCK ==================== */
+  /* ==================== 12. v5.2.2 PRO: iOS SAFARI / PWA FIXED-BAR VIEWPORT LOCK ==================== */
   html, body {
     height: auto !important;
     min-height: 100% !important;
@@ -1009,7 +1009,7 @@
     transform: translate3d(0, 0, 0);
   }
 
-  /* ==================== 13. v5.2.1 PRO: CLEAN LIGHT FINTECH OVERHAUL & SINGLE ≡ MENU ==================== */
+  /* ==================== 13. v5.2.2 PRO: CLEAN LIGHT FINTECH OVERHAUL & SINGLE ≡ MENU ==================== */
   .fb-dock { display: none !important; height: 0 !important; visibility: hidden !important; pointer-events: none !important; }
   #appShell {
     padding-top: calc(66px + env(safe-area-inset-top, 0px)) !important;
@@ -1369,7 +1369,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.2.1 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.2.2 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -1441,7 +1441,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.2.1</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.2.2</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -1493,7 +1493,7 @@
 <div id="menuBackdrop" class="hidden" onclick="toggleMenu(false)"></div>
 <div id="menuDrawer" class="hidden">
   <div class="row-between mb-2" style="padding-bottom:8px; border-bottom:1px solid var(--border);">
-    <div><div class="xbold tx-md">≡ Menu Điều Hướng</div><div class="tx-xs muted">Đế Chế Tài Chính <span class="badge b-green">v5.2.1</span></div></div>
+    <div><div class="xbold tx-md">≡ Menu Điều Hướng</div><div class="tx-xs muted">Đế Chế Tài Chính <span class="badge b-green">v5.2.2</span></div></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕</button>
   </div>
   <div id="menuContent"></div>
@@ -2166,7 +2166,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v5.2.1 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v5.2.2 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -2302,7 +2302,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.2.1 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.2.2 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -2445,18 +2445,25 @@ window.doLogin = async function() {
   if (!validGmail(email)) return toast('Vui lòng nhập địa chỉ @gmail.com hợp lệ!', 'err');
   if (pass.length < 6) return toast('Mật khẩu tối thiểu 6 ký tự!', 'err');
   const btn = document.getElementById('btnLogin');
-  btn.disabled = true; btn.textContent = 'ĐANG XÁC THỰC...';
+  btn.disabled = true; btn.textContent = 'ĐANG ĐỒNG BỘ SUPABASE...';
   try {
-    if (sbOnline) await syncFromSupabase(true);
+    await SB.ping();
+    if (sbOnline) {
+      if (typeof window.pullExactUserFromCloud === 'function') {
+        await window.pullExactUserFromCloud(email);
+      }
+      await syncFromSupabase(true);
+    }
     const acc = DB.accounts[email];
     if (!acc || acc.role === 'bot') { btn.disabled=false; btn.textContent='ĐĂNG NHẬP'; return toast('Tài khoản Gmail chưa được đăng ký!', 'err'); }
     if (acc.banned) { btn.disabled=false; btn.textContent='ĐĂNG NHẬP'; return toast('Tài khoản này đã bị khóa!', 'err'); }
     if (acc.passHash !== sha256(pass)) { btn.disabled=false; btn.textContent='ĐĂNG NHẬP'; return toast('Mật khẩu không chính xác!', 'err'); }
-    if (email === ADMIN_EMAIL) { acc.role = 'admin'; SB.upsertUser(acc); }
+    if (email === ADMIN_EMAIL && acc.role !== 'admin') { acc.role = 'admin'; SB.upsertUser(acc); }
     curUser = email;
+    if (typeof window.markInitialCloudSyncReady === 'function') window.markInitialCloudSyncReady();
     try { localStorage.setItem(STORE_KEY + '_sess', email); } catch (e) {}
     enterApp();
-    toast('Chào mừng trở lại, ' + acc.name + '!', 'ok');
+    toast('🟢 Đã đồng bộ trọn bộ tài khoản ' + acc.name + '!', 'ok');
   } finally {
     btn.disabled = false; btn.textContent = 'ĐĂNG NHẬP';
   }
@@ -2506,6 +2513,8 @@ window.doLogout = function() {
 function enterApp() {
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appShell').classList.remove('hidden');
+  const u = me();
+  if (u && typeof window.applyUserUiPrefs === 'function') window.applyUserUiPrefs(u);
   goView('home');
   updateHeaderAndPill();
 }
@@ -2545,7 +2554,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '5.2.1';
+  const ver = window.APP_VERSION || '5.2.2';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -2600,7 +2609,16 @@ function renderMenu() {
     '</div>';
 }
 
-window.toggleCompact = function() { compactMode = !compactMode; updateHeaderAndPill(); renderCurrentView(); };
+window.toggleCompact = function() {
+  compactMode = !compactMode;
+  const u = me();
+  if (u) {
+    if (!u.uiPrefs || typeof u.uiPrefs !== 'object') u.uiPrefs = {};
+    u.uiPrefs.compact = compactMode;
+    saveDB();
+  }
+  updateHeaderAndPill(); renderCurrentView();
+};
 
 /* ==================== 7. HEALTH & REAL-TIME ENGINE ==================== */
 function requireHP(cost) {
@@ -2729,9 +2747,10 @@ setInterval(function() {
   if (u.flight && u.flight.end <= Date.now()) {
     const dest = getCountry(u.flight.to);
     u.country = u.flight.to;
+    corpFormCountry = dest.code;
     if (u.passport && u.passport.stamps.indexOf(dest.code) < 0) u.passport.stamps.push(dest.code);
-    u.flight = null; saveDB(); toast('🛬 Đã hạ cánh tại ' + dest.flag + ' ' + dest.name + '!', 'ok');
-    if (curView === 'world' || curView === 'home') renderCurrentView();
+    u.flight = null; saveDB(); toast('🛬 Đã hạ cánh tại ' + dest.flag + ' ' + dest.name + '! Bạn đã có thể mở công ty & đầu tư tại đây.', 'ok');
+    if (['world','home','corp','market','estate','city'].indexOf(curView) >= 0) renderCurrentView();
   }
   if (u.activeEdu && u.activeEdu.end <= Date.now()) {
     if (u.activeEdu.type === 'k12') {
@@ -2757,7 +2776,7 @@ setInterval(function() {
     }
   }
   if (tickCount % 45 === 0 && u.hp > 0) { u.hp = Math.max(0, u.hp - 1); checkAutoEat(u); saveDB(); }
-  // v5.2.1 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
+  // v5.2.2 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
   updateHeaderAndPill();
 }, 1000);
 
@@ -2783,7 +2802,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v5.2.1 PRO DASHBOARD) ---
+// --- 8.1 HOME (v5.2.2 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -3046,7 +3065,7 @@ function renderShop() {
     const list = SHOP_ITEMS.filter(function(it){ return (shopCat==='all'||it.cat===shopCat) && (!q||it.name.toLowerCase().indexOf(q)>=0||it.sub.toLowerCase().indexOf(q)>=0); }).sort(function(a,b){ return shopSort==='asc'?a.price-b.price:b.price-a.price; });
     html += '<div class="grid-2">' + list.map(function(it){
       return '<div class="card-inner"><div class="row-between"><span class="tx-xs muted">' + it.sub + '</span><span class="badge b-purple">+' + it.rep + ' Uy tín</span></div>' +
-        '<div class="bold tx-sm mt-1">' + it.ico + ' ' + esc(it.name) + '</div><div class="mono bold c-gold mt-1">' + fmtVND(it.price,true) + '</div>' +
+        '<div class="bold tx-sm mt-1">' + it.ico + ' ' + esc(it.name) + '</div><div class="mono bold c-gold mt-1">' + fmtVND(it.price,true) + '</div><div class="tx-xs c-green mono">💹 +' + fmtVND(Math.round(it.price * 0.0192 / 96), true) + '/15p (Trưng bày x1.5)</div>' +
         '<button class="btn btn-xs btn-gold btn-full mt-1" onclick="buyShopItem(\'' + it.id + '\')">Mua Ngay</button></div>';
     }).join('') + '</div>';
   } else if (shopSub === 'garage') {
@@ -3130,7 +3149,18 @@ function renderMarket() {
       const xPnl = (xm.price - xp.avg) * xp.qty * (xp.lev || 1);
       return '<div class="port-chip ' + (code===m.code?'sel':'') + '" onclick="mktSel=\'' + code + '\';crosshairIdx=-1;renderMarket()"><b>' + (xm.isPlayerCorp?'🏢 ':'') + esc(code) + '</b> <span class="mono ' + (xPnl>=0?'c-green':'c-red') + '">' + (xPnl>=0?'+':'') + fmtVND(xPnl,true) + '</span></div>';
     }).join('') + '</div>' : '';
-    const corpMetaHtml = m.isPlayerCorp
+    const reqStockC = (typeof window.getMarketAssetCountry === 'function') ? window.getMarketAssetCountry(m) : null;
+    const stockCt = reqStockC ? getCountry(reqStockC) : null;
+    const inStockC = !reqStockC || (u.country || 'VN') === reqStockC;
+    const stockLocBanner = (reqStockC && !inStockC)
+      ? '<div class="card-inner mb-1 row-between" style="border-color:rgba(239,68,68,0.45); background:rgba(239,68,68,0.08);">' +
+          '<div class="tx-xs"><b>✈️ Cần bay sang ' + stockCt.flag + ' ' + esc(stockCt.name) + '</b> để mua ' + esc(m.code) + ' <span class="muted">(Đang ở ' + getCountry(u.country || 'VN').flag + ')</span></div>' +
+          '<button class="btn btn-xs btn-cyan" style="flex-shrink:0;" onclick="bookFlight(\'' + stockCt.code + '\')">✈️ Bay ngay</button>' +
+        '</div>'
+      : (reqStockC
+          ? '<div class="tx-xs c-green mb-1">📍 Đang có mặt tại <b>' + stockCt.flag + ' ' + esc(stockCt.name) + '</b> — đủ điều kiện mua ' + esc(m.code) + '</div>'
+          : '<div class="tx-xs muted mb-1">🌐 Tài sản toàn cầu — giao dịch được tại mọi quốc gia</div>');
+    const corpMetaHtml = stockLocBanner + (m.isPlayerCorp
       ? '<div class="card-inner mb-1 row-between" style="border-color:rgba(245,158,11,0.38); background:rgba(245,158,11,0.08);">' +
           '<div class="tx-xs" style="min-width:0;">' +
             '<div><span class="badge b-gold">🏢 CP DOANH NGHIỆP</span> <b>' + getCountry(m.country).flag + ' ' + esc(m.industry || '') + '</b></div>' +
@@ -3138,7 +3168,7 @@ function renderMarket() {
           '</div>' +
           '<button class="btn btn-xs btn-gold" style="flex-shrink:0;" onclick="corpSub=\'invest\';goView(\'corp\')">🤝 Góp vốn</button>' +
         '</div>'
-      : '';
+      : '');
     html += portStrip + '<div class="pills">' + DB.market.map(function(x){ return '<button class="pill ' + (x.code===m.code?'active':'') + '" onclick="mktSel=\'' + x.code + '\';crosshairIdx=-1;renderMarket()">' + (x.isPlayerCorp ? '🏢 ' : '') + esc(x.code) + '</button>'; }).join('') + '</div>' +
     '<div class="card"><div class="row-between mb-1"><div><div class="xbold tx-lg">' + (m.isPlayerCorp ? '🏢 ' : '') + esc(m.code) + ' <span class="tx-xs muted">' + esc(m.name) + '</span></div>' +
     '<div id="mktPriceLive" class="mono xbold tx-xl ' + (pct>=0?'c-green':'c-red') + '">' + fmtVND(m.price,false) + ' (' + (pct>=0?'+':'') + pct.toFixed(2) + '%)</div></div>' +
@@ -3291,6 +3321,10 @@ window.placeOrder = function(side) {
   const levEl=document.getElementById('ordLev'), lev=levEl?Number(levEl.value):1;
   if (!m) return toast('Mã chứng khoán này đã hủy niêm yết hoặc không tồn tại!', 'err');
   if (side === 'buy') {
+    const reqMktCountry = (typeof window.getMarketAssetCountry === 'function') ? window.getMarketAssetCountry(m) : null;
+    if (reqMktCountry && typeof window.requireInCountryForInvest === 'function') {
+      if (!window.requireInCountryForInvest(reqMktCountry, 'đầu tư cổ phiếu ' + m.code + ' (' + m.name + ')')) return;
+    }
     if (vnd < 100000 || u.cash < vnd) return toast('Số tiền mua không hợp lệ!', 'err');
     if (lev > 1 && typeof window.getFinancialRisk === 'function' && window.getFinancialRisk(u).tier >= 1) {
       return toast('⚠️ Đang bị Cảnh báo Vỡ Nợ — không được dùng đòn bẩy Margin!', 'err');
@@ -3334,7 +3368,7 @@ function renderBank() {
     html += '<div class="card-gold"><div class="row-between mb-1"><div class="bold tx-sm">💳 Tín Dụng & Hạn Mức Vay</div><span class="badge '+(rInfo.creditScore>=650?'b-green':rInfo.creditScore>=500?'b-gold':'b-red')+'">Điểm: '+rInfo.creditScore+'/850</span></div>'+
       '<div class="tx-xs muted">Tổng dư nợ NH: <b class="c-red mono">'+fmtVND(rInfo.bankLoan,true)+'</b> • Hạn mức vay còn lại: <b class="c-gold mono">'+fmtVND(remLimit,true)+'</b></div>'+
       '<div class="tx-xs muted mt-1">Lãi vay tự động: <b class="c-red">~0.03%/ngày (~11%/năm)</b>. Quá hạn hoặc nợ &gt;70% tài sản sẽ bị Cảnh báo Vỡ Nợ & Xiết nợ!</div></div>';
-    const banks = [{id:'MABBank',col:'#f59e0b',desc:'Lãi tiết kiệm 6.8%/năm • Lãi vay ~11%/năm'},{id:'Vittinbank',col:'#06b6d4',desc:'Ngân hàng Quốc doanh • Lãi vay ~11%/năm'},{id:'AYEBank',col:'#a855f7',desc:'Ngân hàng Số miễn phí • Lãi vay ~11%/năm'}];
+    const banks = [{id:'MABBank',col:'#f59e0b',desc:'Sổ tiết kiệm +2.8%/ngày (cộng lãi mỗi 15p) • Lãi vay ~11%/năm'},{id:'Vittinbank',col:'#06b6d4',desc:'Sổ tiết kiệm +2.4%/ngày (cộng lãi mỗi 15p) • Lãi vay ~11%/năm'},{id:'AYEBank',col:'#a855f7',desc:'Sổ tiết kiệm +2.5%/ngày (cộng lãi mỗi 15p) • Lãi vay ~11%/năm'}];
     html += banks.map(function(b){
       const acc = u.banks[b.id];
       return '<div class="card" style="border-color:'+b.col+'55;"><div class="row-between mb-1"><div class="xbold tx-md" style="color:'+b.col+';">🏦 '+b.id+'</div>'+(acc?'<span class="badge b-green">STK: '+acc.stk+'</span>':'<span class="badge b-gold">Chưa mở</span>')+'</div><div class="tx-xs muted mb-2">'+b.desc+'</div>'+
@@ -3511,7 +3545,64 @@ function renderWorld() {
     }).join('')+'</div></div>';
 }
 window.registerPassport = function() { const u=me(); if(u.cash<2e6)return toast('Không đủ 2tr!','err'); u.cash-=2e6; u.passport={no:'VN'+Math.floor(1000000+Math.random()*8999999),stamps:['VN']}; saveDB(); updateHeaderAndPill(); renderWorld(); toast('🛂 Đã cấp Hộ chiếu!','ok'); };
-window.bookFlight = function(code) { const u=me(); if(!u.passport)return toast('Cần Hộ chiếu trước!','err'); const d=getCountry(code); if(u.cash<d.fare)return toast('Không đủ tiền vé!','err'); if(!requireHP(8))return; u.cash-=d.fare; u.flight={to:code,end:Date.now()+15000}; saveDB(); updateHeaderAndPill(); renderWorld(); toast('✈️ Đã cất cánh tới '+d.name,'ok'); };
+window.bookFlight = function(code) {
+  const u = me(); if (!u) return;
+  if (u.flight && u.flight.end > Date.now()) {
+    const flyingTo = getCountry(u.flight.to);
+    return toast('✈️ Bạn đang bay tới ' + flyingTo.flag + ' ' + flyingTo.name + ' (' + fmtDur(u.flight.end - Date.now()) + ')!', 'err');
+  }
+  if ((u.country || 'VN') === code) return toast('📍 Bạn đang có mặt tại ' + getCountry(code).name + ' rồi!', 'ok');
+  if (!u.passport) return toast('🛂 Cần đăng ký Hộ chiếu (2.000.000 ₫) tại mục Hộ Chiếu trước khi bay!', 'err');
+  const d = getCountry(code);
+  if (u.cash < d.fare) return toast('Không đủ tiền vé máy bay (' + fmtVND(d.fare, true) + ')!', 'err');
+  if (!requireHP(8)) return;
+  u.cash -= d.fare;
+  u.flight = { to: code, end: Date.now() + 15000 };
+  saveDB(); updateHeaderAndPill();
+  if (curView === 'world') renderWorld();
+  else renderCurrentView();
+  toast('✈️ Đã cất cánh tới ' + d.flag + ' ' + d.name + ' (15 giây sẽ hạ cánh)!', 'ok');
+};
+window.getMarketAssetCountry = function(m) {
+  if (!m) return null;
+  if (m.isPlayerCorp) return m.country || 'VN';
+  if (m.cat === 'vn') return 'VN';
+  if (m.cat === 'intl') return 'US';
+  return null;
+};
+window.requireInCountryForInvest = function(targetCode, actionLabel) {
+  const u = me(); if (!u) return false;
+  const destCode = targetCode || 'VN';
+  const curCode = u.country || 'VN';
+  if (u.flight && u.flight.end > Date.now()) {
+    const fd = getCountry(u.flight.to);
+    toast('✈️ Bạn đang trên chuyến bay tới ' + fd.flag + ' ' + fd.name + ' (' + fmtDur(u.flight.end - Date.now()) + '). Chờ hạ cánh để thực hiện!', 'err');
+    return false;
+  }
+  if (curCode !== destCode) {
+    const dest = getCountry(destCode);
+    const cur = getCountry(curCode);
+    const hasPass = !!u.passport;
+    openModal(
+      '<div style="text-align:center;">' +
+        '<div style="font-size:44px;">✈️</div>' +
+        '<div class="xbold tx-lg c-gold mt-1">CẦN BAY SANG ' + esc(dest.flag + ' ' + dest.name.toUpperCase()) + '</div>' +
+        '<div class="tx-sm muted mt-1 mb-2">Để <b>' + esc(actionLabel || 'đầu tư / mở công ty') + '</b>, bạn bắt buộc phải bay qua đúng quốc gia đó.</div>' +
+        '<div class="card-inner mb-2 tx-xs" style="text-align:left;">' +
+          '<div>📍 Vị trí hiện tại: <b>' + cur.flag + ' ' + esc(cur.name) + '</b></div>' +
+          '<div class="mt-1">🎯 Quốc gia yêu cầu: <b class="c-cyan">' + dest.flag + ' ' + esc(dest.name) + '</b></div>' +
+          '<div class="mt-1">🎫 Giá vé máy bay: <b class="c-gold mono">' + (dest.fare > 0 ? fmtVND(dest.fare, true) : 'Miễn phí') + '</b> (Thời gian bay: 15 giây)</div>' +
+        '</div>' +
+        (hasPass
+          ? '<button class="btn btn-cyan btn-full mb-1" style="padding:11px;" onclick="closeModal();bookFlight(\'' + dest.code + '\')">✈️ Đặt Vé Bay Tới ' + esc(dest.flag + ' ' + dest.name) + ' Ngay</button>'
+          : '<button class="btn btn-gold btn-full mb-1" style="padding:11px;" onclick="closeModal();goView(\'world\')">🛂 Đi Đăng Ký Hộ Chiếu (2tr ₫) Để Bay</button>') +
+        '<button class="btn btn-full btn-sm" onclick="closeModal()">Đóng</button>' +
+      '</div>'
+    );
+    return false;
+  }
+  return true;
+};
 
 // --- 8.7 EDUCATION (1:1 REAL-TIME + 100 TỶ FAST-TRACK GRADUATION) ---
 const FAST_GRAD_COST = 100000000000; // 100 Tỷ VNĐ
@@ -3640,6 +3731,17 @@ function getOpenCorpChecklist(u, type, countryCode, parentId, industry) {
   const rInfo = (typeof window.getFinancialRisk === 'function') ? window.getFinancialRisk(u) : { tier: 0 };
   const noDistress = rInfo.tier < 1;
   const items = [];
+  const curLoc = u.country || 'VN';
+  const isFlying = !!(u.flight && u.flight.end > Date.now());
+  const inTargetCountry = (curLoc === countryCode) && !isFlying;
+  const destCt = getCountry(countryCode);
+  const curCt = getCountry(curLoc);
+  items.push({
+    ok: inTargetCountry,
+    text: inTargetCountry
+      ? ('Có mặt trực tiếp tại ' + destCt.flag + ' ' + destCt.name)
+      : ('Cần bay sang ' + destCt.flag + ' ' + destCt.name + ' mới được mở công ty (Hiện ở: ' + curCt.flag + ' ' + curCt.name + ')')
+  });
 
   if (type === 'major') {
     const curMajor = getMajorCountInCountry(u, countryCode);
@@ -3717,7 +3819,15 @@ function renderCorp() {
         '<button class="btn btn-sm ' + (corpFormType==='major'?'btn-gold':'') + '" onclick="corpFormType=\'major\';renderCorp()">🏢 Công Ty Lớn (' + majorCnt + '/5)</button>' +
         '<button class="btn btn-sm ' + (corpFormType==='sub'?'btn-cyan':'') + '" onclick="corpFormType=\'sub\';renderCorp()">🌿 Công Ty Con</button>' +
       '</div>' +
-      '<div class="field"><label>Quốc Gia Đặt Trụ Sở (Tối đa 5 Cty Lớn / nước)</label><select id="cCountry" class="select" onchange="corpFormCountry=this.value;renderCorp()">'+COUNTRIES.map(function(c){return '<option value="'+c.code+'" '+(c.code===corpFormCountry?'selected':'')+'>'+c.flag+' '+c.name+'</option>';}).join('')+'</select></div>' +
+      '<div class="field"><label>Quốc Gia Đặt Trụ Sở (Bắt buộc bay sang đúng nước đó • Tối đa ' + getMaxMajorPerCountry() + ' Cty Lớn / nước)</label><select id="cCountry" class="select" onchange="corpFormCountry=this.value;renderCorp()">'+COUNTRIES.map(function(c){return '<option value="'+c.code+'" '+(c.code===corpFormCountry?'selected':'')+'>'+c.flag+' '+c.name+(c.code===(u.country||'VN')?' (Đang ở đây)':'')+'</option>';}).join('')+'</select></div>' +
+      ((corpFormCountry !== (u.country || 'VN'))
+        ? '<div class="card-inner mb-2 row-between" style="border-color:rgba(239,68,68,0.45); background:rgba(239,68,68,0.08);">' +
+            '<div class="tx-xs"><b>✈️ Bạn chưa ở ' + ctSel.flag + ' ' + esc(ctSel.name) + '</b><div class="muted">Vé bay: ' + (ctSel.fare > 0 ? fmtVND(ctSel.fare, true) : 'Miễn phí') + ' (15 giây)</div></div>' +
+            (u.passport
+              ? '<button class="btn btn-xs btn-cyan" style="flex-shrink:0;" onclick="bookFlight(\'' + ctSel.code + '\')">✈️ Bay ngay</button>'
+              : '<button class="btn btn-xs btn-gold" style="flex-shrink:0;" onclick="goView(\'world\')">🛂 Làm Hộ Chiếu</button>') +
+          '</div>'
+        : '') +
       (corpFormType === 'sub'
         ? '<div class="field"><label>Trực Thuộc Công Ty Mẹ (Công Ty Lớn)</label>' +
           (myMajors.length
@@ -3792,12 +3902,14 @@ function renderCorp() {
       });
     }
   } else {
-    html += DB.companies.map(function(c){
-      const ct=getCountry(c.country), myH=c.holders.find(function(h){return h.email===u.email;});
+    html += '<div class="card-inner mb-2 tx-xs muted">📍 Vị trí hiện tại: <b>' + getCountry(u.country||'VN').flag + ' ' + esc(getCountry(u.country||'VN').name) + '</b> • Bạn cần bay sang đúng quốc gia đặt trụ sở công ty mới có thể góp vốn đầu tư.</div>' +
+    (DB.companies.length ? DB.companies.map(function(c){
+      const ct=getCountry(c.country||'VN'), myH=(c.holders||[]).find(function(h){return h.email===u.email;});
       const tInfo = getCorpTierInfo(c);
-      return '<div class="card"><div class="row-between mb-1"><div class="bold tx-sm">'+(c.type==='sub'?'🌿 ':'🏢 ')+ct.flag+' '+esc(c.name)+' <span class="badge b-gold">Cấp '+tInfo.tier+'</span></div><span class="badge b-cyan">CEO: '+esc(c.ownerName)+'</span></div><div class="tx-xs muted mb-2">Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Đang góp: <b class="c-green mono">'+fmtVND(myH?myH.amount:0,true)+'</b></div>'+
-        '<div class="row-wrap"><button class="btn btn-xs btn-gold" onclick="openInvestCorpModal(\''+c.id+'\')">+ Góp vốn</button><button class="btn btn-xs btn-cyan" onclick="openCorpStock(\''+c.id+'\')">📊 Biểu Đồ CP</button>'+(myH&&c.owner!==u.email?'<button class="btn btn-xs btn-red" onclick="openWithdrawCorpModal(\''+c.id+'\')">Rút vốn</button>':'')+'</div></div>';
-    }).join('');
+      const here = (u.country || 'VN') === (c.country || 'VN');
+      return '<div class="card"><div class="row-between mb-1"><div class="bold tx-sm">'+(c.type==='sub'?'🌿 ':'🏢 ')+ct.flag+' '+esc(c.name)+' <span class="badge b-gold">Cấp '+tInfo.tier+'</span></div><span class="badge '+(here?'b-green':'b-red')+'">'+(here?'📍 Cùng nước':'✈️ Cần bay '+ct.flag)+'</span></div><div class="tx-xs muted mb-2">Trụ sở: <b>'+ct.flag+' '+esc(ct.name)+'</b> • CEO: <b>'+esc(c.ownerName)+'</b> • Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Đang góp: <b class="c-green mono">'+fmtVND(myH?myH.amount:0,true)+'</b></div>'+
+        '<div class="row-wrap">'+(here?'<button class="btn btn-xs btn-gold" onclick="openInvestCorpModal(\''+c.id+'\')">+ Góp vốn</button>':'<button class="btn btn-xs btn-cyan" onclick="openInvestCorpModal(\''+c.id+'\')">✈️ Bay sang '+ct.flag+' để đầu tư</button>')+'<button class="btn btn-xs btn-cyan" onclick="openCorpStock(\''+c.id+'\')">📊 Biểu Đồ CP</button>'+(myH&&c.owner!==u.email?'<button class="btn btn-xs btn-red" onclick="openWithdrawCorpModal(\''+c.id+'\')">Rút vốn</button>':'')+'</div></div>';
+    }).join('') : '<div class="card tx-sm muted">Chưa có công ty nào trên server.</div>');
   }
   document.getElementById('view-corp').innerHTML = html;
 }
@@ -3811,12 +3923,10 @@ window.createCompany = function() {
     const firstFail = chk.items.find(function(x){ return !x.ok; });
     return toast('❌ Chưa đạt chỉ tiêu: ' + (firstFail ? firstFail.text : 'Kiểm tra lại điều kiện!'), 'err');
   }
-  if (name.length < 3 || cap < chk.minCap) return toast('Tên ≥3 ký tự & Vốn ≥' + fmtVND(chk.minCap, true) + '!', 'err');
-  if (code !== u.country) {
-    const d = getCountry(code);
-    if (u.cash < cap + d.fare) return toast('Không đủ vốn + vé bay (' + fmtVND(d.fare, true) + ')!', 'err');
-    u.cash -= d.fare; u.country = code;
+  if (typeof window.requireInCountryForInvest === 'function') {
+    if (!window.requireInCountryForInvest(code, 'mở công ty tại ' + getCountry(code).name)) return;
   }
+  if (name.length < 3 || cap < chk.minCap) return toast('Tên ≥3 ký tự & Vốn ≥' + fmtVND(chk.minCap, true) + '!', 'err');
   if (u.cash < cap) return toast('Không đủ vốn!', 'err');
   if (!requireHP(10)) return;
   u.cash -= cap;
@@ -3846,6 +3956,7 @@ window.corpAct = function(id, act) {
 window.openCorpAddCapModal = function(id) {
   const u = me(), c = (DB.companies || []).find(function(x){ return x && x.id === id; });
   if (!u || !c) return;
+  if (typeof window.requireInCountryForInvest === 'function' && !window.requireInCountryForInvest(c.country || 'VN', 'tăng vốn đầu tư cho ' + c.name)) return;
   const maxCash = Math.max(0, Math.floor(Number(u.cash) || 0));
   openModal(
     '<div class="row-between mb-2"><div class="bold tx-md c-gold">💰 Tăng Vốn: ' + esc(c.name) + '</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
@@ -3865,6 +3976,7 @@ window.openCorpAddCapModal = function(id) {
 window.confirmCorpAddCap = function(id) {
   const u = me(), c = (DB.companies || []).find(function(x){ return x && x.id === id; });
   if (!u || !c) return;
+  if (typeof window.requireInCountryForInvest === 'function' && !window.requireInCountryForInvest(c.country || 'VN', 'tăng vốn đầu tư cho ' + c.name)) return;
   const amt = Math.round(Number((document.getElementById('corpCapIn') || {}).value) || 0);
   if (amt < 1000000) return toast('Số tiền tăng vốn tối thiểu 1.000.000 ₫!', 'err');
   if (u.cash < amt) return toast('Không đủ tiền mặt (' + fmtVND(u.cash, true) + ')!', 'err');
@@ -3881,6 +3993,7 @@ window.confirmCorpAddCap = function(id) {
 window.openInvestCorpModal = function(id) {
   const u = me(), c = (DB.companies || []).find(function(x){ return x && x.id === id; });
   if (!u || !c) return;
+  if (typeof window.requireInCountryForInvest === 'function' && !window.requireInCountryForInvest(c.country || 'VN', 'đầu tư góp cổ phần vào ' + c.name)) return;
   const maxCash = Math.max(0, Math.floor(Number(u.cash) || 0));
   openModal(
     '<div class="row-between mb-2"><div class="bold tx-md c-gold">🤝 Góp Cổ Phần: ' + esc(c.name) + '</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
@@ -3904,7 +4017,9 @@ window.confirmInvestCorp = function(id) {
   window.investCorp(id, amt);
 };
 window.investCorp = function(id, amt) {
-  const u=me(), c=DB.companies.find(function(x){return x.id===id;}); if(!c||u.cash<amt)return toast('Không đủ tiền!','err');
+  const u=me(), c=DB.companies.find(function(x){return x.id===id;}); if(!c) return;
+  if (typeof window.requireInCountryForInvest === 'function' && !window.requireInCountryForInvest(c.country || 'VN', 'đầu tư góp cổ phần vào ' + c.name)) return;
+  if(u.cash<amt)return toast('Không đủ tiền!','err');
   u.cash-=amt; c.capital+=amt;
   let h=c.holders.find(function(x){return x.email===u.email;});
   if(h)h.amount+=amt; else c.holders.push({email:u.email,name:u.name,amount:amt});
@@ -4123,10 +4238,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '5.2.1');
+    const relVer = rel.version || (window.APP_VERSION || '5.2.2');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.2.1') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.2.2') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -4240,7 +4355,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.2.1 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.2.2 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -4297,7 +4412,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v5.2.1 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v5.2.2 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -4310,9 +4425,103 @@ window.onload = bootApp;
   var lastSepayOk = null;
   var forcePullWorld = false;
   var lastTouchAt = 0;
+  var initialCloudSyncDone = false;
+  var userTouchedApp = false;
+  var pendingFlushOnHide = false;
+  var DEVICE_ID = (function() {
+    try {
+      var k = STORE_KEY + '_devid';
+      var id = localStorage.getItem(k);
+      if (!id) {
+        id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem(k, id);
+      }
+      return id;
+    } catch (e) {
+      return 'dev_' + Math.random().toString(36).slice(2, 10);
+    }
+  })();
+  window.__DEVICE_ID = DEVICE_ID;
+  window.markInitialCloudSyncReady = function() { initialCloudSyncDone = true; };
+
+  window.applyUserUiPrefs = function(u) {
+    if (!u || !u.uiPrefs || typeof u.uiPrefs !== 'object') return;
+    if (typeof u.uiPrefs.compact === 'boolean') compactMode = u.uiPrefs.compact;
+    if (u.uiPrefs.theme && typeof window.applyAppThemeSilent === 'function') {
+      window.applyAppThemeSilent(u.uiPrefs.theme);
+    }
+  };
+
+  window.pullExactUserFromCloud = async function(email) {
+    if (!email) return null;
+    try {
+      var rows = await SB.req('game_users?email=eq.' + encodeURIComponent(email) + '&select=*', 'GET');
+      if (Array.isArray(rows) && rows[0]) {
+        var r = rows[0];
+        var obj = migrateAccount(Object.assign({}, r.data || {}, {
+          email: r.email,
+          passHash: r.pass_hash,
+          name: r.display_name,
+          role: r.email === ADMIN_EMAIL ? 'admin' : r.role,
+          cash: Number(r.balance_vnd) || 0
+        }));
+        if (!obj.clientUpdatedAt && r.updated_at) obj.clientUpdatedAt = Date.parse(r.updated_at) || 0;
+        DB.accounts[r.email] = obj;
+        saveLocal();
+        return obj;
+      }
+    } catch (e) {}
+    return null;
+  };
+
+  function flushCurrentUserKeepalive() {
+    try {
+      var u = me();
+      if (!u || !sbOnline || !initialCloudSyncDone || u.role === 'bot') return;
+      if (!pendingFlushOnHide && !userSaving) return;
+      pendingFlushOnHide = false;
+      var payload = {
+        email: u.email,
+        pass_hash: u.passHash,
+        display_name: u.name,
+        role: u.email === ADMIN_EMAIL ? 'admin' : (u.role || 'user'),
+        balance_vnd: Math.round(Number(u.cash) || 0),
+        data: u,
+        updated_at: new Date().toISOString()
+      };
+      fetch(SUPABASE_URL + '/rest/v1/game_users?on_conflict=email', {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+    } catch (e) {}
+  }
 
   ['pointerdown', 'touchstart', 'scroll'].forEach(function(evt) {
-    window.addEventListener(evt, function() { lastTouchAt = Date.now(); }, { passive: true });
+    window.addEventListener(evt, function() {
+      lastTouchAt = Date.now();
+      if (evt !== 'scroll') userTouchedApp = true;
+    }, { passive: true });
+  });
+  window.addEventListener('pagehide', flushCurrentUserKeepalive);
+  window.addEventListener('beforeunload', flushCurrentUserKeepalive);
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'hidden') {
+      flushCurrentUserKeepalive();
+    } else if (document.visibilityState === 'visible' && curUser) {
+      if (!worldDirty && !worldSaving) forcePullWorld = true;
+      syncFromSupabase(true);
+    }
+  });
+  window.addEventListener('focus', function() {
+    if (curUser && !userSaving && Date.now() > localCashDirtyUntil) {
+      syncFromSupabase(true);
+    }
   });
 
   SB.lastErr = '';
@@ -4358,11 +4567,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.2.1 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.2.2 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v5.2.1' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v5.2.2' : '🟡 Local';
     }
   };
 
@@ -4481,11 +4690,21 @@ window.onload = bootApp;
   };
 
   saveDB = function(syncWorld) {
-    saveLocal();
     var u = me();
     if (u) {
-      localCashDirtyUntil = Date.now() + 9000;
+      if (!initialCloudSyncDone && !userTouchedApp && !syncWorld) {
+        saveLocal();
+        return;
+      }
+      u.stateRev = (Number(u.stateRev) || 0) + 1;
+      u.clientUpdatedAt = Date.now();
+      u.lastDeviceId = DEVICE_ID;
+      pendingFlushOnHide = true;
+      saveLocal();
+      localCashDirtyUntil = Date.now() + 7000;
       if (sbOnline) SB.upsertUser(u);
+    } else {
+      saveLocal();
     }
     if (syncWorld) {
       worldDirty = true;
@@ -4501,6 +4720,7 @@ window.onload = bootApp;
     try {
       var ok = await SB.ping();
       if (!ok) {
+        initialCloudSyncDone = true;
         if (!silent) toast('❌ Mất kết nối Supabase: ' + (SB.lastErr || ''), 'err');
         return;
       }
@@ -4542,10 +4762,12 @@ window.onload = bootApp;
         SB.saveWorld();
       }
 
-      var canAcceptServerCash = (!userSaving && Date.now() > localCashDirtyUntil) || !silent;
+      var canAcceptServerState = (!userSaving && Date.now() > localCashDirtyUntil) || !silent || !initialCloudSyncDone;
+      var pulledFromOtherDevice = false;
       if (Array.isArray(rows)) {
         rows.forEach(function(r) {
           if (!r || !r.email) return;
+          var srvUpdatedMs = r.updated_at ? (Date.parse(r.updated_at) || 0) : 0;
           var obj = migrateAccount(Object.assign({}, r.data || {}, {
             email: r.email,
             passHash: r.pass_hash,
@@ -4553,6 +4775,7 @@ window.onload = bootApp;
             role: r.email === ADMIN_EMAIL ? 'admin' : r.role,
             cash: Number(r.balance_vnd) || 0
           }));
+          if (!obj.clientUpdatedAt && srvUpdatedMs) obj.clientUpdatedAt = srvUpdatedMs;
           if (curUser && r.email === curUser && DB.accounts[curUser]) {
             var localAcc = DB.accounts[curUser];
             var localCash = Number(localAcc.cash) || 0;
@@ -4560,14 +4783,24 @@ window.onload = bootApp;
             var locResetAt = Number(localAcc.resetAt) || 0;
             var srvAdmAt = Math.max(Number(obj.adminUpdatedAt) || 0, Number(obj.adminCashUpdatedAt) || 0, srvResetAt);
             var locAdmAt = Math.max(Number(localAcc.adminUpdatedAt) || 0, Number(localAcc.adminCashUpdatedAt) || 0, locResetAt);
+            var srvRev = Number(obj.stateRev) || 0;
+            var locRev = Number(localAcc.stateRev) || 0;
+            var srvClientAt = Math.max(Number(obj.clientUpdatedAt) || 0, srvUpdatedMs);
+            var locClientAt = Number(localAcc.clientUpdatedAt) || 0;
+            var fromOtherDev = !!(obj.lastDeviceId && obj.lastDeviceId !== DEVICE_ID);
+            var serverHasNewerState = (srvRev > locRev) ||
+              (srvRev === locRev && fromOtherDev && srvClientAt > locClientAt + 1000) ||
+              (!initialCloudSyncDone && !userTouchedApp && (srvRev >= locRev || srvClientAt > locClientAt));
+
             if (srvResetAt > locResetAt || srvAdmAt > locAdmAt) {
-              // Admin vừa Reset trắng hoặc chỉnh sửa sâu trên server -> THAY THẾ TOÀN BỘ TÀI KHOẢN NGAY LẬP TỨC!
               userSaveQueued = false;
+              pendingFlushOnHide = false;
               localCashDirtyUntil = 0;
               obj.adminUpdatedAt = srvAdmAt;
               obj.adminCashUpdatedAt = srvAdmAt;
               if (srvResetAt > 0) obj.resetAt = srvResetAt;
               DB.accounts[curUser] = obj;
+              window.applyUserUiPrefs(obj);
               saveLocal();
               if (obj.banned) {
                 toast('🚫 Tài khoản của bạn đã bị Admin khóa!', 'err');
@@ -4581,7 +4814,21 @@ window.onload = bootApp;
               } else {
                 toast(obj.cash === 0 ? '⚠️ Admin đã cập nhật số dư của bạn về 0 ₫!' : ('🔔 Hồ sơ & tài sản vừa được Admin cập nhật từ Trang Quản Trị!'), 'ok');
               }
-            } else if (canAcceptServerCash && obj.cash > localCash) {
+            } else if (canAcceptServerState && serverHasNewerState) {
+              userSaveQueued = false;
+              pendingFlushOnHide = false;
+              var cashDiff = (Number(obj.cash) || 0) - localCash;
+              DB.accounts[curUser] = obj;
+              window.applyUserUiPrefs(obj);
+              saveLocal();
+              if (obj.banned) {
+                toast('🚫 Tài khoản của bạn đã bị khóa!', 'err');
+                doLogout();
+                return;
+              }
+              if (Math.abs(cashDiff) >= 1000000 && initialCloudSyncDone) showCashFloat(cashDiff);
+              if (fromOtherDev && initialCloudSyncDone) pulledFromOtherDevice = true;
+            } else if (canAcceptServerState && obj.cash > localCash) {
               var diff = obj.cash - localCash;
               localAcc.cash = obj.cash;
               if (diff >= 1000000) showCashFloat(diff);
@@ -4590,11 +4837,22 @@ window.onload = bootApp;
             } else {
               localAcc.banned = obj.banned;
               localAcc.role = obj.role;
+              if (localAcc.banned) {
+                toast('🚫 Tài khoản của bạn đã bị khóa!', 'err');
+                doLogout();
+                return;
+              }
             }
           } else {
             DB.accounts[r.email] = obj;
           }
         });
+      }
+      initialCloudSyncDone = true;
+      if (pulledFromOtherDevice) {
+        updateHeaderAndPill();
+        renderCurrentView();
+        toast('🔄 Đã đồng bộ dữ liệu mới nhất từ thiết bị khác!', 'ok');
       }
 
       if (Array.isArray(ords)) {
@@ -4619,7 +4877,7 @@ window.onload = bootApp;
       updateHeaderAndPill();
 
       var sig = JSON.stringify({
-        u: curUser ? (DB.accounts[curUser] && DB.accounts[curUser].cash) : 0,
+        u: curUser && DB.accounts[curUser] ? (DB.accounts[curUser].cash + ':' + (DB.accounts[curUser].stateRev || 0) + ':' + (DB.accounts[curUser].country || '') + ':' + (DB.accounts[curUser].k12Done || 0)) : '0',
         cnt: Object.keys(DB.accounts).length,
         chat: (DB.chat || []).length,
         auc: (DB.auctions || []).length,
@@ -5104,7 +5362,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.2.1 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.2.2 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -5169,24 +5427,24 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.2.1 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.2.2 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v5.2.1' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v5.2.2' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v5.2.2 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
-    corpDailyBase: 0.0005,    // ~0.05%/ngày (~18%/năm lợi nhuận ròng thực tế)
-    corpRdStep: 0.0001,       // +0.01%/ngày mỗi cấp R&D
-    corpMonthBonus: 0.0,      // Không thưởng tháng ảo ngoài đời thực
-    walletDailyRate: 0.0,     // 0%/ngày tiền mặt không kỳ hạn
-    walletMonthlyBonus: 0.0,  // Không thưởng lãi ví
+    corpDailyBase: 0.048,     // 4.8%/ngày (tăng lãi mạnh — cộng mỗi 15 phút)
+    corpRdStep: 0.0035,       // +0.35%/ngày mỗi cấp R&D
+    corpMonthBonus: 0.08,     // Thưởng tích lũy cuối tháng +8%
+    walletDailyRate: 0.0,     // 0%/ngày tiền mặt không kỳ hạn (hoặc theo cấu hình Admin)
+    walletMonthlyBonus: 0.05, // Thưởng tháng ví +5%
     loanDailyRate: 0.0003,    // ~0.03%/ngày (~11%/năm lãi vay ngân hàng)
-    luxuryUpkeepRate: 0.0001  // ~0.01%/ngày (~3.6%/năm bảo dưỡng tài sản)
+    luxuryUpkeepRate: 0.0001  // ~0.01%/ngày bảo dưỡng tài sản
   };
 
   function dayKey(ts) {
@@ -5214,19 +5472,91 @@ window.onload = bootApp;
     var h = Array.isArray(c.holders) ? c.holders.find(function(x) { return x && x.email === email; }) : null;
     var base = h ? Number(h.amount || 0) : (c.owner === email ? Number(c.capital || 0) : 0);
     if (base <= 0) return 0;
-    var tierBonusMap = { 1: 0, 2: 0.003, 3: 0.006, 4: 0.010, 5: 0.015 };
+    var tierBonusMap = { 1: 0, 2: 0.006, 3: 0.012, 4: 0.020, 5: 0.032 };
     var tBonus = tierBonusMap[Number(c.tier || 1)] || 0;
     var isSub = c.type === 'sub';
     var rCfg = (typeof window.getGameCfg === 'function') ? window.getGameCfg().rules : null;
-    var baseRate = rCfg ? (Number(rCfg.corpDailyPct) / 100) : CFG.corpDailyBase;
-    var rate = (isSub ? baseRate * 0.8 : baseRate) + Math.max(0, Number(c.rdLvl || 1) - 1) * CFG.corpRdStep + tBonus;
+    var cfgPct = (rCfg && rCfg.corpDailyPct != null) ? Number(rCfg.corpDailyPct) : 4.8;
+    // Tự nâng khỏi mức 0.05% cũ trên Supabase nếu Admin chưa chỉnh sang mức mới
+    var effectivePct = (cfgPct > 0 && cfgPct <= 0.1) ? 4.8 : cfgPct;
+    var baseRate = effectivePct / 100;
+    var rate = (isSub ? baseRate * 0.85 : baseRate) + Math.max(0, Number(c.rdLvl || 1) - 1) * CFG.corpRdStep + tBonus;
     if (!isSub && DB && Array.isArray(DB.companies)) {
       var subCount = DB.companies.filter(function(s) { return s && s.type === 'sub' && s.parentId === c.id; }).length;
-      rate += Math.min(0.01, subCount * 0.0015);
+      rate += Math.min(0.02, subCount * 0.0025);
     }
-    return Math.round(base * rate);
+    var staffBoost = Array.isArray(c.staff) ? c.staff.reduce(function(ss, x){ return ss + (Number(x && x.bonusPct) || 0); }, 0) : 0;
+    return Math.round(base * rate * (1 + staffBoost / 100));
   }
   window.calcCorpDailyProfit = corpDailyProfit;
+
+  var SAVINGS_DAILY_RATES = { MABBank: 0.028, AYEBank: 0.025, Vittinbank: 0.024 };
+  function savingsDailyProfit(u) {
+    if (!u || !u.banks) return 0;
+    var sum = 0;
+    Object.keys(u.banks).forEach(function(k) {
+      var b = u.banks[k];
+      var sav = Math.max(0, Number(b && b.sav) || 0);
+      if (sav > 0) {
+        var rate = SAVINGS_DAILY_RATES[k] || 0.024;
+        sum += Math.round(sav * rate);
+      }
+    });
+    return sum;
+  }
+  window.calcSavingsDailyProfit = savingsDailyProfit;
+
+  function itemsDailyProfit(u) {
+    if (!u) return { total: 0, garage: 0, houses: 0, ma: 0 };
+    var eq = u.equipped || {};
+    var eqUids = {};
+    ['vehicle','phone','jewelry','watch'].forEach(function(k) {
+      if (eq[k] && eq[k].uid) eqUids[eq[k].uid] = true;
+    });
+    var garageDay = 0;
+    (u.garage || []).forEach(function(g) {
+      var price = Math.max(0, Number(g && g.price) || 0);
+      if (price <= 0) return;
+      var rate = (g.uid && eqUids[g.uid]) ? 0.0288 : 0.0192;
+      garageDay += Math.round(price * rate);
+    });
+    var housesDay = 0;
+    (u.houses || []).forEach(function(h) {
+      var price = Math.max(0, Number(h && h.price) || 0);
+      var rent = Math.max(0, Number(h && h.rent) || 0);
+      housesDay += Math.round(Math.max(rent / 10, price * 0.018));
+    });
+    var maDay = 0;
+    if (Array.isArray(u.maOwned) && typeof MA_TARGETS !== 'undefined') {
+      u.maOwned.forEach(function(id) {
+        var t = MA_TARGETS.find(function(x) { return x.id === id; });
+        if (t && t.rev) maDay += Math.round(Number(t.rev) * 4);
+      });
+    }
+    return { total: garageDay + housesDay + maDay, garage: garageDay, houses: housesDay, ma: maDay };
+  }
+  window.calcItemsDailyProfit = itemsDailyProfit;
+
+  window.calc15mCashflowBreakdown = function(u) {
+    u = u || me();
+    if (!u || !DB) return { corpDay:0, savDay:0, itemDay:0, walletDay:0, totalDay:0, corp15m:0, sav15m:0, item15m:0, wallet15m:0, total15m:0, itemDetail:{garage:0,houses:0,ma:0} };
+    var corpDay = (DB.companies || []).reduce(function(s, c) { return s + corpDailyProfit(c, u.email); }, 0);
+    var savDay = savingsDailyProfit(u);
+    var itObj = itemsDailyProfit(u);
+    var itemDay = itObj.total;
+    var walletDay = walletDailyProfit(u);
+    var corp15m = Math.round(corpDay / 96);
+    var sav15m = Math.round(savDay / 96);
+    var item15m = Math.round(itemDay / 96);
+    var wallet15m = Math.round(walletDay / 96);
+    return {
+      corpDay: corpDay, savDay: savDay, itemDay: itemDay, walletDay: walletDay,
+      totalDay: corpDay + savDay + itemDay + walletDay,
+      corp15m: corp15m, sav15m: sav15m, item15m: item15m, wallet15m: wallet15m,
+      total15m: corp15m + sav15m + item15m + wallet15m,
+      itemDetail: itObj
+    };
+  };
 
   function walletDailyProfit(u) {
     var cash = Math.max(0, Number(u.cash || 0));
@@ -5414,17 +5744,20 @@ window.onload = bootApp;
     var hist = (u.interestHistory || []).slice(0, 7);
 
     var pendingAmt = Math.max(0, Math.round(Number(u.pendingInterest) || 0));
-    var FIVE_H = 1 * 3600 * 1000;
+    var CYCLE_15M = 15 * 60 * 1000;
     var lastAcc = Number(u.lastAccrueAt) || Date.now();
-    var nextAccMs = Math.max(0, (lastAcc + FIVE_H) - Date.now());
+    var nextAccMs = Math.max(0, (lastAcc + CYCLE_15M) - Date.now());
+    var cf = window.calc15mCashflowBreakdown(u);
     return '<div class="card mt-2" style="border-color:var(--gold-border);">' +
       '<div class="row-between mb-1">' +
-        '<div class="bold tx-sm c-gold">💹 Dòng Tiền (Cộng lãi 1 tiếng/lần)</div>' +
+        '<div class="bold tx-sm c-gold">💹 Dòng Tiền Lãi (15 phút/lần)</div>' +
         '<span class="badge b-cyan" id="interestNextBadge">Kỳ cộng tiếp: ' + fmtDur(nextAccMs) + '</span>' +
       '</div>' +
       '<div class="grid-2 mt-1 mb-2">' +
-        '<div class="card-inner"><div class="tx-xs muted">Công ty / cổ phần</div><div class="mono bold tx-xs c-green">+' + fmtVND(estCorpDay, true) + '/ngày</div><div class="mono tx-xs muted">~+' + fmtVND(estCorpMonth, true) + '/tháng</div></div>' +
-        '<div class="card-inner"><div class="tx-xs muted">Ví tiền mặt (0%/ng)</div><div class="mono bold tx-xs c-cyan">+' + fmtVND(estWalletDay, true) + '/ngày</div><div class="mono tx-xs muted">~+' + fmtVND(estWalletMonth, true) + '/tháng</div></div>' +
+        '<div class="card-inner"><div class="tx-xs muted">🏢 Công ty & Cổ phần</div><div class="mono bold tx-xs c-green">+' + fmtVND(cf.corp15m, true) + '/15p</div><div class="mono tx-xs muted">~+' + fmtVND(cf.corpDay, true) + '/ngày</div></div>' +
+        '<div class="card-inner"><div class="tx-xs muted">🏦 Sổ Tiết Kiệm</div><div class="mono bold tx-xs c-cyan">+' + fmtVND(cf.sav15m, true) + '/15p</div><div class="mono tx-xs muted">~+' + fmtVND(cf.savDay, true) + '/ngày</div></div>' +
+        '<div class="card-inner"><div class="tx-xs muted">💎 Vật phẩm / BĐS / M&A</div><div class="mono bold tx-xs c-purple">+' + fmtVND(cf.item15m, true) + '/15p</div><div class="mono tx-xs muted">~+' + fmtVND(cf.itemDay, true) + '/ngày (Trưng bày x1.5)</div></div>' +
+        '<div class="card-inner"><div class="tx-xs muted">⚡ Tổng nhận mỗi 15p</div><div class="mono bold tx-xs c-gold">+' + fmtVND(cf.total15m, true) + '/15p</div><div class="mono tx-xs muted">~+' + fmtVND(cf.totalDay, true) + '/ngày</div></div>' +
       '</div>' +
       ((estLoanDay + estUpkeepDay) > 0
         ? '<div class="card-inner mb-2 tx-xs" style="border-color:rgba(239,68,68,0.35);"><span class="c-red bold">📉 Chi phí cố định/ngày: -' + fmtVND(estLoanDay + estUpkeepDay, true) + '</span> (Lãi vay: ' + fmtVND(estLoanDay, true) + ' • Bảo dưỡng: ' + fmtVND(estUpkeepDay, true) + ')</div>'
@@ -5433,14 +5766,14 @@ window.onload = bootApp;
       '<div class="tx-xs muted mt-1">Tích lũy tháng ' + mKey + ': Cty ' + curMCorp.dayCount + '/28 ngày • Ví ' + curMWallet.dayCount + '/28 ngày (thưởng cuối tháng +8% / +5%)</div>' +
       '<div class="card-inner mt-2" style="border-color:rgba(16,185,129,0.55); background:rgba(16,185,129,0.10);">' +
         '<div class="row-between mb-1">' +
-          '<div class="bold tx-xs c-green">💵 Tiền Lãi Chờ Rút (1 tiếng cộng 1 lần)</div>' +
-          '<span class="badge ' + (pendingAmt > 0 ? 'b-green' : 'b-gold') + '">' + (pendingAmt > 0 ? 'Sẵn sàng rút' : 'Chưa có lãi mới') + '</span>' +
+          '<div class="bold tx-xs c-green">💵 Tiền Lãi Chờ Rút (15 phút cộng 1 lần)</div>' +
+          '<span class="badge ' + (pendingAmt > 0 ? 'b-green' : 'b-gold') + '">' + (pendingAmt > 0 ? 'Sẵn sàng rút' : 'Đang tích lũy') + '</span>' +
         '</div>' +
         '<div class="row-between" style="gap:8px;">' +
           '<div class="mono xbold tx-lg ' + (pendingAmt > 0 ? 'c-green' : 'muted') + '">' + fmtVND(pendingAmt, false) + '</div>' +
           '<button class="btn btn-sm ' + (pendingAmt > 0 ? 'btn-green' : '') + '" style="flex-shrink:0;" onclick="withdrawPendingInterest()" ' + (pendingAmt > 0 ? '' : 'disabled') + '>💸 Rút Lãi</button>' +
         '</div>' +
-        '<div class="tx-xs muted mt-1">Khi bấm <b>Rút Lãi</b>, toàn bộ tiền sẽ cộng vào ví và số chờ rút tự động về <b>0 ₫</b>.</div>' +
+        '<div class="tx-xs muted mt-1">Cộng tự động mỗi <b>15 phút</b> từ Công ty, Sổ Tiết Kiệm & Vật phẩm. Bấm <b>Rút Lãi</b> để nhận ngay về ví!</div>' +
       '</div>' +
       (hist.length ? '<div class="mt-2"><div class="tx-xs bold muted mb-1">📜 Sổ cái thu / chi gần nhất</div>' +
         hist.map(function(it) {
@@ -5510,7 +5843,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v5.2.2 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -6015,12 +6348,15 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v5.2.2 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '5.2.1';
-  var APP_BUILD   = 521;
+  var APP_VERSION = '5.2.2';
+  var APP_BUILD   = 522;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
+    'Bắt buộc bay sang đúng quốc gia mới được Mở công ty (Lớn/Con), Góp cổ phần, Tăng vốn, Mua cổ phiếu quốc gia/doanh nghiệp hoặc BĐS P2P (kèm nút bay nhanh 1 chạm).',
+    'Đổi chu kỳ cộng dòng tiền lãi từ 1 tiếng xuống 15 phút/lần và tăng mạnh lãi từ Công ty & Cổ phần (4.8%/ngày+), Sổ Tiết Kiệm (2.4%–2.8%/ngày) và Vật Phẩm / Nhà / M&A (1.92%/ngày, Trưng bày x1.5).',
+    'Nâng cấp đồng bộ đa thiết bị toàn diện (stateRev + khóa ghi đè + tự đẩy dữ liệu keepalive khi thoát): đổi điện thoại/máy tính mọi dữ liệu, tài sản, vị trí, bằng cấp & giao diện giữ nguyên 100%.',
     'Chuyển toàn bộ giao diện (kể cả Admin Portal & biểu đồ) sang Nền Sáng (Clean Light FinTech) kèm nút đổi Sáng / Tối trong Menu.',
     'Giải phóng hoàn toàn thanh Bottom Dock bên dưới — thay bằng duy nhất 1 nút Menu 3 gạch (≡) cố định ở góc trên trái.',
     'Nâng cấp Học tập Lớp 1–12 dễ thở (10s/15s/20s): đầy đủ các môn học chính, quy trình Học bài → Làm bài tập → Kiểm tra lên lớp (giữ bộ K12_EXAMS).',
@@ -6339,7 +6675,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v5.2.2 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -6707,7 +7043,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v5.2.2 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -6727,7 +7063,7 @@ window.onload = bootApp;
       games: true
     },
     rules: {
-      corpDailyPct: 0.05,
+      corpDailyPct: 4.8,
       walletDailyPct: 0,
       loanDailyPct: 0.03,
       pitPct: 10,
@@ -7046,7 +7382,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.2.1 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.2.2 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -7167,10 +7503,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '5.2.1');
+      var relVer = rel.version || (window.APP_VERSION || '5.2.2');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.2.1') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.2.2') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -7221,7 +7557,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v5.2.2 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -7901,7 +8237,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v5.2.2 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -8590,7 +8926,7 @@ window.onload = bootApp;
             '<div class="row">' +
               (isMine
                 ? '<button class="btn btn-xs btn-cyan" onclick="corpSub=\'my\';goView(\'corp\')">⚙️ Quản Lý Cty</button>'
-                : '<button class="btn btn-xs btn-gold" onclick="investCorp(\'' + c.id + '\',50000000);renderCityAerial()">🤝 Góp Cổ Phần 50tr</button>') +
+                : '<button class="btn btn-xs btn-gold" onclick="investCorp(\'' + c.id + '\',50000000);renderCityAerial()">' + ((u.country||'VN')===(c.country||'VN') ? '🤝 Góp Cổ Phần 50tr' : ('✈️ Bay sang ' + cCt.flag + ' để góp vốn')) + '</button>') +
             '</div>' +
           '</div>';
         }).join('') : '<div class="tx-xs muted">Chưa có doanh nghiệp nào trên server. Hãy là CEO đầu tiên thành lập tập đoàn!</div>') +
@@ -8636,7 +8972,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
+/* ==================== v5.2.2 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
 (function() {
   var K12_EXAMS = {
     1: [
@@ -8746,7 +9082,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
+/* ==================== v5.2.2 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
 (function() {
   var MARKET_EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0);
   var TICK_MS = 1500;
@@ -9074,9 +9410,9 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
+/* ==================== v5.2.2 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
 (function() {
-  var FIVE_HOURS_MS = 1 * 3600 * 1000;
+  var CYCLE_15M_MS = 15 * 60 * 1000;
 
   var VIRTUAL_STAFF_POOL = [
     { role:'Nhân viên Kinh doanh',  ico:'🧑‍💼', salary:5000000,   hireFee:15000000,  bonusPct:0.4 },
@@ -9086,49 +9422,50 @@ window.onload = bootApp;
     { role:'Giám đốc Vận hành',     ico:'🏆', salary:35000000,  hireFee:150000000, bonusPct:2.2 }
   ];
 
-  // 5-hour automatic interest accrual into pendingInterest (NOT directly spam-claimable)
+  // 15-minute automatic interest accrual into pendingInterest (Companies + Savings + Items/Real Estate/M&A)
   window.accrue5HourInterest = function() {
     var u = me(); if (!u || !DB) return;
     if (u.pendingInterest == null) u.pendingInterest = 0;
     if (!u.lastAccrueAt) u.lastAccrueAt = Date.now();
     var now = Date.now();
     var elapsed = now - Number(u.lastAccrueAt);
-    if (elapsed < FIVE_HOURS_MS) return;
+    if (elapsed < CYCLE_15M_MS) return;
 
-    var cycles = Math.min(20, Math.floor(elapsed / FIVE_HOURS_MS));
+    var cycles = Math.min(96, Math.floor(elapsed / CYCLE_15M_MS));
     if (cycles <= 0) return;
 
-    var estCorpDay = (DB.companies || []).reduce(function(s, c) {
-      if (!c) return s;
-      var base = (typeof window.calcCorpDailyProfit === 'function') ? window.calcCorpDailyProfit(c, u.email) : Math.round((Number(c.capital)||0)*0.015);
-      var staffBoost = (c.staff || []).reduce(function(ss, x){ return ss + (Number(x.bonusPct)||0); }, 0);
-      return s + Math.round(base * (1 + staffBoost / 100));
-    }, 0);
-    var estWalletDay = Math.round(Math.max(0, Number(u.cash) || 0) * 0.002);
-    // 1 ngày = 24h -> 5h = 5/24 của lãi ngày
-    var perCycle = Math.round((estCorpDay + estWalletDay) * (1 / 24));
+    var cf = (typeof window.calc15mCashflowBreakdown === 'function')
+      ? window.calc15mCashflowBreakdown(u)
+      : { corp15m:0, sav15m:0, item15m:0, wallet15m:0, total15m:0 };
+    var perCycle = Number(cf.total15m) || 0;
     if (perCycle > 0) {
       var add = perCycle * cycles;
       u.pendingInterest = Math.round((Number(u.pendingInterest) || 0) + add);
       if (!Array.isArray(u.interestHistory)) u.interestHistory = [];
+      var parts = [];
+      if (cf.corp15m > 0) parts.push('Cty +' + fmtVND(cf.corp15m * cycles, true));
+      if (cf.sav15m > 0) parts.push('TK +' + fmtVND(cf.sav15m * cycles, true));
+      if (cf.item15m > 0) parts.push('VP +' + fmtVND(cf.item15m * cycles, true));
       u.interestHistory.unshift({
         day: (typeof getTodayKey === 'function' ? getTodayKey(now) : new Date().toISOString().slice(0,10)),
-        type: 'accrue_5h',
-        label: 'Cộng dồn lãi ' + cycles + ' kỳ (1 tiếng/lần)',
+        type: 'accrue_15m',
+        label: 'Lãi ' + cycles + ' kỳ×15p' + (parts.length ? ' (' + parts.join(', ') + ')' : ''),
         amount: add
       });
       if (u.interestHistory.length > 16) u.interestHistory.length = 16;
-      toast('💹 Đã cộng dồn +' + fmtVND(add, true) + ' vào Tiền Lãi Chờ Rút (' + cycles + ' kỳ × 1 tiếng)!', 'ok');
+      toast('💹 Cộng +' + fmtVND(add, true) + ' vào Tiền Lãi Chờ Rút (' + cycles + ' kỳ × 15 phút)!', 'ok');
     }
-    u.lastAccrueAt = Number(u.lastAccrueAt) + cycles * FIVE_HOURS_MS;
+    var totalElapsedCycles = Math.floor(elapsed / CYCLE_15M_MS);
+    u.lastAccrueAt = Number(u.lastAccrueAt) + totalElapsedCycles * CYCLE_15M_MS;
     saveDB();
     updateHeaderAndPill();
+    if (['home','bank','corp'].indexOf(curView) >= 0) renderCurrentView();
   };
 
   window.withdrawPendingInterest = function() {
     var u = me(); if (!u) return;
     var amt = Math.max(0, Math.round(Number(u.pendingInterest) || 0));
-    if (amt <= 0) return toast('Chưa có tiền lãi chờ rút! Hệ thống tự cộng mỗi 1 tiếng một lần.', 'err');
+    if (amt <= 0) return toast('Chưa có tiền lãi chờ rút! Hệ thống tự cộng mỗi 15 phút một lần.', 'err');
     u.cash = (Number(u.cash) || 0) + amt;
     u.pendingInterest = 0;
     if (!Array.isArray(u.interestHistory)) u.interestHistory = [];
@@ -9304,12 +9641,12 @@ window.onload = bootApp;
     toast('Đã sa thải ' + name + '.', 'ok');
   };
 
-  setInterval(function() { if (curUser && DB) window.accrue5HourInterest(); }, 30000);
+  setInterval(function() { if (curUser && DB) window.accrue5HourInterest(); }, 10000);
   setTimeout(function() { if (curUser && DB) window.accrue5HourInterest(); }, 1800);
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
+/* ==================== v5.2.2 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
 (function() {
   window.donateCharityFund = function() {
     var u = me(); if (!u || !DB) return;
@@ -9343,7 +9680,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
+/* ==================== v5.2.2 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
 (function() {
   var wcOpen = false;
   var wcLastSeenCount = 0;
@@ -9441,7 +9778,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
+/* ==================== v5.2.2 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
 (function() {
   var VN_LAST = ['Nguyễn','Trần','Lê','Phạm','Hoàng','Huỳnh','Phan','Vũ','Võ','Đặng','Bùi','Đỗ','Hồ','Ngô','Dương','Lý'];
   var VN_MID  = ['Văn','Thị','Minh','Hoàng','Đức','Ngọc','Thanh','Quang','Anh','Gia','Bảo','Hữu'];
@@ -9694,7 +10031,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
+/* ==================== v5.2.2 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
 (function() {
   // Heartbeat: keep current player's lastSeen updated so friends see Online/Offline accurately
   function beatPresence() {
@@ -9705,12 +10042,17 @@ window.onload = bootApp;
   setInterval(function() {
     if (!curUser || !DB) return;
     beatPresence();
-    // Live countdown update for 1-hour interest badge
+    // Live countdown update for 15-minute interest badge
     var u = me();
     if (u) {
-      var ONE_H = 3600 * 1000;
+      var CYCLE_15M = 15 * 60 * 1000;
       var lastAcc = Number(u.lastAccrueAt) || Date.now();
-      var rem = Math.max(0, (lastAcc + ONE_H) - Date.now());
+      var rem = Math.max(0, (lastAcc + CYCLE_15M) - Date.now());
+      if (rem === 0 && typeof window.accrue5HourInterest === 'function') {
+        window.accrue5HourInterest();
+        lastAcc = Number(u.lastAccrueAt) || Date.now();
+        rem = Math.max(0, (lastAcc + CYCLE_15M) - Date.now());
+      }
       var badge = document.getElementById('interestNextBadge');
       if (badge) badge.textContent = 'Kỳ cộng tiếp: ' + fmtDur(rem);
     }
@@ -9718,7 +10060,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
+/* ==================== v5.2.2 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
 (function() {
   var REAL_MAX_WALLET_CASH = 10000000000; // 10 Tỷ VNĐ giới hạn cầm tiền mặt ngoài đời (phần dư nên gửi ngân hàng)
 
@@ -9786,7 +10128,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
+/* ==================== v5.2.2 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
 (function() {
   var LAW_ITEMS = [
     { key: 'law_ban_margin',   label: '🚫 Cấm đòn bẩy Margin cao (chỉ cho phép x1–x2)' },
@@ -9873,7 +10215,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
+/* ==================== v5.2.2 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
 (function() {
   // 1. Danh sách Ngân hàng Việt Nam & Quốc tế
   var GLOBAL_BANKS = {
@@ -10179,7 +10521,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
+/* ==================== v5.2.2 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
 (function() {
   // 1. Open standalone admin.html whenever Admin clicks Admin button or goView('admin')
   window.openAdminPortal = function() {
@@ -10296,7 +10638,7 @@ window.onload = bootApp;
     };
   }
 
-  // 4. Full Admin Deep-Sync & Cross-Tab Instant Reset Listener (v5.2.1 PRO)
+  // 4. Full Admin Deep-Sync & Cross-Tab Instant Reset Listener (v5.2.2 PRO)
   window.addEventListener('storage', function(ev) {
     if (!curUser || !DB) return;
     if (ev.key === STORE_KEY || ev.key === STORE_KEY + '_adm_ping') {
@@ -10324,7 +10666,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.1 PRO: REAL-WORLD LIVE ENGINE, PLAYER CONDO/VILLA P2P, REAL UTILITIES, ABROAD HOTELS & RESIDENCY ==================== */
+/* ==================== v5.2.2 PRO: REAL-WORLD LIVE ENGINE, PLAYER CONDO/VILLA P2P, REAL UTILITIES, ABROAD HOTELS & RESIDENCY ==================== */
 (function() {
   // 1. REAL-WORLD LIVE FX & MARKET STATE (Syncs live from open.er-api.com + CoinGecko / Binance)
   var LIVE_FX = {
@@ -11395,6 +11737,7 @@ window.onload = bootApp;
   window.buyEstateP2P = async function(i) {
     var u = me(), it = DB.condoMarket[i];
     if (!it || it.seller === u.email) return;
+    if (typeof window.requireInCountryForInvest === 'function' && !window.requireInCountryForInvest(it.country || 'VN', 'đầu tư bất động sản ' + it.name)) return;
     if (u.cash < it.price) return toast('Không đủ ' + fmtVND(it.price, true) + '!', 'err');
     var prof = getCountryProfile(it.country || 'VN');
     var transferTax = Math.round(it.price * (prof.propTransferTax / 100));
@@ -11531,6 +11874,11 @@ window.onload = bootApp;
   var _origCreateComp51 = window.createCompany;
   window.createCompany = function() {
     var u = me();
+    var cSel = document.getElementById('cCountry');
+    var targetC = (cSel && cSel.value) ? cSel.value : (u ? (u.country || 'VN') : 'VN');
+    if (u && typeof window.requireInCountryForInvest === 'function') {
+      if (!window.requireInCountryForInvest(targetC, 'mở công ty tại ' + getCountry(targetC).name)) return;
+    }
     if (u && !hasValidHotelAbroad(u)) {
       toast('🏨 Bạn đang ở nước ngoài nhưng chưa thuê Khách sạn (hoặc mua nhà)! Hãy thuê khách sạn trước.', 'err');
       return window.openHotelModal(u.country);
@@ -11573,7 +11921,7 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.2.1 PRO: CLEAR JAIL (1B), FRIEND BAILOUT & HOURLY POWER BILL (MAX 500M SEIZURE + CUT SERVICES) ==================== */
+/* ==================== v5.2.2 PRO: CLEAR JAIL (1B), FRIEND BAILOUT & HOURLY POWER BILL (MAX 500M SEIZURE + CUT SERVICES) ==================== */
 (function() {
   var CLEAR_JAIL_COST = 1000000000;   // 1 Tỷ VNĐ
   var POWER_MAX_DEBT  = 500000000;    // 500 Triệu VNĐ -> Xiết nợ & Cắt dịch vụ
@@ -11893,7 +12241,7 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.2.1 PRO: LIGHT MODE, FULL K-12 -> 197-COUNTRY UNIVERSITIES, DEGREES & JOB MATCHING ==================== */
+/* ==================== v5.2.2 PRO: LIGHT MODE, FULL K-12 -> 197-COUNTRY UNIVERSITIES, DEGREES & JOB MATCHING ==================== */
 (function() {
   var THEME_KEY = 'dctc_v520_theme';
 
@@ -11909,9 +12257,19 @@ window.onload = bootApp;
       try { drawMarketChart(); } catch (e) {}
     }
   }
+  window.applyAppThemeSilent = function(mode) {
+    applyTheme(mode);
+  };
   window.toggleAppTheme = function() {
     var isLight = document.body.classList.contains('theme-light');
-    applyTheme(isLight ? 'dark' : 'light');
+    var nextMode = isLight ? 'dark' : 'light';
+    applyTheme(nextMode);
+    var u = (typeof me === 'function') ? me() : null;
+    if (u) {
+      if (!u.uiPrefs || typeof u.uiPrefs !== 'object') u.uiPrefs = {};
+      u.uiPrefs.theme = nextMode;
+      if (typeof saveDB === 'function') saveDB();
+    }
     if (typeof renderMenu === 'function') renderMenu();
     toast(isLight ? '🌙 Đã chuyển sang Nền Tối' : '☀️ Đã chuyển sang Nền Sáng', 'ok');
   };
