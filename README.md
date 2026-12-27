@@ -1,3 +1,14 @@
+# Đế Chế Tài Chính Online — v5.4.0 PRO (iPhone 18 Pro Max 1TB Edition)
+
+## Cập nhật v5.4.0 PRO
+- **Xóa hoàn toàn Menu 3 gạch (`≡`):** Chuyển 100% tất cả các tính năng (Trang chủ, Thị trường, Ngân hàng, Công ty, Cổ phần/HĐQT, Học tập, Bằng cấp, Xin việc, Mini Games, Nạp SePay, Cửa hàng, Siêu thị, Nhà đất, Thuế, Phá sản, Thương vụ, Toàn cảnh, Trại giam, Bạn bè, BXH & Chat, Hộ chiếu, Hồ sơ CEO, Sáng/Tối, Hỗ trợ, Đồng bộ, Phiên bản, Admin) vào bên trong **iPhone 18 Pro Max 1TB**.
+- **Vị trí dễ dùng nhất (Thumb Zone):** Thanh mở nhanh **`📱 iPhone 18 Pro Max`** nằm ngay đáy giữa màn hình trong tầm ngón tay cái; tự ẩn khi đang ở bên trong điện thoại.
+- **Vừa khít màn hình như điện thoại thật:** Lưới 4×4 trên 2 trang vuốt trái/phải, tìm kiếm app Spotlight, Trung tâm điều khiển Control Center, Dynamic Island, Dock 4 app và thanh Home Indicator ở đáy.
+- **Mua SIM số đẹp & Gọi/Nhắn tin thật giữa người chơi:** Kho SIM 4 nhà mạng (Phổ thông 500k, Lộc Phát, Tam Hoa/Tứ Quý, Ngũ Quý VIP), tự chọn 7 số cuối độc quyền toàn server; gọi điện đổ chuông thật và nhắn tin iMessage theo số SIM qua Supabase.
+- **100% sử dụng iPhone 18 Pro Max 1TB** và giữ nguyên 100% dữ liệu người chơi, Supabase, `admin.html`.
+
+---
+
 # Đế Chế Tài Chính Online — v5.3.0 PRO
 
 ## Cập nhật v5.3.0 PRO

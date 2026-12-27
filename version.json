@@ -1,12 +1,12 @@
 {
-  "version": "5.3.0",
-  "build": 530,
+  "version": "5.4.0",
+  "build": 540,
   "releaseDate": "2026-12-27",
   "force": false,
   "changelog": [
-    "Ra mắt Điện Thoại Cá Nhân (📱) với 12 ứng dụng đầy đủ như ngoài đời thực: Gọi điện/Danh bạ, Tin nhắn SMS & Chat, Mobile Banking, Chứng khoán, Cổ phần & HĐQT, Giao đồ ăn, Vé bay, Tin tức 24h, Ghi chú đám mây, Máy tính, Kho Flex & Cài đặt (hình nền, SIM, pin)",
-    "Bỏ yêu cầu bay sang nước ngoài khi mua chứng khoán — mua/bán mọi mã chứng khoán trực tuyến toàn cầu từ bất kỳ đâu",
-    "Thêm hệ thống Cổ Phần 100%, Sàn chuyển nhượng cổ phần nội bộ & Tranh Chấp Chức Vụ trong công ty (Chủ tịch HĐQT, CEO, CFO, COO) với bỏ phiếu theo % cổ phần, thâu tóm >50% và dàn xếp hòa bình",
-    "Giữ nguyên 100% dữ liệu người chơi, đồng bộ đa thiết bị Supabase và trang Admin"
+    "Xóa hoàn toàn Menu 3 gạch (≡) — chuyển 100% tính năng vào iPhone 18 Pro Max 1TB vừa khít màn hình (2 trang vuốt ngang, Spotlight tìm app, Control Center & Dock 4 app)",
+    "Đặt nút mở iPhone 18 Pro Max ngay vùng ngón tay cái ở đáy giữa màn hình cho thao tác 1 tay cực tiện",
+    "Thêm hệ thống Mua SIM số đẹp (4 nhà mạng, tự chọn số độc quyền toàn server, SIM VIP sinh lãi 15p) + Gọi điện đổ chuông thật & Nhắn tin iMessage theo số SIM giữa người chơi qua Supabase",
+    "100% người chơi sử dụng iPhone 18 Pro Max 1TB, giữ nguyên toàn bộ dữ liệu cũ & đồng bộ đa thiết bị"
   ]
 }
