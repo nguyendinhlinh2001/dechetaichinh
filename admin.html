@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Admin Đế Chế">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.2.2 PRO</title>
+<title>Trang Quản Trị Admin Toàn Quyền — Đế Chế Tài Chính v5.3.0 PRO</title>
 <style>
   :root {
     --bg: #04070e;
@@ -230,7 +230,7 @@
     to   { opacity: 1; transform: translateX(0); }
   }
 
-  /* ==================== v5.2.2 PRO: ADMIN CLEAN LIGHT MODE ==================== */
+  /* ==================== v5.3.0 PRO: ADMIN CLEAN LIGHT MODE ==================== */
   body.theme-light {
     --bg: #F1F5F9; --panel: #FFFFFF; --inner: #F8FAFC; --border: #E2E8F0;
     --gold: #D97706; --gold-hi: #B45309; --green: #059669; --red: #DC2626;
@@ -283,7 +283,7 @@
     <div style="text-align:center; margin-bottom:16px;">
       <div style="font-size:42px;">🛡️</div>
       <div class="xbold tx-xl mt-1">ADMIN CONTROL CENTER</div>
-      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.2.2 PRO</div>
+      <div class="tx-xs c-pink bold mt-1">ĐẾ CHẾ TÀI CHÍNH ONLINE • v5.3.0 PRO</div>
       <div id="gateStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối Supabase...</span></div>
     </div>
     <div class="field">
@@ -335,7 +335,7 @@ const SUPABASE_URL = 'https://ilxzsfctdtikqwamfepx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_29XVWqRk_KfgFYi-Hkle-A_jKJ2prLn';
 const ADMIN_EMAIL  = 'linhdinh063@gmail.com';
 const STORE_KEY    = 'dctc_online_v5_clean';
-const APP_VERSION  = '5.2.2';
+const APP_VERSION  = '5.3.0';
 
 const DEFAULT_GAME_CFG = {
   features: {
@@ -898,8 +898,9 @@ function renderTabCorps() {
       var debt = (c.mortgage && c.mortgage.debt) ? Number(c.mortgage.debt) : 0;
       return '<div class="card-inner mb-2">' +
         '<div class="row-between"><div class="bold tx-sm">' + (c.type === 'sub' ? '🌿 ' : '🏢 ') + esc(c.name) + ' <span class="badge b-cyan">' + esc(c.ticker || 'CORP') + '</span> <span class="badge b-gold">Cấp ' + (c.tier || 1) + '</span></div><b class="mono c-gold">' + fmtVND(c.capital, true) + '</b></div>' +
-        '<div class="tx-xs muted mt-1 mb-2">CEO: <b>' + esc(c.ownerName || c.owner) + '</b> • Nước: ' + esc(c.country || 'VN') + ' • R&D Lv.' + (c.rdLvl || 1) + ' • NV: ' + ((c.staff || []).length) + (debt > 0 ? ' • <b class="c-red">Thế chấp: ' + fmtVND(debt, true) + '</b>' : '') + '</div>' +
+        '<div class="tx-xs muted mt-1 mb-2">Chủ tịch: <b>' + esc(c.ownerName || c.owner) + '</b> • Cổ đông: <b>' + ((c.holders || []).length) + '</b> • Nước: ' + esc(c.country || 'VN') + ' • R&D Lv.' + (c.rdLvl || 1) + (debt > 0 ? ' • <b class="c-red">Thế chấp: ' + fmtVND(debt, true) + '</b>' : '') + (((c.disputes || []).some(function(d){ return d && d.status === 'active'; })) ? ' • <b class="c-red">⚔️ ĐANG TRANH CHẤP HĐQT</b>' : '') + '</div>' +
         '<div class="row-wrap">' +
+          (((c.disputes || []).some(function(d){ return d && d.status === 'active'; })) ? '<button class="btn btn-xs btn-red" onclick="corpAction(\'' + c.id + '\',\'clearDispute\')">⚖️ Hủy Tranh Chấp</button>' : '') +
           '<button class="btn btn-xs btn-gold" onclick="corpAction(\'' + c.id + '\',\'tier\')">⬆️ +1 Cấp</button>' +
           '<button class="btn btn-xs btn-purple" onclick="corpAction(\'' + c.id + '\',\'rd\')">🔬 +1 R&D</button>' +
           '<button class="btn btn-xs btn-green" onclick="corpAction(\'' + c.id + '\',\'cap\')">+1 Tỷ Vốn</button>' +
@@ -1417,6 +1418,7 @@ window.corpAction = async function(id, act) {
     c.capital = (Number(c.capital) || 0) + 1e9;
     if (Array.isArray(c.holders) && c.holders[0]) c.holders[0].amount += 1e9;
   } else if (act === 'clearMort') { c.mortgage = null; }
+  else if (act === 'clearDispute') { (c.disputes || []).forEach(function(d){ if (d && d.status === 'active') d.status = 'cancelled'; }); }
   else if (act === 'del') { worldData.companies.splice(idx, 1); }
   addAudit('Quản trị Cty ' + c.name + ' (' + act + ')');
   await SB.saveWorld(); renderPortal();

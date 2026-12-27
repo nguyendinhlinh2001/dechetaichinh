@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="5.2.2">
+<meta name="app-version" content="5.3.0">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.2.2 PRO (Light Edition)</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.3.0 PRO (Light Edition)</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -353,7 +353,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v5.2.2 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v5.3.0 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -422,7 +422,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v5.2.2 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v5.3.0 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -453,7 +453,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v5.2.2 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v5.3.0 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -479,7 +479,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v5.2.2 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v5.3.0 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -561,7 +561,7 @@
   }
   .mg-card-bj.red { color: #dc2626; }
 
-  /* ==================== 10. v5.2.2 PRO: FLOATING WORLD CHAT ==================== */
+  /* ==================== 10. v5.3.0 PRO: FLOATING WORLD CHAT ==================== */
   #wcFab {
     position: fixed; right: 14px; bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     z-index: 560; width: 50px; height: 50px; border-radius: 50%;
@@ -621,7 +621,7 @@
     border-top: 1px solid var(--border); display: flex; gap: 6px; align-items: center;
   }
 
-  /* ==================== 11. v5.2.2 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
+  /* ==================== 11. v5.3.0 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
   :root {
     --bg: #04070e;
     --bg-2: #0a101d;
@@ -972,7 +972,7 @@
     backdrop-filter: blur(12px);
   }
 
-  /* ==================== 12. v5.2.2 PRO: iOS SAFARI / PWA FIXED-BAR VIEWPORT LOCK ==================== */
+  /* ==================== 12. v5.3.0 PRO: iOS SAFARI / PWA FIXED-BAR VIEWPORT LOCK ==================== */
   html, body {
     height: auto !important;
     min-height: 100% !important;
@@ -1009,7 +1009,7 @@
     transform: translate3d(0, 0, 0);
   }
 
-  /* ==================== 13. v5.2.2 PRO: CLEAN LIGHT FINTECH OVERHAUL & SINGLE ≡ MENU ==================== */
+  /* ==================== 13. v5.3.0 PRO: CLEAN LIGHT FINTECH OVERHAUL & SINGLE ≡ MENU ==================== */
   .fb-dock { display: none !important; height: 0 !important; visibility: hidden !important; pointer-events: none !important; }
   #appShell {
     padding-top: calc(66px + env(safe-area-inset-top, 0px)) !important;
@@ -1354,6 +1354,157 @@
   .cert-card.school .cert-seal { background: #DBEAFE; border-color: #2563EB; }
   .cert-card.skill .cert-seal { background: #D1FAE5; border-color: #059669; }
 
+
+  /* ==================== 14. v5.3.0 PRO: SMARTPHONE OS & BOARDROOM GOVERNANCE ==================== */
+  .phone-quick-pill {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 32px; border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    background: rgba(14, 165, 233, 0.16); color: #f8fafc;
+    font-size: 16px; cursor: pointer; padding: 0; flex-shrink: 0;
+    transition: transform 0.1s ease;
+  }
+  .phone-quick-pill:active { transform: scale(0.92); }
+  body.theme-light .phone-quick-pill {
+    background: #EFF6FF !important; border-color: #93C5FD !important; color: #1D4ED8 !important;
+  }
+  .phone-notif-dot {
+    position: absolute; top: 3px; right: 3px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #EF4444; border: 1.5px solid #FFFFFF;
+  }
+
+  /* Realistic Phone Chassis */
+  .sp-wrap { max-width: 400px; margin: 0 auto 14px; }
+  .sp-chassis {
+    position: relative; border-radius: 38px; overflow: hidden;
+    border: 5px solid #1E293B;
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.36), inset 0 0 0 1px rgba(255,255,255,0.14);
+    min-height: 620px; display: flex; flex-direction: column;
+    color: #F8FAFC;
+  }
+  .sp-wp-ocean   { background: linear-gradient(160deg, #0F172A 0%, #1E3A8A 48%, #0284C7 100%); }
+  .sp-wp-sunset  { background: linear-gradient(160deg, #4C1D95 0%, #BE185D 52%, #F59E0B 100%); }
+  .sp-wp-emerald { background: linear-gradient(160deg, #064E3B 0%, #059669 52%, #0EA5E9 100%); }
+  .sp-wp-platinum{ background: linear-gradient(160deg, #0F172A 0%, #334155 55%, #64748B 100%); }
+  .sp-wp-gold    { background: linear-gradient(160deg, #1C1917 0%, #78350F 55%, #D97706 100%); }
+  .sp-wp-light   { background: linear-gradient(160deg, #DBEAFE 0%, #F8FAFC 55%, #FEF3C7 100%); color: #0F172A; }
+
+  .sp-statusbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 18px 6px; font-size: 11.5px; font-weight: 700;
+    position: relative; z-index: 5;
+  }
+  .sp-island {
+    position: absolute; left: 50%; top: 7px; transform: translateX(-50%);
+    background: #020617; color: #F8FAFC; border-radius: 99px;
+    padding: 3px 12px; font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; gap: 5px;
+    max-width: 158px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .sp-screen {
+    flex: 1; padding: 10px 14px 14px; display: flex; flex-direction: column;
+    overflow-y: auto; max-height: 540px;
+  }
+  .sp-widget {
+    border-radius: 20px; padding: 13px 14px; margin-bottom: 14px;
+    background: rgba(15, 23, 42, 0.42); border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    color: #F8FAFC;
+  }
+  .sp-wp-light .sp-widget {
+    background: rgba(255, 255, 255, 0.85); border-color: rgba(15,23,42,0.12); color: #0F172A;
+  }
+  .sp-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 8px; margin-bottom: 14px;
+  }
+  .sp-app {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    border: none; background: transparent; padding: 0; cursor: pointer;
+    color: inherit; position: relative;
+  }
+  .sp-app:active .sp-app-ico { transform: scale(0.90); }
+  .sp-app-ico {
+    width: 54px; height: 54px; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px; color: #FFFFFF;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.28);
+    transition: transform 0.12s ease; position: relative;
+  }
+  .sp-app-badge {
+    position: absolute; top: -4px; right: -4px;
+    min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
+    background: #EF4444; color: #FFFFFF; font-size: 10px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid #FFFFFF;
+  }
+  .sp-app-lbl {
+    font-size: 10.5px; font-weight: 700; text-align: center; line-height: 1.15;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+  }
+  .sp-wp-light .sp-app-lbl { text-shadow: none; color: #0F172A; }
+
+  .sp-dock {
+    margin-top: auto; border-radius: 24px; padding: 10px 10px;
+    background: rgba(15, 23, 42, 0.44); border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  }
+  .sp-wp-light .sp-dock { background: rgba(255,255,255,0.75); border-color: rgba(15,23,42,0.12); }
+
+  /* Inner Phone App View */
+  .sp-appview {
+    flex: 1; display: flex; flex-direction: column;
+    background: #F8FAFC; color: #0F172A;
+    border-radius: 22px 22px 0 0; overflow: hidden; margin: 4px -14px -14px;
+  }
+  body.theme-dark .sp-appview { background: #0B1120; color: #F8FAFC; }
+  .sp-appbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    background: #FFFFFF;
+  }
+  body.theme-dark .sp-appbar { background: #0F172A; }
+  .sp-appbody { flex: 1; padding: 12px; overflow-y: auto; max-height: 455px; }
+  .sp-homebar-wrap {
+    padding: 8px 0 10px; display: flex; justify-content: center; cursor: pointer;
+    background: rgba(2, 6, 23, 0.25);
+  }
+  .sp-homebar { width: 118px; height: 4.5px; border-radius: 99px; background: rgba(255,255,255,0.72); }
+  .sp-wp-light .sp-homebar { background: rgba(15,23,42,0.45); }
+
+  /* Phone Dialer & Calculator */
+  .sp-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 240px; margin: 8px auto; }
+  .sp-key {
+    height: 46px; border-radius: 14px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .sp-key:active { transform: scale(0.93); }
+  .sp-calc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .sp-calc-btn {
+    height: 46px; border-radius: 13px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .sp-calc-btn.op { background: #2563EB; color: #FFFFFF; border: none; }
+  .sp-calc-btn.eq { background: #059669; color: #FFFFFF; border: none; }
+  .sp-calc-btn.clr { background: #DC2626; color: #FFFFFF; border: none; }
+
+  /* Boardroom Equity Bar & Dispute Card */
+  .eq-bar {
+    display: flex; width: 100%; height: 12px; border-radius: 99px; overflow: hidden;
+    background: rgba(148,163,184,0.2); gap: 1.5px;
+  }
+  .eq-seg { height: 100%; transition: width 0.3s ease; }
+  .dispute-card {
+    border-radius: 15px; padding: 12px; margin-bottom: 10px;
+    border: 1.5px solid rgba(239, 68, 68, 0.48);
+    background: rgba(239, 68, 68, 0.06);
+  }
+
 </style>
 </head>
 <body class="theme-light">
@@ -1369,7 +1520,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.2.2 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.3.0 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -1441,12 +1592,13 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.2.2</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.3.0</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
-    <div class="row" style="gap:5px; flex-shrink:0;">
+    <div class="row" style="gap:4px; flex-shrink:0;">
       <a id="hdrAdminLink" href="admin.html" class="adm-quick-pill hidden" title="Mở Trang Quản Trị Admin">🛡️</a>
+      <button id="hdrPhoneBtn" class="phone-quick-pill" onclick="goView('phone')" title="Mở Điện Thoại Cá Nhân">📱<span id="hdrPhoneDot" class="phone-notif-dot hidden"></span></button>
       <button id="hdrHpBtn" class="hp-pill" onclick="goView('food')">❤️ 100%</button>
       <button id="hdrCashBtn" class="cash-pill mono" onclick="toggleCompact()">500.0 tr ₫</button>
       <button class="nap-pill" onclick="goView('topup')">💎 Nạp</button>
@@ -1473,6 +1625,7 @@
     <section id="view-games" class="view-sec"></section>
     <section id="view-jail" class="view-sec"></section>
     <section id="view-city" class="view-sec"></section>
+    <section id="view-phone" class="view-sec"></section>
     <section id="view-admin" class="view-sec"></section>
   </main>
 
@@ -1493,7 +1646,7 @@
 <div id="menuBackdrop" class="hidden" onclick="toggleMenu(false)"></div>
 <div id="menuDrawer" class="hidden">
   <div class="row-between mb-2" style="padding-bottom:8px; border-bottom:1px solid var(--border);">
-    <div><div class="xbold tx-md">≡ Menu Điều Hướng</div><div class="tx-xs muted">Đế Chế Tài Chính <span class="badge b-green">v5.2.2</span></div></div>
+    <div><div class="xbold tx-md">≡ Menu Điều Hướng</div><div class="tx-xs muted">Đế Chế Tài Chính <span class="badge b-green">v5.3.0</span></div></div>
     <button class="btn btn-xs" onclick="toggleMenu(false)">✕</button>
   </div>
   <div id="menuContent"></div>
@@ -2099,6 +2252,12 @@ function migrateAccount(a) {
   if (!Array.isArray(a.certs)) a.certs = [];
   if (!Array.isArray(a.degreeRecords)) a.degreeRecords = [];
   if (!a.eduProgress || typeof a.eduProgress !== 'object') a.eduProgress = { lessonDoneFor: 0, practiceDoneFor: 0 };
+  if (!a.phoneData || typeof a.phoneData !== 'object') {
+    a.phoneData = { wallpaper: 'ocean', carrier: 'Viettel 5G', battery: 96, notes: [], callLog: [], sms: [], unreadSms: 0 };
+  }
+  if (!Array.isArray(a.phoneData.notes)) a.phoneData.notes = [];
+  if (!Array.isArray(a.phoneData.callLog)) a.phoneData.callLog = [];
+  if (!Array.isArray(a.phoneData.sms)) a.phoneData.sms = [];
   if (typeof window.syncDegreeRecords === 'function') window.syncDegreeRecords(a);
   return a;
 }
@@ -2166,7 +2325,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v5.2.2 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v5.3.0 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -2302,7 +2461,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.2.2 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.3.0 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -2522,7 +2681,7 @@ function enterApp() {
 /* ==================== 6. NAVIGATION & MENU ==================== */
 window.goView = function(v) {
   const _u = me();
-  if (_u && _u.jail && _u.jail.until > Date.now() && ['jail','home','support','admin'].indexOf(v) < 0) {
+  if (_u && _u.jail && _u.jail.until > Date.now() && ['jail','home','support','phone','admin'].indexOf(v) < 0) {
     toast('⛓️ Bạn đang thụ án tù (' + fmtDur(_u.jail.until - Date.now()) + ')! Vào Trại Giam để cải tạo hoặc nộp bảo lãnh.', 'err');
     v = 'jail';
   }
@@ -2554,7 +2713,7 @@ window.toggleMenu = function(show) {
 
 function renderMenu() {
   const u = me(); if (!u) return;
-  const ver = window.APP_VERSION || '5.2.2';
+  const ver = window.APP_VERSION || '5.3.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -2572,9 +2731,11 @@ function renderMenu() {
     '<div class="menu-sec-lbl">Điều hướng chính</div>' +
     '<div class="menu-grid mb-1">' +
       tile('🏠','rgba(37,99,235,0.12)','Trang Chủ','Tổng quan',"goView('home')") +
-      tile('📈','rgba(5,150,105,0.14)','Thị Trường','Live & Margin',"goView('market')") +
+      tile('📱','rgba(14,165,233,0.18)','Điện Thoại','12 app đời thực',"goView('phone')") +
+      tile('📈','rgba(5,150,105,0.14)','Thị Trường','Mua toàn cầu',"goView('market')") +
       tile('🏦','rgba(217,119,6,0.14)','Ngân Hàng','TK & Điện',"goView('bank')") +
-      tile('🏢','rgba(37,99,235,0.12)','Công Ty','195 nước',"corpSub='my';goView('corp')") +
+      tile('🏢','rgba(37,99,235,0.12)','Công Ty','Cty & Cổ phần',"corpSub='my';goView('corp')") +
+      tile('⚖️','rgba(220,38,38,0.14)','Cổ Phần & HĐQT','Tranh chấp ghế',"corpSub='shares';goView('corp')") +
       tile('🎓','rgba(37,99,235,0.16)','Học Tập',(_k12>=12?'Cổng ĐH+':'Lớp '+(_k12+1)+'/12'),"goView('edu')") +
       tile('📜','rgba(217,119,6,0.18)','Bằng Cấp',_degCnt + ' văn bằng',"goView('degrees')") +
       tile('👔','rgba(5,150,105,0.16)','Xin Việc','Đối chiếu bằng',"corpSub='career';goView('corp')") +
@@ -2776,7 +2937,7 @@ setInterval(function() {
     }
   }
   if (tickCount % 45 === 0 && u.hp > 0) { u.hp = Math.max(0, u.hp - 1); checkAutoEat(u); saveDB(); }
-  // v5.2.2 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
+  // v5.3.0 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
   updateHeaderAndPill();
 }, 1000);
 
@@ -2793,7 +2954,7 @@ function renderCurrentView() {
   const map = {
     home:renderHome, market:renderMarket, bank:renderBank, world:renderWorld, edu:renderEdu, degrees:function(){ if (typeof window.renderDegrees === 'function') window.renderDegrees(); },
     topup:renderTopup, shop:renderShop, corp:renderCorp, food:renderFood, estate:renderEstate,
-    friends:renderFriends, community:renderCommunity, support:renderSupport, risk:function(){ if (typeof window.renderRisk === 'function') window.renderRisk(); }, tax:function(){ if (typeof window.renderTax === 'function') window.renderTax(); }, games:function(){ if (typeof window.renderMiniGames === 'function') window.renderMiniGames(); }, jail:function(){ if (typeof window.renderJail === 'function') window.renderJail(); }, city:function(){ if (typeof window.renderCityAerial === 'function') window.renderCityAerial(); }, admin:renderAdmin
+    friends:renderFriends, community:renderCommunity, support:renderSupport, phone:function(){ if (typeof window.renderPhone === 'function') window.renderPhone(); }, risk:function(){ if (typeof window.renderRisk === 'function') window.renderRisk(); }, tax:function(){ if (typeof window.renderTax === 'function') window.renderTax(); }, games:function(){ if (typeof window.renderMiniGames === 'function') window.renderMiniGames(); }, jail:function(){ if (typeof window.renderJail === 'function') window.renderJail(); }, city:function(){ if (typeof window.renderCityAerial === 'function') window.renderCityAerial(); }, admin:renderAdmin
   };
   try {
     if (map[curView]) map[curView]();
@@ -2802,7 +2963,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v5.2.2 PRO DASHBOARD) ---
+// --- 8.1 HOME (v5.3.0 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -3149,17 +3310,7 @@ function renderMarket() {
       const xPnl = (xm.price - xp.avg) * xp.qty * (xp.lev || 1);
       return '<div class="port-chip ' + (code===m.code?'sel':'') + '" onclick="mktSel=\'' + code + '\';crosshairIdx=-1;renderMarket()"><b>' + (xm.isPlayerCorp?'🏢 ':'') + esc(code) + '</b> <span class="mono ' + (xPnl>=0?'c-green':'c-red') + '">' + (xPnl>=0?'+':'') + fmtVND(xPnl,true) + '</span></div>';
     }).join('') + '</div>' : '';
-    const reqStockC = (typeof window.getMarketAssetCountry === 'function') ? window.getMarketAssetCountry(m) : null;
-    const stockCt = reqStockC ? getCountry(reqStockC) : null;
-    const inStockC = !reqStockC || (u.country || 'VN') === reqStockC;
-    const stockLocBanner = (reqStockC && !inStockC)
-      ? '<div class="card-inner mb-1 row-between" style="border-color:rgba(239,68,68,0.45); background:rgba(239,68,68,0.08);">' +
-          '<div class="tx-xs"><b>✈️ Cần bay sang ' + stockCt.flag + ' ' + esc(stockCt.name) + '</b> để mua ' + esc(m.code) + ' <span class="muted">(Đang ở ' + getCountry(u.country || 'VN').flag + ')</span></div>' +
-          '<button class="btn btn-xs btn-cyan" style="flex-shrink:0;" onclick="bookFlight(\'' + stockCt.code + '\')">✈️ Bay ngay</button>' +
-        '</div>'
-      : (reqStockC
-          ? '<div class="tx-xs c-green mb-1">📍 Đang có mặt tại <b>' + stockCt.flag + ' ' + esc(stockCt.name) + '</b> — đủ điều kiện mua ' + esc(m.code) + '</div>'
-          : '<div class="tx-xs muted mb-1">🌐 Tài sản toàn cầu — giao dịch được tại mọi quốc gia</div>');
+    const stockLocBanner = '<div class="tx-xs c-green mb-1">🌐 Giao dịch chứng khoán trực tuyến toàn cầu — mua/bán ngay tại bất kỳ quốc gia nào (không cần bay)</div>';
     const corpMetaHtml = stockLocBanner + (m.isPlayerCorp
       ? '<div class="card-inner mb-1 row-between" style="border-color:rgba(245,158,11,0.38); background:rgba(245,158,11,0.08);">' +
           '<div class="tx-xs" style="min-width:0;">' +
@@ -3321,10 +3472,6 @@ window.placeOrder = function(side) {
   const levEl=document.getElementById('ordLev'), lev=levEl?Number(levEl.value):1;
   if (!m) return toast('Mã chứng khoán này đã hủy niêm yết hoặc không tồn tại!', 'err');
   if (side === 'buy') {
-    const reqMktCountry = (typeof window.getMarketAssetCountry === 'function') ? window.getMarketAssetCountry(m) : null;
-    if (reqMktCountry && typeof window.requireInCountryForInvest === 'function') {
-      if (!window.requireInCountryForInvest(reqMktCountry, 'đầu tư cổ phiếu ' + m.code + ' (' + m.name + ')')) return;
-    }
     if (vnd < 100000 || u.cash < vnd) return toast('Số tiền mua không hợp lệ!', 'err');
     if (lev > 1 && typeof window.getFinancialRisk === 'function' && window.getFinancialRisk(u).tier >= 1) {
       return toast('⚠️ Đang bị Cảnh báo Vỡ Nợ — không được dùng đòn bẩy Margin!', 'err');
@@ -3802,9 +3949,18 @@ function renderCorp() {
   const myMajors = getMyMajorCorps(u);
   if (!corpFormParent && myMajors.length) corpFormParent = myMajors[0].id;
 
-  let html = '<div class="pills"><button class="pill '+(corpSub==='my'?'active':'')+'" onclick="corpSub=\'my\';renderCorp()">🏢 Công Ty Của Tôi</button><button class="pill '+(corpSub==='career'?'active':'')+'" onclick="corpSub=\'career\';renderCorp()">👔 Xin Việc & Chức Vụ</button><button class="pill '+(corpSub==='new'?'active':'')+'" onclick="corpSub=\'new\';renderCorp()">➕ Thành Lập Mới</button><button class="pill '+(corpSub==='invest'?'active':'')+'" onclick="corpSub=\'invest\';renderCorp()">🤝 Góp Cổ Phần</button></div>';
+  const _activeDispCnt = (typeof window.countActiveBoardDisputes === 'function') ? window.countActiveBoardDisputes() : 0;
+  let html = '<div class="pills">' +
+    '<button class="pill '+(corpSub==='my'?'active':'')+'" onclick="corpSub=\'my\';renderCorp()">🏢 Công Ty Của Tôi</button>' +
+    '<button class="pill '+(corpSub==='shares'?'active':'')+'" onclick="corpSub=\'shares\';renderCorp()">🏛️ Cổ Phần & Tranh Chấp'+(_activeDispCnt>0?' ('+_activeDispCnt+')':'')+'</button>' +
+    '<button class="pill '+(corpSub==='career'?'active':'')+'" onclick="corpSub=\'career\';renderCorp()">👔 Xin Việc</button>' +
+    '<button class="pill '+(corpSub==='new'?'active':'')+'" onclick="corpSub=\'new\';renderCorp()">➕ Mở Cty</button>' +
+    '<button class="pill '+(corpSub==='invest'?'active':'')+'" onclick="corpSub=\'invest\';renderCorp()">🤝 Góp Vốn</button>' +
+  '</div>';
 
-  if (corpSub === 'career') {
+  if (corpSub === 'shares') {
+    html += (typeof window.renderCorpSharesDisputesHtml === 'function') ? window.renderCorpSharesDisputesHtml(u) : '';
+  } else if (corpSub === 'career') {
     html += (typeof window.renderCareerTabHtml === 'function') ? window.renderCareerTabHtml(u) : '';
   } else if (corpSub === 'new') {
     const majorCnt = getMajorCountInCountry(u, corpFormCountry);
@@ -3882,6 +4038,7 @@ function renderCorp() {
           '<button class="btn btn-xs btn-green" onclick="openCorpAddCapModal(\''+c.id+'\')">+ Tăng vốn</button>' +
           '<button class="btn btn-xs btn-purple" onclick="corpAct(\''+c.id+'\',\'rd\')">🔬 Nâng R&D (500tr)</button>' +
           '<button class="btn btn-xs btn-cyan" onclick="openCorpStock(\''+c.id+'\')">📊 Cổ Phiếu</button>' +
+          '<button class="btn btn-xs btn-gold" onclick="openCorpGovernance(\''+c.id+'\')">⚖️ Cổ Phần & HĐQT</button>' +
           '<button class="btn btn-xs btn-gold" onclick="openCorpStaffModal(\''+c.id+'\')">👥 Nhân sự ('+((c.staff||[]).length)+')</button>' +
           '<button class="btn btn-xs" onclick="openCorpGrowthModal(\''+c.id+'\')">📈 Biểu đồ</button>' +
           '<button class="btn btn-xs btn-red" onclick="openCorpMortgageModal(\''+c.id+'\')">🏦 Thế chấp'+(c.mortgage&&c.mortgage.debt>0?' ('+fmtVND(c.mortgage.debt,true)+')':'')+'</button>' +
@@ -3908,7 +4065,7 @@ function renderCorp() {
       const tInfo = getCorpTierInfo(c);
       const here = (u.country || 'VN') === (c.country || 'VN');
       return '<div class="card"><div class="row-between mb-1"><div class="bold tx-sm">'+(c.type==='sub'?'🌿 ':'🏢 ')+ct.flag+' '+esc(c.name)+' <span class="badge b-gold">Cấp '+tInfo.tier+'</span></div><span class="badge '+(here?'b-green':'b-red')+'">'+(here?'📍 Cùng nước':'✈️ Cần bay '+ct.flag)+'</span></div><div class="tx-xs muted mb-2">Trụ sở: <b>'+ct.flag+' '+esc(ct.name)+'</b> • CEO: <b>'+esc(c.ownerName)+'</b> • Vốn: <b class="c-gold mono">'+fmtVND(c.capital,true)+'</b> • Đang góp: <b class="c-green mono">'+fmtVND(myH?myH.amount:0,true)+'</b></div>'+
-        '<div class="row-wrap">'+(here?'<button class="btn btn-xs btn-gold" onclick="openInvestCorpModal(\''+c.id+'\')">+ Góp vốn</button>':'<button class="btn btn-xs btn-cyan" onclick="openInvestCorpModal(\''+c.id+'\')">✈️ Bay sang '+ct.flag+' để đầu tư</button>')+'<button class="btn btn-xs btn-cyan" onclick="openCorpStock(\''+c.id+'\')">📊 Biểu Đồ CP</button>'+(myH&&c.owner!==u.email?'<button class="btn btn-xs btn-red" onclick="openWithdrawCorpModal(\''+c.id+'\')">Rút vốn</button>':'')+'</div></div>';
+        '<div class="row-wrap">'+(here?'<button class="btn btn-xs btn-gold" onclick="openInvestCorpModal(\''+c.id+'\')">+ Góp vốn</button>':'<button class="btn btn-xs btn-cyan" onclick="openInvestCorpModal(\''+c.id+'\')">✈️ Bay sang '+ct.flag+' để đầu tư</button>')+'<button class="btn btn-xs btn-gold" onclick="openCorpGovernance(\''+c.id+'\')">⚖️ Cổ Phần & Tranh Chấp</button><button class="btn btn-xs btn-cyan" onclick="openCorpStock(\''+c.id+'\')">📊 Biểu Đồ CP</button>'+(myH&&c.owner!==u.email?'<button class="btn btn-xs btn-red" onclick="openWithdrawCorpModal(\''+c.id+'\')">Rút vốn</button>':'')+'</div></div>';
     }).join('') : '<div class="card tx-sm muted">Chưa có công ty nào trên server.</div>');
   }
   document.getElementById('view-corp').innerHTML = html;
@@ -4238,10 +4395,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '5.2.2');
+    const relVer = rel.version || (window.APP_VERSION || '5.3.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.2.2') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.3.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -4355,7 +4512,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.2.2 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.3.0 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -4412,7 +4569,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v5.2.2 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v5.3.0 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -4567,11 +4724,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.2.2 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.3.0 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v5.2.2' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v5.3.0' : '🟡 Local';
     }
   };
 
@@ -4881,7 +5038,12 @@ window.onload = bootApp;
         cnt: Object.keys(DB.accounts).length,
         chat: (DB.chat || []).length,
         auc: (DB.auctions || []).length,
-        cmp: (DB.companies || []).map(function(c){ return (c && c.id ? c.id : '') + ':' + (c && c.capital ? c.capital : 0) + ':' + (c && c.tier ? c.tier : 1) + ':' + (c && c.rdLvl ? c.rdLvl : 1); }).join('|'),
+        cmp: (DB.companies || []).map(function(c){
+          var dc = Array.isArray(c && c.disputes) ? c.disputes.map(function(d){ return d.id + '_' + d.status + '_' + Object.keys(d.votes || {}).length; }).join(',') : '';
+          var oc = (c && c.officers) ? (c.officers.chairman + ':' + c.officers.ceo + ':' + c.officers.cfo + ':' + c.officers.coo) : '';
+          var so = Array.isArray(c && c.shareOffers) ? c.shareOffers.length : 0;
+          return (c && c.id ? c.id : '') + ':' + (c && c.capital ? c.capital : 0) + ':' + (c && c.tier ? c.tier : 1) + ':' + (c && c.rdLvl ? c.rdLvl : 1) + ':' + oc + ':' + dc + ':' + so;
+        }).join('|'),
         mm: DB.marketMult || 1,
         ma: DB.marketAdjust || {},
         mac: (DB.gameConfig && DB.gameConfig.macroId) || '',
@@ -5362,7 +5524,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.2.2 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.3.0 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -5427,15 +5589,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.2.2 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.3.0 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v5.2.2' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v5.3.0' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v5.3.0 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.048,     // 4.8%/ngày (tăng lãi mạnh — cộng mỗi 15 phút)
@@ -5486,7 +5648,8 @@ window.onload = bootApp;
       rate += Math.min(0.02, subCount * 0.0025);
     }
     var staffBoost = Array.isArray(c.staff) ? c.staff.reduce(function(ss, x){ return ss + (Number(x && x.bonusPct) || 0); }, 0) : 0;
-    return Math.round(base * rate * (1 + staffBoost / 100));
+    var officerBonus = (typeof window.getOfficerBonusPctForUser === 'function') ? window.getOfficerBonusPctForUser(c, email) : 0;
+    return Math.round(base * rate * (1 + (staffBoost + officerBonus) / 100));
   }
   window.calcCorpDailyProfit = corpDailyProfit;
 
@@ -5843,7 +6006,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v5.3.0 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -6348,13 +6511,16 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v5.3.0 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '5.2.2';
-  var APP_BUILD   = 522;
+  var APP_VERSION = '5.3.0';
+  var APP_BUILD   = 530;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
-    'Bắt buộc bay sang đúng quốc gia mới được Mở công ty (Lớn/Con), Góp cổ phần, Tăng vốn, Mua cổ phiếu quốc gia/doanh nghiệp hoặc BĐS P2P (kèm nút bay nhanh 1 chạm).',
+    'Ra mắt Điện Thoại Cá Nhân (📱) ngay trên thanh tiêu đề & Menu với 12 ứng dụng đầy đủ như ngoài đời thực: Gọi điện/Danh bạ, Tin nhắn SMS & Chat, Mobile Banking, Chứng khoán, Cổ phần & HĐQT, Giao đồ ăn, Vé bay, Tin tức 24h, Ghi chú đám mây, Máy tính, Kho Flex & Cài đặt hình nền/SIM/Pin.',
+    'Gỡ bỏ yêu cầu bay sang nước ngoài khi mua chứng khoán — giờ bạn có thể mua/bán mọi cổ phiếu VN, Quốc tế, Doanh nghiệp, Crypto & Vàng trực tuyến tại bất kỳ quốc gia nào.',
+    'Ra mắt hệ thống Cổ Phần 100% (Bảng cổ đông, Sàn chuyển nhượng cổ phần nội bộ) & Tranh Chấp Chức Vụ HĐQT (Chủ tịch, CEO, CFO, COO) với bỏ phiếu theo % cổ phần, thâu tóm >50% tức thì, bơm vốn phòng thủ và dàn xếp hòa bình.',
+    'Bắt buộc bay sang đúng quốc gia mới được Mở công ty (Lớn/Con), Góp vốn trực tiếp hoặc mua BĐS P2P (kèm nút bay nhanh 1 chạm).',
     'Đổi chu kỳ cộng dòng tiền lãi từ 1 tiếng xuống 15 phút/lần và tăng mạnh lãi từ Công ty & Cổ phần (4.8%/ngày+), Sổ Tiết Kiệm (2.4%–2.8%/ngày) và Vật Phẩm / Nhà / M&A (1.92%/ngày, Trưng bày x1.5).',
     'Nâng cấp đồng bộ đa thiết bị toàn diện (stateRev + khóa ghi đè + tự đẩy dữ liệu keepalive khi thoát): đổi điện thoại/máy tính mọi dữ liệu, tài sản, vị trí, bằng cấp & giao diện giữ nguyên 100%.',
     'Chuyển toàn bộ giao diện (kể cả Admin Portal & biểu đồ) sang Nền Sáng (Clean Light FinTech) kèm nút đổi Sáng / Tối trong Menu.',
@@ -6675,7 +6841,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v5.3.0 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -7043,7 +7209,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v5.3.0 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -7382,7 +7548,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.2.2 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.3.0 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -7503,10 +7669,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '5.2.2');
+      var relVer = rel.version || (window.APP_VERSION || '5.3.0');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.2.2') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.3.0') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -7557,7 +7723,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v5.3.0 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -8237,7 +8403,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v5.3.0 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -8972,7 +9138,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
+/* ==================== v5.3.0 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
 (function() {
   var K12_EXAMS = {
     1: [
@@ -9082,7 +9248,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
+/* ==================== v5.3.0 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
 (function() {
   var MARKET_EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0);
   var TICK_MS = 1500;
@@ -9410,7 +9576,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
+/* ==================== v5.3.0 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
 (function() {
   var CYCLE_15M_MS = 15 * 60 * 1000;
 
@@ -9646,7 +9812,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
+/* ==================== v5.3.0 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
 (function() {
   window.donateCharityFund = function() {
     var u = me(); if (!u || !DB) return;
@@ -9680,7 +9846,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
+/* ==================== v5.3.0 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
 (function() {
   var wcOpen = false;
   var wcLastSeenCount = 0;
@@ -9778,7 +9944,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
+/* ==================== v5.3.0 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
 (function() {
   var VN_LAST = ['Nguyễn','Trần','Lê','Phạm','Hoàng','Huỳnh','Phan','Vũ','Võ','Đặng','Bùi','Đỗ','Hồ','Ngô','Dương','Lý'];
   var VN_MID  = ['Văn','Thị','Minh','Hoàng','Đức','Ngọc','Thanh','Quang','Anh','Gia','Bảo','Hữu'];
@@ -10031,7 +10197,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
+/* ==================== v5.3.0 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
 (function() {
   // Heartbeat: keep current player's lastSeen updated so friends see Online/Offline accurately
   function beatPresence() {
@@ -10060,7 +10226,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
+/* ==================== v5.3.0 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
 (function() {
   var REAL_MAX_WALLET_CASH = 10000000000; // 10 Tỷ VNĐ giới hạn cầm tiền mặt ngoài đời (phần dư nên gửi ngân hàng)
 
@@ -10128,7 +10294,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
+/* ==================== v5.3.0 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
 (function() {
   var LAW_ITEMS = [
     { key: 'law_ban_margin',   label: '🚫 Cấm đòn bẩy Margin cao (chỉ cho phép x1–x2)' },
@@ -10215,7 +10381,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
+/* ==================== v5.3.0 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
 (function() {
   // 1. Danh sách Ngân hàng Việt Nam & Quốc tế
   var GLOBAL_BANKS = {
@@ -10521,7 +10687,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
+/* ==================== v5.3.0 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
 (function() {
   // 1. Open standalone admin.html whenever Admin clicks Admin button or goView('admin')
   window.openAdminPortal = function() {
@@ -10638,7 +10804,7 @@ window.onload = bootApp;
     };
   }
 
-  // 4. Full Admin Deep-Sync & Cross-Tab Instant Reset Listener (v5.2.2 PRO)
+  // 4. Full Admin Deep-Sync & Cross-Tab Instant Reset Listener (v5.3.0 PRO)
   window.addEventListener('storage', function(ev) {
     if (!curUser || !DB) return;
     if (ev.key === STORE_KEY || ev.key === STORE_KEY + '_adm_ping') {
@@ -10666,7 +10832,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.2.2 PRO: REAL-WORLD LIVE ENGINE, PLAYER CONDO/VILLA P2P, REAL UTILITIES, ABROAD HOTELS & RESIDENCY ==================== */
+/* ==================== v5.3.0 PRO: REAL-WORLD LIVE ENGINE, PLAYER CONDO/VILLA P2P, REAL UTILITIES, ABROAD HOTELS & RESIDENCY ==================== */
 (function() {
   // 1. REAL-WORLD LIVE FX & MARKET STATE (Syncs live from open.er-api.com + CoinGecko / Binance)
   var LIVE_FX = {
@@ -11921,7 +12087,7 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.2.2 PRO: CLEAR JAIL (1B), FRIEND BAILOUT & HOURLY POWER BILL (MAX 500M SEIZURE + CUT SERVICES) ==================== */
+/* ==================== v5.3.0 PRO: CLEAR JAIL (1B), FRIEND BAILOUT & HOURLY POWER BILL (MAX 500M SEIZURE + CUT SERVICES) ==================== */
 (function() {
   var CLEAR_JAIL_COST = 1000000000;   // 1 Tỷ VNĐ
   var POWER_MAX_DEBT  = 500000000;    // 500 Triệu VNĐ -> Xiết nợ & Cắt dịch vụ
@@ -12241,7 +12407,7 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.2.2 PRO: LIGHT MODE, FULL K-12 -> 197-COUNTRY UNIVERSITIES, DEGREES & JOB MATCHING ==================== */
+/* ==================== v5.3.0 PRO: LIGHT MODE, FULL K-12 -> 197-COUNTRY UNIVERSITIES, DEGREES & JOB MATCHING ==================== */
 (function() {
   var THEME_KEY = 'dctc_v520_theme';
 
@@ -13008,5 +13174,1195 @@ window.onload = bootApp;
   }, 500);
 })();
 </script>
+
+  <script>
+/* ==================== v5.3.0 PRO: CORPORATE SHARES, OFFICERS & POSITION DISPUTES ==================== */
+(function() {
+  var OFFICER_ROLES = [
+    { key: 'chairman', title: 'Chủ Tịch HĐQT', ico: '👑', minPct: 10, bonusPct: 12, desc: 'Quyền lực cao nhất, kiểm soát & điều phối toàn công ty' },
+    { key: 'ceo',      title: 'Tổng Giám Đốc (CEO)', ico: '💼', minPct: 5,  bonusPct: 8,  desc: 'Điều hành tăng vốn, R&D & phát triển doanh nghiệp' },
+    { key: 'cfo',      title: 'Giám Đốc Tài Chính (CFO)', ico: '💰', minPct: 3,  bonusPct: 5,  desc: 'Quản trị tài chính, cổ tức & bảng cổ đông' },
+    { key: 'coo',      title: 'Giám Đốc Vận Hành (COO)', ico: '⚙️', minPct: 3,  bonusPct: 4,  desc: 'Quản trị nhân sự & hiệu suất vận hành' }
+  ];
+  var DISPUTE_FEE = 20000000;      // 20 Triệu ₫ phí triệu tập Đại hội Cổ đông bất thường
+  var DISPUTE_DUR_MS = 5 * 60000;  // 5 phút bỏ phiếu (hoặc chốt ngay khi 1 phe >50%)
+  var EQ_COLORS = ['#2563EB', '#059669', '#D97706', '#7C3AED', '#DC2626', '#0891B2', '#DB2777', '#4F46E5'];
+
+  var selectedGovCorpId = '';
+
+  function getUserDisplayName(email) {
+    if (!email) return 'Trống';
+    if (DB && DB.accounts && DB.accounts[email] && DB.accounts[email].name) return DB.accounts[email].name;
+    return email;
+  }
+
+  function ensureCorpGovernance(c) {
+    if (!c) return c;
+    if (!Array.isArray(c.holders) || !c.holders.length) {
+      c.holders = [{ email: c.owner, name: c.ownerName || getUserDisplayName(c.owner), amount: Math.max(1000000, Number(c.capital) || 1000000000) }];
+    }
+    // Sync holder total with capital cleanly
+    var sumAmt = c.holders.reduce(function(s, h) { return s + Math.max(0, Number(h && h.amount) || 0); }, 0);
+    if (sumAmt > 0) c.capital = Math.round(sumAmt);
+    if (!c.officers || typeof c.officers !== 'object') {
+      c.officers = { chairman: c.owner, ceo: c.owner, cfo: '', coo: '' };
+    }
+    if (!c.officers.chairman) c.officers.chairman = c.owner;
+    if (!c.officers.ceo) c.officers.ceo = c.owner;
+    if (!Array.isArray(c.shareOffers)) c.shareOffers = [];
+    if (!Array.isArray(c.disputes)) c.disputes = [];
+    if (!Array.isArray(c.disputeHistory)) c.disputeHistory = [];
+    return c;
+  }
+  window.ensureCorpGovernance = ensureCorpGovernance;
+
+  function getSharePct(c, email) {
+    ensureCorpGovernance(c);
+    var total = Math.max(1, Number(c.capital) || 1);
+    var h = c.holders.find(function(x) { return x && x.email === email; });
+    if (!h) return 0;
+    return Math.round((Number(h.amount || 0) / total) * 10000) / 100;
+  }
+  window.getCorpSharePct = getSharePct;
+
+  window.getOfficerBonusPctForUser = function(c, email) {
+    if (!c || !email) return 0;
+    ensureCorpGovernance(c);
+    var sum = 0;
+    OFFICER_ROLES.forEach(function(r) {
+      if (c.officers[r.key] === email) sum += r.bonusPct;
+    });
+    return sum;
+  };
+
+  window.getUserRolesInCorp = function(c, email) {
+    ensureCorpGovernance(c);
+    return OFFICER_ROLES.filter(function(r) { return c.officers[r.key] === email; });
+  };
+
+  window.countActiveBoardDisputes = function() {
+    if (!DB || !Array.isArray(DB.companies)) return 0;
+    var cnt = 0;
+    DB.companies.forEach(function(c) {
+      if (c && Array.isArray(c.disputes)) {
+        cnt += c.disputes.filter(function(d) { return d && d.status === 'active'; }).length;
+      }
+    });
+    return cnt;
+  };
+
+  function calcDisputeTally(c, d) {
+    ensureCorpGovernance(c);
+    var total = Math.max(1, Number(c.capital) || 1);
+    var votes = d.votes || {};
+    var forAmt = 0, againstAmt = 0, votedCount = 0;
+    c.holders.forEach(function(h) {
+      if (!h || !h.email) return;
+      var v = votes[h.email];
+      if (v === 'for') { forAmt += Number(h.amount) || 0; votedCount++; }
+      else if (v === 'against') { againstAmt += Number(h.amount) || 0; votedCount++; }
+    });
+    return {
+      forPct: Math.round((forAmt / total) * 10000) / 100,
+      againstPct: Math.round((againstAmt / total) * 10000) / 100,
+      votedCount: votedCount,
+      totalHolders: c.holders.length
+    };
+  }
+
+  function pushCorpNewsSms(emails, title, body) {
+    if (typeof window.pushPhoneSmsTo === 'function') {
+      (emails || []).forEach(function(em) { window.pushPhoneSmsTo(em, title, body); });
+    }
+  }
+
+  function finalizeDispute(c, d, winnerSide, reasonNote) {
+    if (!d || d.status !== 'active') return;
+    ensureCorpGovernance(c);
+    var roleObj = OFFICER_ROLES.find(function(r) { return r.key === d.roleKey; }) || OFFICER_ROLES[0];
+    var tally = calcDisputeTally(c, d);
+    d.status = winnerSide === 'for' ? 'won' : 'lost';
+    d.resolvedAt = Date.now();
+    d.finalForPct = tally.forPct;
+    d.finalAgainstPct = tally.againstPct;
+    d.note = reasonNote || '';
+
+    var msg = '';
+    if (winnerSide === 'for') {
+      c.officers[d.roleKey] = d.challenger;
+      if (d.roleKey === 'chairman') {
+        c.owner = d.challenger;
+        c.ownerName = getUserDisplayName(d.challenger);
+      }
+      msg = '👑 ' + getUserDisplayName(d.challenger) + ' ĐÃ THẮNG TRANH CHẤP ghế ' + roleObj.title + ' tại ' + c.name + ' (' + tally.forPct + '% vs ' + tally.againstPct + '%)!';
+    } else {
+      msg = '🛡️ ' + getUserDisplayName(d.incumbent) + ' giữ vững ghế ' + roleObj.title + ' tại ' + c.name + ' (' + tally.againstPct + '% vs ' + tally.forPct + '%)!';
+    }
+
+    c.disputeHistory.unshift({
+      id: d.id, roleKey: d.roleKey, roleTitle: roleObj.title,
+      challengerName: getUserDisplayName(d.challenger),
+      incumbentName: getUserDisplayName(d.incumbent),
+      result: d.status, summary: msg, ts: Date.now()
+    });
+    if (c.disputeHistory.length > 15) c.disputeHistory.length = 15;
+
+    if (!Array.isArray(DB.chat)) DB.chat = [];
+    DB.chat.push({ from: '⚖️ ĐẠI HỘI CỔ ĐÔNG', text: msg, isEvent: true, ts: Date.now() });
+    if (DB.chat.length > 80) DB.chat = DB.chat.slice(-80);
+
+    var allEmails = c.holders.map(function(h) { return h.email; });
+    pushCorpNewsSms(allEmails, '⚖️ Kết quả tranh chấp ' + c.name, msg);
+  }
+
+  window.tickBoardDisputes = function() {
+    if (!DB || !Array.isArray(DB.companies)) return;
+    var changed = false;
+    var now = Date.now();
+    DB.companies.forEach(function(c) {
+      if (!c || !Array.isArray(c.disputes)) return;
+      c.disputes.forEach(function(d) {
+        if (!d || d.status !== 'active') return;
+        var tally = calcDisputeTally(c, d);
+        if (tally.forPct > 50) {
+          finalizeDispute(c, d, 'for', 'Đạt >50% cổ phần biểu quyết');
+          changed = true;
+        } else if (tally.againstPct > 50) {
+          finalizeDispute(c, d, 'against', 'Phe đương nhiệm đạt >50% cổ phần');
+          changed = true;
+        } else if (now >= Number(d.endAt || 0)) {
+          finalizeDispute(c, d, tally.forPct > tally.againstPct ? 'for' : 'against', 'Hết thời gian Đại hội cổ đông');
+          changed = true;
+        }
+      });
+    });
+    if (changed) {
+      saveDB(true);
+      updateHeaderAndPill();
+      if (curView === 'corp' || curView === 'phone') renderCurrentView();
+    }
+  };
+  setInterval(function() { if (curUser && DB) window.tickBoardDisputes(); }, 4000);
+
+  window.openCorpGovernance = function(corpId) {
+    selectedGovCorpId = corpId || '';
+    corpSub = 'shares';
+    goView('corp');
+  };
+
+  window.selectGovCorp = function(corpId) {
+    selectedGovCorpId = corpId;
+    renderCorp();
+  };
+
+  /* --- CLAIM VACANT OFFICER SEAT --- */
+  window.claimVacantOfficerSeat = function(corpId, roleKey) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    ensureCorpGovernance(c);
+    var roleObj = OFFICER_ROLES.find(function(r) { return r.key === roleKey; });
+    if (!roleObj) return;
+    if (c.officers[roleKey]) return toast('Ghế ' + roleObj.title + ' đã có người giữ! Hãy phát động Tranh Chấp Chức Vụ.', 'err');
+    var myPct = getSharePct(c, u.email);
+    if (myPct < roleObj.minPct) return toast('Cần nắm giữ tối thiểu ' + roleObj.minPct + '% cổ phần (hiện có ' + myPct + '%)!', 'err');
+    c.officers[roleKey] = u.email;
+    saveDB(true);
+    renderCurrentView();
+    toast('🎉 Bạn đã nhậm chức ' + roleObj.ico + ' ' + roleObj.title + ' tại ' + c.name + ' (+' + roleObj.bonusPct + '% thưởng lãi)!', 'ok');
+  };
+
+  /* --- START POSITION DISPUTE --- */
+  window.startPositionDispute = function(corpId, roleKey) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    ensureCorpGovernance(c);
+    var roleObj = OFFICER_ROLES.find(function(r) { return r.key === roleKey; });
+    if (!roleObj) return;
+    if (c.officers[roleKey] === u.email) return toast('Bạn đang giữ chức vụ ' + roleObj.title + ' rồi!', 'ok');
+
+    var myPct = getSharePct(c, u.email);
+    if (myPct < roleObj.minPct) {
+      return toast('🔒 Cần sở hữu tối thiểu ' + roleObj.minPct + '% cổ phần của ' + c.name + ' mới được tranh chấp ghế ' + roleObj.title + ' (bạn đang có ' + myPct + '%)!', 'err');
+    }
+    var existing = c.disputes.find(function(d) { return d && d.status === 'active' && d.roleKey === roleKey; });
+    if (existing) return toast('Đang có phiên tranh chấp cho ghế ' + roleObj.title + '!', 'err');
+    if (u.cash < DISPUTE_FEE) return toast('Cần ' + fmtVND(DISPUTE_FEE, true) + ' phí triệu tập Đại hội Cổ đông!', 'err');
+
+    var incumbent = c.officers[roleKey] || c.owner;
+    var reasonInput = document.getElementById('dispReasonIn');
+    var reasonTxt = ((reasonInput && reasonInput.value) || 'Bất tín nhiệm & tái cơ cấu ban lãnh đạo').trim();
+
+    u.cash -= DISPUTE_FEE;
+    var votes = {};
+    votes[u.email] = 'for';
+    if (incumbent && incumbent !== u.email) votes[incumbent] = 'against';
+
+    var disp = {
+      id: 'disp_' + Date.now(),
+      roleKey: roleKey,
+      challenger: u.email,
+      incumbent: incumbent,
+      reason: reasonTxt,
+      votes: votes,
+      settlement: null,
+      status: 'active',
+      createdAt: Date.now(),
+      endAt: Date.now() + DISPUTE_DUR_MS
+    };
+    c.disputes.unshift(disp);
+
+    // Check instant >50% majority
+    var tally = calcDisputeTally(c, disp);
+    if (tally.forPct > 50) {
+      finalizeDispute(c, disp, 'for', 'Thâu tóm chi phối >50% cổ phần');
+      toast('⚡ Sở hữu ' + tally.forPct + '% cổ phần (>50%) — Bạn đã TIẾP QUẢN NGAY ghế ' + roleObj.title + '!', 'ok');
+    } else {
+      if (!Array.isArray(DB.chat)) DB.chat = [];
+      DB.chat.push({
+        from: '⚔️ TRANH CHẤP HĐQT',
+        text: u.name + ' (' + myPct + '% CP) phát động tranh chấp ghế ' + roleObj.title + ' của ' + getUserDisplayName(incumbent) + ' tại ' + c.name + '!',
+        isEvent: true, ts: Date.now()
+      });
+      if (DB.chat.length > 80) DB.chat = DB.chat.slice(-80);
+      var allEmails = c.holders.map(function(h) { return h.email; });
+      pushCorpNewsSms(allEmails, '⚔️ Tranh chấp tại ' + c.name, u.name + ' tranh chấp ghế ' + roleObj.title + '. Vào Công ty → Cổ Phần & Tranh Chấp để bỏ phiếu trong 5 phút!');
+      toast('⚔️ Đã phát động tranh chấp ghế ' + roleObj.title + '! Đại hội cổ đông bỏ phiếu trong 5 phút.', 'ok');
+    }
+    saveDB(true);
+    closeModal();
+    updateHeaderAndPill();
+    showCashFloat(-DISPUTE_FEE);
+    renderCurrentView();
+  };
+
+  window.openStartDisputeModal = function(corpId, roleKey) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    ensureCorpGovernance(c);
+    var roleObj = OFFICER_ROLES.find(function(r) { return r.key === roleKey; }) || OFFICER_ROLES[0];
+    var myPct = getSharePct(c, u.email);
+    var inc = c.officers[roleKey] || c.owner;
+    var incPct = getSharePct(c, inc);
+
+    openModal(
+      '<div class="row-between mb-2"><div class="bold tx-md c-red">⚔️ Phát Động Tranh Chấp Chức Vụ</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
+      '<div class="card-inner mb-2 tx-xs">' +
+        '<div>Công ty: <b>' + esc(c.name) + '</b></div>' +
+        '<div class="mt-1">Ghế tranh chấp: <b class="c-gold">' + roleObj.ico + ' ' + roleObj.title + '</b> (+' + roleObj.bonusPct + '% thưởng lãi)</div>' +
+        '<div class="mt-1">Người đương nhiệm: <b>' + esc(getUserDisplayName(inc)) + '</b> (<span class="mono c-cyan">' + incPct + '% CP</span>)</div>' +
+        '<div class="mt-1">Cổ phần của bạn: <b class="mono ' + (myPct >= roleObj.minPct ? 'c-green' : 'c-red') + '">' + myPct + '%</b> (Yêu cầu tối thiểu: ' + roleObj.minPct + '%)</div>' +
+      '</div>' +
+      '<div class="field"><label>Lý do triệu tập Đại hội Cổ đông</label><input id="dispReasonIn" class="input" value="Đề xuất đổi mới ban lãnh đạo & tối ưu lợi nhuận"></div>' +
+      '<div class="tx-xs muted mb-2">• Phí triệu tập Đại hội: <b class="c-gold">' + fmtVND(DISPUTE_FEE, true) + '</b> • Thời gian biểu quyết: <b>5 phút</b>.<br>• Nếu bạn nắm <b>&gt;50% cổ phần</b> sẽ tiếp quản ghế ngay lập tức!</div>' +
+      '<button class="btn btn-red btn-full" onclick="startPositionDispute(\'' + c.id + '\',\'' + roleKey + '\')" ' + (myPct >= roleObj.minPct ? '' : 'disabled') + '>' +
+        (myPct > 50 ? '⚡ Thâu Tóm & Tiếp Quản Ngay (' + myPct + '% CP)' : '⚔️ Mở Phiên Bỏ Phiếu Tranh Chấp (20tr ₫)') +
+      '</button>'
+    );
+  };
+
+  /* --- VOTE ON DISPUTE --- */
+  window.voteOnDispute = function(corpId, dispId, side) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    ensureCorpGovernance(c);
+    var d = c.disputes.find(function(x) { return x && x.id === dispId && x.status === 'active'; });
+    if (!d) return toast('Phiên tranh chấp này đã kết thúc!', 'err');
+    var myPct = getSharePct(c, u.email);
+    if (myPct <= 0) return toast('Chỉ cổ đông của ' + c.name + ' mới có quyền bỏ phiếu!', 'err');
+
+    if (!d.votes) d.votes = {};
+    d.votes[u.email] = side;
+    var tally = calcDisputeTally(c, d);
+    if (tally.forPct > 50) finalizeDispute(c, d, 'for', 'Phe thách thức vượt mốc >50% cổ phần');
+    else if (tally.againstPct > 50) finalizeDispute(c, d, 'against', 'Phe đương nhiệm vượt mốc >50% cổ phần');
+
+    saveDB(true);
+    renderCurrentView();
+    toast(side === 'for' ? ('👍 Đã bỏ phiếu ỦNG HỘ thách thức (' + myPct + '% quyền biểu quyết)!') : ('🛡️ Đã bỏ phiếu BẢO VỆ đương nhiệm (' + myPct + '% quyền biểu quyết)!'), 'ok');
+  };
+
+  /* --- HOSTILE TAKEOVER INSTANT EXECUTE (>51%) --- */
+  window.execHostileTakeover = function(corpId, dispId) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    ensureCorpGovernance(c);
+    var d = c.disputes.find(function(x) { return x && x.id === dispId && x.status === 'active'; });
+    if (!d || d.challenger !== u.email) return;
+    var myPct = getSharePct(c, u.email);
+    if (myPct <= 50) return toast('Cần sở hữu >50% cổ phần để kích hoạt quyền chi phối tức thì!', 'err');
+    finalizeDispute(c, d, 'for', 'Kích hoạt quyền cổ đông chi phối (' + myPct + '%)');
+    saveDB(true);
+    renderCurrentView();
+    toast('⚡ Kích hoạt quyền cổ đông chi phối thành công! Bạn đã tiếp quản chức vụ!', 'ok');
+  };
+
+  /* --- SETTLEMENT OFFER BY INCUMBENT --- */
+  window.openSettleDisputeModal = function(corpId, dispId) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    openModal(
+      '<div class="row-between mb-2"><div class="bold tx-md c-gold">🤝 Đề Nghị Dàn Xếp Hòa Bình</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
+      '<div class="tx-xs muted mb-2">Gửi khoản tiền bồi thường để phe thách thức rút đơn tranh chấp chức vụ. Tiền chỉ trừ khi đối phương chấp nhận!</div>' +
+      '<div class="field"><label>Số tiền đề nghị dàn xếp (VNĐ)</label><input id="settleAmtIn" type="number" min="10000000" step="10000000" class="input mono" value="100000000"></div>' +
+      '<button class="btn btn-gold btn-full" onclick="sendSettleOffer(\'' + corpId + '\',\'' + dispId + '\')">📨 Gửi Đề Nghị Dàn Xếp</button>'
+    );
+  };
+
+  window.sendSettleOffer = function(corpId, dispId) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    var d = (c.disputes || []).find(function(x) { return x && x.id === dispId && x.status === 'active'; });
+    if (!d || d.incumbent !== u.email) return;
+    var amt = Math.round(Number((document.getElementById('settleAmtIn') || {}).value) || 0);
+    if (amt < 10000000) return toast('Mức dàn xếp tối thiểu 10 Triệu ₫!', 'err');
+    if (u.cash < amt) return toast('Bạn không đủ ' + fmtVND(amt, true) + ' tiền mặt!', 'err');
+    d.settlement = { amount: amt, from: u.email, ts: Date.now() };
+    pushCorpNewsSms([d.challenger], '🤝 Đề nghị dàn xếp tại ' + c.name, u.name + ' đề nghị trả ' + fmtVND(amt, true) + ' để bạn rút đơn tranh chấp!');
+    saveDB(true);
+    closeModal();
+    renderCurrentView();
+    toast('📨 Đã gửi đề nghị dàn xếp ' + fmtVND(amt, true) + '!', 'ok');
+  };
+
+  window.acceptSettleOffer = async function(corpId, dispId) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    var d = (c.disputes || []).find(function(x) { return x && x.id === dispId && x.status === 'active'; });
+    if (!d || !d.settlement || d.challenger !== u.email) return;
+    var payer = DB.accounts[d.settlement.from];
+    var amt = Number(d.settlement.amount) || 0;
+    if (!payer || payer.cash < amt) return toast('Bên đương nhiệm không còn đủ tiền thanh toán dàn xếp!', 'err');
+    payer.cash -= amt;
+    u.cash += amt;
+    if (sbOnline) await SB.upsertUser(payer);
+    finalizeDispute(c, d, 'against', 'Đã dàn xếp hòa bình (' + fmtVND(amt, true) + ')');
+    saveDB(true);
+    updateHeaderAndPill();
+    showCashFloat(amt);
+    renderCurrentView();
+    toast('🤝 Đã chấp nhận dàn xếp & nhận +' + fmtVND(amt, true) + '!', 'ok');
+  };
+
+  /* --- SHARE TRANSFER / BUYOUT MARKETPLACE --- */
+  window.openSellShareModal = function(corpId) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    ensureCorpGovernance(c);
+    var h = c.holders.find(function(x) { return x && x.email === u.email; });
+    if (!h || h.amount <= 0) return toast('Bạn không nắm giữ cổ phần nào trong công ty này!', 'err');
+    var maxAmt = Math.floor(Number(h.amount));
+    var myPct = getSharePct(c, u.email);
+    openModal(
+      '<div class="row-between mb-2"><div class="bold tx-md c-gold">📜 Chuyển Nhượng Cổ Phần: ' + esc(c.name) + '</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div>' +
+      '<div class="tx-xs muted mb-2">Cổ phần đang giữ: <b class="c-green mono">' + fmtVND(maxAmt, true) + ' (' + myPct + '%)</b></div>' +
+      '<div class="field"><label>Giá trị vốn cổ phần muốn bán (VNĐ)</label><input id="shCapIn" type="number" min="10000000" step="10000000" class="input mono" value="' + Math.max(10000000, Math.floor(maxAmt * 0.25)) + '"></div>' +
+      '<div class="field"><label>Giá chào bán cho người mua (VNĐ — có thể bán chênh lệch)</label><input id="shAskIn" type="number" min="10000000" step="10000000" class="input mono" value="' + Math.max(10000000, Math.floor(maxAmt * 0.28)) + '"></div>' +
+      '<button class="btn btn-gold btn-full" onclick="confirmListShareOffer(\'' + c.id + '\')">📢 Niêm Yết Chào Bán Cổ Phần</button>'
+    );
+  };
+
+  window.confirmListShareOffer = function(corpId) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    ensureCorpGovernance(c);
+    var h = c.holders.find(function(x) { return x && x.email === u.email; });
+    if (!h) return;
+    var capVal = Math.round(Number((document.getElementById('shCapIn') || {}).value) || 0);
+    var askVal = Math.round(Number((document.getElementById('shAskIn') || {}).value) || 0);
+    if (capVal < 10000000 || capVal > Number(h.amount)) return toast('Vốn cổ phần bán phải từ 10tr đến ' + fmtVND(h.amount, true) + '!', 'err');
+    if (askVal < 10000000) return toast('Giá chào bán tối thiểu 10tr ₫!', 'err');
+    if (c.owner === u.email && Number(h.amount) - capVal < 10000000) return toast('Chủ tịch cần giữ tối thiểu 10tr vốn cổ phần!', 'err');
+
+    c.shareOffers.unshift({
+      id: 'so_' + Date.now(),
+      seller: u.email,
+      sellerName: u.name,
+      capAmount: capVal,
+      askPrice: askVal,
+      ts: Date.now()
+    });
+    saveDB(true);
+    closeModal();
+    renderCurrentView();
+    toast('📢 Đã đăng bán gói cổ phần ' + fmtVND(capVal, true) + ' với giá ' + fmtVND(askVal, true) + '!', 'ok');
+  };
+
+  window.cancelShareOffer = function(corpId, offerId) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c || !Array.isArray(c.shareOffers)) return;
+    var idx = c.shareOffers.findIndex(function(o) { return o && o.id === offerId && o.seller === u.email; });
+    if (idx < 0) return;
+    c.shareOffers.splice(idx, 1);
+    saveDB(true);
+    renderCurrentView();
+    toast('↩️ Đã hủy lệnh rao bán cổ phần.', 'ok');
+  };
+
+  window.buyShareOffer = async function(corpId, offerId) {
+    var u = me(); if (!u) return;
+    var c = (DB.companies || []).find(function(x) { return x && x.id === corpId; });
+    if (!c) return;
+    ensureCorpGovernance(c);
+    var idx = c.shareOffers.findIndex(function(o) { return o && o.id === offerId; });
+    if (idx < 0) return toast('Gói cổ phần này đã có người mua hoặc đã hủy!', 'err');
+    var o = c.shareOffers[idx];
+    if (o.seller === u.email) return toast('Không thể tự mua cổ phần của mình!', 'err');
+    if (u.cash < o.askPrice) return toast('Không đủ ' + fmtVND(o.askPrice, true) + ' để mua gói cổ phần này!', 'err');
+
+    var sellerHolder = c.holders.find(function(h) { return h && h.email === o.seller; });
+    if (!sellerHolder || Number(sellerHolder.amount) < o.capAmount) {
+      c.shareOffers.splice(idx, 1);
+      saveDB(true);
+      return toast('Người bán không còn đủ cổ phần — lệnh đã tự hủy!', 'err');
+    }
+
+    // Transfer money & equity
+    u.cash -= o.askPrice;
+    if (DB.accounts[o.seller]) {
+      DB.accounts[o.seller].cash = (Number(DB.accounts[o.seller].cash) || 0) + o.askPrice;
+      if (sbOnline) await SB.upsertUser(DB.accounts[o.seller]);
+    }
+    sellerHolder.amount = Math.max(0, Number(sellerHolder.amount) - o.capAmount);
+    if (sellerHolder.amount <= 0) {
+      c.holders = c.holders.filter(function(h) { return h.email !== o.seller; });
+    }
+    var buyerHolder = c.holders.find(function(h) { return h && h.email === u.email; });
+    if (buyerHolder) buyerHolder.amount = Number(buyerHolder.amount) + o.capAmount;
+    else c.holders.push({ email: u.email, name: u.name, amount: o.capAmount });
+
+    c.shareOffers.splice(idx, 1);
+    pushCorpNewsSms([o.seller], '💰 Bán cổ phần ' + c.name, u.name + ' đã mua gói cổ phần của bạn với giá ' + fmtVND(o.askPrice, true) + '!');
+    saveDB(true);
+    updateHeaderAndPill();
+    showCashFloat(-o.askPrice);
+    renderCurrentView();
+    toast('🎉 Đã mua thành công cổ phần ' + c.name + '! Tỷ lệ sở hữu mới: ' + getSharePct(c, u.email) + '%!', 'ok');
+  };
+
+  /* --- RENDER SHARES & POSITION DISPUTES TAB --- */
+  window.renderCorpSharesDisputesHtml = function(u) {
+    var corps = (DB.companies || []).filter(Boolean);
+    if (!corps.length) {
+      return '<div class="card"><div class="bold tx-md mb-1">🏛️ Cổ Phần & Tranh Chấp Chức Vụ</div><div class="tx-xs muted">Chưa có công ty nào trên server. Hãy mở công ty đầu tiên ở tab <b>➕ Mở Cty</b>!</div></div>';
+    }
+    corps.forEach(ensureCorpGovernance);
+    var c = corps.find(function(x) { return x.id === selectedGovCorpId; }) ||
+            corps.find(function(x) { return (x.disputes || []).some(function(d) { return d.status === 'active'; }); }) ||
+            corps.find(function(x) { return (x.holders || []).some(function(h) { return h.email === u.email; }); }) ||
+            corps[0];
+    selectedGovCorpId = c.id;
+
+    var myPct = getSharePct(c, u.email);
+    var myRoles = window.getUserRolesInCorp(c, u.email);
+    var totalCap = Math.max(1, Number(c.capital) || 1);
+    var ct = getCountry(c.country || 'VN');
+    var sortedHolders = c.holders.slice().sort(function(a, b) { return (Number(b.amount) || 0) - (Number(a.amount) || 0); });
+    var activeDisputes = (c.disputes || []).filter(function(d) { return d && d.status === 'active'; });
+
+    var html = '<div class="card-gold">' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🏛️ Quản Trị Cổ Phần & Hội Đồng Quản Trị</div><span class="badge b-cyan">' + sortedHolders.length + ' cổ đông</span></div>' +
+      '<div class="field" style="margin-bottom:8px;"><label>Chọn Công Ty Để Xem Cổ Phần / Tranh Chấp Chức Vụ</label>' +
+        '<select class="select" onchange="selectGovCorp(this.value)">' +
+          corps.map(function(x) {
+            var ad = (x.disputes || []).filter(function(d){ return d.status === 'active'; }).length;
+            var pctMe = getSharePct(x, u.email);
+            return '<option value="' + x.id + '" ' + (x.id === c.id ? 'selected' : '') + '>' + getCountry(x.country||'VN').flag + ' ' + esc(x.name) + ' (' + esc(x.ticker||'CP') + ')' + (pctMe > 0 ? ' • Bạn: ' + pctMe + '%' : '') + (ad > 0 ? ' • ⚔️ ' + ad + ' Tranh chấp' : '') + '</option>';
+          }).join('') +
+        '</select>' +
+      '</div>' +
+      '<div class="grid-2">' +
+        '<div class="card-inner"><div class="tx-xs muted">Cổ phần của bạn</div><div class="mono xbold tx-md ' + (myPct > 50 ? 'c-green' : myPct > 0 ? 'c-gold' : 'muted') + '">' + myPct + '% ' + (myPct > 50 ? '👑' : '') + '</div></div>' +
+        '<div class="card-inner"><div class="tx-xs muted">Chức vụ tại Cty</div><div class="bold tx-xs c-cyan">' + (myRoles.length ? myRoles.map(function(r){ return r.ico + ' ' + r.title; }).join(', ') : 'Chưa có chức vụ') + '</div></div>' +
+      '</div>' +
+      '<div class="row-wrap mt-2">' +
+        '<button class="btn btn-xs btn-green" onclick="openInvestCorpModal(\'' + c.id + '\')">+ Góp Vốn Tăng % CP</button>' +
+        (myPct > 0 ? '<button class="btn btn-xs btn-gold" onclick="openSellShareModal(\'' + c.id + '\')">📢 Chuyển Nhượng / Bán CP</button>' : '') +
+        (c.owner === u.email ? '<button class="btn btn-xs btn-cyan" onclick="openCorpAddCapModal(\'' + c.id + '\')">🛡️ Bơm Vốn Giữ Ghế</button>' : '') +
+      '</div>' +
+    '</div>';
+
+    // 1. Active Disputes Banner & Live Voting
+    if (activeDisputes.length) {
+      html += '<div class="card" style="border-color:rgba(239,68,68,0.5);">' +
+        '<div class="bold tx-md c-red mb-2">⚔️ Phiên Tranh Chấp Chức Vụ Đang Diễn Ra (' + activeDisputes.length + ')</div>' +
+        activeDisputes.map(function(d) {
+          var roleObj = OFFICER_ROLES.find(function(r) { return r.key === d.roleKey; }) || OFFICER_ROLES[0];
+          var tally = calcDisputeTally(c, d);
+          var remMs = Math.max(0, Number(d.endAt || 0) - Date.now());
+          var myVote = (d.votes && d.votes[u.email]) || '';
+          var isChal = d.challenger === u.email;
+          var isInc = d.incumbent === u.email;
+          return '<div class="dispute-card">' +
+            '<div class="row-between mb-1"><div class="bold tx-sm">' + roleObj.ico + ' Tranh chấp: ' + roleObj.title + '</div><span class="badge b-red mono">⏳ ' + fmtDur(remMs) + '</span></div>' +
+            '<div class="tx-xs mb-1">⚔️ Thách thức: <b class="c-red">' + esc(getUserDisplayName(d.challenger)) + '</b> vs 🛡️ Đương nhiệm: <b class="c-cyan">' + esc(getUserDisplayName(d.incumbent)) + '</b></div>' +
+            '<div class="tx-xs muted mb-2">Lý do: "' + esc(d.reason || '') + '"</div>' +
+            '<div class="row-between tx-xs mono mb-1"><span class="c-red bold">Ủng hộ thách thức: ' + tally.forPct + '%</span><span class="c-green bold">Bảo vệ đương nhiệm: ' + tally.againstPct + '%</span></div>' +
+            '<div class="eq-bar mb-2">' +
+              '<div class="eq-seg" style="width:' + Math.min(100, tally.forPct) + '%; background:#EF4444;"></div>' +
+              '<div class="eq-seg" style="width:' + Math.min(100, tally.againstPct) + '%; background:#10B981;"></div>' +
+            '</div>' +
+            (d.settlement
+              ? '<div class="card-inner mb-2" style="border-color:var(--gold);"><div class="tx-xs c-gold bold">🤝 Đề nghị dàn xếp: ' + fmtVND(d.settlement.amount, true) + ' để rút đơn tranh chấp!</div>' +
+                (isChal ? '<button class="btn btn-xs btn-gold mt-1" onclick="acceptSettleOffer(\'' + c.id + '\',\'' + d.id + '\')">✅ Nhận ' + fmtVND(d.settlement.amount, true) + ' & Rút Đơn</button>' : '<div class="tx-xs muted">Đang chờ phe thách thức phản hồi...</div>') +
+                '</div>'
+              : '') +
+            '<div class="row-wrap">' +
+              (myPct > 0
+                ? '<button class="btn btn-xs ' + (myVote === 'for' ? 'btn-red' : '') + '" onclick="voteOnDispute(\'' + c.id + '\',\'' + d.id + '\',\'for\')">👍 Ủng Hộ Thách Thức (' + myPct + '%)</button>' +
+                  '<button class="btn btn-xs ' + (myVote === 'against' ? 'btn-green' : '') + '" onclick="voteOnDispute(\'' + c.id + '\',\'' + d.id + '\',\'against\')">🛡️ Bảo Vệ Đương Nhiệm (' + myPct + '%)</button>'
+                : '<span class="tx-xs muted">Bạn cần góp cổ phần để có quyền bỏ phiếu.</span>') +
+              (isChal && myPct > 50 ? '<button class="btn btn-xs btn-gold" onclick="execHostileTakeover(\'' + c.id + '\',\'' + d.id + '\')">⚡ Ép Tiếp Quản (>50% CP)</button>' : '') +
+              (isInc && !d.settlement ? '<button class="btn btn-xs btn-gold" onclick="openSettleDisputeModal(\'' + c.id + '\',\'' + d.id + '\')">🤝 Dàn Xếp</button>' : '') +
+            '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+    }
+
+    // 2. 4 Executive Positions (Board of Directors)
+    html += '<div class="card">' +
+      '<div class="bold tx-md mb-2">👔 Ban Lãnh Đạo & Ghế Chức Vụ (' + ct.flag + ' ' + esc(c.name) + ')</div>' +
+      OFFICER_ROLES.map(function(r) {
+        var holderEmail = c.officers[r.key] || '';
+        var holderPct = holderEmail ? getSharePct(c, holderEmail) : 0;
+        var isMe = holderEmail === u.email;
+        var hasActive = activeDisputes.some(function(d) { return d.roleKey === r.key; });
+        return '<div class="card-inner mb-2">' +
+          '<div class="row-between mb-1">' +
+            '<div class="bold tx-sm">' + r.ico + ' ' + r.title + ' <span class="badge b-green">+' + r.bonusPct + '% lãi</span></div>' +
+            (holderEmail ? '<span class="badge ' + (isMe ? 'b-gold' : 'b-cyan') + '">' + esc(getUserDisplayName(holderEmail)) + ' (' + holderPct + '%)</span>' : '<span class="badge b-purple">Ghế Trống</span>') +
+          '</div>' +
+          '<div class="tx-xs muted mb-2">' + r.desc + ' • Yêu cầu tối thiểu: <b>' + r.minPct + '% cổ phần</b>.</div>' +
+          '<div class="row-wrap">' +
+            (isMe
+              ? '<span class="badge b-green">✅ Bạn đang giữ chức vụ này</span>'
+              : !holderEmail
+                ? '<button class="btn btn-xs btn-green" onclick="claimVacantOfficerSeat(\'' + c.id + '\',\'' + r.key + '\')">🎖️ Ứng Cử Nhậm Chức</button>'
+                : hasActive
+                  ? '<span class="badge b-red">⚔️ Đang bỏ phiếu tranh chấp ở trên</span>'
+                  : '<button class="btn btn-xs btn-red" onclick="openStartDisputeModal(\'' + c.id + '\',\'' + r.key + '\')">⚔️ Tranh Chấp Ghế Này</button>') +
+          '</div>' +
+        '</div>';
+      }).join('') +
+    '</div>';
+
+    // 3. Cap Table (Cơ Cấu Cổ Phần 100%)
+    html += '<div class="card">' +
+      '<div class="row-between mb-2"><div class="bold tx-md">📊 Bảng Cơ Cấu Cổ Phần (100%)</div><span class="mono tx-xs c-gold">Tổng vốn: ' + fmtVND(totalCap, true) + '</span></div>' +
+      '<div class="eq-bar mb-2">' +
+        sortedHolders.map(function(h, idx) {
+          var p = Math.max(0.5, (Number(h.amount || 0) / totalCap) * 100);
+          return '<div class="eq-seg" style="width:' + p.toFixed(2) + '%; background:' + EQ_COLORS[idx % EQ_COLORS.length] + ';" title="' + esc(h.name) + ': ' + p.toFixed(2) + '%"></div>';
+        }).join('') +
+      '</div>' +
+      sortedHolders.map(function(h, idx) {
+        var p = getSharePct(c, h.email);
+        var sharesQty = Math.round((Number(h.amount) || 0) / 1000000);
+        var hRoles = window.getUserRolesInCorp(c, h.email);
+        return '<div class="card-inner mb-1 row-between">' +
+          '<div style="min-width:0;">' +
+            '<div class="bold tx-xs"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + EQ_COLORS[idx % EQ_COLORS.length] + ';margin-right:5px;"></span>' + esc(h.name || getUserDisplayName(h.email)) + (h.email === u.email ? ' <span class="badge b-gold">BẠN</span>' : '') + '</div>' +
+            '<div class="tx-xs muted">' + sharesQty.toLocaleString('vi-VN') + ' cổ phần (' + fmtVND(h.amount, true) + ')' + (hRoles.length ? ' • ' + hRoles.map(function(x){ return x.ico + x.title; }).join(', ') : '') + '</div>' +
+          '</div>' +
+          '<b class="mono tx-sm ' + (p > 50 ? 'c-green' : 'c-gold') + '">' + p + '%</b>' +
+        '</div>';
+      }).join('') +
+    '</div>';
+
+    // 4. Share Transfer Marketplace (Chuyển nhượng cổ phần)
+    html += '<div class="card">' +
+      '<div class="row-between mb-2"><div class="bold tx-sm c-cyan">🤝 Sàn Chuyển Nhượng Cổ Phần Nội Bộ (' + c.shareOffers.length + ')</div>' + (myPct > 0 ? '<button class="btn btn-xs btn-gold" onclick="openSellShareModal(\'' + c.id + '\')">+ Rao Bán CP</button>' : '') + '</div>' +
+      (c.shareOffers.length ? c.shareOffers.map(function(o) {
+        var pctOffer = Math.round((Number(o.capAmount) / totalCap) * 10000) / 100;
+        var isMine = o.seller === u.email;
+        return '<div class="card-inner mb-1 row-between">' +
+          '<div><div class="bold tx-xs">' + esc(o.sellerName) + ' bán <b class="c-gold">' + pctOffer + '% CP</b> (' + fmtVND(o.capAmount, true) + ' vốn)</div><div class="tx-xs muted">Giá mua: <b class="c-green mono">' + fmtVND(o.askPrice, true) + '</b></div></div>' +
+          (isMine
+            ? '<button class="btn btn-xs btn-red" onclick="cancelShareOffer(\'' + c.id + '\',\'' + o.id + '\')">Hủy</button>'
+            : '<button class="btn btn-xs btn-green" onclick="buyShareOffer(\'' + c.id + '\',\'' + o.id + '\')">Mua Ngay</button>') +
+        '</div>';
+      }).join('') : '<div class="tx-xs muted">Chưa có cổ đông nào rao bán cổ phần.</div>') +
+    '</div>';
+
+    // 5. Dispute History
+    if (c.disputeHistory && c.disputeHistory.length) {
+      html += '<div class="card"><div class="bold tx-sm mb-2">📜 Lịch Sử Tranh Chấp HĐQT</div>' +
+        c.disputeHistory.slice(0, 8).map(function(h) {
+          return '<div class="card-inner mb-1 tx-xs"><div class="bold ' + (h.result === 'won' ? 'c-gold' : 'c-cyan') + '">' + esc(h.summary) + '</div><div class="muted">' + new Date(h.ts).toLocaleString('vi-VN') + '</div></div>';
+        }).join('') +
+      '</div>';
+    }
+    return html;
+  };
+})();
+</script>
+
+  <script>
+/* ==================== v5.3.0 PRO: REAL-LIFE SMARTPHONE OS (12 FULL INTERACTIVE APPS) ==================== */
+(function() {
+  var phoneApp = 'home'; // home, dialer, messages, banking, stocks, board, food, travel, news, notes, calc, gallery, settings
+  var dialNumber = '';
+  var calcExpr = '0';
+  var msgTab = 'sms'; // sms, dm
+  var msgPeer = '';
+  var phoneFoodCat = 'main';
+
+  var WALLPAPERS = [
+    { id: 'ocean',    name: 'Đại Dương',   cls: 'sp-wp-ocean' },
+    { id: 'sunset',   name: 'Hoàng Hôn',   cls: 'sp-wp-sunset' },
+    { id: 'emerald',  name: 'Ngọc Lục',    cls: 'sp-wp-emerald' },
+    { id: 'gold',     name: 'Tỷ Phú Gold', cls: 'sp-wp-gold' },
+    { id: 'platinum', name: 'Bạch Kim',    cls: 'sp-wp-platinum' },
+    { id: 'light',    name: 'Sáng Tối Giản', cls: 'sp-wp-light' }
+  ];
+
+  var CARRIERS = ['Viettel 5G', 'VNPT 5G', 'MobiFone 5G', 'Starlink Global'];
+
+  function ensurePhoneData(u) {
+    if (!u) return { wallpaper: 'ocean', carrier: 'Viettel 5G', battery: 96, notes: [], callLog: [], sms: [], unreadSms: 0 };
+    if (!u.phoneData || typeof u.phoneData !== 'object') {
+      u.phoneData = { wallpaper: 'ocean', carrier: 'Viettel 5G', battery: 96, notes: [], callLog: [], sms: [], unreadSms: 0 };
+    }
+    if (!Array.isArray(u.phoneData.notes)) u.phoneData.notes = [];
+    if (!Array.isArray(u.phoneData.callLog)) u.phoneData.callLog = [];
+    if (!Array.isArray(u.phoneData.sms)) u.phoneData.sms = [];
+    if (u.phoneData.battery == null) u.phoneData.battery = 96;
+    if (!u.phoneData.wallpaper) u.phoneData.wallpaper = 'ocean';
+    if (!u.phoneData.carrier) u.phoneData.carrier = 'Viettel 5G';
+    if (!u.phoneData.sms.length) {
+      u.phoneData.sms.push({
+        id: 'sms_welcome',
+        from: 'Hệ Thống Đế Chế',
+        title: '📱 Chào mừng kích hoạt Smartphone',
+        body: 'Bạn có thể gọi điện, nhắn tin, giao dịch Ngân hàng, mua Chứng khoán toàn cầu, đặt đồ ăn & bỏ phiếu HĐQT ngay trên điện thoại!',
+        ts: Date.now()
+      });
+    }
+    return u.phoneData;
+  }
+
+  window.pushPhoneSmsTo = function(email, title, body) {
+    if (!DB || !DB.accounts || !DB.accounts[email]) return;
+    var acc = DB.accounts[email];
+    var pd = ensurePhoneData(acc);
+    pd.sms.unshift({ id: 'sms_' + Date.now() + '_' + Math.floor(Math.random()*999), from: title, title: title, body: body, ts: Date.now() });
+    if (pd.sms.length > 30) pd.sms.length = 30;
+    pd.unreadSms = (Number(pd.unreadSms) || 0) + 1;
+    if (curUser === email) updatePhoneNotifDot();
+  };
+
+  function updatePhoneNotifDot() {
+    var u = me(); if (!u) return;
+    var pd = ensurePhoneData(u);
+    var dot = document.getElementById('hdrPhoneDot');
+    var dispCnt = (typeof window.countActiveBoardDisputes === 'function') ? window.countActiveBoardDisputes() : 0;
+    if (dot) dot.classList.toggle('hidden', !((pd.unreadSms || 0) > 0 || dispCnt > 0));
+  }
+
+  function getPhoneModelName(u) {
+    if (u && u.equipped && u.equipped.phone && u.equipped.phone.name) return u.equipped.phone.name;
+    var ownedPhone = (u && Array.isArray(u.garage)) ? u.garage.find(function(g) { return g && g.cat === 'phone'; }) : null;
+    if (ownedPhone) return ownedPhone.name;
+    return 'Smartphone Cơ Bản 4G';
+  }
+
+  window.openPhoneApp = function(appId) {
+    var u = me(); if (!u) return;
+    var pd = ensurePhoneData(u);
+    phoneApp = appId || 'home';
+    if (appId === 'messages' && pd.unreadSms > 0) {
+      pd.unreadSms = 0;
+      saveDB();
+      updatePhoneNotifDot();
+    }
+    if (appId !== 'home' && pd.battery > 5) {
+      pd.battery = Math.max(5, Math.round(pd.battery - 0.5));
+    }
+    renderPhone();
+  };
+
+  /* --- DIALER / CALLS --- */
+  window.phoneDialKey = function(k) {
+    if (k === 'del') dialNumber = dialNumber.slice(0, -1);
+    else if (dialNumber.length < 15) dialNumber += String(k);
+    var inp = document.getElementById('spDialOut');
+    if (inp) inp.textContent = dialNumber || 'Nhập số điện thoại...';
+  };
+
+  window.phoneMakeCall = function(targetLabel, targetNum, actionType) {
+    var u = me(); if (!u) return;
+    var pd = ensurePhoneData(u);
+    var num = String(targetNum || dialNumber || '').trim();
+    if (!num) return toast('Vui lòng nhập số điện thoại hoặc chọn danh bạ!', 'err');
+    var lbl = targetLabel || num;
+    if (num === '115') { lbl = '🚑 Cấp Cứu Y Tế 115'; actionType = 'heal'; }
+    else if (num === '0358896930') { lbl = '🎧 Tổng Đài Hỗ Trợ Zalo'; actionType = 'support'; }
+    else if (num === '1900') { lbl = '🏦 Tổng Đài Ngân Hàng'; actionType = 'bank'; }
+    else if (num === '113') { lbl = '⚖️ Văn Phòng Luật Sư'; actionType = 'jail'; }
+
+    pd.callLog.unshift({ name: lbl, num: num, ts: Date.now() });
+    if (pd.callLog.length > 20) pd.callLog.length = 20;
+    dialNumber = '';
+    saveDB();
+
+    var extraBtn = '';
+    if (actionType === 'heal') extraBtn = '<button class="btn btn-green btn-full mb-1" onclick="closeModal();emergencyHeal()">💉 Cấp Cứu Ngay (500k → +50% HP)</button>';
+    else if (actionType === 'support') extraBtn = '<a href="https://zalo.me/0358896930" target="_blank" rel="noopener" class="btn btn-cyan btn-full mb-1">💬 Mở Zalo 0358896930</a>';
+    else if (actionType === 'bank') extraBtn = '<button class="btn btn-gold btn-full mb-1" onclick="closeModal();openPhoneApp(\'banking\')">🏦 Mở Mobile Banking</button>';
+    else if (actionType === 'jail') extraBtn = '<button class="btn btn-purple btn-full mb-1" onclick="closeModal();goView(\'jail\')">⛓️ Tới Trại Giam / Bảo Lãnh</button>';
+    else if (actionType && actionType.indexOf('dm:') === 0) {
+      var peerEm = actionType.slice(3);
+      extraBtn = '<button class="btn btn-cyan btn-full mb-1" onclick="closeModal();phoneOpenDm(\'' + esc(peerEm) + '\')">💬 Chuyển Sang Nhắn Tin</button>';
+    }
+
+    openModal(
+      '<div style="text-align:center;">' +
+        '<div style="font-size:44px;">📞</div>' +
+        '<div class="xbold tx-lg c-green mt-1">ĐANG KẾT NỐI CUỘC GỌI...</div>' +
+        '<div class="bold tx-md mt-1">' + esc(lbl) + '</div>' +
+        '<div class="mono tx-xs muted mb-2">' + esc(num) + ' • ' + esc(pd.carrier) + '</div>' +
+        extraBtn +
+        '<button class="btn btn-red btn-full" onclick="closeModal();renderPhone()">📵 Kết Thúc Cuộc Gọi</button>' +
+      '</div>'
+    );
+  };
+
+  /* --- MESSAGES / DM --- */
+  window.phoneSetMsgTab = function(t) { msgTab = t; renderPhone(); };
+  window.phoneOpenDm = function(email) {
+    msgTab = 'dm';
+    msgPeer = email;
+    phoneApp = 'messages';
+    renderPhone();
+  };
+  window.phoneSendDm = async function() {
+    var u = me(); if (!u || !msgPeer || !DB.accounts[msgPeer]) return;
+    var inp = document.getElementById('spDmIn');
+    var txt = ((inp && inp.value) || '').trim();
+    if (!txt) return;
+    if (!u.dms) u.dms = {};
+    if (!u.dms[msgPeer]) u.dms[msgPeer] = [];
+    u.dms[msgPeer].push({ from: u.name, text: txt, ts: Date.now() });
+    // Deliver to recipient's inbox & SMS too
+    var peer = DB.accounts[msgPeer];
+    if (peer) {
+      if (!peer.dms) peer.dms = {};
+      if (!peer.dms[u.email]) peer.dms[u.email] = [];
+      peer.dms[u.email].push({ from: u.name, text: txt, ts: Date.now() });
+      window.pushPhoneSmsTo(msgPeer, '💬 Tin nhắn từ ' + u.name, txt);
+      if (sbOnline) await SB.upsertUser(peer);
+    }
+    saveDB();
+    renderPhone();
+  };
+
+  /* --- NOTES --- */
+  window.phoneAddNote = function() {
+    var u = me(); if (!u) return;
+    var pd = ensurePhoneData(u);
+    var tEl = document.getElementById('spNoteTitle');
+    var bEl = document.getElementById('spNoteBody');
+    var title = ((tEl && tEl.value) || '').trim() || 'Ghi chú mới';
+    var body = ((bEl && bEl.value) || '').trim();
+    if (!body) return toast('Nhập nội dung ghi chú!', 'err');
+    pd.notes.unshift({ id: 'n_' + Date.now(), title: title, body: body, ts: Date.now() });
+    if (pd.notes.length > 30) pd.notes.length = 30;
+    saveDB();
+    renderPhone();
+    toast('📝 Đã lưu ghi chú & đồng bộ Supabase!', 'ok');
+  };
+  window.phoneDelNote = function(idx) {
+    var u = me(); if (!u) return;
+    var pd = ensurePhoneData(u);
+    pd.notes.splice(idx, 1);
+    saveDB();
+    renderPhone();
+  };
+
+  /* --- CALCULATOR --- */
+  window.phoneCalcKey = function(k) {
+    if (k === 'C') { calcExpr = '0'; }
+    else if (k === 'DEL') { calcExpr = calcExpr.length > 1 ? calcExpr.slice(0, -1) : '0'; }
+    else if (k === '=') {
+      try {
+        var clean = calcExpr.replace(/[^0-9+\-*/.()]/g, '');
+        if (!clean) { calcExpr = '0'; }
+        else {
+          var val = Function('"use strict"; return (' + clean + ')')();
+          calcExpr = (typeof val === 'number' && isFinite(val)) ? String(Math.round(val * 10000) / 10000) : 'Lỗi';
+        }
+      } catch (e) { calcExpr = 'Lỗi'; }
+    } else {
+      if (calcExpr === '0' || calcExpr === 'Lỗi') calcExpr = (k === '.') ? '0.' : k;
+      else if (calcExpr.length < 24) calcExpr += k;
+    }
+    var d = document.getElementById('spCalcDisp');
+    if (d) d.textContent = calcExpr;
+  };
+
+  /* --- SETTINGS --- */
+  window.phoneSetWallpaper = function(wp) {
+    var u = me(); if (!u) return;
+    ensurePhoneData(u).wallpaper = wp;
+    saveDB();
+    renderPhone();
+    toast('🖼️ Đã đổi hình nền điện thoại!', 'ok');
+  };
+  window.phoneSetCarrier = function(car) {
+    var u = me(); if (!u) return;
+    ensurePhoneData(u).carrier = car;
+    saveDB();
+    renderPhone();
+    toast('📶 Đã chuyển SIM sang ' + car, 'ok');
+  };
+  window.phoneChargeBattery = function() {
+    var u = me(); if (!u) return;
+    ensurePhoneData(u).battery = 100;
+    saveDB();
+    renderPhone();
+    toast('⚡ Đã sạc đầy pin 100%!', 'ok');
+  };
+
+  /* --- INNER APP RENDERERS --- */
+  function renderPhoneAppBody(u, pd) {
+    if (phoneApp === 'dialer') {
+      var others = Object.values(DB.accounts).filter(function(a) { return a && a.email !== u.email && !isFakeBotAccount(a); });
+      return '<div class="card-inner mb-2" style="text-align:center;">' +
+          '<div id="spDialOut" class="mono xbold tx-lg" style="min-height:26px;">' + esc(dialNumber || 'Nhập số điện thoại...') + '</div>' +
+        '</div>' +
+        '<div class="sp-keypad">' +
+          ['1','2','3','4','5','6','7','8','9','*','0','#'].map(function(k){
+            return '<button class="sp-key" onclick="phoneDialKey(\'' + k + '\')">' + k + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="grid-2 mb-2" style="max-width:240px; margin:6px auto 12px;">' +
+          '<button class="btn btn-green btn-sm" onclick="phoneMakeCall(\'\',\'\',\'\')">📞 Gọi</button>' +
+          '<button class="btn btn-sm" onclick="phoneDialKey(\'del\')">⌫ Xóa</button>' +
+        '</div>' +
+        '<div class="bold tx-xs muted mb-1">DANH BẠ KHẨN CẤP & DỊCH VỤ</div>' +
+        '<div class="grid-2 mb-2">' +
+          '<button class="btn btn-xs btn-red" onclick="phoneMakeCall(\'🚑 Cấp Cứu 115\',\'115\',\'heal\')">🚑 115 Cấp Cứu</button>' +
+          '<button class="btn btn-xs btn-cyan" onclick="phoneMakeCall(\'🎧 Zalo Hỗ Trợ\',\'0358896930\',\'support\')">🎧 0358896930</button>' +
+          '<button class="btn btn-xs btn-gold" onclick="phoneMakeCall(\'🏦 Tổng Đài NH\',\'1900\',\'bank\')">🏦 1900 Ngân Hàng</button>' +
+          '<button class="btn btn-xs btn-purple" onclick="phoneMakeCall(\'⚖️ Luật Sư 113\',\'113\',\'jail\')">⚖️ 113 Luật Sư</button>' +
+        '</div>' +
+        '<div class="bold tx-xs muted mb-1">DANH BẠ NGƯỜI CHƠI ONLINE (' + others.length + ')</div>' +
+        (others.length ? others.slice(0, 12).map(function(p) {
+          return '<div class="card-inner mb-1 row-between tx-xs"><div><b>' + esc(p.name) + '</b><div class="muted">' + esc(p.email) + '</div></div><div class="row" style="gap:4px;"><button class="btn btn-xs btn-green" onclick="phoneMakeCall(\'' + esc(p.name) + '\',\'' + esc(p.email) + '\',\'dm:' + esc(p.email) + '\')">📞</button><button class="btn btn-xs btn-cyan" onclick="phoneOpenDm(\'' + esc(p.email) + '\')">💬</button></div></div>';
+        }).join('') : '<div class="tx-xs muted mb-2">Chưa có người chơi khác.</div>') +
+        (pd.callLog.length ? '<div class="bold tx-xs muted mt-2 mb-1">LỊCH SỬ CUỘC GỌI</div>' + pd.callLog.slice(0, 8).map(function(c){
+          return '<div class="row-between tx-xs" style="padding:4px 0; border-top:1px solid var(--border);"><span>📞 ' + esc(c.name) + '</span><span class="muted">' + new Date(c.ts).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}) + '</span></div>';
+        }).join('') : '');
+    }
+
+    if (phoneApp === 'messages') {
+      var othersM = Object.values(DB.accounts).filter(function(a) { return a && a.email !== u.email && !isFakeBotAccount(a); });
+      var topBar = '<div class="grid-3 mb-2">' +
+        '<button class="btn btn-xs ' + (msgTab==='sms'?'btn-cyan':'') + '" onclick="phoneSetMsgTab(\'sms\')">📩 SMS (' + pd.sms.length + ')</button>' +
+        '<button class="btn btn-xs ' + (msgTab==='dm'?'btn-cyan':'') + '" onclick="phoneSetMsgTab(\'dm\')">💬 Chat Riêng</button>' +
+        '<button class="btn btn-xs btn-gold" onclick="openWorldChat()">🌍 Chat Server</button>' +
+      '</div>';
+      if (msgTab === 'sms') {
+        return topBar + (pd.sms.length ? pd.sms.map(function(s){
+          return '<div class="card-inner mb-1"><div class="row-between tx-xs"><b class="c-cyan">' + esc(s.title || s.from) + '</b><span class="muted">' + new Date(s.ts).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}) + '</span></div><div class="tx-xs mt-1">' + esc(s.body) + '</div></div>';
+        }).join('') : '<div class="tx-xs muted">Hộp thư SMS trống.</div>');
+      }
+      if (!msgPeer || !DB.accounts[msgPeer]) {
+        return topBar + '<div class="bold tx-xs muted mb-1">Chọn người chơi để nhắn tin</div>' +
+          (othersM.length ? othersM.map(function(p){
+            var cnt = (u.dms && u.dms[p.email]) ? u.dms[p.email].length : 0;
+            return '<div class="card-inner mb-1 row-between clickable" onclick="phoneOpenDm(\'' + esc(p.email) + '\')"><div><div class="bold tx-xs">' + esc(p.name) + '</div><div class="tx-xs muted">' + esc(p.email) + '</div></div><span class="badge b-cyan">' + cnt + ' tin</span></div>';
+          }).join('') : '<div class="tx-xs muted">Chưa có người chơi khác để nhắn tin.</div>');
+      }
+      var peer = DB.accounts[msgPeer];
+      var msgs = (u.dms && u.dms[msgPeer]) || [];
+      return topBar +
+        '<div class="row-between mb-2"><div class="bold tx-sm">💬 ' + esc(peer.name) + '</div><button class="btn btn-xs" onclick="msgPeer=\'\';renderPhone()">← Danh sách</button></div>' +
+        '<div style="max-height:240px; overflow-y:auto; margin-bottom:8px;">' +
+          (msgs.length ? msgs.map(function(m){
+            var isMe = m.from === u.name;
+            return '<div class="card-inner mb-1 tx-xs" style="' + (isMe ? 'border-color:rgba(37,99,235,0.4);' : '') + '"><b class="' + (isMe?'c-cyan':'c-gold') + '">' + esc(m.from) + ':</b> ' + esc(m.text) + '</div>';
+          }).join('') : '<div class="tx-xs muted">Hãy gửi tin nhắn đầu tiên!</div>') +
+        '</div>' +
+        '<div class="row"><input id="spDmIn" class="input" placeholder="Nhập tin nhắn..." onkeydown="if(event.key===\'Enter\')phoneSendDm()"><button class="btn btn-cyan btn-sm" onclick="phoneSendDm()">Gửi</button></div>';
+    }
+
+    if (phoneApp === 'banking') {
+      var cf = (typeof window.calc15mCashflowBreakdown === 'function') ? window.calc15mCashflowBreakdown(u) : { sav15m:0, total15m:0 };
+      var banks = ['MABBank', 'Vittinbank', 'AYEBank'];
+      return '<div class="card-inner mb-2" style="border-color:var(--gold-border);">' +
+          '<div class="tx-xs muted">Số dư Ví Tiền Mặt</div>' +
+          '<div class="mono xbold tx-lg c-gold">' + fmtVND(u.cash, false) + '</div>' +
+          '<div class="tx-xs c-green mt-1">💹 Lãi tiết kiệm: +' + fmtVND(cf.sav15m, true) + '/15p • Tổng dòng tiền: +' + fmtVND(cf.total15m, true) + '/15p</div>' +
+        '</div>' +
+        banks.map(function(id) {
+          var b = u.banks && u.banks[id];
+          return '<div class="card-inner mb-2">' +
+            '<div class="row-between mb-1"><b class="tx-sm">🏦 ' + id + '</b>' + (b ? '<span class="badge b-green">' + b.stk + '</span>' : '<span class="badge b-gold">Chưa mở</span>') + '</div>' +
+            (b
+              ? '<div class="tx-xs muted mb-1">Số dư: <b class="c-gold">' + fmtVND(b.bal,true) + '</b> • TK: <b class="c-green">' + fmtVND(b.sav,true) + '</b> • Nợ: <b class="c-red">' + fmtVND(b.loan,true) + '</b></div>' +
+                '<div class="row-wrap"><button class="btn btn-xs btn-green" onclick="openBankAmtModal(\'' + id + '\',\'dep\')">+ Nạp</button><button class="btn btn-xs" onclick="openBankAmtModal(\'' + id + '\',\'wd\')">- Rút</button><button class="btn btn-xs btn-cyan" onclick="openBankAmtModal(\'' + id + '\',\'sav\')">Gửi TK</button><button class="btn btn-xs btn-gold" onclick="bankSub=\'transfer\';goView(\'bank\')">💸 Chuyển P2P</button></div>'
+              : '<button class="btn btn-xs btn-gold btn-full" onclick="openBankModal(\'' + id + '\')">Mở tài khoản ' + id + '</button>') +
+          '</div>';
+        }).join('') +
+        '<button class="btn btn-cyan btn-full btn-sm" onclick="goView(\'bank\')">🏦 Mở Ứng Dụng Ngân Hàng Đầy Đủ</button>';
+    }
+
+    if (phoneApp === 'stocks') {
+      var list = (DB.market || []).slice(0, 18);
+      return '<div class="tx-xs c-green mb-2">🌐 Giao dịch Chứng khoán, Quốc tế, Crypto & Vàng trực tuyến toàn cầu — không cần bay!</div>' +
+        list.map(function(m) {
+          var pct = ((m.price - m.base) / m.base * 100);
+          var pos = u.portfolio && u.portfolio[m.code];
+          return '<div class="card-inner mb-1 row-between clickable" onclick="mktSel=\'' + m.code + '\';mktSubTab=\'chart\';goView(\'market\')">' +
+            '<div><div class="bold tx-xs">' + (m.isPlayerCorp?'🏢 ':'') + esc(m.code) + ' <span class="muted">' + esc(m.name) + '</span></div>' +
+            (pos && pos.qty > 0 ? '<div class="tx-xs c-gold">Đang giữ: ' + pos.qty.toFixed(3).replace(/\.?0+$/,'') + '</div>' : '') + '</div>' +
+            '<div style="text-align:right;"><div class="mono bold tx-xs ' + (pct>=0?'c-green':'c-red') + '">' + fmtVND(m.price,true) + '</div><div class="mono tx-xs ' + (pct>=0?'c-green':'c-red') + '">' + (pct>=0?'+':'') + pct.toFixed(2) + '%</div></div>' +
+          '</div>';
+        }).join('');
+    }
+
+    if (phoneApp === 'board') {
+      var corps = (DB.companies || []).filter(Boolean);
+      var myHoldings = corps.filter(function(c) { return (c.holders || []).some(function(h) { return h.email === u.email; }); });
+      var allDisps = [];
+      corps.forEach(function(c) {
+        (c.disputes || []).forEach(function(d) {
+          if (d && d.status === 'active') allDisps.push({ corp: c, disp: d });
+        });
+      });
+      return '<div class="bold tx-xs c-red mb-1">⚔️ TRANH CHẤP CHỨC VỤ ĐANG DIỄN RA (' + allDisps.length + ')</div>' +
+        (allDisps.length ? allDisps.map(function(it) {
+          return '<div class="card-inner mb-2" style="border-color:rgba(239,68,68,0.45);">' +
+            '<div class="bold tx-xs">' + esc(it.corp.name) + ' • Ghế ' + esc(it.disp.roleKey.toUpperCase()) + '</div>' +
+            '<div class="tx-xs muted mt-1">' + esc(it.disp.reason || '') + '</div>' +
+            '<button class="btn btn-xs btn-red mt-1 btn-full" onclick="openCorpGovernance(\'' + it.corp.id + '\')">🗳️ Vào Bỏ Phiếu Ngay</button>' +
+          '</div>';
+        }).join('') : '<div class="tx-xs muted mb-2">Hiện không có phiên tranh chấp nào đang mở.</div>') +
+        '<div class="bold tx-xs c-gold mb-1">📜 CỔ PHẦN BẠN ĐANG NẮM GIỮ (' + myHoldings.length + ')</div>' +
+        (myHoldings.length ? myHoldings.map(function(c) {
+          var p = (typeof window.getCorpSharePct === 'function') ? window.getCorpSharePct(c, u.email) : 0;
+          return '<div class="card-inner mb-1 row-between clickable" onclick="openCorpGovernance(\'' + c.id + '\')"><div><div class="bold tx-xs">' + esc(c.name) + '</div><div class="tx-xs muted">Vốn: ' + fmtVND(c.capital,true) + '</div></div><span class="badge b-gold mono">' + p + '% CP</span></div>';
+        }).join('') : '<div class="tx-xs muted mb-2">Bạn chưa nắm giữ cổ phần công ty nào.</div>') +
+        '<button class="btn btn-gold btn-full btn-sm mt-1" onclick="corpSub=\'shares\';goView(\'corp\')">🏛️ Mở Trung Tâm Cổ Phần & HĐQT</button>';
+    }
+
+    if (phoneApp === 'food') {
+      var listF = FOODS.filter(function(f) { return f.cat === phoneFoodCat; }).slice(0, 14);
+      return '<div class="row-between mb-2"><span class="bold tx-xs">❤️ Sức khỏe: <b class="' + (u.hp<25?'c-red':'c-green') + '">' + Math.round(u.hp) + '%</b></span><button class="btn btn-xs btn-green" onclick="goView(\'food\')">Siêu Thị Đầy Đủ</button></div>' +
+        '<div class="grid-3 mb-2">' +
+          '<button class="btn btn-xs ' + (phoneFoodCat==='main'?'btn-gold':'') + '" onclick="phoneFoodCat=\'main\';renderPhone()">🍜 Món chính</button>' +
+          '<button class="btn btn-xs ' + (phoneFoodCat==='fruit'?'btn-gold':'') + '" onclick="phoneFoodCat=\'fruit\';renderPhone()">🍓 Trái cây</button>' +
+          '<button class="btn btn-xs ' + (phoneFoodCat==='snack'?'btn-gold':'') + '" onclick="phoneFoodCat=\'snack\';renderPhone()">🧋 Ăn vặt</button>' +
+        '</div>' +
+        listF.map(function(f) {
+          return '<div class="card-inner mb-1 row-between"><div><div class="bold tx-xs">' + f.ico + ' ' + esc(f.name) + '</div><div class="tx-xs muted">' + fmtVND(f.price,true) + ' • <b class="c-green">+' + f.hp + '% HP</b></div></div><button class="btn btn-xs btn-green" onclick="buyFood(\'' + f.id + '\',true);renderPhone()">Đặt ăn</button></div>';
+        }).join('');
+    }
+
+    if (phoneApp === 'travel') {
+      var curC = getCountry(u.country || 'VN');
+      var topDest = ['VN','US','JP','KR','SG','GB','FR','DE','AE','AU','CH','TH'];
+      return '<div class="card-inner mb-2">' +
+          '<div class="bold tx-sm">📍 Đang ở: ' + curC.flag + ' ' + esc(curC.name) + '</div>' +
+          '<div class="tx-xs muted mt-1">🛂 Hộ chiếu: ' + (u.passport ? ('<b class="c-green">' + u.passport.no + '</b> (' + u.passport.stamps.length + ' nước)') : '<b class="c-red">Chưa đăng ký</b>') + '</div>' +
+          (!u.passport ? '<button class="btn btn-xs btn-gold mt-1" onclick="registerPassport();renderPhone()">Đăng ký Hộ chiếu (2tr ₫)</button>' : '') +
+        '</div>' +
+        '<div class="bold tx-xs muted mb-1">ĐẶT VÉ BAY NHANH</div>' +
+        '<div class="grid-2">' +
+          topDest.map(function(code) {
+            var d = getCountry(code), here = (u.country || 'VN') === code;
+            return '<button class="btn btn-xs ' + (here ? 'btn-green' : 'btn-cyan') + '" onclick="' + (here ? '' : ('bookFlight(\'' + code + '\');renderPhone()')) + '" ' + (here ? 'disabled' : '') + '>' + d.flag + ' ' + d.name + (here ? ' ✓' : '') + '</button>';
+          }).join('') +
+        '</div>' +
+        '<button class="btn btn-gold btn-full btn-sm mt-2" onclick="goView(\'world\')">🌍 Xem Toàn Bộ 195 Quốc Gia</button>';
+    }
+
+    if (phoneApp === 'news') {
+      var macroHtml = (typeof window.renderMacroTickerHtml === 'function') ? window.renderMacroTickerHtml() : '';
+      var dispHist = [];
+      (DB.companies || []).forEach(function(c) {
+        (c && c.disputeHistory || []).forEach(function(h) { dispHist.push(h); });
+      });
+      dispHist.sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); });
+      return macroHtml +
+        (DB.banner ? '<div class="card-inner mb-2" style="border-color:var(--gold);"><div class="bold tx-xs c-gold">📢 THÔNG BÁO SERVER</div><div class="tx-xs mt-1">' + esc(DB.banner) + '</div></div>' : '') +
+        '<div class="bold tx-xs muted mb-1">⚖️ TIN TỨC HỘI ĐỒNG QUẢN TRỊ & TRANH CHẤP</div>' +
+        (dispHist.length ? dispHist.slice(0, 8).map(function(h){
+          return '<div class="card-inner mb-1 tx-xs"><div class="bold">' + esc(h.summary) + '</div><div class="muted">' + new Date(h.ts).toLocaleString('vi-VN') + '</div></div>';
+        }).join('') : '<div class="tx-xs muted mb-2">Chưa có biến động tranh chấp ghế lãnh đạo nào.</div>') +
+        '<div class="bold tx-xs muted mt-2 mb-1">📜 NHẬT KÝ HỆ THỐNG</div>' +
+        ((DB.audit || []).slice(0, 8).map(function(a){ return '<div class="tx-xs muted" style="padding:3px 0; border-top:1px solid var(--border);">• ' + esc(a) + '</div>'; }).join('') || '<div class="tx-xs muted">Chưa có tin mới.</div>');
+    }
+
+    if (phoneApp === 'notes') {
+      return '<div class="card-inner mb-2">' +
+          '<input id="spNoteTitle" class="input mb-1" placeholder="Tiêu đề ghi chú...">' +
+          '<textarea id="spNoteBody" class="textarea mb-1" style="min-height:60px;" placeholder="Ghi nhớ kế hoạch đầu tư, mã cổ phiếu, mật khẩu..."></textarea>' +
+          '<button class="btn btn-gold btn-full btn-xs" onclick="phoneAddNote()">💾 Lưu Ghi Chú (Đồng bộ đám mây)</button>' +
+        '</div>' +
+        (pd.notes.length ? pd.notes.map(function(n, i) {
+          return '<div class="card-inner mb-1"><div class="row-between"><b class="tx-xs c-gold">' + esc(n.title) + '</b><button class="btn btn-xs btn-red" onclick="phoneDelNote(' + i + ')">✕</button></div><div class="tx-xs mt-1" style="white-space:pre-wrap;">' + esc(n.body) + '</div><div class="tx-xs muted mt-1">' + new Date(n.ts).toLocaleString('vi-VN') + '</div></div>';
+        }).join('') : '<div class="tx-xs muted">Chưa có ghi chú nào.</div>');
+    }
+
+    if (phoneApp === 'calc') {
+      return '<div class="card-inner mb-2" style="text-align:right; padding:14px;">' +
+          '<div class="tx-xs muted">Máy Tính Tài Chính</div>' +
+          '<div id="spCalcDisp" class="mono xbold" style="font-size:24px; word-break:break-all;">' + esc(calcExpr) + '</div>' +
+        '</div>' +
+        '<div class="sp-calc-grid">' +
+          [['C','clr'],['DEL','clr'],['/','op'],['*','op'],
+           ['7',''],['8',''],['9',''],['-','op'],
+           ['4',''],['5',''],['6',''],['+','op'],
+           ['1',''],['2',''],['3',''],['=','eq'],
+           ['0',''],['00',''],['.',''],['000','']].map(function(b) {
+            return '<button class="sp-calc-btn ' + b[1] + '" onclick="phoneCalcKey(\'' + b[0] + '\')">' + b[0] + '</button>';
+          }).join('') +
+        '</div>';
+    }
+
+    if (phoneApp === 'gallery') {
+      var nw = calcNetWorth(u);
+      var eq = u.equipped || {};
+      var eqItems = [eq.vehicle, eq.phone, eq.jewelry, eq.watch].filter(Boolean);
+      return '<div class="ceo-flex-card mb-2">' +
+          '<div class="row-between"><span class="rank-pill">' + getCeoRank(nw).cur.ico + ' ' + getCeoRank(nw).cur.title + '</span><span class="badge b-cyan">' + esc(getPhoneModelName(u)) + '</span></div>' +
+          '<div class="xbold tx-lg mt-1">' + esc(u.name) + '</div>' +
+          '<div class="mono bold c-green mt-1">Tài sản ròng: ' + fmtVND(nw, true) + '</div>' +
+          '<div class="tx-xs muted mt-1">Uy tín: ' + (u.prestige || 0) + ' • Bằng cấp: ' + ((u.degreeRecords||[]).length) + ' • Nhà đất: ' + ((u.houses||[]).length + (u.lands||[]).length) + '</div>' +
+        '</div>' +
+        '<div class="bold tx-xs muted mb-1">✨ BỘ SƯU TẬP ĐANG TRƯNG BÀY (' + eqItems.length + ')</div>' +
+        (eqItems.length ? eqItems.map(function(x){
+          return '<div class="card-inner mb-1 row-between"><span class="bold tx-xs">' + x.ico + ' ' + esc(x.name) + '</span><span class="mono tx-xs c-gold">' + fmtVND(x.price, true) + '</span></div>';
+        }).join('') : '<div class="tx-xs muted mb-2">Chưa trưng bày vật phẩm nào. Mua tại Cửa Hàng để flex & tăng lãi 15p!</div>') +
+        '<button class="btn btn-gold btn-full btn-sm mt-1" onclick="goView(\'shop\')">🛒 Mở Cửa Hàng Nâng Cấp Điện Thoại / Xe</button>';
+    }
+
+    if (phoneApp === 'settings') {
+      var isLight = document.body.classList.contains('theme-light');
+      return '<div class="card-inner mb-2">' +
+          '<div class="bold tx-xs mb-1">📱 Thiết bị hiện tại</div>' +
+          '<div class="bold tx-sm c-gold">' + esc(getPhoneModelName(u)) + '</div>' +
+          '<div class="tx-xs muted mt-1">Pin: <b class="c-green">' + Math.round(pd.battery) + '%</b> • SIM: <b>' + esc(pd.carrier) + '</b></div>' +
+          '<button class="btn btn-xs btn-green mt-1" onclick="phoneChargeBattery()">⚡ Sạc Đầy Pin 100%</button>' +
+        '</div>' +
+        '<div class="card-inner mb-2"><div class="bold tx-xs mb-1">🖼️ Hình Nền Điện Thoại</div>' +
+          '<div class="grid-3">' + WALLPAPERS.map(function(w) {
+            return '<button class="btn btn-xs ' + (pd.wallpaper===w.id?'btn-cyan':'') + '" onclick="phoneSetWallpaper(\'' + w.id + '\')">' + w.name + '</button>';
+          }).join('') + '</div>' +
+        '</div>' +
+        '<div class="card-inner mb-2"><div class="bold tx-xs mb-1">📶 Nhà Mạng SIM</div>' +
+          '<div class="grid-2">' + CARRIERS.map(function(car) {
+            return '<button class="btn btn-xs ' + (pd.carrier===car?'btn-gold':'') + '" onclick="phoneSetCarrier(\'' + car + '\')">' + car + '</button>';
+          }).join('') + '</div>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<button class="btn btn-sm" onclick="toggleAppTheme();renderPhone()">' + (isLight ? '🌙 Nền Tối' : '☀️ Nền Sáng') + '</button>' +
+          '<button class="btn btn-sm btn-cyan" onclick="manualSync()">🔄 Đồng Bộ Cloud</button>' +
+        '</div>';
+    }
+    return '';
+  }
+
+  window.renderPhone = function() {
+    var u = me(); if (!u) return;
+    var pd = ensurePhoneData(u);
+    var wpObj = WALLPAPERS.find(function(w) { return w.id === pd.wallpaper; }) || WALLPAPERS[0];
+    var ct = getCountry(u.country || 'VN');
+    var clk = getCountryClock(ct.tz);
+    var timeShort = String(clk.time || '12:00').slice(0, 5);
+    var modelName = getPhoneModelName(u);
+    var dispCnt = (typeof window.countActiveBoardDisputes === 'function') ? window.countActiveBoardDisputes() : 0;
+    var unread = Number(pd.unreadSms) || 0;
+
+    var appTitles = {
+      dialer: '📞 Điện Thoại', messages: '💬 Tin Nhắn', banking: '🏦 Mobile Banking',
+      stocks: '📈 Chứng Khoán', board: '🏛️ Cổ Phần & HĐQT', food: '🍔 Giao Đồ Ăn',
+      travel: '✈️ Vé Bay & Du Lịch', news: '📰 Tin Tức 24h', notes: '📝 Ghi Chú',
+      calc: '🧮 Máy Tính', gallery: '📷 Ảnh & Hồ Sơ CEO', settings: '⚙️ Cài Đặt ĐT'
+    };
+
+    function appIcon(id, ico, label, bg, badgeNum) {
+      return '<button class="sp-app" onclick="openPhoneApp(\'' + id + '\')">' +
+        '<div class="sp-app-ico" style="background:' + bg + ';">' + ico +
+          (badgeNum > 0 ? '<span class="sp-app-badge">' + badgeNum + '</span>' : '') +
+        '</div>' +
+        '<span class="sp-app-lbl">' + label + '</span>' +
+      '</button>';
+    }
+
+    var screenHtml = '';
+    if (phoneApp === 'home') {
+      var cf = (typeof window.calc15mCashflowBreakdown === 'function') ? window.calc15mCashflowBreakdown(u) : { total15m: 0 };
+      screenHtml =
+        '<div class="sp-widget">' +
+          '<div class="row-between">' +
+            '<div><div class="tx-xs" style="opacity:0.8;">' + ct.flag + ' ' + esc(ct.name) + ' • ' + (clk.isDay ? '☀️ Ngày' : '🌙 Đêm') + '</div><div class="mono xbold" style="font-size:26px; line-height:1.15;">' + esc(timeShort) + '</div></div>' +
+            '<div style="text-align:right;"><div class="tx-xs" style="opacity:0.8;">Tiền mặt</div><div class="mono bold c-gold">' + fmtVND(u.cash, true) + '</div><div class="tx-xs c-green mono">+' + fmtVND(cf.total15m, true) + '/15p</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sp-grid">' +
+          appIcon('banking',  '🏦', 'Banking',    'linear-gradient(135deg,#F59E0B,#D97706)', 0) +
+          appIcon('stocks',   '📈', 'Chứng Khoán','linear-gradient(135deg,#10B981,#059669)', 0) +
+          appIcon('board',    '🏛️', 'HĐQT & CP',  'linear-gradient(135deg,#EF4444,#B91C1C)', dispCnt) +
+          appIcon('food',     '🍔', 'Giao Đồ Ăn', 'linear-gradient(135deg,#F97316,#EA580C)', 0) +
+          appIcon('travel',   '✈️', 'Vé Bay',     'linear-gradient(135deg,#0EA5E9,#0284C7)', 0) +
+          appIcon('news',     '📰', 'Tin 24h',    'linear-gradient(135deg,#6366F1,#4338CA)', 0) +
+          appIcon('notes',    '📝', 'Ghi Chú',    'linear-gradient(135deg,#EAB308,#CA8A04)', pd.notes.length) +
+          appIcon('calc',     '🧮', 'Máy Tính',   'linear-gradient(135deg,#475569,#1E293B)', 0) +
+          appIcon('gallery',  '📷', 'Kho Flex',   'linear-gradient(135deg,#EC4899,#BE185D)', 0) +
+          appIcon('settings', '⚙️', 'Cài Đặt',    'linear-gradient(135deg,#64748B,#334155)', 0) +
+          '<button class="sp-app" onclick="goView(\'edu\')"><div class="sp-app-ico" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8);">🎓</div><span class="sp-app-lbl">Học Tập</span></button>' +
+          '<button class="sp-app" onclick="goView(\'games\')"><div class="sp-app-ico" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9);">🎮</div><span class="sp-app-lbl">Mini Games</span></button>' +
+        '</div>' +
+        '<div class="sp-dock">' +
+          appIcon('dialer',   '📞', 'Gọi',      'linear-gradient(135deg,#22C55E,#16A34A)', 0) +
+          appIcon('messages', '💬', 'Tin Nhắn', 'linear-gradient(135deg,#3B82F6,#2563EB)', unread) +
+          appIcon('stocks',   '📊', 'Sàn Live', 'linear-gradient(135deg,#14B8A6,#0F766E)', 0) +
+          appIcon('settings', '⚙️', 'Cài Đặt',  'linear-gradient(135deg,#64748B,#475569)', 0) +
+        '</div>';
+    } else {
+      screenHtml =
+        '<div class="sp-appview">' +
+          '<div class="sp-appbar">' +
+            '<button class="btn btn-xs" onclick="openPhoneApp(\'home\')">← Màn chính</button>' +
+            '<div class="bold tx-sm">' + (appTitles[phoneApp] || 'Ứng dụng') + '</div>' +
+            '<button class="btn btn-xs btn-cyan" onclick="renderPhone()">↻</button>' +
+          '</div>' +
+          '<div class="sp-appbody">' + renderPhoneAppBody(u, pd) + '</div>' +
+        '</div>';
+    }
+
+    document.getElementById('view-phone').innerHTML =
+      '<div class="sp-wrap">' +
+        '<div class="sp-chassis ' + wpObj.cls + '">' +
+          '<div class="sp-statusbar">' +
+            '<span class="mono">' + esc(timeShort) + '</span>' +
+            '<div class="sp-island">📱 ' + esc(modelName) + '</div>' +
+            '<span class="mono clickable" onclick="phoneChargeBattery()" title="Chạm để sạc pin">' + esc(pd.carrier.split(' ')[0]) + ' • 🔋' + Math.round(pd.battery) + '%</span>' +
+          '</div>' +
+          '<div class="sp-screen">' + screenHtml + '</div>' +
+          '<div class="sp-homebar-wrap" onclick="openPhoneApp(\'home\')" title="Quay về Màn hình chính điện thoại"><div class="sp-homebar"></div></div>' +
+        '</div>' +
+      '</div>';
+    updatePhoneNotifDot();
+  };
+
+  setInterval(function() { if (curUser && DB) updatePhoneNotifDot(); }, 4000);
+})();
+</script>
+
 </body>
 </html>

@@ -1,12 +1,12 @@
 {
-  "version": "5.2.2",
-  "build": 522,
-  "releaseDate": "2026-12-24",
+  "version": "5.3.0",
+  "build": 530,
+  "releaseDate": "2026-12-27",
   "force": false,
   "changelog": [
-    "Bắt buộc bay sang đúng quốc gia mới được Mở công ty, Góp cổ phần, Tăng vốn, Mua cổ phiếu quốc gia/doanh nghiệp hoặc BĐS P2P (kèm nút bay 1 chạm)",
-    "Đổi chu kỳ dòng tiền lãi từ 1 tiếng thành 15 phút/lần và tăng mạnh lãi từ Công ty (4.8%/ngày+), Sổ Tiết Kiệm (2.4%–2.8%/ngày) và Vật Phẩm / BĐS / M&A (1.92%/ngày, Trưng bày x1.5)",
-    "Đồng bộ đa thiết bị toàn diện: đổi thiết bị chơi mọi tài sản, bằng cấp, vị trí & cài đặt giữ nguyên 100%, chống ghi đè từ máy cũ",
-    "Giữ nguyên 100% dữ liệu người chơi, Supabase và trang Admin"
+    "Ra mắt Điện Thoại Cá Nhân (📱) với 12 ứng dụng đầy đủ như ngoài đời thực: Gọi điện/Danh bạ, Tin nhắn SMS & Chat, Mobile Banking, Chứng khoán, Cổ phần & HĐQT, Giao đồ ăn, Vé bay, Tin tức 24h, Ghi chú đám mây, Máy tính, Kho Flex & Cài đặt (hình nền, SIM, pin)",
+    "Bỏ yêu cầu bay sang nước ngoài khi mua chứng khoán — mua/bán mọi mã chứng khoán trực tuyến toàn cầu từ bất kỳ đâu",
+    "Thêm hệ thống Cổ Phần 100%, Sàn chuyển nhượng cổ phần nội bộ & Tranh Chấp Chức Vụ trong công ty (Chủ tịch HĐQT, CEO, CFO, COO) với bỏ phiếu theo % cổ phần, thâu tóm >50% và dàn xếp hòa bình",
+    "Giữ nguyên 100% dữ liệu người chơi, đồng bộ đa thiết bị Supabase và trang Admin"
   ]
 }

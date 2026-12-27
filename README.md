@@ -1,3 +1,13 @@
+# Đế Chế Tài Chính Online — v5.3.0 PRO
+
+## Cập nhật v5.3.0 PRO
+- **Điện Thoại Cá Nhân (12 App như ngoài đời thực):** Mở nhanh bằng nút `📱` trên thanh tiêu đề hoặc Menu `≡` — gồm Gọi điện/Danh bạ/115/Zalo, Tin nhắn SMS & Chat riêng, Mobile Banking, Chứng khoán, Cổ phần & HĐQT, Giao đồ ăn, Vé bay, Tin tức 24h, Ghi chú đám mây, Máy tính thật, Kho Flex CEO và Cài đặt (6 hình nền, SIM 5G, sạc pin).
+- **Bỏ bay nước ngoài khi mua chứng khoán:** Giao dịch mọi cổ phiếu VN, Quốc tế, Doanh nghiệp, Crypto & Vàng trực tuyến tại bất kỳ quốc gia nào (giữ quy định bay khi Mở công ty mới / Góp vốn trực tiếp / Mua BĐS P2P).
+- **Hệ thống Cổ Phần & Tranh Chấp Chức Vụ HĐQT:** Bảng cơ cấu cổ đông 100%, Sàn chuyển nhượng cổ phần nội bộ, 4 ghế lãnh đạo (`Chủ tịch HĐQT +12%`, `CEO +8%`, `CFO +5%`, `COO +4%` phụ cấp lãi), bỏ phiếu tranh chấp theo % cổ phần trong 5 phút, quyền chi phối >50% tiếp quản tức thì và đề nghị dàn xếp hòa bình.
+- **Giữ nguyên 100% dữ liệu cũ:** Tương thích hoàn toàn khóa `dctc_online_v5_clean`, Supabase và `admin.html`.
+
+---
+
 # Đế Chế Tài Chính Online — v5.2.2 PRO
 
 ## Cập nhật v5.2.2 PRO
