@@ -1,3 +1,13 @@
+# Đế Chế Tài Chính Online — v5.6.0 PRO (FaceTime Video HD & Live Voice Edition)
+
+## Cập nhật v5.6.0 PRO
+- **Gọi Video FaceTime HD trực tiếp 2 chiều (WebRTC Video + Audio):** Mở app **`📹 FaceTime`** trên Trang 1 **iPhone 18 Pro Max 1TB** (hoặc bấm nút **`📹 Video`** trong Bàn phím gọi, Danh bạ, Tin nhắn iMessage) để gọi Video thấy mặt và nghe tiếng nhau trực tiếp.
+- **Giao diện FaceTime toàn màn hình mượt mà:** Video đối phương full khung điện thoại, camera của bạn hiện ở khung nhỏ (Picture-in-Picture) góc trên — chạm khung nhỏ hoặc bấm **🔄 Lật Cam** để đổi Camera trước/sau ngay giữa cuộc gọi mà không ngắt kết nối.
+- **Linh hoạt khi nhận & đang gọi:** Người nhận có thể chọn **📹 Nghe Video**, **📞 Chỉ nghe tiếng** hoặc **📵 Từ chối**; đang gọi thoại cũng có thể bấm **📹 Bật Video** giữa chừng; có thêm **📷 Test Camera** trong FaceTime và Cài đặt iPhone.
+- **Giữ nguyên 100% dữ liệu người chơi**, đồng bộ đa thiết bị Supabase và trang `admin.html`.
+
+---
+
 # Đế Chế Tài Chính Online — v5.5.0 PRO (Real Live Voice Calling WebRTC)
 
 ## Cập nhật v5.5.0 PRO

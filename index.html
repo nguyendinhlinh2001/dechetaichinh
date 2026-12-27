@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Đế Chế VNĐ">
-<meta name="app-version" content="5.5.0">
+<meta name="app-version" content="5.6.0">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.5.0 PRO (Light Edition)</title>
+<title>Đế Chế Tài Chính Online: Vốn Toàn Cầu (VNĐ) — v5.6.0 PRO (Light Edition)</title>
 <style>
   /* ==================== 1. DESIGN TOKENS & RESET ==================== */
   :root {
@@ -353,7 +353,7 @@
   .switch input:checked + .slider { background: var(--green); }
   .switch input:checked + .slider::before { transform: translateX(20px); }
 
-  /* ==================== 6. v5.5.0 PRO UI/UX ENHANCEMENTS ==================== */
+  /* ==================== 6. v5.6.0 PRO UI/UX ENHANCEMENTS ==================== */
   .top-header {
     padding-top: env(safe-area-inset-top, 0px);
     height: calc(60px + env(safe-area-inset-top, 0px));
@@ -422,7 +422,7 @@
   }
   .port-chip.sel { border-color: var(--gold); background: rgba(245,158,11,0.14); }
 
-  /* ==================== 7. v5.5.0 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
+  /* ==================== 7. v5.6.0 PRO: RISK, BANKRUPTCY, MACRO & VENTURE UI ==================== */
   .macro-ticker {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
@@ -453,7 +453,7 @@
   }
   .cash-float.neg { border-color: var(--red); color: #fca5a5; }
 
-  /* ==================== 8. v5.5.0 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
+  /* ==================== 8. v5.6.0 PRO: AUTO-UPDATE BANNER & CHANGELOG ==================== */
   #updateBar {
     position: fixed; left: 10px; right: 10px;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -479,7 +479,7 @@
   }
   .textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(245,158,11,0.2); }
 
-  /* ==================== 9. v5.5.0 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
+  /* ==================== 9. v5.6.0 PRO: MINI GAMES HUB UI (REAL DICE & SPIN WHEEL) ==================== */
   .mg-grid-5 {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   }
@@ -561,7 +561,7 @@
   }
   .mg-card-bj.red { color: #dc2626; }
 
-  /* ==================== 10. v5.5.0 PRO: FLOATING WORLD CHAT ==================== */
+  /* ==================== 10. v5.6.0 PRO: FLOATING WORLD CHAT ==================== */
   #wcFab {
     position: fixed; right: 14px; bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     z-index: 560; width: 50px; height: 50px; border-radius: 50%;
@@ -621,7 +621,7 @@
     border-top: 1px solid var(--border); display: flex; gap: 6px; align-items: center;
   }
 
-  /* ==================== 11. v5.5.0 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
+  /* ==================== 11. v5.6.0 PRO COMPLETE UI OVERHAUL (OBSIDIAN EMERALD & PLATINUM GLASS) ==================== */
   :root {
     --bg: #04070e;
     --bg-2: #0a101d;
@@ -972,7 +972,7 @@
     backdrop-filter: blur(12px);
   }
 
-  /* ==================== 12. v5.5.0 PRO: iOS SAFARI / PWA FIXED-BAR VIEWPORT LOCK ==================== */
+  /* ==================== 12. v5.6.0 PRO: iOS SAFARI / PWA FIXED-BAR VIEWPORT LOCK ==================== */
   html, body {
     height: auto !important;
     min-height: 100% !important;
@@ -1009,7 +1009,7 @@
     transform: translate3d(0, 0, 0);
   }
 
-  /* ==================== 13. v5.5.0 PRO: CLEAN LIGHT FINTECH OVERHAUL & SINGLE ≡ MENU ==================== */
+  /* ==================== 13. v5.6.0 PRO: CLEAN LIGHT FINTECH OVERHAUL & SINGLE ≡ MENU ==================== */
   .fb-dock { display: none !important; height: 0 !important; visibility: hidden !important; pointer-events: none !important; }
   #appShell {
     padding-top: calc(66px + env(safe-area-inset-top, 0px)) !important;
@@ -1355,7 +1355,7 @@
   .cert-card.skill .cert-seal { background: #D1FAE5; border-color: #059669; }
 
 
-  /* ==================== 14. v5.5.0 PRO: iPHONE 18 PRO MAX 1TB FULL-FIT OS & BOARDROOM ==================== */
+  /* ==================== 14. v5.6.0 PRO: iPHONE 18 PRO MAX 1TB FULL-FIT OS & BOARDROOM ==================== */
   /* Ergonomic Bottom-Center Thumb Pill (opens iPhone 18 Pro Max from any view) */
   .phone-thumb-bar {
     position: fixed !important;
@@ -1657,6 +1657,87 @@
     animation: pulseRed 1.1s infinite;
   }
 
+  /* FaceTime Live Video Call Stage (Zero-Flicker Fullscreen iOS Style) */
+  .ft-audio-stage { width: 100%; display: flex; justify-content: center; }
+  .ft-stage {
+    position: relative; width: 100%; max-width: 430px;
+    height: min(90dvh, 760px); min-height: 520px;
+    border-radius: 32px; overflow: hidden;
+    background: #020617;
+    border: 2px solid rgba(255,255,255,0.18);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.8);
+  }
+  .ft-remote-vid {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; background: #020617; z-index: 1;
+  }
+  .ft-remote-wait {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; text-align: center;
+    background: radial-gradient(circle at 50% 35%, rgba(30,58,138,0.65), rgba(2,6,23,0.92));
+    color: #F8FAFC;
+  }
+  .ft-pip-wrap {
+    position: absolute; top: 14px; right: 14px; z-index: 6;
+    width: 96px; height: 136px; border-radius: 18px; overflow: hidden;
+    background: #0F172A; border: 2px solid rgba(255,255,255,0.45);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.65); cursor: pointer;
+  }
+  .ft-local-vid { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ft-local-vid.mirror { transform: scaleX(-1); }
+  .ft-local-off {
+    position: absolute; inset: 0; background: #0F172A; color: #94A3B8;
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+  }
+  .ft-pip-flip {
+    position: absolute; bottom: 5px; right: 5px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(2,6,23,0.72); color: #FFFFFF; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ft-top-hud {
+    position: absolute; top: 14px; left: 14px; right: 120px; z-index: 6;
+    text-align: left; pointer-events: auto;
+  }
+  .ft-top-glass {
+    display: inline-block; padding: 8px 11px; border-radius: 16px;
+    background: rgba(2,6,23,0.58); border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    max-width: 100%;
+  }
+  .ft-extra-panel {
+    position: absolute; left: 12px; right: 12px; bottom: 108px; z-index: 8;
+    padding: 10px; border-radius: 18px;
+    background: rgba(15,23,42,0.88); border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .ft-bottom-hud {
+    position: absolute; left: 12px; right: 12px; bottom: 14px; z-index: 7;
+    padding: 10px 10px; border-radius: 24px;
+    background: rgba(2,6,23,0.68); border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  .ft-ctrl-row {
+    display: flex; align-items: center; justify-content: space-around; gap: 6px;
+  }
+  .ft-ctrl-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(30,41,59,0.78); color: #F8FAFC;
+    font-size: 19px; display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.1s ease;
+  }
+  .ft-ctrl-btn:active { transform: scale(0.92); }
+  .ft-ctrl-btn.active { background: #FFFFFF; color: #0F172A; }
+  .ft-ctrl-btn.off { background: rgba(239,68,68,0.82); color: #FFFFFF; border-color: transparent; }
+  .ft-ctrl-btn.end { background: linear-gradient(135deg, #EF4444, #DC2626); color: #FFFFFF; border: none; width: 52px; height: 52px; font-size: 21px; }
+  .ft-ctrl-lbl { font-size: 9.5px; color: #E2E8F0; margin-top: 3px; text-align: center; font-weight: 700; }
+  .ft-cam-test {
+    width: 100%; height: 180px; border-radius: 14px; object-fit: cover;
+    background: #020617; transform: scaleX(-1); margin-bottom: 6px;
+  }
+
   /* Phone Dialer & Calculator */
   .sp-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; max-width: 240px; margin: 6px auto; }
   .sp-key {
@@ -1700,7 +1781,7 @@
     </div>
     <div style="text-align:center; margin-bottom:14px;">
       <div class="xbold tx-xl" style="letter-spacing:0.3px;">ĐẾ CHẾ TÀI CHÍNH ONLINE</div>
-      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.5.0 PRO</span></div>
+      <div class="tx-xs c-gold bold mt-1">VỐN TOÀN CẦU • 195 QUỐC GIA • 100% VNĐ <span class="badge b-gold">v5.6.0 PRO</span></div>
       <div id="authSrvStatus" class="mt-1"><span class="badge b-cyan">⏳ Đang kết nối máy chủ Supabase...</span></div>
     </div>
 
@@ -1771,7 +1852,7 @@
     <div style="min-width:0; flex:1;">
       <div class="row" style="gap:5px;">
         <div id="hdrCountry" class="bold tx-xs" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇻🇳 Việt Nam</div>
-        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.5.0</span>
+        <span id="hdrSrvDot" class="badge b-green clickable" style="padding:1px 6px; font-size:9.5px;" onclick="manualSync()">🟢 v5.6.0</span>
       </div>
       <div id="hdrClock" class="mono tx-xs muted">00:00:00 • 1:1</div>
     </div>
@@ -1816,8 +1897,26 @@
   <button id="wcFab" title="Kênh Chat Thế Giới" onclick="openWorldChat()">🌍<span id="wcFabBadge" class="hidden">0</span></button>
 </div>
 
-<!-- INCOMING CALL OVERLAY & PERSISTENT WEBRTC AUDIO (iPhone 18 Pro Max 1TB) -->
-<div id="incomingCallOverlay" class="hidden"></div>
+<!-- INCOMING CALL / FACETIME VIDEO OVERLAY & PERSISTENT WEBRTC MEDIA (iPhone 18 Pro Max 1TB) -->
+<div id="incomingCallOverlay" class="hidden">
+  <div id="ftVideoStage" class="ft-stage hidden">
+    <video id="spRemoteVideo" class="ft-remote-vid" autoplay playsinline webkit-playsinline></video>
+    <div id="ftRemoteWait" class="ft-remote-wait">
+      <div style="font-size:52px;">📹</div>
+      <div id="ftWaitName" class="xbold tx-xl mt-1">Đang kết nối Video...</div>
+      <div id="ftWaitSub" class="tx-xs muted mt-1">Chờ hình ảnh từ đối phương</div>
+    </div>
+    <div class="ft-pip-wrap" onclick="switchCallCamera()" title="Chạm để lật Camera trước / sau">
+      <video id="spLocalVideo" class="ft-local-vid mirror" autoplay playsinline webkit-playsinline muted></video>
+      <div id="ftLocalOff" class="ft-local-off hidden">📷 Tắt</div>
+      <span class="ft-pip-flip">🔄</span>
+    </div>
+    <div id="ftTopHud" class="ft-top-hud"></div>
+    <div id="ftExtraPanel" class="ft-extra-panel hidden"></div>
+    <div id="ftBottomHud" class="ft-bottom-hud"></div>
+  </div>
+  <div id="ftAudioStage" class="ft-audio-stage"></div>
+</div>
 <audio id="spRemoteAudio" autoplay playsinline style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;"></audio>
 
 <!-- MODAL -->
@@ -2497,7 +2596,7 @@ function purgeFakeSeedData() {
   }
 }
 
-/* --- v5.5.0 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
+/* --- v5.6.0 PRO: CEO RANK TIERS, DAILY CHECK-IN STREAK & DAILY QUESTS --- */
 const CEO_RANKS = [
   { id:'r1', title:'Khởi Nghiệp',        ico:'🌱', minNw:0 },
   { id:'r2', title:'Giám Đốc Điều Hành', ico:'💼', minNw:1000000000 },
@@ -2633,7 +2732,7 @@ function initLocalDB() {
       }),
       companies: [], usedMarket: [], condoMarket: [], topupOrders: [],
       sepay: { bank:'MB', acc:'0358896930', name:'DL MEDIA GAME' },
-      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.5.0 PRO (Supabase Online)!', ts: Date.now() }],
+      chat: [{ from:'Hệ thống', text:'Chào mừng các CEO đến với Đế Chế Tài Chính Online v5.6.0 PRO (Supabase Online)!', ts: Date.now() }],
       auctions: [],
       megaProjects: [
         { id:'mp1', name:'Thành Phố Thông Minh Biển Đông', goal:500000000000, raised:125000000000 },
@@ -2888,7 +2987,7 @@ function renderMenu() {
     if (curView === 'phone' && typeof window.renderPhone === 'function') window.renderPhone();
     return;
   }
-  const ver = window.APP_VERSION || '5.5.0';
+  const ver = window.APP_VERSION || '5.6.0';
   function tile(ico, bg, title, sub, fn) {
     return '<button class="menu-tile" onclick="' + fn + '">' +
       '<div class="menu-ico" style="background:' + bg + ';">' + ico + '</div>' +
@@ -3112,7 +3211,7 @@ setInterval(function() {
     }
   }
   if (tickCount % 45 === 0 && u.hp > 0) { u.hp = Math.max(0, u.hp - 1); checkAutoEat(u); saveDB(); }
-  // v5.5.0 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
+  // v5.6.0 PRO: Tắt cộng tiền mỗi 15 giây để dòng tiền sát thực tế ngoài đời.
   updateHeaderAndPill();
 }, 1000);
 
@@ -3138,7 +3237,7 @@ function renderCurrentView() {
   }
 }
 
-// --- 8.1 HOME (v5.5.0 PRO DASHBOARD) ---
+// --- 8.1 HOME (v5.6.0 PRO DASHBOARD) ---
 function renderHome() {
   const u = me(); if (!u) return;
   ensureDailyQuests(u);
@@ -4570,10 +4669,10 @@ function renderAdmin() {
     html += '<div class="card"><div class="bold mb-2">📊 Điều Khiển Biến Động Thị Trường</div><div class="tx-xs muted mb-2">Hệ số biến động hiện tại: <b class="c-gold">x'+(DB.marketMult||1)+'</b></div><div class="grid-3"><button class="btn btn-sm btn-green" onclick="DB.marketMult=0.5;saveDB(true);renderAdmin()">Êm dịu (x0.5)</button><button class="btn btn-sm btn-gold" onclick="DB.marketMult=1;saveDB(true);renderAdmin()">Chuẩn (x1)</button><button class="btn btn-sm btn-red" onclick="DB.marketMult=2.5;saveDB(true);renderAdmin()">Bão giá (x2.5)</button></div></div>';
   } else if (admSub === 'comm') {
     const rel = DB.appRelease || {};
-    const relVer = rel.version || (window.APP_VERSION || '5.5.0');
+    const relVer = rel.version || (window.APP_VERSION || '5.6.0');
     const relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
     html += '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.5.0') + '</span></div>' +
+      '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.6.0') + '</span></div>' +
       '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
       (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
       '<div class="field"><label>Số phiên bản mới (VD: 3.8.1 hoặc 3.9.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '" placeholder="VD: 3.9.0"></div>' +
@@ -4687,7 +4786,7 @@ window.openProfileModal = function() {
   toggleMenu(false); const u=me(), nw=calcNetWorth(u), eq=u.equipped||{};
   const eqList=[eq.vehicle,eq.phone,eq.jewelry,eq.watch].filter(Boolean);
   openModal(
-    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.5.0 PRO</span></div>'+
+    '<div class="ceo-flex-card mb-2"><div class="row-between"><span class="rank-pill">'+getCeoRank(nw).cur.ico+' '+getCeoRank(nw).cur.title+'</span><span class="tx-xs muted">v5.6.0 PRO</span></div>'+
       '<div class="xbold tx-xl mt-1">'+esc(u.name)+'</div><div class="tx-xs c-cyan">'+esc(u.email)+'</div>'+
       '<div class="grid-2 mt-2"><div class="card-inner"><div class="tx-xs muted">Tổng Tài Sản</div><div class="mono bold c-green">'+fmtVND(nw,true)+'</div></div><div class="card-inner"><div class="tx-xs muted">Uy Tín • Nước Đã Đi</div><div class="mono bold c-gold">'+(u.prestige||0)+' • '+(u.passport?u.passport.stamps.length:1)+'</div></div></div>'+
       (eqList.length?'<div class="row-wrap mt-2">'+eqList.map(function(x){return '<span class="badge b-purple">'+x.ico+' '+esc(x.name)+'</span>';}).join('')+'</div>':'')+'</div>'+
@@ -4744,7 +4843,7 @@ if (document.readyState === 'loading') {
 window.onload = bootApp;
 </script>
   <script>
-/* ==================== v5.5.0 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
+/* ==================== v5.6.0 PRO: FAST PARALLEL SYNC, ANTI-JITTER & CASH GUARD ==================== */
 (function() {
   var worldSaving = false;
   var worldSaveQueued = false;
@@ -4899,11 +4998,11 @@ window.onload = bootApp;
     origUpdateServerBadges();
     var a = document.getElementById('authSrvStatus');
     if (a && sbOnline) {
-      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.5.0 PRO</span>';
+      a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.6.0 PRO</span>';
     }
     var h = document.getElementById('hdrSrvDot');
     if (h) {
-      h.textContent = sbOnline ? '🟢 v5.5.0' : '🟡 Local';
+      h.textContent = sbOnline ? '🟢 v5.6.0' : '🟡 Local';
     }
   };
 
@@ -5706,7 +5805,7 @@ window.onload = bootApp;
     }
 
     var html = '<div class="card-gold">' +
-      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.5.0 Local QR</span></div>' +
+      '<div class="row-between mb-1"><div class="xbold tx-lg c-gold">💎 Nạp Tiền Tự Động (VietQR Chuẩn NAPAS)</div><span class="badge b-green">v5.6.0 Local QR</span></div>' +
       '<div class="tx-xs muted">Mã VietQR chuẩn ngân hàng tạo trực tiếp trên thiết bị — quét ngay không cần mạng ngoài.</div>' +
     '</div>';
 
@@ -5771,15 +5870,15 @@ window.onload = bootApp;
   updateServerBadges = function() {
     origBadges33();
     var a = document.getElementById('authSrvStatus');
-    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.5.0 PRO</span>';
+    if (a && sbOnline) a.innerHTML = '<span class="badge b-green">🟢 Supabase Online • v5.6.0 PRO</span>';
     var h = document.getElementById('hdrSrvDot');
-    if (h) h.textContent = sbOnline ? '🟢 v5.5.0' : '🟡 Local';
+    if (h) h.textContent = sbOnline ? '🟢 v5.6.0' : '🟡 Local';
   };
   updateServerBadges();
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
+/* ==================== v5.6.0 PRO: DAILY ECONOMY (CORP VOLATILITY, LOAN INTEREST, UPKEEP & LEDGER) ==================== */
 (function() {
   var CFG = {
     corpDailyBase: 0.048,     // 4.8%/ngày (tăng lãi mạnh — cộng mỗi 15 phút)
@@ -6198,7 +6297,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
+/* ==================== v5.6.0 PRO: BANKRUPTCY 3-TIER, MARGIN LIQUIDATION, MACRO NEWS & VENTURE DEALS ==================== */
 (function() {
   /* --- 1. GLOBAL MACRO EVENTS --- */
   var MACRO_EVENTS = [
@@ -6703,12 +6802,14 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
+/* ==================== v5.6.0 PRO: AUTO-UPDATE DETECTOR (3-CHANNEL: version.json + SUPABASE + META) ==================== */
 (function() {
-  var APP_VERSION = '5.5.0';
-  var APP_BUILD   = 550;
+  var APP_VERSION = '5.6.0';
+  var APP_BUILD   = 560;
   var SEEN_VER_KEY = STORE_KEY + '_seen_ver';
   var APP_CHANGELOG = [
+    'Ra mắt Gọi Video FaceTime HD 2 chiều trực tiếp trên iPhone 18 Pro Max 1TB: màn hình video full-screen không giật, khung Camera nhỏ Picture-in-Picture, lật Camera trước/sau ngay trong cuộc gọi, bật/tắt Camera giữa chừng và tùy chọn Nghe Video hoặc Chỉ nghe tiếng.',
+    'Thêm App 📹 FaceTime ngay trang 1 màn hình chính iPhone 18 Pro Max + nút 📹 Video trong Danh bạ, Bàn phím gọi và Tin nhắn iMessage + công cụ 📷 Test Camera trước khi gọi.',
     'Nâng cấp Gọi Điện Thoại Thật 2 Chiều (WebRTC Live Audio): nghe trực tiếp giọng nói của nhau ngay trên iPhone 18 Pro Max 1TB, tự bật sóng âm Micro/Loa trực tiếp, nút tắt/mở mic & loa ngoài thật, tự mở chuông cuộc gọi đến ở mọi màn hình.',
     'Tích hợp dự phòng Ghi Âm Nói tự phát (Walkie-Talkie) ngay trong cuộc gọi cho mạng 4G/NAT khắt khe + nút 🎤 Ghi âm tin nhắn thoại trong iMessage + công cụ 🎙️ Test Micro ngay trên điện thoại.',
     'Chuyển 100% tính năng từ Menu 3 gạch (≡) vào điện thoại và xóa hoàn toàn Menu 3 gạch — tất cả gói gọn trong iPhone 18 Pro Max 1TB vừa khít màn hình (2 trang vuốt ngang 4×4, tìm kiếm Spotlight, Control Center & Dock 4 app).',
@@ -7039,7 +7140,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
+/* ==================== v5.6.0 PRO: CORPORATE CAREER LADDER (8 RANKS) & NATIONAL TAX SYSTEM ==================== */
 (function() {
   /* --- 1. CORPORATE CAREER LADDER (8 PROGRESSIVE RANKS, REQUIRES UNIVERSITY+) --- */
   var CAREER_RANKS = [
@@ -7407,7 +7508,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
+/* ==================== v5.6.0 PRO: ADMIN GOD-MODE MASTER CONTROL CENTER (8 FULL SECTIONS) ==================== */
 (function() {
   var DEFAULT_GAME_CFG = {
     features: {
@@ -7746,7 +7847,7 @@ window.onload = bootApp;
         ['games',       '🎮 Khu Giải Trí (8 Mini Games)']
       ];
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.5.0 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
+        '<div class="row-between mb-2"><div class="bold tx-md c-pink">🛡️ Admin Toàn Quyền (v5.6.0 PRO)</div><button class="btn btn-xs btn-cyan" onclick="manualSync()">🔄 Đồng bộ</button></div>' +
         '<div class="grid-2 mb-2">' +
           '<button class="btn btn-green btn-sm" onclick="admAct(\'cash\',1e9)">+1 Tỷ VNĐ</button>' +
           '<button class="btn btn-gold btn-sm" onclick="admAct(\'cash\',1e11)">+100 Tỷ VNĐ</button>' +
@@ -7867,10 +7968,10 @@ window.onload = bootApp;
       '</div>';
     } else if (admSub === 'comm') {
       var rel = DB.appRelease || {};
-      var relVer = rel.version || (window.APP_VERSION || '5.5.0');
+      var relVer = rel.version || (window.APP_VERSION || '5.6.0');
       var relNotes = Array.isArray(rel.notes) ? rel.notes.join('\n') : (rel.notes || '');
       html += '<div class="card-gold">' +
-        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.5.0') + '</span></div>' +
+        '<div class="row-between mb-1"><div class="bold tx-md c-gold">🚀 Phát Hành & Thông Báo Phiên Bản Mới</div><span class="badge b-green">Bản máy bạn: v' + esc(window.APP_VERSION || '5.6.0') + '</span></div>' +
         '<div class="tx-xs muted mb-2">Mỗi khi bạn up bản mới lên GitHub, điền số phiên bản mới hơn vào đây và bấm Phát — <b>toàn bộ người chơi đang mở game sẽ nhận thông báo cập nhật ngay trong 8 giây!</b></div>' +
         (rel.version ? '<div class="card-inner mb-2 tx-xs"><b class="c-cyan">Đang phát hành trên Server:</b> v' + esc(rel.version) + (rel.force ? ' <span class="badge b-red">Bắt buộc</span>' : ' <span class="badge b-gold">Khuyến nghị</span>') + '</div>' : '') +
         '<div class="field"><label>Số phiên bản mới (VD: 4.1.0 hoặc 4.2.0)</label><input id="admRelVer" class="input mono" value="' + esc(relVer) + '"></div>' +
@@ -7921,7 +8022,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
+/* ==================== v5.6.0 PRO: 8 MINI GAMES HUB (REAL DICE, SPIN WHEEL & HIGH DIFFICULTY) ==================== */
 (function() {
   var mgTab = 'taixiu';
   var mgBet = 10000000;
@@ -8601,7 +8702,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
+/* ==================== v5.6.0 PRO: PRISON SYSTEM & AERIAL TOP-DOWN CITY VIEW (ALL PROVINCES/STATES) ==================== */
 (function() {
   /* --- 1. PRISON SYSTEM (TRẠI GIAM QUỐC GIA) --- */
   function ensureJail(u) {
@@ -9336,7 +9437,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
+/* ==================== v5.6.0 PRO: K12 REAL-WORLD KNOWLEDGE EXAMS (LỚP 1 -> LỚP 12) ==================== */
 (function() {
   var K12_EXAMS = {
     1: [
@@ -9446,7 +9547,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
+/* ==================== v5.6.0 PRO: SHARED-EPOCH DETERMINISTIC MARKET & PLAYER COMPANY STOCK LISTINGS ==================== */
 (function() {
   var MARKET_EPOCH = Date.UTC(2026, 0, 1, 0, 0, 0);
   var TICK_MS = 1500;
@@ -9774,7 +9875,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
+/* ==================== v5.6.0 PRO: 5H INTEREST POOL, STAFF RECRUITMENT & CORP GROWTH CHART ==================== */
 (function() {
   var CYCLE_15M_MS = 15 * 60 * 1000;
 
@@ -10010,7 +10111,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
+/* ==================== v5.6.0 PRO: CHARITY FUND (EVENT POOL, NO INTEREST, NON-REFUNDABLE) ==================== */
 (function() {
   window.donateCharityFund = function() {
     var u = me(); if (!u || !DB) return;
@@ -10044,7 +10145,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
+/* ==================== v5.6.0 PRO: FLOATING WORLD CHAT & EVENT BROADCAST ==================== */
 (function() {
   var wcOpen = false;
   var wcLastSeenCount = 0;
@@ -10142,7 +10243,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
+/* ==================== v5.6.0 PRO: ALL-MARKET MARGIN, CORP MORTGAGE & NAMED STAFF PAYROLL ==================== */
 (function() {
   var VN_LAST = ['Nguyễn','Trần','Lê','Phạm','Hoàng','Huỳnh','Phan','Vũ','Võ','Đặng','Bùi','Đỗ','Hồ','Ngô','Dương','Lý'];
   var VN_MID  = ['Văn','Thị','Minh','Hoàng','Đức','Ngọc','Thanh','Quang','Anh','Gia','Bảo','Hữu'];
@@ -10395,7 +10496,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
+/* ==================== v5.6.0 PRO: LIVE 1H INTEREST TIMER & ONLINE HEARTBEAT ==================== */
 (function() {
   // Heartbeat: keep current player's lastSeen updated so friends see Online/Offline accurately
   function beatPresence() {
@@ -10424,7 +10525,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
+/* ==================== v5.6.0 PRO: ZERO-LATENCY WORLD CHAT & REAL-LIFE WALLET CAP ==================== */
 (function() {
   var REAL_MAX_WALLET_CASH = 10000000000; // 10 Tỷ VNĐ giới hạn cầm tiền mặt ngoài đời (phần dư nên gửi ngân hàng)
 
@@ -10492,7 +10593,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
+/* ==================== v5.6.0 PRO: ADMIN LAW SWITCHES (iOS STYLE) & UNIFIED BANK + TRANSFER ==================== */
 (function() {
   var LAW_ITEMS = [
     { key: 'law_ban_margin',   label: '🚫 Cấm đòn bẩy Margin cao (chỉ cho phép x1–x2)' },
@@ -10579,7 +10680,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
+/* ==================== v5.6.0 PRO: UNIFIED REAL-WORLD BANKING, GLOBAL FX & FLIGHT BOOKING ==================== */
 (function() {
   // 1. Danh sách Ngân hàng Việt Nam & Quốc tế
   var GLOBAL_BANKS = {
@@ -10885,7 +10986,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
+/* ==================== v5.6.0 PRO: STANDALONE ADMIN PAGE REDIRECT, RIGHT-CORNER LIVE PILL, FULL ADMIN SYNC & LAW ENFORCEMENT ==================== */
 (function() {
   // 1. Open standalone admin.html whenever Admin clicks Admin button or goView('admin')
   window.openAdminPortal = function() {
@@ -11002,7 +11103,7 @@ window.onload = bootApp;
     };
   }
 
-  // 4. Full Admin Deep-Sync & Cross-Tab Instant Reset Listener (v5.5.0 PRO)
+  // 4. Full Admin Deep-Sync & Cross-Tab Instant Reset Listener (v5.6.0 PRO)
   window.addEventListener('storage', function(ev) {
     if (!curUser || !DB) return;
     if (ev.key === STORE_KEY || ev.key === STORE_KEY + '_adm_ping') {
@@ -11030,7 +11131,7 @@ window.onload = bootApp;
 })();
 </script>
   <script>
-/* ==================== v5.5.0 PRO: REAL-WORLD LIVE ENGINE, PLAYER CONDO/VILLA P2P, REAL UTILITIES, ABROAD HOTELS & RESIDENCY ==================== */
+/* ==================== v5.6.0 PRO: REAL-WORLD LIVE ENGINE, PLAYER CONDO/VILLA P2P, REAL UTILITIES, ABROAD HOTELS & RESIDENCY ==================== */
 (function() {
   // 1. REAL-WORLD LIVE FX & MARKET STATE (Syncs live from open.er-api.com + CoinGecko / Binance)
   var LIVE_FX = {
@@ -12285,7 +12386,7 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.5.0 PRO: CLEAR JAIL (1B), FRIEND BAILOUT & HOURLY POWER BILL (MAX 500M SEIZURE + CUT SERVICES) ==================== */
+/* ==================== v5.6.0 PRO: CLEAR JAIL (1B), FRIEND BAILOUT & HOURLY POWER BILL (MAX 500M SEIZURE + CUT SERVICES) ==================== */
 (function() {
   var CLEAR_JAIL_COST = 1000000000;   // 1 Tỷ VNĐ
   var POWER_MAX_DEBT  = 500000000;    // 500 Triệu VNĐ -> Xiết nợ & Cắt dịch vụ
@@ -12605,7 +12706,7 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.5.0 PRO: LIGHT MODE, FULL K-12 -> 197-COUNTRY UNIVERSITIES, DEGREES & JOB MATCHING ==================== */
+/* ==================== v5.6.0 PRO: LIGHT MODE, FULL K-12 -> 197-COUNTRY UNIVERSITIES, DEGREES & JOB MATCHING ==================== */
 (function() {
   var THEME_KEY = 'dctc_v520_theme';
 
@@ -13374,7 +13475,7 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.5.0 PRO: CORPORATE SHARES, OFFICERS & POSITION DISPUTES ==================== */
+/* ==================== v5.6.0 PRO: CORPORATE SHARES, OFFICERS & POSITION DISPUTES ==================== */
 (function() {
   var OFFICER_ROLES = [
     { key: 'chairman', title: 'Chủ Tịch HĐQT', ico: '👑', minPct: 10, bonusPct: 12, desc: 'Quyền lực cao nhất, kiểm soát & điều phối toàn công ty' },
@@ -14007,10 +14108,10 @@ window.onload = bootApp;
 </script>
 
   <script>
-/* ==================== v5.5.0 PRO: iPHONE 18 PRO MAX 1TB + REAL WEBRTC LIVE VOICE CALLING + VOICE CLIPS + SIM ==================== */
+/* ==================== v5.6.0 PRO: iPHONE 18 PRO MAX 1TB + REAL FACETIME VIDEO & LIVE VOICE CALLING (WEBRTC) ==================== */
 (function() {
   var IPHONE_MODEL = 'iPhone 18 Pro Max 1TB';
-  var phoneApp = 'home'; // home, dialer, messages, sim, news, notes, calc, gallery, settings
+  var phoneApp = 'home'; // home, dialer, facetime, messages, sim, news, notes, calc, gallery, settings
   var phonePage = 0;     // 0 = Trang 1 (16 app), 1 = Trang 2 (16 app)
   var phoneSearch = '';
   var phoneControlCenter = false;
@@ -14023,19 +14124,19 @@ window.onload = bootApp;
   var phoneTouchStartX = 0;
   var phoneTouchStartY = 0;
 
-  // Real-Time WebRTC Voice Call State
+  // Real-Time WebRTC Voice + FaceTime Video Call State
   var RTC_CFG = {
     iceServers: [
       { urls: 'stun:stun.l.google.com:19302' },
       { urls: 'stun:stun1.l.google.com:19302' },
       { urls: 'stun:stun2.l.google.com:19302' },
-      { urls: 'stun:stun.cloudflare.com:3478' },
-      { urls: 'stun:stun.services.mozilla.com' }
+      { urls: 'stun:stun3.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' }
     ],
     iceCandidatePoolSize: 4
   };
-  var activeCallState = null; // { callId, peerEmail, peerName, peerNumber, dir, status, startedAt, muted, speaker, rtcState, micOk, micErr, audioBlocked, lines, voiceClips }
-  var pendingIncomingSig = null; // signal object from another player currently ringing us
+  var activeCallState = null; // { callId, peerEmail, peerName, peerNumber, dir, isVideo, camOff, facingMode, hasRemoteVideo, showExtra, status, startedAt, muted, speaker, rtcState, micOk, camOk, micErr, audioBlocked, lines, voiceClips }
+  var pendingIncomingSig = null;
   var endedCallIds = {};
   var rtcPc = null;
   var rtcLocalStream = null;
@@ -14059,6 +14160,7 @@ window.onload = bootApp;
   var isMsgRecording = false;
   var micTestStream = null;
   var micTestTimer = null;
+  var camTestStream = null;
   var arrowSelectSupported = true;
 
   var WALLPAPERS = [
@@ -14124,8 +14226,8 @@ window.onload = bootApp;
       pd.sms.push({
         id: 'sms_welcome',
         from: 'iPhone 18 Pro Max',
-        title: '📱 iPhone 18 Pro Max 1TB • Gọi Thoại Thật',
-        body: 'Mua SIM tại app Mua SIM (chỉ từ 500k ₫) để gọi thoại nghe trực tiếp giọng nói của nhau (WebRTC) và gửi tin nhắn thoại!',
+        title: '📹 iPhone 18 Pro Max 1TB • FaceTime & Gọi Thoại Thật',
+        body: 'Mua SIM tại app Mua SIM (chỉ từ 500k ₫) để gọi Video FaceTime thấy hình & nghe tiếng trực tiếp 2 chiều với người chơi khác!',
         ts: Date.now()
       });
     }
@@ -14156,7 +14258,7 @@ window.onload = bootApp;
     return '';
   }
 
-  /* --- AUDIO ENGINE (TONES, iOS UNLOCK, WEBRTC LIVE VOICE, WAVEFORM & VOICE CLIPS) --- */
+  /* --- AUDIO & VIDEO ENGINE (WEBRTC FACETIME + VOICE + ZERO-FLICKER MEDIA BINDING) --- */
   function getAudioCtx() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -14167,33 +14269,79 @@ window.onload = bootApp;
     } catch (e) { return null; }
   }
 
-  function unlockIosAudio() {
-    getAudioCtx();
-    var el = document.getElementById('spRemoteAudio');
-    if (el) {
-      el.muted = false;
-      el.volume = (activeCallState && !activeCallState.speaker) ? 0.38 : 1.0;
-      if (el.srcObject) {
-        el.play().then(function() {
-          if (activeCallState) { activeCallState.audioBlocked = false; updateCallStatusDom(); }
-        }).catch(function(){});
+  function bindMediaElements() {
+    var rAud = document.getElementById('spRemoteAudio');
+    var rVid = document.getElementById('spRemoteVideo');
+    var lVid = document.getElementById('spLocalVideo');
+    var rWait = document.getElementById('ftRemoteWait');
+    var lOff = document.getElementById('ftLocalOff');
+
+    var vol = (activeCallState && !activeCallState.speaker) ? 0.38 : 1.0;
+
+    if (lVid) {
+      if (rtcLocalStream && rtcLocalStream.getVideoTracks().length) {
+        if (lVid.srcObject !== rtcLocalStream) lVid.srcObject = rtcLocalStream;
+        lVid.muted = true;
+        lVid.classList.toggle('mirror', !activeCallState || activeCallState.facingMode !== 'environment');
+        lVid.play().catch(function(){});
+      }
+      if (lOff) {
+        var camDisabled = !rtcLocalStream || !rtcLocalStream.getVideoTracks().length || (activeCallState && activeCallState.camOff);
+        lOff.classList.toggle('hidden', !camDisabled);
       }
     }
+
+    if (rtcRemoteStream) {
+      var hasRemVid = rtcRemoteStream.getVideoTracks().some(function(t){ return t.readyState === 'live' && t.enabled; });
+      if (activeCallState) activeCallState.hasRemoteVideo = hasRemVid;
+
+      if (activeCallState && activeCallState.isVideo && rVid) {
+        if (rVid.srcObject !== rtcRemoteStream) rVid.srcObject = rtcRemoteStream;
+        rVid.muted = false;
+        rVid.volume = vol;
+        rVid.play().then(function() {
+          if (activeCallState) activeCallState.audioBlocked = false;
+        }).catch(function() {
+          if (activeCallState) activeCallState.audioBlocked = true;
+        });
+        if (rAud) { rAud.muted = true; }
+      } else if (rAud) {
+        if (rAud.srcObject !== rtcRemoteStream) rAud.srcObject = rtcRemoteStream;
+        rAud.muted = false;
+        rAud.volume = vol;
+        rAud.play().then(function() {
+          if (activeCallState) activeCallState.audioBlocked = false;
+        }).catch(function() {
+          if (activeCallState) activeCallState.audioBlocked = true;
+        });
+      }
+
+      if (rWait) rWait.classList.toggle('hidden', hasRemVid);
+    } else if (rWait) {
+      rWait.classList.remove('hidden');
+    }
+  }
+
+  function unlockIosAudio() {
+    getAudioCtx();
+    bindMediaElements();
   }
 
   window.forceUnmuteRemoteAudio = function() {
     unlockIosAudio();
-    var el = document.getElementById('spRemoteAudio');
-    if (el && rtcRemoteStream) {
-      el.srcObject = rtcRemoteStream;
-      el.muted = false;
-      el.volume = 1.0;
-      el.play().then(function() {
+    var rVid = document.getElementById('spRemoteVideo');
+    var rAud = document.getElementById('spRemoteAudio');
+    var target = (activeCallState && activeCallState.isVideo && rVid) ? rVid : rAud;
+    if (target && rtcRemoteStream) {
+      target.srcObject = rtcRemoteStream;
+      target.muted = false;
+      target.volume = 1.0;
+      target.play().then(function() {
         if (activeCallState) activeCallState.audioBlocked = false;
         renderIncomingCallOverlay();
-        toast('🔊 Đã bật loa thành công!', 'ok');
+        toast('🔊 Đã bật tiếng & hình đối phương!', 'ok');
       }).catch(function() {
-        toast('Hãy tăng âm lượng điện thoại và thử lại!', 'err');
+        toast('Hãy tăng âm lượng điện thoại và chạm lại!', 'err');
       });
     }
   };
@@ -14203,7 +14351,6 @@ window.onload = bootApp;
       var ctx = getAudioCtx();
       if (!ctx) return;
       if (isRingback) {
-        // Gentle outgoing "tút..." tone
         var osc = ctx.createOscillator(), g = ctx.createGain();
         osc.type = 'sine'; osc.frequency.value = 440;
         g.gain.setValueAtTime(0.05, ctx.currentTime);
@@ -14211,7 +14358,6 @@ window.onload = bootApp;
         osc.connect(g); g.connect(ctx.destination);
         osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.66);
       } else {
-        // iPhone-style incoming ring chime
         [0, 0.16, 0.32, 0.48].forEach(function(off, idx) {
           var osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = 'triangle';
@@ -14229,13 +14375,9 @@ window.onload = bootApp;
     stopRingLoop();
     playTonePattern(isRingback);
     rtcRingTimer = setInterval(function() {
-      if (isRingback && activeCallState && activeCallState.status === 'ringing') {
-        playTonePattern(true);
-      } else if (!isRingback && pendingIncomingSig && !activeCallState) {
-        playTonePattern(false);
-      } else {
-        stopRingLoop();
-      }
+      if (isRingback && activeCallState && activeCallState.status === 'ringing') playTonePattern(true);
+      else if (!isRingback && pendingIncomingSig && !activeCallState) playTonePattern(false);
+      else stopRingLoop();
     }, isRingback ? 2800 : 2200);
   }
   function stopRingLoop() {
@@ -14260,9 +14402,7 @@ window.onload = bootApp;
     if (rtcWaveTimer) return;
     var bufL = new Uint8Array(32), bufR = new Uint8Array(32);
     rtcWaveTimer = setInterval(function() {
-      if (!activeCallState) {
-        clearInterval(rtcWaveTimer); rtcWaveTimer = null; return;
-      }
+      if (!activeCallState) { clearInterval(rtcWaveTimer); rtcWaveTimer = null; return; }
       var lvL = 0, lvR = 0;
       if (rtcLocalAnalyser && !activeCallState.muted) {
         rtcLocalAnalyser.getByteFrequencyData(bufL);
@@ -14279,29 +14419,50 @@ window.onload = bootApp;
         var isRem = bars[b].classList.contains('remote');
         var lv = isRem ? lvR : lvL;
         var jit = lv > 0.04 ? (0.65 + Math.random() * 0.7) : 0.15;
-        var h = Math.max(6, Math.min(34, Math.round(6 + lv * 34 * jit)));
-        bars[b].style.height = h + 'px';
+        bars[b].style.height = Math.max(6, Math.min(34, Math.round(6 + lv * 34 * jit))) + 'px';
       }
     }, 95);
   }
 
-  async function requestMicrophone() {
+  async function requestMedia(withVideo, facingMode) {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      return { stream: null, err: 'Trình duyệt cần mở qua HTTPS (skeyvip.online / github.io) để bật Micro.' };
+      return { stream: null, hasVideo: false, err: 'Cần mở game qua HTTPS (skeyvip.online / github.io) để bật Micro & Camera.' };
     }
-    try {
-      var stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-        video: false
-      });
-      return { stream: stream, err: '' };
-    } catch (e) {
-      var msg = (e && e.name === 'NotAllowedError')
-        ? 'Bạn chưa cấp quyền Micro! Vào Cài đặt Safari/Chrome → Micro → Cho phép.'
-        : (e && e.name === 'NotFoundError')
-          ? 'Không tìm thấy Micro trên thiết bị.'
-          : 'Không thể mở Micro (' + (e && e.message ? e.message : 'kiểm tra quyền Micro') + ').';
-      return { stream: null, err: msg };
+    var audioCfg = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+    if (withVideo) {
+      try {
+        var vStream = await navigator.mediaDevices.getUserMedia({
+          audio: audioCfg,
+          video: {
+            facingMode: facingMode || 'user',
+            width: { ideal: 480, max: 640 },
+            height: { ideal: 640, max: 720 },
+            frameRate: { ideal: 24, max: 30 }
+          }
+        });
+        return { stream: vStream, hasVideo: vStream.getVideoTracks().length > 0, err: '' };
+      } catch (ve) {
+        // Fallback to audio-only if camera permission denied / unavailable
+        try {
+          var aStream = await navigator.mediaDevices.getUserMedia({ audio: audioCfg, video: false });
+          return { stream: aStream, hasVideo: false, err: 'Không mở được Camera — đang dùng Micro thoại' };
+        } catch (ae) {
+          var msg = (ae && ae.name === 'NotAllowedError')
+            ? 'Bạn chưa cấp quyền Camera & Micro! Vào Cài đặt Safari/Chrome → Cho phép.'
+            : 'Không thể mở Camera/Micro (' + (ae && ae.message ? ae.message : 'kiểm tra quyền') + ').';
+          return { stream: null, hasVideo: false, err: msg };
+        }
+      }
+    } else {
+      try {
+        var stream = await navigator.mediaDevices.getUserMedia({ audio: audioCfg, video: false });
+        return { stream: stream, hasVideo: false, err: '' };
+      } catch (e) {
+        var m2 = (e && e.name === 'NotAllowedError')
+          ? 'Bạn chưa cấp quyền Micro! Vào Cài đặt Safari/Chrome → Micro → Cho phép.'
+          : 'Không thể mở Micro (' + (e && e.message ? e.message : 'kiểm tra quyền') + ').';
+        return { stream: null, hasVideo: false, err: m2 };
+      }
     }
   }
 
@@ -14320,7 +14481,7 @@ window.onload = bootApp;
     rtcSigPushTimer = setTimeout(function() {
       rtcSigPushTimer = null;
       pushMyCallSignalNow();
-    }, 260);
+    }, 250);
   }
 
   function updateCallStatusDom() {
@@ -14330,38 +14491,20 @@ window.onload = bootApp;
     var st = activeCallState.rtcState || 'connecting';
     if (st === 'connected') {
       el.className = 'call-status-pill';
-      el.textContent = '🔊 Âm thanh trực tiếp 2 chiều đang hoạt động';
+      el.textContent = activeCallState.isVideo ? '📹 Video & Âm thanh trực tiếp 2 chiều' : '🔊 Âm thanh trực tiếp 2 chiều đang hoạt động';
     } else if (st === 'failed' || st === 'disconnected') {
       el.className = 'call-status-pill err';
-      el.textContent = '⚠️ Mạng 4G/NAT chặn P2P — Dùng nút 🎤 Ghi Âm Nói bên dưới hoặc Kết nối lại';
+      el.textContent = '⚠️ Mạng 4G/NAT yếu — Bấm 🔄 Kết nối lại hoặc dùng 🎤 Ghi âm';
     } else if (activeCallState.micErr) {
       el.className = 'call-status-pill warn';
       el.textContent = '⚠️ ' + activeCallState.micErr;
     } else if (activeCallState.status === 'ringing') {
       el.className = 'call-status-pill warn';
-      el.textContent = '📡 Đang đổ chuông... Chờ đối phương nghe máy';
+      el.textContent = activeCallState.isVideo ? '📹 Đang gọi FaceTime... Chờ bắt máy' : '📡 Đang đổ chuông... Chờ đối phương nghe máy';
     } else {
       el.className = 'call-status-pill warn';
-      el.textContent = '🔄 Đang thiết lập đường truyền giọng nói trực tiếp...';
+      el.textContent = activeCallState.isVideo ? '🔄 Đang kết nối hình ảnh & giọng nói...' : '🔄 Đang kết nối giọng nói trực tiếp...';
     }
-  }
-
-  function attachRemoteStream(stream) {
-    rtcRemoteStream = stream;
-    var el = document.getElementById('spRemoteAudio');
-    if (el) {
-      el.srcObject = stream;
-      el.muted = false;
-      el.volume = (activeCallState && !activeCallState.speaker) ? 0.38 : 1.0;
-      el.play().then(function() {
-        if (activeCallState) activeCallState.audioBlocked = false;
-        renderIncomingCallOverlay();
-      }).catch(function() {
-        if (activeCallState) activeCallState.audioBlocked = true;
-        renderIncomingCallOverlay();
-      });
-    }
-    setupAnalyser(stream, false);
   }
 
   function createPeerConnectionForCall(callId) {
@@ -14373,6 +14516,7 @@ window.onload = bootApp;
 
     var pc = new RTCPeerConnection(RTC_CFG);
     rtcPc = pc;
+    rtcRemoteStream = new MediaStream();
 
     if (rtcLocalStream) {
       rtcLocalStream.getTracks().forEach(function(tr) {
@@ -14381,8 +14525,27 @@ window.onload = bootApp;
     }
 
     pc.ontrack = function(ev) {
-      var st = (ev.streams && ev.streams[0]) ? ev.streams[0] : new MediaStream([ev.track]);
-      attachRemoteStream(st);
+      if (ev.streams && ev.streams[0]) {
+        ev.streams[0].getTracks().forEach(function(tr) {
+          if (!rtcRemoteStream.getTracks().some(function(x){ return x.id === tr.id; })) {
+            rtcRemoteStream.addTrack(tr);
+          }
+        });
+      } else if (ev.track) {
+        if (!rtcRemoteStream.getTracks().some(function(x){ return x.id === ev.track.id; })) {
+          rtcRemoteStream.addTrack(ev.track);
+        }
+      }
+      if (ev.track && ev.track.kind === 'video') {
+        if (activeCallState) activeCallState.hasRemoteVideo = true;
+        ev.track.onmute = function() { bindMediaElements(); };
+        ev.track.onunmute = function() { bindMediaElements(); };
+      }
+      if (ev.track && ev.track.kind === 'audio') {
+        setupAnalyser(rtcRemoteStream, false);
+      }
+      bindMediaElements();
+      renderIncomingCallOverlay();
     };
 
     pc.onicecandidate = function(ev) {
@@ -14391,7 +14554,7 @@ window.onload = bootApp;
       var pd = ensurePhoneData(u);
       if (!pd.callSignal || pd.callSignal.callId !== callId) return;
       if (!Array.isArray(pd.callSignal.candidates)) pd.callSignal.candidates = [];
-      if (pd.callSignal.candidates.length >= 24) return;
+      if (pd.callSignal.candidates.length >= 28) return;
       pd.callSignal.candidates.push({
         candidate: ev.candidate.candidate,
         sdpMid: ev.candidate.sdpMid,
@@ -14411,8 +14574,9 @@ window.onload = bootApp;
           activeCallState.startedAt = activeCallState.startedAt || Date.now();
         }
         stopRingLoop();
+        bindMediaElements();
         renderIncomingCallOverlay();
-        toast('🔊 Đã thông thoại trực tiếp! Hãy nói chuyện ngay!', 'ok');
+        toast(activeCallState.isVideo ? '📹 Đã kết nối FaceTime 2 chiều!' : '🔊 Đã thông thoại trực tiếp!', 'ok');
       } else if (s === 'failed' || s === 'disconnected') {
         activeCallState.rtcState = s;
         updateCallStatusDom();
@@ -14430,9 +14594,8 @@ window.onload = bootApp;
     for (var i = 0; i < cands.length; i++) {
       var c = cands[i];
       if (!c || !c.candidate) continue;
-      var key = c.candidate;
-      if (rtcAddedCandidates[key]) continue;
-      rtcAddedCandidates[key] = true;
+      if (rtcAddedCandidates[c.candidate]) continue;
+      rtcAddedCandidates[c.candidate] = true;
       if (rtcRemoteDescSet) {
         try { await rtcPc.addIceCandidate(new RTCIceCandidate(c)); } catch (e) {}
       } else {
@@ -14459,8 +14622,10 @@ window.onload = bootApp;
     rtcRemoteDescSet = false;
     rtcPendingCandidates = [];
     rtcAddedCandidates = {};
-    var el = document.getElementById('spRemoteAudio');
-    if (el) { try { el.pause(); el.srcObject = null; } catch (e) {} }
+    var rAud = document.getElementById('spRemoteAudio');
+    if (rAud) { try { rAud.pause(); rAud.srcObject = null; } catch (e) {} }
+    var rVid = document.getElementById('spRemoteVideo');
+    if (rVid) { try { rVid.pause(); rVid.srcObject = null; } catch (e) {} }
   }
 
   function cleanupCallResources() {
@@ -14477,10 +14642,12 @@ window.onload = bootApp;
       try { rtcLocalStream.getTracks().forEach(function(t) { t.stop(); }); } catch (e) {}
       rtcLocalStream = null;
     }
+    var lVid = document.getElementById('spLocalVideo');
+    if (lVid) { try { lVid.pause(); lVid.srcObject = null; } catch (e) {} }
     rtcLocalAnalyser = null;
   }
 
-  /* --- FAST 1-SECOND PEER SIGNAL POLLER DURING ACTIVE/RINGING CALL --- */
+  /* --- FAST 1-SECOND PEER SIGNAL POLLER --- */
   async function pollPeerCallSignalOnce() {
     if (!activeCallState || !sbOnline) return;
     var callId = activeCallState.callId;
@@ -14492,7 +14659,6 @@ window.onload = bootApp;
       var pSig = pData && pData.phoneData && pData.phoneData.callSignal;
       if (!pSig || pSig.callId !== callId) return;
 
-      // 1. Check hangup / reject from peer
       if (pSig.status === 'ended' || pSig.status === 'rejected') {
         var wasRej = pSig.status === 'rejected';
         endedCallIds[callId] = true;
@@ -14505,13 +14671,12 @@ window.onload = bootApp;
         return;
       }
 
-      // 2. Caller receives Callee's SDP Answer
       if (activeCallState.dir === 'out' && pSig.status === 'answered') {
         if (activeCallState.status !== 'connected') {
           activeCallState.status = 'connected';
           activeCallState.startedAt = Date.now();
           stopRingLoop();
-          toast('📞 ' + activeCallState.peerName + ' đã bắt máy! Đang nối giọng nói...', 'ok');
+          toast('📞 ' + activeCallState.peerName + ' đã bắt máy!', 'ok');
           renderIncomingCallOverlay();
         }
         if (rtcPc && pSig.answer && !rtcRemoteDescSet) {
@@ -14523,18 +14688,16 @@ window.onload = bootApp;
         }
       }
 
-      // 3. Callee handles Caller's ICE Restart re-offer if triggered
       if (activeCallState.dir === 'in' && pSig.reOfferSeq && pSig.reOfferSeq !== activeCallState.lastReOfferSeq && pSig.offer) {
         activeCallState.lastReOfferSeq = pSig.reOfferSeq;
+        if (pSig.isVideo) activeCallState.isVideo = true;
         await handleCalleeAnswerFromOffer(pSig);
       }
 
-      // 4. Add any new ICE candidates from peer
       if (Array.isArray(pSig.candidates)) {
         await applyRemoteCandidates(pSig.candidates);
       }
 
-      // 5. Sync voice clips (auto-play real recorded voice fallback!)
       if (Array.isArray(pSig.voiceClips) && pSig.voiceClips.length) {
         var gotNewClip = false;
         pSig.voiceClips.forEach(function(vc) {
@@ -14551,7 +14714,6 @@ window.onload = bootApp;
         if (gotNewClip) renderIncomingCallOverlay();
       }
 
-      // 6. Sync optional live text lines
       if (Array.isArray(pSig.lines) && pSig.lines.length) {
         var addedL = false;
         pSig.lines.forEach(function(ln) {
@@ -14575,27 +14737,21 @@ window.onload = bootApp;
     setTimeout(pollPeerCallSignalOnce, 350);
   }
 
-  /* --- SCAN INCOMING CALLS FROM ALL PLAYERS (WORKS ON ANY GAME SCREEN) --- */
+  /* --- SCAN INCOMING VOICE & VIDEO CALLS --- */
   window.scanIncomingVoiceCalls = function(sigListOverride) {
-    var u = me(); if (!u) return;
-    if (activeCallState) return;
+    var u = me(); if (!u || activeCallState) return;
     var now = Date.now();
     var found = null;
-
     var list = sigListOverride || Object.values(DB.accounts || {}).map(function(a) {
       return a && a.phoneData && a.phoneData.callSignal ? a.phoneData.callSignal : null;
     });
-
     for (var i = 0; i < list.length; i++) {
       var sig = list[i];
-      if (!sig || !sig.callId) continue;
-      if (endedCallIds[sig.callId]) continue;
+      if (!sig || !sig.callId || endedCallIds[sig.callId]) continue;
       if (sig.toEmail !== u.email || sig.fromEmail === u.email) continue;
-      if (sig.status !== 'ringing') continue;
-      if (now - Number(sig.ts || 0) > 65000) continue;
+      if (sig.status !== 'ringing' || (now - Number(sig.ts || 0) > 65000)) continue;
       if (!found || Number(sig.ts || 0) > Number(found.ts || 0)) found = sig;
     }
-
     if (found) {
       var isNew = !pendingIncomingSig || pendingIncomingSig.callId !== found.callId;
       pendingIncomingSig = found;
@@ -14605,7 +14761,6 @@ window.onload = bootApp;
         renderIncomingCallOverlay();
       }
     } else if (pendingIncomingSig) {
-      // Caller hung up before we answered
       pendingIncomingSig = null;
       stopRingLoop();
       updatePhoneBadges();
@@ -14615,28 +14770,25 @@ window.onload = bootApp;
 
   async function lightweightIncomingCallPoll() {
     var u = me();
-    if (!u || !sbOnline || activeCallState) return;
-    if (!arrowSelectSupported) return;
+    if (!u || !sbOnline || activeCallState || !arrowSelectSupported) return;
     try {
       var rows = await SB.req('game_users?select=email,call_sig:data->phoneData->callSignal', 'GET');
       if (Array.isArray(rows)) {
-        var sigs = rows.map(function(r){ return r && r.call_sig ? r.call_sig : null; });
-        window.scanIncomingVoiceCalls(sigs);
+        window.scanIncomingVoiceCalls(rows.map(function(r){ return r && r.call_sig ? r.call_sig : null; }));
       }
     } catch (e) {
       arrowSelectSupported = false;
     }
   }
 
-  /* --- MAKE REAL VOICE CALL (CALLER SIDE) --- */
-  window.phoneMakeCall = async function(targetLabel, targetNum, actionType) {
+  /* --- MAKE VOICE OR FACETIME VIDEO CALL (CALLER SIDE) --- */
+  window.phoneMakeCall = async function(targetLabel, targetNum, actionType, isVideoCall) {
     var u = me(); if (!u) return;
     var pd = ensurePhoneData(u);
     var rawNum = String(targetNum || dialNumber || '').trim();
     var cleanNum = normalizePhoneNum(rawNum);
     if (!cleanNum && !rawNum) return toast('Vui lòng nhập số điện thoại hoặc chọn danh bạ!', 'err');
 
-    // Service / Emergency hotlines
     if (cleanNum === '115' || actionType === 'heal') {
       pd.callLog.unshift({ name: '🚑 Cấp Cứu 115', num: '115', dir: 'out', ts: Date.now() });
       saveDB();
@@ -14659,10 +14811,11 @@ window.onload = bootApp;
     }
 
     if (!pd.activeSim) {
-      toast('📶 Bạn chưa lắp SIM! Hãy mua SIM (chỉ từ 500k ₫) để gọi thoại thật.', 'err');
+      toast('📶 Bạn chưa lắp SIM! Hãy mua SIM (chỉ từ 500k ₫) để gọi thoại & FaceTime Video.', 'err');
       simTab = 'shop'; phoneApp = 'sim'; return renderPhone();
     }
 
+    stopSelfTests();
     unlockIosAudio();
 
     var peer = null;
@@ -14677,9 +14830,9 @@ window.onload = bootApp;
     var peerSim = getAccountActiveSim(peer);
     if (!peerSim) return toast('📵 ' + peer.name + ' chưa mua SIM lắp vào iPhone!', 'err');
 
-    // Request real microphone IMMEDIATELY inside user gesture
-    var micRes = await requestMicrophone();
-    rtcLocalStream = micRes.stream;
+    var wantVideo = !!isVideoCall;
+    var mediaRes = await requestMedia(wantVideo, 'user');
+    rtcLocalStream = mediaRes.stream;
     if (rtcLocalStream) setupAnalyser(rtcLocalStream, true);
 
     var callId = 'call_' + Date.now() + '_' + Math.floor(Math.random() * 999);
@@ -14689,26 +14842,33 @@ window.onload = bootApp;
       peerName: peer.name,
       peerNumber: peerSim,
       dir: 'out',
+      isVideo: wantVideo,
+      camOff: !mediaRes.hasVideo,
+      facingMode: 'user',
+      hasRemoteVideo: false,
+      showExtra: false,
       status: 'ringing',
       startedAt: 0,
       muted: false,
       speaker: true,
       rtcState: 'connecting',
       micOk: !!rtcLocalStream,
-      micErr: micRes.err || '',
+      camOk: !!mediaRes.hasVideo,
+      micErr: mediaRes.err || '',
       audioBlocked: false,
       reOfferSeq: 0,
       lines: [],
       voiceClips: []
     };
 
-    pd.callLog.unshift({ name: peer.name, num: peerSim, dir: 'out', ts: Date.now() });
+    pd.callLog.unshift({ name: (wantVideo ? '📹 ' : '') + peer.name, num: peerSim, dir: 'out', isVideo: wantVideo, ts: Date.now() });
     if (pd.callLog.length > 25) pd.callLog.length = 25;
     dialNumber = '';
 
     pd.callSignal = {
       callId: callId,
       role: 'caller',
+      isVideo: wantVideo,
       fromEmail: u.email,
       fromName: u.name,
       fromNumber: pd.activeSim,
@@ -14726,7 +14886,7 @@ window.onload = bootApp;
     var pc = createPeerConnectionForCall(callId);
     if (pc) {
       try {
-        var offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: false });
+        var offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: wantVideo });
         await pc.setLocalDescription(offer);
         pd.callSignal.offer = { type: offer.type, sdp: offer.sdp };
       } catch (e) {
@@ -14737,9 +14897,10 @@ window.onload = bootApp;
     pushMyCallSignalNow();
     startRingLoop(true);
     startPeerSignalPoller();
+    bindMediaElements();
     renderIncomingCallOverlay();
     renderPhone();
-    toast(rtcLocalStream ? ('📞 Đang gọi thoại thật tới ' + peer.name + '...') : ('📞 Đang gọi tới ' + peer.name + ' (chưa mở Micro)...'), 'ok');
+    toast(wantVideo ? ('📹 Đang gọi FaceTime Video tới ' + peer.name + '...') : ('📞 Đang gọi thoại tới ' + peer.name + '...'), 'ok');
   };
 
   async function handleCalleeAnswerFromOffer(callerSig) {
@@ -14763,18 +14924,20 @@ window.onload = bootApp;
     }
   }
 
-  /* --- ANSWER INCOMING REAL VOICE CALL (CALLEE SIDE) --- */
-  window.answerIncomingCall = async function() {
+  /* --- ANSWER INCOMING VOICE OR VIDEO CALL (CALLEE SIDE) --- */
+  window.answerIncomingCall = async function(withMyCamera) {
     var u = me(); if (!u || !pendingIncomingSig) return;
     var sig = pendingIncomingSig;
     stopRingLoop();
+    stopSelfTests();
     unlockIosAudio();
 
-    var micRes = await requestMicrophone();
-    rtcLocalStream = micRes.stream;
+    var isVideoSession = !!sig.isVideo;
+    var wantCam = (withMyCamera != null) ? !!withMyCamera : isVideoSession;
+    var mediaRes = await requestMedia(wantCam, 'user');
+    rtcLocalStream = mediaRes.stream;
     if (rtcLocalStream) setupAnalyser(rtcLocalStream, true);
 
-    // Pull freshest caller offer & candidates
     var freshSig = sig;
     if (sbOnline) {
       try {
@@ -14792,7 +14955,7 @@ window.onload = bootApp;
     }
 
     var pd = ensurePhoneData(u);
-    pd.callLog.unshift({ name: freshSig.fromName, num: freshSig.fromNumber, dir: 'in', ts: Date.now() });
+    pd.callLog.unshift({ name: (isVideoSession ? '📹 ' : '') + freshSig.fromName, num: freshSig.fromNumber, dir: 'in', isVideo: isVideoSession, ts: Date.now() });
     if (pd.callLog.length > 25) pd.callLog.length = 25;
 
     activeCallState = {
@@ -14801,13 +14964,19 @@ window.onload = bootApp;
       peerName: freshSig.fromName,
       peerNumber: freshSig.fromNumber,
       dir: 'in',
+      isVideo: isVideoSession,
+      camOff: !mediaRes.hasVideo,
+      facingMode: 'user',
+      hasRemoteVideo: false,
+      showExtra: false,
       status: 'connected',
       startedAt: Date.now(),
       muted: false,
       speaker: true,
       rtcState: 'connecting',
       micOk: !!rtcLocalStream,
-      micErr: micRes.err || '',
+      camOk: !!mediaRes.hasVideo,
+      micErr: mediaRes.err || '',
       audioBlocked: false,
       lastReOfferSeq: freshSig.reOfferSeq || 0,
       lines: Array.isArray(freshSig.lines) ? freshSig.lines.slice() : [],
@@ -14818,6 +14987,7 @@ window.onload = bootApp;
     pd.callSignal = {
       callId: freshSig.callId,
       role: 'callee',
+      isVideo: isVideoSession,
       fromEmail: u.email,
       fromName: u.name,
       fromNumber: pd.activeSim || '',
@@ -14832,19 +15002,99 @@ window.onload = bootApp;
 
     await handleCalleeAnswerFromOffer(freshSig);
     startPeerSignalPoller();
+    bindMediaElements();
     renderIncomingCallOverlay();
-    toast('📞 Đã nghe máy! Đang nối âm thanh trực tiếp với ' + freshSig.fromName + '...', 'ok');
+    toast(isVideoSession ? ('📹 Đã bắt máy FaceTime với ' + freshSig.fromName + '!') : ('📞 Đã bắt máy với ' + freshSig.fromName + '!'), 'ok');
   };
 
-  /* --- RECONNECT WEBRTC AUDIO (IF 4G/WIFI SWITCHES) --- */
+  /* --- LIVE CAMERA CONTROLS (TOGGLE CAM + FLIP FRONT/REAR WITHOUT DROPPING CALL) --- */
+  window.toggleCallCamera = async function() {
+    if (!activeCallState) return;
+    if (rtcLocalStream && rtcLocalStream.getVideoTracks().length) {
+      activeCallState.camOff = !activeCallState.camOff;
+      rtcLocalStream.getVideoTracks().forEach(function(tr) { tr.enabled = !activeCallState.camOff; });
+      bindMediaElements();
+      renderIncomingCallOverlay();
+      return;
+    }
+    // Upgrade mid-call to add camera if none yet
+    try {
+      var camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: activeCallState.facingMode || 'user', width: { ideal: 480 }, height: { ideal: 640 } },
+        audio: false
+      });
+      var vTrack = camStream.getVideoTracks()[0];
+      if (!vTrack) return;
+      if (!rtcLocalStream) rtcLocalStream = new MediaStream();
+      rtcLocalStream.addTrack(vTrack);
+      activeCallState.isVideo = true;
+      activeCallState.camOff = false;
+      activeCallState.camOk = true;
+      if (rtcPc) {
+        var sender = rtcPc.getSenders().find(function(s){ return s.track && s.track.kind === 'video'; });
+        if (sender) await sender.replaceTrack(vTrack);
+        else {
+          rtcPc.addTrack(vTrack, rtcLocalStream);
+          await window.reconnectCallVoice();
+        }
+      }
+      bindMediaElements();
+      renderIncomingCallOverlay();
+      toast('📹 Đã bật Camera!', 'ok');
+    } catch (e) {
+      toast('⚠️ Không mở được Camera — kiểm tra quyền Camera trên trình duyệt!', 'err');
+    }
+  };
+
+  window.switchCallCamera = async function() {
+    if (!activeCallState || !activeCallState.isVideo) return;
+    var nextMode = activeCallState.facingMode === 'environment' ? 'user' : 'environment';
+    try {
+      var newStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: nextMode }, width: { ideal: 480, max: 640 }, height: { ideal: 640, max: 720 }, frameRate: { ideal: 24, max: 30 } },
+        audio: false
+      });
+      var newTrack = newStream.getVideoTracks()[0];
+      if (!newTrack) return;
+      if (rtcLocalStream) {
+        rtcLocalStream.getVideoTracks().forEach(function(oldT) {
+          rtcLocalStream.removeTrack(oldT);
+          try { oldT.stop(); } catch (e) {}
+        });
+        rtcLocalStream.addTrack(newTrack);
+      } else {
+        rtcLocalStream = new MediaStream([newTrack]);
+      }
+      if (rtcPc) {
+        var vSender = rtcPc.getSenders().find(function(s){ return s.track && s.track.kind === 'video'; });
+        if (vSender) await vSender.replaceTrack(newTrack);
+      }
+      activeCallState.facingMode = nextMode;
+      activeCallState.camOff = false;
+      bindMediaElements();
+      renderIncomingCallOverlay();
+      toast(nextMode === 'environment' ? '📷 Đã chuyển sang Camera Sau' : '🤳 Đã chuyển sang Camera Trước', 'ok');
+    } catch (e) {
+      toast('Thiết bị không hỗ trợ lật Camera hoặc thiếu quyền Camera!', 'err');
+    }
+  };
+
+  window.toggleFtExtraPanel = function() {
+    if (!activeCallState) return;
+    activeCallState.showExtra = !activeCallState.showExtra;
+    renderIncomingCallOverlay();
+  };
+
+  /* --- RECONNECT WEBRTC AUDIO/VIDEO --- */
   window.reconnectCallVoice = async function() {
     var u = me(); if (!u || !activeCallState) return;
     unlockIosAudio();
     if (!rtcLocalStream) {
-      var micRes = await requestMicrophone();
-      rtcLocalStream = micRes.stream;
+      var mRes = await requestMedia(!!activeCallState.isVideo, activeCallState.facingMode || 'user');
+      rtcLocalStream = mRes.stream;
       activeCallState.micOk = !!rtcLocalStream;
-      activeCallState.micErr = micRes.err || '';
+      activeCallState.camOk = !!mRes.hasVideo;
+      activeCallState.micErr = mRes.err || '';
       if (rtcLocalStream) setupAnalyser(rtcLocalStream, true);
     }
     var pd = ensurePhoneData(u);
@@ -14853,25 +15103,26 @@ window.onload = bootApp;
       var pc = createPeerConnectionForCall(activeCallState.callId);
       if (pc) {
         try {
-          var offer = await pc.createOffer({ iceRestart: true, offerToReceiveAudio: true });
+          var offer = await pc.createOffer({ iceRestart: true, offerToReceiveAudio: true, offerToReceiveVideo: !!activeCallState.isVideo });
           await pc.setLocalDescription(offer);
           activeCallState.reOfferSeq = (activeCallState.reOfferSeq || 0) + 1;
           pd.callSignal.offer = { type: offer.type, sdp: offer.sdp };
+          pd.callSignal.isVideo = !!activeCallState.isVideo;
           pd.callSignal.reOfferSeq = activeCallState.reOfferSeq;
           pd.callSignal.candidates = [];
           pd.callSignal.ts = Date.now();
           pushMyCallSignalNow();
-          toast('🔄 Đang thiết lập lại kết nối giọng nói...', 'ok');
+          toast('🔄 Đang thiết lập lại đường truyền...', 'ok');
         } catch (e) {}
       }
     } else {
-      toast('🔄 Đang đồng bộ lại đường truyền âm thanh...', 'ok');
+      toast('🔄 Đang đồng bộ lại đường truyền...', 'ok');
       pollPeerCallSignalOnce();
     }
+    bindMediaElements();
     renderIncomingCallOverlay();
   };
 
-  /* --- REAL MIC MUTE & SPEAKER TOGGLE --- */
   window.toggleCallMute = function() {
     if (!activeCallState) return;
     activeCallState.muted = !activeCallState.muted;
@@ -14884,16 +15135,10 @@ window.onload = bootApp;
   window.toggleCallSpeaker = function() {
     if (!activeCallState) return;
     activeCallState.speaker = !activeCallState.speaker;
-    var el = document.getElementById('spRemoteAudio');
-    if (el) {
-      el.muted = false;
-      el.volume = activeCallState.speaker ? 1.0 : 0.38;
-      if (el.srcObject) el.play().catch(function(){});
-    }
+    bindMediaElements();
     renderIncomingCallOverlay();
   };
 
-  /* --- HANGUP / REJECT --- */
   window.endOrRejectCall = async function(isReject) {
     var u = me(); if (!u) return;
     var pd = ensurePhoneData(u);
@@ -14919,7 +15164,7 @@ window.onload = bootApp;
     renderPhone();
   };
 
-  /* --- REAL VOICE CLIP RECORDING (AUTO-PLAY BACKUP INSIDE CALL + VOICE MSG IN IMESSAGE) --- */
+  /* --- VOICE CLIP BACKUP & IN-CALL TEXT --- */
   function pickAudioMime() {
     if (typeof MediaRecorder === 'undefined') return '';
     var prefs = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
@@ -14937,28 +15182,25 @@ window.onload = bootApp;
       renderIncomingCallOverlay();
       return;
     }
-    var stream = rtcLocalStream;
-    if (!stream) {
-      var micRes = await requestMicrophone();
-      if (!micRes.stream) return toast('⚠️ ' + micRes.err, 'err');
-      stream = micRes.stream;
-      rtcLocalStream = stream;
-      activeCallState.micOk = true;
-      activeCallState.micErr = '';
-      setupAnalyser(stream, true);
+    var aTracks = rtcLocalStream ? rtcLocalStream.getAudioTracks() : [];
+    var recStream = aTracks.length ? new MediaStream(aTracks) : null;
+    if (!recStream) {
+      var mRes = await requestMedia(false);
+      if (!mRes.stream) return toast('⚠️ ' + mRes.err, 'err');
+      recStream = mRes.stream;
     }
-    if (typeof MediaRecorder === 'undefined') return toast('Trình duyệt không hỗ trợ ghi âm voice clip!', 'err');
+    if (typeof MediaRecorder === 'undefined') return toast('Trình duyệt không hỗ trợ ghi âm!', 'err');
     try {
       callRecChunks = [];
       var mime = pickAudioMime();
       var opts = mime ? { mimeType: mime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 };
-      callRecorder = new MediaRecorder(stream, opts);
+      callRecorder = new MediaRecorder(recStream, opts);
       callRecorder.ondataavailable = function(e) { if (e.data && e.data.size > 0) callRecChunks.push(e.data); };
       callRecorder.onstop = function() {
         isCallRecording = false;
         if (!callRecChunks.length || !activeCallState) { renderIncomingCallOverlay(); return; }
         var blob = new Blob(callRecChunks, { type: callRecorder.mimeType || 'audio/webm' });
-        if (blob.size > 240000) { toast('Đoạn ghi âm hơi dài, hãy nói ngắn dưới 10 giây!', 'err'); renderIncomingCallOverlay(); return; }
+        if (blob.size > 240000) { toast('Ghi âm hơi dài, hãy nói ngắn dưới 10 giây!', 'err'); renderIncomingCallOverlay(); return; }
         var reader = new FileReader();
         reader.onloadend = function() {
           if (!activeCallState || !reader.result) return;
@@ -14983,7 +15225,7 @@ window.onload = bootApp;
       renderIncomingCallOverlay();
       setTimeout(function() { if (isCallRecording && callRecorder && callRecorder.state === 'recording') callRecorder.stop(); }, 10000);
     } catch (e) {
-      toast('Không thể bắt đầu ghi âm: ' + (e && e.message ? e.message : ''), 'err');
+      toast('Không thể bắt đầu ghi âm!', 'err');
     }
   };
 
@@ -15006,20 +15248,23 @@ window.onload = bootApp;
     renderIncomingCallOverlay();
   };
 
-  /* --- MIC & SPEAKER SELF-TEST --- */
+  /* --- SELF-TEST MICRO & CAMERA --- */
+  function stopSelfTests() {
+    if (micTestStream) { try { micTestStream.getTracks().forEach(function(t){ t.stop(); }); } catch (e) {} micTestStream = null; }
+    if (micTestTimer) { clearInterval(micTestTimer); micTestTimer = null; }
+    if (camTestStream) { try { camTestStream.getTracks().forEach(function(t){ t.stop(); }); } catch (e) {} camTestStream = null; }
+  }
+
   window.toggleMicSelfTest = async function() {
     if (micTestStream) {
-      try { micTestStream.getTracks().forEach(function(t){ t.stop(); }); } catch (e) {}
-      micTestStream = null;
-      if (micTestTimer) { clearInterval(micTestTimer); micTestTimer = null; }
+      stopSelfTests();
       toast('✅ Đã tắt kiểm tra Micro.', 'ok');
-      renderPhone();
-      return;
+      return renderPhone();
     }
-    var res = await requestMicrophone();
+    var res = await requestMedia(false);
     if (!res.stream) return toast('⚠️ ' + res.err, 'err');
     micTestStream = res.stream;
-    toast('🎙️ Micro hoạt động tốt! Hãy thử nói để xem thanh sóng âm nhảy.', 'ok');
+    toast('🎙️ Micro hoạt động tốt! Hãy nói thử để xem sóng âm.', 'ok');
     renderPhone();
     try {
       var ctx = getAudioCtx();
@@ -15031,41 +15276,142 @@ window.onload = bootApp;
         if (!fill || !micTestStream) { clearInterval(micTestTimer); micTestTimer = null; return; }
         an.getByteFrequencyData(buf);
         var s = 0; for (var i = 0; i < buf.length; i++) s += buf[i];
-        var pct = Math.min(100, Math.round((s / (buf.length * 100)) * 100));
-        fill.style.width = pct + '%';
+        fill.style.width = Math.min(100, Math.round((s / (buf.length * 100)) * 100)) + '%';
       }, 80);
     } catch (e) {}
   };
 
-  /* --- RENDER CALL SCREEN OVERLAY --- */
+  window.toggleCamSelfTest = async function() {
+    if (camTestStream) {
+      stopSelfTests();
+      toast('✅ Đã tắt kiểm tra Camera.', 'ok');
+      return renderPhone();
+    }
+    var res = await requestMedia(true, 'user');
+    if (!res.stream || !res.hasVideo) {
+      if (res.stream) res.stream.getTracks().forEach(function(t){ t.stop(); });
+      return toast('⚠️ ' + (res.err || 'Không mở được Camera!'), 'err');
+    }
+    camTestStream = res.stream;
+    toast('📹 Camera & Micro hoạt động tốt! Sẵn sàng gọi FaceTime.', 'ok');
+    renderPhone();
+    setTimeout(function() {
+      var v = document.getElementById('spCamTestVid');
+      if (v && camTestStream) { v.srcObject = camTestStream; v.muted = true; v.play().catch(function(){}); }
+    }, 30);
+  };
+
+  /* --- RENDER INCOMING / ACTIVE VOICE OR FACETIME VIDEO CALL OVERLAY --- */
   function renderIncomingCallOverlay() {
     var ov = document.getElementById('incomingCallOverlay');
-    if (!ov) return;
+    var vStage = document.getElementById('ftVideoStage');
+    var aStage = document.getElementById('ftAudioStage');
+    if (!ov || !vStage || !aStage) return;
     var u = me();
     if (!u) { ov.classList.add('hidden'); return; }
     var pd = ensurePhoneData(u);
 
-    // 1. Incoming ringing call
+    // 1. Incoming ringing call (Voice or FaceTime Video)
     if (!activeCallState && pendingIncomingSig) {
       var ic = pendingIncomingSig;
+      var isVidIn = !!ic.isVideo;
       ov.classList.remove('hidden');
-      ov.innerHTML =
+      vStage.classList.add('hidden');
+      aStage.classList.remove('hidden');
+      aStage.innerHTML =
         '<div class="call-card">' +
-          '<div class="badge b-green mb-2">📱 ' + IPHONE_MODEL + ' • Cuộc Gọi Thoại Thật</div>' +
-          '<div style="font-size:52px; margin:6px 0;">👤</div>' +
+          '<div class="badge ' + (isVidIn ? 'b-cyan' : 'b-green') + ' mb-2">' + (isVidIn ? '📹 FaceTime Video Đến' : '📞 Cuộc Gọi Thoại Đến') + ' • ' + IPHONE_MODEL + '</div>' +
+          '<div style="font-size:52px; margin:6px 0;">' + (isVidIn ? '📹' : '👤') + '</div>' +
           '<div class="xbold tx-xl">' + esc(ic.fromName) + '</div>' +
           '<div class="mono tx-sm c-cyan mt-1">' + fmtPhoneNum(ic.fromNumber) + '</div>' +
-          '<div class="call-status-pill">🎙️ Bấm Nghe Máy & Cho phép Micro để nói chuyện trực tiếp</div>' +
-          '<div class="row" style="justify-content:center; gap:44px; margin-top:22px;">' +
+          '<div class="call-status-pill">' + (isVidIn ? '📹 Cho phép Camera & Micro để gọi Video 2 chiều' : '🎙️ Bấm Nghe Máy & Cho phép Micro để nói chuyện') + '</div>' +
+          '<div class="row" style="justify-content:center; gap:' + (isVidIn ? '20px' : '44px') + '; margin-top:22px;">' +
             '<div><button class="call-circle-btn dec" onclick="endOrRejectCall(true)">📵</button><div class="tx-xs mt-1">Từ chối</div></div>' +
-            '<div><button class="call-circle-btn ans" onclick="answerIncomingCall()">📞</button><div class="tx-xs mt-1">Nghe máy</div></div>' +
+            (isVidIn
+              ? '<div><button class="call-circle-btn ans" style="background:linear-gradient(135deg,#0EA5E9,#2563EB);" onclick="answerIncomingCall(false)">📞</button><div class="tx-xs mt-1">Chỉ tiếng</div></div>' +
+                '<div><button class="call-circle-btn ans" onclick="answerIncomingCall(true)">📹</button><div class="tx-xs mt-1">Nghe Video</div></div>'
+              : '<div><button class="call-circle-btn ans" onclick="answerIncomingCall(false)">📞</button><div class="tx-xs mt-1">Nghe máy</div></div>') +
           '</div>' +
         '</div>';
       return;
     }
 
-    // 2. Active outgoing or connected voice call
+    // 2. Active FaceTime Video Call (Zero-Flicker Persistent Video Stage)
+    if (activeCallState && activeCallState.isVideo) {
+      ov.classList.remove('hidden');
+      aStage.classList.add('hidden');
+      vStage.classList.remove('hidden');
+
+      var stTxtV = activeCallState.status === 'connected'
+        ? ('🟢 ' + fmtDur(Date.now() - (activeCallState.startedAt || Date.now())))
+        : '⏳ Đang đổ chuông...';
+      var rtcClsV = activeCallState.rtcState === 'connected' ? '' : (activeCallState.rtcState === 'failed' || activeCallState.rtcState === 'disconnected' ? 'err' : 'warn');
+      var rtcMsgV = activeCallState.rtcState === 'connected'
+        ? '📹 Video & Âm thanh trực tiếp 2 chiều'
+        : (activeCallState.rtcState === 'failed' || activeCallState.rtcState === 'disconnected')
+          ? '⚠️ Mạng NAT yếu — Bấm 🔄 Kết nối lại'
+          : activeCallState.micErr
+            ? ('⚠️ ' + activeCallState.micErr)
+            : (activeCallState.status === 'ringing' ? '📹 Đang gọi FaceTime...' : '🔄 Đang nối hình & tiếng...');
+
+      var wn = document.getElementById('ftWaitName');
+      var ws = document.getElementById('ftWaitSub');
+      if (wn) wn.textContent = activeCallState.peerName;
+      if (ws) ws.textContent = activeCallState.status === 'connected' ? 'Đang chờ bật Camera từ ' + activeCallState.peerName + '...' : 'Đang đổ chuông tới ' + fmtPhoneNum(activeCallState.peerNumber) + '...';
+
+      var topHud = document.getElementById('ftTopHud');
+      if (topHud) {
+        topHud.innerHTML =
+          '<div class="ft-top-glass">' +
+            '<div class="xbold tx-sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📹 ' + esc(activeCallState.peerName) + '</div>' +
+            '<div id="spCallTimerTxt" class="mono tx-xs c-green bold">' + stTxtV + ' • ' + fmtPhoneNum(activeCallState.peerNumber) + '</div>' +
+            '<div id="spRtcBadge" class="call-status-pill ' + rtcClsV + '" style="margin-top:4px; font-size:10px; padding:2px 8px;">' + esc(rtcMsgV) + '</div>' +
+          '</div>' +
+          (activeCallState.audioBlocked ? '<button class="btn btn-xs btn-gold mt-1" onclick="forceUnmuteRemoteAudio()">🔊 Chạm Bật Tiếng</button>' : '');
+      }
+
+      var extraEl = document.getElementById('ftExtraPanel');
+      if (extraEl) {
+        extraEl.classList.toggle('hidden', !activeCallState.showExtra);
+        if (activeCallState.showExtra) {
+          extraEl.innerHTML =
+            '<div class="row-between mb-1"><span class="bold tx-xs c-cyan">💬 Nhắn Phụ & Ghi Âm Dự Phòng</span><button class="btn btn-xs" onclick="toggleFtExtraPanel()">✕</button></div>' +
+            '<div class="grid-2 mb-1">' +
+              '<button class="btn btn-xs sp-rec-btn ' + (isCallRecording ? 'recording' : 'btn-cyan') + '" onclick="toggleCallVoiceClipRecord()">' + (isCallRecording ? '⏹️ Dừng & Gửi' : '🎤 Ghi Âm Nói') + '</button>' +
+              '<button class="btn btn-xs" onclick="reconnectCallVoice()">🔄 Kết nối lại</button>' +
+            '</div>' +
+            ((activeCallState.voiceClips && activeCallState.voiceClips.length)
+              ? '<div style="max-height:70px; overflow-y:auto; margin-bottom:6px;">' + activeCallState.voiceClips.slice(-2).map(function(vc){ return '<div class="tx-xs"><b class="c-cyan">🎙️ ' + esc(vc.from) + ':</b><audio controls playsinline src="' + vc.audioData + '" style="width:100%;height:24px;"></audio></div>'; }).join('') + '</div>'
+              : '') +
+            ((activeCallState.lines && activeCallState.lines.length)
+              ? '<div style="max-height:60px; overflow-y:auto; margin-bottom:6px; text-align:left;">' + activeCallState.lines.slice(-4).map(function(l){ return '<div class="tx-xs"><b class="c-gold">' + esc(l.from) + ':</b> ' + esc(l.text) + '</div>'; }).join('') + '</div>'
+              : '') +
+            '<div class="row"><input id="spCallLineIn" class="input" placeholder="Nhắn nhanh..." onkeydown="if(event.key===\'Enter\')sendCallVoiceLine()"><button class="btn btn-xs btn-cyan" onclick="sendCallVoiceLine()">Gửi</button></div>';
+        }
+      }
+
+      var botHud = document.getElementById('ftBottomHud');
+      if (botHud) {
+        botHud.innerHTML =
+          '<div class="ft-ctrl-row">' +
+            '<div><button class="ft-ctrl-btn" onclick="switchCallCamera()">🔄</button><div class="ft-ctrl-lbl">Lật Cam</div></div>' +
+            '<div><button class="ft-ctrl-btn ' + (activeCallState.camOff ? 'off' : 'active') + '" onclick="toggleCallCamera()">' + (activeCallState.camOff ? '🚫' : '📹') + '</button><div class="ft-ctrl-lbl">' + (activeCallState.camOff ? 'Cam tắt' : 'Camera') + '</div></div>' +
+            '<div><button class="ft-ctrl-btn ' + (activeCallState.muted ? 'off' : 'active') + '" onclick="toggleCallMute()">' + (activeCallState.muted ? '🔇' : '🎙️') + '</button><div class="ft-ctrl-lbl">' + (activeCallState.muted ? 'Tắt Mic' : 'Mic') + '</div></div>' +
+            '<div><button class="ft-ctrl-btn ' + (activeCallState.showExtra ? 'active' : '') + '" onclick="toggleFtExtraPanel()">💬</button><div class="ft-ctrl-lbl">Nhắn/Âm</div></div>' +
+            '<div><button class="ft-ctrl-btn end" onclick="endOrRejectCall(false)">📵</button><div class="ft-ctrl-lbl">Kết thúc</div></div>' +
+          '</div>';
+      }
+
+      bindMediaElements();
+      return;
+    }
+
+    // 3. Active Voice-Only Call
     if (activeCallState) {
+      ov.classList.remove('hidden');
+      vStage.classList.add('hidden');
+      aStage.classList.remove('hidden');
+
       var stTxt = activeCallState.status === 'connected'
         ? ('🟢 Đang đàm thoại • ' + fmtDur(Date.now() - (activeCallState.startedAt || Date.now())))
         : '⏳ Đang đổ chuông (chờ đối phương nghe máy)...';
@@ -15078,8 +15424,7 @@ window.onload = bootApp;
             ? ('⚠️ ' + activeCallState.micErr)
             : (activeCallState.status === 'ringing' ? '📡 Đang đổ chuông... Chờ đối phương nghe máy' : '🔄 Đang thiết lập đường truyền giọng nói trực tiếp...');
 
-      ov.classList.remove('hidden');
-      ov.innerHTML =
+      aStage.innerHTML =
         '<div class="call-card">' +
           '<div class="badge b-cyan mb-1">📱 ' + IPHONE_MODEL + ' • ' + esc(pd.carrier) + '</div>' +
           '<div class="xbold tx-xl mt-1">' + esc(activeCallState.peerName) + '</div>' +
@@ -15092,12 +15437,13 @@ window.onload = bootApp;
             '<div class="call-wave-bar"></div><div class="call-wave-bar"></div>' +
           '</div>' +
           (activeCallState.audioBlocked ? '<button class="btn btn-gold btn-full btn-sm mb-2" onclick="forceUnmuteRemoteAudio()">🔊 Chạm Để Bật Tiếng Đối Phương</button>' : '') +
-          '<div class="grid-2 mb-2">' +
-            '<button class="btn btn-sm sp-rec-btn ' + (isCallRecording ? 'recording' : 'btn-cyan') + '" onclick="toggleCallVoiceClipRecord()">' + (isCallRecording ? '⏹️ Dừng & Gửi Giọng' : '🎤 Ghi Âm Nói (Dự phòng)') + '</button>' +
-            '<button class="btn btn-sm" onclick="reconnectCallVoice()">🔄 Kết nối lại tiếng</button>' +
+          '<div class="grid-3 mb-2">' +
+            '<button class="btn btn-xs btn-green" onclick="toggleCallCamera()">📹 Bật Video</button>' +
+            '<button class="btn btn-xs sp-rec-btn ' + (isCallRecording ? 'recording' : 'btn-cyan') + '" onclick="toggleCallVoiceClipRecord()">' + (isCallRecording ? '⏹️ Gửi Giọng' : '🎤 Ghi Âm') + '</button>' +
+            '<button class="btn btn-xs" onclick="reconnectCallVoice()">🔄 Nối lại</button>' +
           '</div>' +
           ((activeCallState.voiceClips && activeCallState.voiceClips.length)
-            ? '<div class="card-inner mb-2" style="max-height:90px; overflow-y:auto; text-align:left; background:rgba(2,6,23,0.55);">' +
+            ? '<div class="card-inner mb-2" style="max-height:85px; overflow-y:auto; text-align:left; background:rgba(2,6,23,0.55);">' +
                 activeCallState.voiceClips.slice(-3).map(function(vc){
                   return '<div class="tx-xs mb-1"><b class="c-cyan">🎙️ ' + esc(vc.from) + ':</b><audio controls playsinline src="' + vc.audioData + '" style="width:100%; height:26px; margin-top:3px;"></audio></div>';
                 }).join('') +
@@ -15108,7 +15454,7 @@ window.onload = bootApp;
             '<button class="btn btn-xs btn-cyan" style="flex-shrink:0;" onclick="sendCallVoiceLine()">Gửi</button>' +
           '</div>' +
           ((activeCallState.lines && activeCallState.lines.length)
-            ? '<div class="card-inner mb-2" style="max-height:70px; overflow-y:auto; text-align:left; background:rgba(2,6,23,0.55);">' +
+            ? '<div class="card-inner mb-2" style="max-height:66px; overflow-y:auto; text-align:left; background:rgba(2,6,23,0.55);">' +
                 activeCallState.lines.slice(-4).map(function(l){ return '<div class="tx-xs"><b class="c-gold">' + esc(l.from) + ':</b> ' + esc(l.text) + '</div>'; }).join('') +
               '</div>'
             : '') +
@@ -15118,10 +15464,12 @@ window.onload = bootApp;
             '<button class="btn btn-sm ' + (activeCallState.speaker ? 'btn-green' : '') + '" onclick="toggleCallSpeaker()">' + (activeCallState.speaker ? '🔊 Loa ngoài' : '🔈 Loa nhỏ') + '</button>' +
           '</div>' +
         '</div>';
+      bindMediaElements();
       return;
     }
 
     ov.classList.add('hidden');
+    vStage.classList.add('hidden');
   }
   window.renderIncomingCallOverlay = renderIncomingCallOverlay;
 
@@ -15210,11 +15558,13 @@ window.onload = bootApp;
 
   /* --- NAVIGATION & TOUCH SWIPE --- */
   window.openIphoneHome = function() {
+    stopSelfTests();
     phoneApp = 'home'; phoneControlCenter = false; goView('phone');
   };
   window.openPhoneApp = function(appId) {
     var u = me(); if (!u) return;
     var pd = ensurePhoneData(u);
+    if (appId !== phoneApp) stopSelfTests();
     phoneControlCenter = false;
     phoneApp = appId || 'home';
     if (appId === 'messages' && pd.unreadSms > 0) {
@@ -15353,11 +15703,11 @@ window.onload = bootApp;
       else if (dialNumber === '1900') pv.innerHTML = '<span class="c-gold bold">🏦 Tổng Đài Ngân Hàng</span>';
       else if (dialNumber === '113') pv.innerHTML = '<span class="c-purple bold">⚖️ Văn Phòng Luật Sư</span>';
       else if (dialNumber === '0358896930') pv.innerHTML = '<span class="c-cyan bold">🎧 Zalo Hỗ Trợ Chính Thức</span>';
-      else pv.innerHTML = '<span class="muted">Nhập số SIM 10 số của người chơi hoặc 115 / 1900 / 113</span>';
+      else pv.innerHTML = '<span class="muted">🔊 Gọi thoại hoặc 📹 FaceTime Video trực tiếp 2 chiều</span>';
     }
   };
 
-  /* --- IMESSAGE (TEXT + REAL VOICE MESSAGES) --- */
+  /* --- IMESSAGE (TEXT + VOICE) --- */
   window.phoneSetMsgTab = function(t) { msgTab = t; renderPhone(); };
   window.phoneOpenDm = function(email) { msgTab = 'threads'; msgPeer = email; phoneApp = 'messages'; renderPhone(); };
 
@@ -15406,27 +15756,26 @@ window.onload = bootApp;
     if (isMsgRecording && msgRecorder) {
       try { msgRecorder.stop(); } catch (e) {}
       isMsgRecording = false;
-      renderPhone();
-      return;
+      return renderPhone();
     }
-    var micRes = await requestMicrophone();
-    if (!micRes.stream) return toast('⚠️ ' + micRes.err, 'err');
+    var mRes = await requestMedia(false);
+    if (!mRes.stream) return toast('⚠️ ' + mRes.err, 'err');
     if (typeof MediaRecorder === 'undefined') {
-      micRes.stream.getTracks().forEach(function(t){ t.stop(); });
+      mRes.stream.getTracks().forEach(function(t){ t.stop(); });
       return toast('Trình duyệt không hỗ trợ ghi âm tin nhắn thoại!', 'err');
     }
     try {
       msgRecChunks = [];
       var mime = pickAudioMime();
       var opts = mime ? { mimeType: mime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 };
-      msgRecorder = new MediaRecorder(micRes.stream, opts);
+      msgRecorder = new MediaRecorder(mRes.stream, opts);
       msgRecorder.ondataavailable = function(e) { if (e.data && e.data.size > 0) msgRecChunks.push(e.data); };
       msgRecorder.onstop = function() {
         isMsgRecording = false;
-        try { micRes.stream.getTracks().forEach(function(t){ t.stop(); }); } catch (e) {}
-        if (!msgRecChunks.length) { renderPhone(); return; }
+        try { mRes.stream.getTracks().forEach(function(t){ t.stop(); }); } catch (e) {}
+        if (!msgRecChunks.length) return renderPhone();
         var blob = new Blob(msgRecChunks, { type: msgRecorder.mimeType || 'audio/webm' });
-        if (blob.size > 240000) { toast('Tin nhắn thoại quá dài (tối đa 10 giây)!', 'err'); renderPhone(); return; }
+        if (blob.size > 240000) { toast('Tin nhắn thoại quá dài (tối đa 10 giây)!', 'err'); return renderPhone(); }
         var reader = new FileReader();
         reader.onloadend = function() {
           if (reader.result && msgPeer) window.phoneSendMsgToPeer(msgPeer, '🎙️ Tin nhắn thoại', reader.result);
@@ -15439,7 +15788,7 @@ window.onload = bootApp;
       toast('🎙️ Đang ghi âm tin nhắn thoại (bấm lại để gửi)...', 'ok');
       setTimeout(function() { if (isMsgRecording && msgRecorder && msgRecorder.state === 'recording') msgRecorder.stop(); }, 10000);
     } catch (e) {
-      try { micRes.stream.getTracks().forEach(function(t){ t.stop(); }); } catch (_e) {}
+      try { mRes.stream.getTracks().forEach(function(t){ t.stop(); }); } catch (_e) {}
       toast('Lỗi ghi âm!', 'err');
     }
   };
@@ -15500,12 +15849,13 @@ window.onload = bootApp;
     saveDB(); renderPhone(); toast('⚡ Đã sạc đầy 100% pin!', 'ok');
   };
 
-  /* --- ALL APPS CATALOG --- */
+  /* --- ALL APPS CATALOG (INCLUDES DEDICATED FACETIME APP) --- */
   function buildAllAppsList(u, pd) {
     var dispCnt = (typeof window.countActiveBoardDisputes === 'function') ? window.countActiveBoardDisputes() : 0;
     var degCnt = Array.isArray(u.degreeRecords) ? u.degreeRecords.length : 0;
     var isLight = document.body.classList.contains('theme-light');
     var page1 = [
+      { id:'facetime',ico:'📹', lbl:'FaceTime',    bg:'linear-gradient(135deg,#22C55E,#15803D)', act:"openPhoneApp('facetime')",           badge:0 },
       { id:'bank',    ico:'🏦', lbl:'Ngân Hàng',   bg:'linear-gradient(135deg,#F59E0B,#D97706)', act:"goView('bank')",                     badge:0 },
       { id:'market',  ico:'📈', lbl:'Thị Trường',  bg:'linear-gradient(135deg,#10B981,#059669)', act:"goView('market')",                   badge:0 },
       { id:'corp',    ico:'🏢', lbl:'Công Ty',     bg:'linear-gradient(135deg,#2563EB,#1D4ED8)', act:"corpSub='my';goView('corp')",        badge:0 },
@@ -15520,10 +15870,10 @@ window.onload = bootApp;
       { id:'estate',  ico:'🏙️', lbl:'Nhà & Đất',   bg:'linear-gradient(135deg,#0284C7,#075985)', act:"goView('estate')",                   badge:0 },
       { id:'tax',     ico:'🏛️', lbl:'Đóng Thuế',   bg:'linear-gradient(135deg,#DC2626,#991B1B)', act:"goView('tax')",                      badge:(u.tax&&u.tax.due>0?1:0) },
       { id:'risk',    ico:'🛡️', lbl:'Phá Sản/BH',  bg:'linear-gradient(135deg,#E11D48,#9F1239)', act:"riskSub='health';goView('risk')",    badge:0 },
-      { id:'venture', ico:'🎲', lbl:'Thương Vụ',   bg:'linear-gradient(135deg,#EAB308,#A16207)', act:"riskSub='venture';goView('risk')",   badge:0 },
-      { id:'city',    ico:'🛰️', lbl:'Toàn Cảnh',   bg:'linear-gradient(135deg,#06B6D4,#0E7490)', act:"goView('city')",                     badge:0 }
+      { id:'venture', ico:'🎲', lbl:'Thương Vụ',   bg:'linear-gradient(135deg,#EAB308,#A16207)', act:"riskSub='venture';goView('risk')",   badge:0 }
     ];
     var page2 = [
+      { id:'city',     ico:'🛰️', lbl:'Toàn Cảnh',   bg:'linear-gradient(135deg,#06B6D4,#0E7490)', act:"goView('city')",                     badge:0 },
       { id:'jail',     ico:'⛓️', lbl:'Trại Giam',   bg:'linear-gradient(135deg,#475569,#1E293B)', act:"goView('jail')",                     badge:0 },
       { id:'friends',  ico:'🤝', lbl:'Bạn Bè',      bg:'linear-gradient(135deg,#EC4899,#BE185D)', act:"goView('friends')",                  badge:0 },
       { id:'comm',     ico:'🏆', lbl:'BXH & Chat',  bg:'linear-gradient(135deg,#F59E0B,#B45309)', act:"goView('community')",                badge:0 },
@@ -15540,20 +15890,38 @@ window.onload = bootApp;
       { id:'settings', ico:'⚙️', lbl:'Cài Đặt ĐT',  bg:'linear-gradient(135deg,#475569,#334155)', act:"openPhoneApp('settings')",           badge:0 }
     ];
     if (u.role === 'admin') {
-      page2.push({ id:'admin',   ico:'🛡️', lbl:'Admin Game',  bg:'linear-gradient(135deg,#DC2626,#7F1D1D)', act:"goView('admin')",    badge:0 });
-      page2.push({ id:'admport', ico:'🔐', lbl:'Trang Admin', bg:'linear-gradient(135deg,#BE123C,#4C0519)', act:"openAdminPortal()", badge:0 });
+      page2.push({ id:'admport', ico:'🛡️', lbl:'Admin Portal', bg:'linear-gradient(135deg,#DC2626,#7F1D1D)', act:"openAdminPortal()", badge:0 });
     }
     return { page1: page1, page2: page2 };
   }
 
   /* --- INNER PHONE APPS --- */
   function renderPhoneAppBody(u, pd) {
+    if (phoneApp === 'facetime') {
+      var othersFt = Object.values(DB.accounts).filter(function(a) { return a && a.email !== u.email && !isFakeBotAccount(a); });
+      return (!pd.activeSim ? '<div class="card-inner mb-2 row-between" style="border-color:rgba(239,68,68,0.45);"><span class="tx-xs c-red bold">📶 Cần mua SIM (500k) để gọi Video</span><button class="btn btn-xs btn-gold" onclick="openPhoneApp(\'sim\')">Mua SIM</button></div>' : '') +
+        '<div class="card-inner mb-2">' +
+          '<div class="row-between mb-1"><div class="bold tx-xs c-green">📹 FaceTime Video HD • ' + IPHONE_MODEL + '</div><button class="btn btn-xs ' + (camTestStream?'btn-red':'btn-green') + '" onclick="toggleCamSelfTest()">' + (camTestStream?'⏹️ Tắt Test':'📷 Test Camera') + '</button></div>' +
+          (camTestStream ? '<video id="spCamTestVid" class="ft-cam-test" autoplay playsinline webkit-playsinline muted></video>' : '<div class="tx-xs muted">Gọi Video thấy hình & nghe tiếng trực tiếp 2 chiều (hỗ trợ lật Camera trước / sau).</div>') +
+        '</div>' +
+        '<div class="bold tx-xs muted mb-1">GỌI FACETIME VỚI NGƯỜI CHƠI (' + othersFt.length + ')</div>' +
+        (othersFt.length ? othersFt.map(function(p) {
+          var pSim = getAccountActiveSim(p);
+          return '<div class="card-inner mb-1 row-between tx-xs">' +
+            '<div style="min-width:0;"><b>' + esc(p.name) + '</b><div class="mono ' + (pSim?'c-cyan':'muted') + '">' + (pSim?fmtPhoneNum(pSim):'Chưa mua SIM') + '</div></div>' +
+            '<div class="row" style="gap:4px; flex-shrink:0;">' +
+              '<button class="btn btn-xs btn-green" onclick="phoneMakeCall(\'' + esc(p.name) + '\',\'' + pSim + '\',\'peer:' + esc(p.email) + '\',true)" ' + (pSim?'':'disabled') + '>📹 Video</button>' +
+              '<button class="btn btn-xs btn-cyan" onclick="phoneMakeCall(\'' + esc(p.name) + '\',\'' + pSim + '\',\'peer:' + esc(p.email) + '\',false)" ' + (pSim?'':'disabled') + '>📞</button>' +
+            '</div></div>';
+        }).join('') : '<div class="tx-xs muted">Chưa có người chơi khác.</div>');
+    }
+
     if (phoneApp === 'sim') {
       var simHeader = '<div class="card-inner mb-2" style="border-color:var(--gold-border);">' +
         '<div class="row-between"><div class="bold tx-xs c-gold">📶 SIM Chính Đang Lắp</div><span class="badge ' + (pd.activeSim ? 'b-green' : 'b-red') + '">' + (pd.activeSim ? esc(pd.carrier) : 'Chưa có SIM') + '</span></div>' +
         '<div class="mono xbold tx-lg mt-1 ' + (pd.activeSim ? 'c-cyan' : 'muted') + '">' + fmtPhoneNum(pd.activeSim) + '</div>' +
         (pd.activeSim
-          ? '<div class="row mt-1"><button class="btn btn-xs" onclick="copyText(\'' + pd.activeSim + '\',\'Số SIM\')">📋 Copy Số SIM</button><button class="btn btn-xs btn-green" onclick="openPhoneApp(\'dialer\')">📞 Gọi Thoại Ngay</button></div>'
+          ? '<div class="row mt-1"><button class="btn btn-xs" onclick="copyText(\'' + pd.activeSim + '\',\'Số SIM\')">📋 Copy Số</button><button class="btn btn-xs btn-green" onclick="openPhoneApp(\'facetime\')">📹 FaceTime</button></div>'
           : '<button class="btn btn-xs btn-gold btn-full mt-1" onclick="buyQuickRandomSim()">⚡ Mua Nhanh SIM Thường (500.000 ₫)</button>') +
       '</div>' +
       '<div class="grid-3 mb-2">' +
@@ -15610,24 +15978,25 @@ window.onload = bootApp;
 
     if (phoneApp === 'dialer') {
       var others = Object.values(DB.accounts).filter(function(a) { return a && a.email !== u.email && !isFakeBotAccount(a); });
-      return (!pd.activeSim ? '<div class="card-inner mb-2 row-between" style="border-color:rgba(239,68,68,0.45);"><span class="tx-xs c-red bold">📶 Chưa lắp SIM để gọi thoại</span><button class="btn btn-xs btn-gold" onclick="openPhoneApp(\'sim\')">Mua SIM 500k</button></div>' : '<div class="row-between tx-xs muted mb-1"><span>SIM: <b class="mono c-cyan">' + fmtPhoneNum(pd.activeSim) + '</b></span><button class="btn btn-xs ' + (micTestStream?'btn-red':'btn-cyan') + '" onclick="toggleMicSelfTest()">' + (micTestStream?'⏹️ Tắt Test Mic':'🎙️ Test Micro') + '</button></div>') +
+      return (!pd.activeSim ? '<div class="card-inner mb-2 row-between" style="border-color:rgba(239,68,68,0.45);"><span class="tx-xs c-red bold">📶 Chưa lắp SIM</span><button class="btn btn-xs btn-gold" onclick="openPhoneApp(\'sim\')">Mua SIM 500k</button></div>' : '<div class="row-between tx-xs muted mb-1"><span>SIM: <b class="mono c-cyan">' + fmtPhoneNum(pd.activeSim) + '</b></span><button class="btn btn-xs ' + (micTestStream?'btn-red':'btn-cyan') + '" onclick="toggleMicSelfTest()">' + (micTestStream?'⏹️ Tắt Mic':'🎙️ Test Mic') + '</button></div>') +
         (micTestStream ? '<div class="card-inner mb-2"><div class="tx-xs c-green bold mb-1">🎙️ Micro đang bật — Hãy nói thử:</div><div class="prog-track"><div id="spMicTestFill" class="prog-bar" style="width:10%; background:#10B981;"></div></div></div>' : '') +
         '<div class="card-inner mb-1" style="text-align:center; padding:8px;">' +
           '<div id="spDialOut" class="mono xbold tx-lg" style="min-height:24px;">' + esc(dialNumber ? fmtPhoneNum(dialNumber) : 'Nhập số SIM để gọi...') + '</div>' +
-          '<div id="spDialMatch" class="tx-xs mt-1"><span class="muted">🔊 Gọi thoại WebRTC nghe tiếng trực tiếp 2 chiều</span></div>' +
+          '<div id="spDialMatch" class="tx-xs mt-1"><span class="muted">🔊 Gọi thoại hoặc 📹 FaceTime Video trực tiếp 2 chiều</span></div>' +
         '</div>' +
         '<div class="sp-keypad">' +
           ['1','2','3','4','5','6','7','8','9','*','0','#'].map(function(k){
             return '<button class="sp-key" onclick="phoneDialKey(\'' + k + '\')">' + k + '</button>';
           }).join('') +
         '</div>' +
-        '<div class="grid-2 mb-2" style="max-width:240px; margin:6px auto 10px;">' +
-          '<button class="btn btn-green btn-sm" onclick="phoneMakeCall(\'\',\'\',\'\')">📞 Gọi Thoại</button>' +
-          '<button class="btn btn-sm" onclick="phoneDialKey(\'del\')">⌫ Xóa</button>' +
+        '<div class="grid-3 mb-2" style="max-width:265px; margin:6px auto 10px;">' +
+          '<button class="btn btn-green btn-xs" onclick="phoneMakeCall(\'\',\'\',\'\',false)">📞 Thoại</button>' +
+          '<button class="btn btn-cyan btn-xs" onclick="phoneMakeCall(\'\',\'\',\'\',true)">📹 Video</button>' +
+          '<button class="btn btn-xs" onclick="phoneDialKey(\'del\')">⌫ Xóa</button>' +
         '</div>' +
         '<div class="grid-2 mb-2">' +
-          '<button class="btn btn-xs btn-red" onclick="phoneMakeCall(\'115\',\'115\',\'heal\')">🚑 115 Cấp Cứu</button>' +
-          '<button class="btn btn-xs btn-cyan" onclick="phoneMakeCall(\'Zalo\',\'0358896930\',\'support\')">🎧 0358896930</button>' +
+          '<button class="btn btn-xs btn-red" onclick="phoneMakeCall(\'115\',\'115\',\'heal\',false)">🚑 115 Cấp Cứu</button>' +
+          '<button class="btn btn-xs btn-cyan" onclick="phoneMakeCall(\'Zalo\',\'0358896930\',\'support\',false)">🎧 0358896930</button>' +
         '</div>' +
         '<div class="bold tx-xs muted mb-1">DANH BẠ NGƯỜI CHƠI ONLINE (' + others.length + ')</div>' +
         (others.length ? others.map(function(p) {
@@ -15635,8 +16004,9 @@ window.onload = bootApp;
           return '<div class="card-inner mb-1 row-between tx-xs">' +
             '<div style="min-width:0;"><b>' + esc(p.name) + '</b><div class="mono ' + (pSim ? 'c-cyan' : 'muted') + '">' + (pSim ? fmtPhoneNum(pSim) : 'Chưa mua SIM') + '</div></div>' +
             '<div class="row" style="gap:4px; flex-shrink:0;">' +
-              '<button class="btn btn-xs btn-green" onclick="phoneMakeCall(\'' + esc(p.name) + '\',\'' + pSim + '\',\'peer:' + esc(p.email) + '\')" ' + (pSim ? '' : 'disabled') + '>📞 Gọi</button>' +
-              '<button class="btn btn-xs btn-cyan" onclick="phoneOpenDm(\'' + esc(p.email) + '\')" ' + (pSim ? '' : 'disabled') + '>💬</button>' +
+              '<button class="btn btn-xs btn-green" onclick="phoneMakeCall(\'' + esc(p.name) + '\',\'' + pSim + '\',\'peer:' + esc(p.email) + '\',false)" ' + (pSim ? '' : 'disabled') + ' title="Gọi thoại">📞</button>' +
+              '<button class="btn btn-xs btn-purple" onclick="phoneMakeCall(\'' + esc(p.name) + '\',\'' + pSim + '\',\'peer:' + esc(p.email) + '\',true)" ' + (pSim ? '' : 'disabled') + ' title="Gọi Video FaceTime">📹</button>' +
+              '<button class="btn btn-xs btn-cyan" onclick="phoneOpenDm(\'' + esc(p.email) + '\')" ' + (pSim ? '' : 'disabled') + ' title="Nhắn tin">💬</button>' +
             '</div></div>';
         }).join('') : '<div class="tx-xs muted mb-2">Chưa có người chơi khác.</div>') +
         (pd.callLog.length ? '<div class="bold tx-xs muted mt-2 mb-1">LỊCH SỬ CUỘC GỌI</div>' + pd.callLog.slice(0, 10).map(function(c){
@@ -15685,10 +16055,11 @@ window.onload = bootApp;
       var msgs = (pd.threads && pd.threads[msgPeer]) || [];
       return topBar +
         '<div class="row-between mb-2">' +
-          '<div><div class="bold tx-sm">' + esc(peer.name) + '</div><div class="mono tx-xs c-cyan">' + (pSim2 ? fmtPhoneNum(pSim2) : 'Chưa có SIM') + '</div></div>' +
-          '<div class="row" style="gap:4px;">' +
-            (pSim2 ? '<button class="btn btn-xs btn-green" onclick="phoneMakeCall(\'' + esc(peer.name) + '\',\'' + pSim2 + '\',\'peer:' + esc(peer.email) + '\')">📞 Gọi Thoại</button>' : '') +
-            '<button class="btn btn-xs" onclick="msgPeer=\'\';renderPhone()">← Quay lại</button>' +
+          '<div style="min-width:0;"><div class="bold tx-sm">' + esc(peer.name) + '</div><div class="mono tx-xs c-cyan">' + (pSim2 ? fmtPhoneNum(pSim2) : 'Chưa có SIM') + '</div></div>' +
+          '<div class="row" style="gap:4px; flex-shrink:0;">' +
+            (pSim2 ? '<button class="btn btn-xs btn-green" onclick="phoneMakeCall(\'' + esc(peer.name) + '\',\'' + pSim2 + '\',\'peer:' + esc(peer.email) + '\',false)" title="Gọi thoại">📞</button>' +
+                     '<button class="btn btn-xs btn-purple" onclick="phoneMakeCall(\'' + esc(peer.name) + '\',\'' + pSim2 + '\',\'peer:' + esc(peer.email) + '\',true)" title="Gọi Video">📹</button>' : '') +
+            '<button class="btn btn-xs" onclick="msgPeer=\'\';renderPhone()">←</button>' +
           '</div>' +
         '</div>' +
         '<div id="spChatScroll" style="max-height:225px; overflow-y:auto; margin-bottom:8px; padding-right:2px;">' +
@@ -15773,12 +16144,17 @@ window.onload = bootApp;
           '<div class="bold tx-xs c-cyan mb-1">📱 Giới Thiệu Thiết Bị</div>' +
           '<div class="row-between tx-xs" style="padding:3px 0;"><span>Tên máy</span><b>' + IPHONE_MODEL + '</b></div>' +
           '<div class="row-between tx-xs" style="padding:3px 0; border-top:1px solid var(--border);"><span>Dung lượng</span><b class="mono c-green">1TB (Trống 912 GB)</b></div>' +
-          '<div class="row-between tx-xs" style="padding:3px 0; border-top:1px solid var(--border);"><span>Đàm thoại</span><b class="c-green">WebRTC Live HD + Voice</b></div>' +
+          '<div class="row-between tx-xs" style="padding:3px 0; border-top:1px solid var(--border);"><span>Đàm thoại & Video</span><b class="c-green">FaceTime HD + WebRTC</b></div>' +
           '<div class="row-between tx-xs" style="padding:3px 0; border-top:1px solid var(--border);"><span>SIM đang dùng</span><b class="mono c-gold">' + fmtPhoneNum(pd.activeSim) + '</b></div>' +
           '<div class="row-between tx-xs" style="padding:3px 0; border-top:1px solid var(--border);"><span>Pin</span><b class="c-green">' + Math.round(pd.battery) + '%</b></div>' +
-          '<div class="grid-2 mt-2"><button class="btn btn-xs btn-green" onclick="phoneChargeBattery()">⚡ Sạc Pin 100%</button><button class="btn btn-xs btn-cyan" onclick="toggleMicSelfTest()">' + (micTestStream?'⏹️ Tắt Test Mic':'🎙️ Test Micro') + '</button></div>' +
+          '<div class="grid-3 mt-2">' +
+            '<button class="btn btn-xs btn-green" onclick="phoneChargeBattery()">⚡ Sạc 100%</button>' +
+            '<button class="btn btn-xs btn-cyan" onclick="toggleMicSelfTest()">' + (micTestStream?'⏹️ Tắt Mic':'🎙️ Test Mic') + '</button>' +
+            '<button class="btn btn-xs btn-purple" onclick="toggleCamSelfTest()">' + (camTestStream?'⏹️ Tắt Cam':'📹 Test Cam') + '</button>' +
+          '</div>' +
         '</div>' +
-        (micTestStream ? '<div class="card-inner mb-2"><div class="tx-xs c-green bold mb-1">🎙️ Micro hoạt động! Nói thử để kiểm tra sóng âm:</div><div class="prog-track"><div id="spMicTestFill" class="prog-bar" style="width:10%; background:#10B981;"></div></div></div>' : '') +
+        (micTestStream ? '<div class="card-inner mb-2"><div class="tx-xs c-green bold mb-1">🎙️ Micro hoạt động! Nói thử:</div><div class="prog-track"><div id="spMicTestFill" class="prog-bar" style="width:10%; background:#10B981;"></div></div></div>' : '') +
+        (camTestStream ? '<div class="card-inner mb-2"><div class="tx-xs c-green bold mb-1">📹 Camera hoạt động tốt!</div><video id="spCamTestVid" class="ft-cam-test" autoplay playsinline webkit-playsinline muted></video></div>' : '') +
         '<div class="card-inner mb-2"><div class="bold tx-xs mb-1">🖼️ Hình Nền iPhone 18 Pro Max</div>' +
           '<div class="grid-3">' + WALLPAPERS.map(function(w) {
             return '<button class="btn btn-xs ' + (pd.wallpaper===w.id?'btn-cyan':'') + '" onclick="phoneSetWallpaper(\'' + w.id + '\')">' + w.name + '</button>';
@@ -15804,9 +16180,9 @@ window.onload = bootApp;
     var isLight = document.body.classList.contains('theme-light');
 
     var appTitles = {
-      dialer: '📞 Điện Thoại Thoại Thật', messages: '💬 Tin Nhắn & Thoại', sim: '📶 Kho SIM & eSIM',
-      news: '📰 Tin Tức 24h', notes: '📝 Ghi Chú', calc: '🧮 Máy Tính',
-      gallery: '📷 Kho Flex CEO', settings: '⚙️ Cài Đặt iPhone'
+      dialer: '📞 Điện Thoại', facetime: '📹 FaceTime Video', messages: '💬 Tin Nhắn & Thoại',
+      sim: '📶 Kho SIM & eSIM', news: '📰 Tin Tức 24h', notes: '📝 Ghi Chú',
+      calc: '🧮 Máy Tính', gallery: '📷 Kho Flex CEO', settings: '⚙️ Cài Đặt iPhone'
     };
 
     function renderAppBtn(a) {
@@ -15853,7 +16229,7 @@ window.onload = bootApp;
           '<input id="spSpotInput" class="sp-spot-in" placeholder="🔍 Tìm app..." value="' + esc(phoneSearch) + '" oninput="phoneOnSearch(this.value)">' +
         '</div>' +
         '<div class="sp-dock">' +
-          renderAppBtn({ ico:'📞', lbl:'Gọi Thoại',bg:'linear-gradient(135deg,#22C55E,#16A34A)', act:"openPhoneApp('dialer')",   badge:0 }) +
+          renderAppBtn({ ico:'📞', lbl:'Gọi',      bg:'linear-gradient(135deg,#22C55E,#16A34A)', act:"openPhoneApp('dialer')",   badge:0 }) +
           renderAppBtn({ ico:'💬', lbl:'Tin Nhắn', bg:'linear-gradient(135deg,#3B82F6,#2563EB)', act:"openPhoneApp('messages')", badge:unread }) +
           renderAppBtn({ ico:'📶', lbl:'Mua SIM',  bg:'linear-gradient(135deg,#F59E0B,#D97706)', act:"openPhoneApp('sim')",      badge:(pd.activeSim?0:1) }) +
           renderAppBtn({ ico:'🏠', lbl:'Trang Chủ',bg:'linear-gradient(135deg,#14B8A6,#0F766E)', act:"goView('home')",           badge:0 }) +
@@ -15878,13 +16254,13 @@ window.onload = bootApp;
             '<button class="sp-cc-tile ' + (pd.activeSim?'on':'') + '" onclick="togglePhoneControlCenter(false);openPhoneApp(\'sim\')"><div class="tx-lg">📶</div><div class="bold tx-xs mt-1">' + (pd.activeSim?esc(pd.carrier):'Chưa có SIM') + '</div><div class="tx-xs" style="opacity:0.75;">Chạm để chọn SIM</div></button>' +
             '<button class="sp-cc-tile ' + (!isLight?'on':'') + '" onclick="toggleAppTheme();renderPhone()"><div class="tx-lg">' + (isLight?'☀️':'🌙') + '</div><div class="bold tx-xs mt-1">' + (isLight?'Nền Sáng':'Nền Tối') + '</div><div class="tx-xs" style="opacity:0.75;">Chạm đổi giao diện</div></button>' +
             '<button class="sp-cc-tile on" onclick="phoneChargeBattery()"><div class="tx-lg">🔋</div><div class="bold tx-xs mt-1">Pin ' + Math.round(pd.battery) + '%</div><div class="tx-xs" style="opacity:0.75;">Chạm sạc 100%</div></button>' +
-            '<button class="sp-cc-tile" onclick="togglePhoneControlCenter(false);toggleMicSelfTest()"><div class="tx-lg">🎙️</div><div class="bold tx-xs mt-1">Test Micro</div><div class="tx-xs" style="opacity:0.75;">Kiểm tra gọi thoại</div></button>' +
+            '<button class="sp-cc-tile" onclick="togglePhoneControlCenter(false);openPhoneApp(\'facetime\')"><div class="tx-lg">📹</div><div class="bold tx-xs mt-1">FaceTime</div><div class="tx-xs" style="opacity:0.75;">Gọi Video HD</div></button>' +
           '</div>' +
           '<button class="btn btn-gold btn-full btn-sm mt-1" onclick="togglePhoneControlCenter(false);openPhoneApp(\'settings\')">⚙️ Mở Cài Đặt iPhone</button>' +
         '</div>'
       : '';
 
-    var islandLabel = activeCallState ? ('📞 ' + activeCallState.peerName) : '18 Pro Max • 1TB';
+    var islandLabel = activeCallState ? ((activeCallState.isVideo ? '📹 ' : '📞 ') + activeCallState.peerName) : '18 Pro Max • 1TB';
     document.getElementById('view-phone').innerHTML =
       '<div class="sp-wrap">' +
         '<div class="sp-chassis ' + wpObj.cls + '">' +
@@ -15901,19 +16277,27 @@ window.onload = bootApp;
         '</div>' +
       '</div>';
     updatePhoneBadges();
+    if (camTestStream) {
+      var vTest = document.getElementById('spCamTestVid');
+      if (vTest) { vTest.srcObject = camTestStream; vTest.muted = true; vTest.play().catch(function(){}); }
+    }
   };
 
   window.addEventListener('pagehide', function() {
+    stopSelfTests();
     if (activeCallState) window.endOrRejectCall(false);
   });
 
-  // Live call duration timer (1s) + Lightweight incoming voice call poller (2.5s)
   setInterval(function() {
     if (!curUser || !DB) return;
     updatePhoneBadges();
     if (activeCallState && activeCallState.status === 'connected') {
       var el = document.getElementById('spCallTimerTxt');
-      if (el) el.textContent = '🟢 Đang đàm thoại • ' + fmtDur(Date.now() - (activeCallState.startedAt || Date.now()));
+      if (el) {
+        el.textContent = activeCallState.isVideo
+          ? ('🟢 ' + fmtDur(Date.now() - (activeCallState.startedAt || Date.now())) + ' • ' + fmtPhoneNum(activeCallState.peerNumber))
+          : ('🟢 Đang đàm thoại • ' + fmtDur(Date.now() - (activeCallState.startedAt || Date.now())));
+      }
     }
   }, 1000);
 

@@ -1,12 +1,12 @@
 {
-  "version": "5.5.0",
-  "build": 550,
+  "version": "5.6.0",
+  "build": 560,
   "releaseDate": "2026-12-27",
   "force": false,
   "changelog": [
-    "Gọi điện thoại thật nghe tiếng nhau nói trực tiếp 2 chiều (WebRTC Live Audio) qua Supabase ngay trên iPhone 18 Pro Max 1TB",
-    "Đổ chuông cuộc gọi đến ở mọi màn hình game, hiển thị sóng âm Micro & Loa trực tiếp, bật/tắt Mic và Loa ngoài thật",
-    "Thêm dự phòng Ghi âm giọng nói tự phát trong cuộc gọi (cho mạng 4G/NAT khắt khe), Tin nhắn thoại (🎤) trong iMessage và Test Micro",
-    "Giữ nguyên 100% dữ liệu cũ, Kho SIM 4 nhà mạng, Cổ phần & Tranh chấp HĐQT và Trang Admin"
+    "Ra mắt Gọi Video FaceTime HD trực tiếp 2 chiều (WebRTC Video + Audio) trên iPhone 18 Pro Max 1TB",
+    "Giao diện FaceTime toàn màn hình không chớp giật, ô Camera nhỏ Picture-in-Picture, lật Camera trước/sau và bật/tắt Camera ngay trong cuộc gọi",
+    "Người nhận có thể chọn 📹 Nghe Video, 📞 Chỉ nghe tiếng hoặc 📵 Từ chối; nâng cấp từ gọi thoại lên gọi Video ngay giữa cuộc gọi",
+    "Thêm App 📹 FaceTime trên màn hình chính điện thoại, nút 📹 Video trong Danh bạ/iMessage và công cụ 📷 Test Camera"
   ]
 }
