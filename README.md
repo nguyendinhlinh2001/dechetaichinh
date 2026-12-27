@@ -1,3 +1,13 @@
+# Đế Chế Tài Chính Online — v5.5.0 PRO (Real Live Voice Calling WebRTC)
+
+## Cập nhật v5.5.0 PRO
+- **Gọi Điện Thoại Thật Nghe Tiếng Nhau Nói (WebRTC Live Audio 2 chiều):** Bấm số SIM hoặc chọn bạn trong danh bạ trên **iPhone 18 Pro Max 1TB** → đổ chuông thật trên máy người nhận ở mọi màn hình → bấm **📞 Nghe máy** và cho phép Micro để nói chuyện nghe trực tiếp giọng nói của nhau.
+- **Trải nghiệm gọi thoại chân thực:** Sóng âm thanh nhảy trực tiếp theo giọng nói của cả hai bên, nút **🎙️ Mic bật/tắt** và **🔊 Loa ngoài/Loa nhỏ** điều khiển luồng âm thanh thật, nút **🔄 Kết nối lại tiếng** và nút **🔊 Bật Tiếng** cho iOS Safari.
+- **Dự phòng 4G/NAT + Tin nhắn thoại:** Có thêm nút **🎤 Ghi Âm Nói** tự phát ngay trong cuộc gọi (phòng trường hợp mạng 4G/5G chặn UDP P2P), nút **🎤** gửi tin nhắn thoại trong iMessage và công cụ **🎙️ Test Micro**.
+- **Giữ nguyên 100% dữ liệu người chơi**, đồng bộ đa thiết bị Supabase và trang `admin.html`.
+
+---
+
 # Đế Chế Tài Chính Online — v5.4.0 PRO (iPhone 18 Pro Max 1TB Edition)
 
 ## Cập nhật v5.4.0 PRO

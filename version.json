@@ -1,12 +1,12 @@
 {
-  "version": "5.4.0",
-  "build": 540,
+  "version": "5.5.0",
+  "build": 550,
   "releaseDate": "2026-12-27",
   "force": false,
   "changelog": [
-    "Xóa hoàn toàn Menu 3 gạch (≡) — chuyển 100% tính năng vào iPhone 18 Pro Max 1TB vừa khít màn hình (2 trang vuốt ngang, Spotlight tìm app, Control Center & Dock 4 app)",
-    "Đặt nút mở iPhone 18 Pro Max ngay vùng ngón tay cái ở đáy giữa màn hình cho thao tác 1 tay cực tiện",
-    "Thêm hệ thống Mua SIM số đẹp (4 nhà mạng, tự chọn số độc quyền toàn server, SIM VIP sinh lãi 15p) + Gọi điện đổ chuông thật & Nhắn tin iMessage theo số SIM giữa người chơi qua Supabase",
-    "100% người chơi sử dụng iPhone 18 Pro Max 1TB, giữ nguyên toàn bộ dữ liệu cũ & đồng bộ đa thiết bị"
+    "Gọi điện thoại thật nghe tiếng nhau nói trực tiếp 2 chiều (WebRTC Live Audio) qua Supabase ngay trên iPhone 18 Pro Max 1TB",
+    "Đổ chuông cuộc gọi đến ở mọi màn hình game, hiển thị sóng âm Micro & Loa trực tiếp, bật/tắt Mic và Loa ngoài thật",
+    "Thêm dự phòng Ghi âm giọng nói tự phát trong cuộc gọi (cho mạng 4G/NAT khắt khe), Tin nhắn thoại (🎤) trong iMessage và Test Micro",
+    "Giữ nguyên 100% dữ liệu cũ, Kho SIM 4 nhà mạng, Cổ phần & Tranh chấp HĐQT và Trang Admin"
   ]
 }
